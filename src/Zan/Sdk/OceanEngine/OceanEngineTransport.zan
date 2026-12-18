@@ -61,10 +61,11 @@ public class OceanEngineTransport : IDisposable {
         copy.accessToken = newAccessToken == null ? "" : newAccessToken;
         copy.appAccessToken = newAppAccessToken == null ? "" : newAppAccessToken;
         copy.callPolicy = this.callPolicy;
-        if (this.tlsPins != null) {
+        List<string>? srcPins = this.tlsPins;
+        if (srcPins != null) {
             List<string> clonedPins = new List<string>();
-            for (int i = 0; i < this.tlsPins.Count; i = i + 1) {
-                clonedPins.Add(this.tlsPins[i]);
+            for (int i = 0; i < srcPins.Count; i = i + 1) {
+                clonedPins.Add(srcPins[i]);
             }
             copy.tlsPins = clonedPins;
         } else {
@@ -121,8 +122,14 @@ public class OceanEngineTransport : IDisposable {
 
     public void PinPublicKey(string spkiSha256Base64) {
         if (spkiSha256Base64 != null && spkiSha256Base64.Length > 0) {
-            if (this.tlsPins == null) { this.tlsPins = new List<string>(); }
-            this.tlsPins.Add(spkiSha256Base64);
+            List<string>? existingPins = this.tlsPins;
+            if (existingPins == null) {
+                List<string> createdPins = new List<string>();
+                createdPins.Add(spkiSha256Base64);
+                this.tlsPins = createdPins;
+            } else {
+                existingPins.Add(spkiSha256Base64);
+            }
             this.httpPool.Invalidate();
         }
     }
