@@ -27,7 +27,7 @@ public class OceanEngineSpi {
         try {
             JsonValue? root = JsonValue.Parse(rawBodyJson);
             if (root != null && root.IsObject()) { return root.Str("service_label", ""); }
-        } catch (Exception e) { }
+        } catch (Exception e) { /* best-effort: fall back on malformed optional input */ }
         return "";
     }
 
@@ -44,7 +44,7 @@ public class OceanEngineSpi {
                     return resp.ToJson();
                 }
             }
-        } catch (Exception e) { }
+        } catch (Exception e) { /* best-effort: fall back on malformed optional input */ }
         return "";
     }
 }
