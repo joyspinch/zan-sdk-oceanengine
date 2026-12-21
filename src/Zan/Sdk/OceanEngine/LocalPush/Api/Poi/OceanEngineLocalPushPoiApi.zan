@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineLocalPushPoiApi {
     }
 
     // 获取可投门店列表 (GET /open_api/v3.0/local/poi/get/, doc=1807977760174122)
-    public async OceanEngineResult<LocalPushPoiGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/poi/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushPoiGetResponseData>.Wrap(raw, LocalPushPoiGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>>.Wrap(raw, OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushPoiGetResponseDataPoiListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "poi_list"), "page_info"));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

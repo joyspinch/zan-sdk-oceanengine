@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Qianchuan.Models.Shop;
 using System;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingDpaDictApi {
     }
 
     // 获取DPA词包 (GET /open_api/2/dpa/dict/get/, doc=1696710580712463)
-    public async OceanEngineResult<QianchuanShopGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/dict/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanShopGetResponseData>.Wrap(raw, QianchuanShopGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
     }
 
-    public async OceanEngineResult<QianchuanShopGetResponseData> GetAsync(long advertiserId, long platformId, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> GetAsync(long advertiserId, long platformId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("platform_id", platformId);

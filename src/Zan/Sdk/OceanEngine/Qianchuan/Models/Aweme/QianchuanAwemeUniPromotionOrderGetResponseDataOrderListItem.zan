@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -24,7 +25,7 @@ public class QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem {
     // 消耗指标
     public QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemStatsInfo? StatsInfo;
     // 抖音号信息
-    public QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemAwemeInfo? AwemeInfo;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo? AwemeInfo;
     // 是否支持续费追投
     public bool SupportAddBudget;
 
@@ -40,8 +41,21 @@ public class QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem {
         model.OrderCreateTime = OceanEngineJson.GetString(obj, "order_create_time", "");
         model.ProductInfo = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
         model.StatsInfo = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemStatsInfo.FromJson(OceanEngineJson.GetValue(obj, "stats_info"));
-        model.AwemeInfo = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemAwemeInfo.FromJson(OceanEngineJson.GetValue(obj, "aweme_info"));
+        model.AwemeInfo = QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo.FromJson(OceanEngineJson.GetValue(obj, "aweme_info"));
         model.SupportAddBudget = OceanEngineJson.GetBool(obj, "support_add_budget", false);
         return model;
+    }
+
+    public static List<QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem> list = new List<QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem? item = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItem)item); }
+            }
+        }
+        return list;
     }
 }

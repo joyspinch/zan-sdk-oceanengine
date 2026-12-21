@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineLocalPushAwemeApi {
     }
 
     // 获取本地推创编可用抖音号 (GET /open_api/v3.0/local/aweme/authorized/get/, doc=1807990317937690)
-    public async OceanEngineResult<LocalPushAwemeAuthorizedGetResponseData> AuthorizedGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>> AuthorizedGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAwemeAuthorizedGetResponseData>.Wrap(raw, LocalPushAwemeAuthorizedGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>>.Wrap(raw, OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "aweme_id_list"), "page_info"));
     }
 
     public async OceanEngineResponse AuthorizedGetRawAsync(JsonValue? query = null, string token = "") {

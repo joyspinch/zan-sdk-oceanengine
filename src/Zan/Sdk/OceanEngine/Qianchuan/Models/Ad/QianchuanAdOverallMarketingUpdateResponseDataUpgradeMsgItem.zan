@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Budget;
@@ -26,5 +27,18 @@ public class QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem {
         model.Flag = OceanEngineJson.GetBool(obj, "flag", false);
         model.Error = LocalPushBudgetUpdateResponseDataErrorItem.FromJson(OceanEngineJson.GetValue(obj, "error"));
         return model;
+    }
+
+    public static List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem> list = new List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem? item = QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem)item); }
+            }
+        }
+        return list;
     }
 }

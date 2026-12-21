@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineStarMapStarAdUniteTaskItemApi {
     }
 
     // 获取星广联投(星图版)视频维度数据 (GET /open_api/2/star/star_ad_unite_task_item/list/, doc=1796659452874762)
-    public async OceanEngineResult<StarMapStarAdUniteTaskItemListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task_item/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapStarAdUniteTaskItemListResponseData>.Wrap(raw, StarMapStarAdUniteTaskItemListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>>.Wrap(raw, OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapStarAdUniteTaskItemListResponseDataStatInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stat_info"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -55,13 +56,13 @@ public class OceanEngineMarketingKeywordApi {
     }
 
     // 获取关键词列表 (GET /open_api/v3.0/keyword/list/, doc=1768012871181443)
-    public async OceanEngineResult<MarketingKeywordListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingKeywordListResponseData>.Wrap(raw, MarketingKeywordListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingKeywordListResponseDataListItem>>.Wrap(raw, MarketingKeywordListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingKeywordListResponseData> ListAsync(long advertiserId, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<List<MarketingKeywordListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

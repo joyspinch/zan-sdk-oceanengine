@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsBpAssetManagement;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.EventManager;
 using System;
@@ -17,7 +18,7 @@ public class MarketingToolsAppManagementShareAccountListResponseDataDataListItem
     // 共享账号类别
     public MarketingToolsAppManagementBpShareResponseDataDataErrorListItemAllAccount? AllAccount;
     // 主体信息
-    public MarketingToolsAppManagementShareAccountListResponseDataDataListItemAllAccountByCompany? AllAccountByCompany;
+    public MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany? AllAccountByCompany;
 
     public static MarketingToolsAppManagementShareAccountListResponseDataDataListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingToolsAppManagementShareAccountListResponseDataDataListItem
         model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
         model.AccountInfo = MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
         model.AllAccount = MarketingToolsAppManagementBpShareResponseDataDataErrorListItemAllAccount.FromJson(OceanEngineJson.GetValue(obj, "all_account"));
-        model.AllAccountByCompany = MarketingToolsAppManagementShareAccountListResponseDataDataListItemAllAccountByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_account_by_company"));
+        model.AllAccountByCompany = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_account_by_company"));
         return model;
     }
 }

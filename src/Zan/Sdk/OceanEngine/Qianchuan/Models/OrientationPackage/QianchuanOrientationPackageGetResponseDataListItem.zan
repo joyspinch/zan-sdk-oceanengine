@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -115,5 +116,18 @@ public class QianchuanOrientationPackageGetResponseDataListItem {
         model.ElectricFenceRegion = OceanEngineJson.GetLong(obj, "electric_fence_region", 0L);
         model.RegionVersion = OceanEngineJson.GetString(obj, "region_version", "");
         return model;
+    }
+
+    public static List<QianchuanOrientationPackageGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanOrientationPackageGetResponseDataListItem> list = new List<QianchuanOrientationPackageGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanOrientationPackageGetResponseDataListItem? item = QianchuanOrientationPackageGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanOrientationPackageGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

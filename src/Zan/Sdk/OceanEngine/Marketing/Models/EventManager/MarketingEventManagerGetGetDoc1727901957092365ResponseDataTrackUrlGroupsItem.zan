@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -43,5 +44,18 @@ public class MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlG
         model.DownloadUrl = OceanEngineJson.GetString(obj, "download_url", "");
         model.ActiveTrackUrl = OceanEngineJson.GetString(obj, "active_track_url", "");
         return model;
+    }
+
+    public static List<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem> list = new List<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem? item = MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem)item); }
+            }
+        }
+        return list;
     }
 }

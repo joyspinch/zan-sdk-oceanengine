@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -34,5 +35,18 @@ public class MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListIte
         model.ProvinceName = OceanEngineJson.GetString(obj, "province_name", "");
         model.Fields = MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItemFields.FromJson(OceanEngineJson.GetValue(obj, "fields"));
         return model;
+    }
+
+    public static List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem> list = new List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem? item = MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

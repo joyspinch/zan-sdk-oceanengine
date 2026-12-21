@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -231,5 +232,18 @@ public class MarketingProjectListResponseDataListItem {
         model.Yuntu5aBrandMainIndustryId = OceanEngineJson.GetLong(obj, "yuntu_5a_brand_main_industry_id", 0L);
         model.Yuntu5aIndustryName = OceanEngineJson.GetString(obj, "yuntu_5a_industry_name", "");
         return model;
+    }
+
+    public static List<MarketingProjectListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingProjectListResponseDataListItem> list = new List<MarketingProjectListResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingProjectListResponseDataListItem? item = MarketingProjectListResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingProjectListResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

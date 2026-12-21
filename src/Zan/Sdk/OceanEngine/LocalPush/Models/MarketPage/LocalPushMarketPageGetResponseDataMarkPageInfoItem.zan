@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -31,5 +32,18 @@ public class LocalPushMarketPageGetResponseDataMarkPageInfoItem {
         model.CoverImageUrl = OceanEngineJson.GetString(obj, "cover_image_url", "");
         model.ToolPackInfo = LocalPushMarketPageGetResponseDataMarkPageInfoItemToolPackInfo.FromJson(OceanEngineJson.GetValue(obj, "tool_pack_info"));
         return model;
+    }
+
+    public static List<LocalPushMarketPageGetResponseDataMarkPageInfoItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushMarketPageGetResponseDataMarkPageInfoItem> list = new List<LocalPushMarketPageGetResponseDataMarkPageInfoItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushMarketPageGetResponseDataMarkPageInfoItem? item = LocalPushMarketPageGetResponseDataMarkPageInfoItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushMarketPageGetResponseDataMarkPageInfoItem)item); }
+            }
+        }
+        return list;
     }
 }

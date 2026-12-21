@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingDpaCategoryApi {
     }
 
     // 获取DPA分类 (GET /open_api/2/dpa/category/get/, doc=1696710580168716)
-    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaCategoryGetResponseData>.Wrap(raw, MarketingDpaCategoryGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>>.Wrap(raw, MarketingDpaCategoryGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> GetAsync(long advertiserId, long platformId, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(long advertiserId, long platformId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("platform_id", platformId);

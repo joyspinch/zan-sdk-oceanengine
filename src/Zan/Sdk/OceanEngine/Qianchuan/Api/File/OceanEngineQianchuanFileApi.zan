@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.FileAudio;
 using Zan.Sdk.OceanEngine.Marketing.Models.FileMaterialAttributes;
@@ -23,10 +24,10 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 上传图文内的音频素材 (POST /open_api/2/file/audio/ad/, doc=1828283066050826)
-    public async OceanEngineResult<MarketingFileAudioAdResponseData> AudioAdAsync(QianchuanFileAudioAdRequest request, string token = "") {
+    public async OceanEngineResult<MarketingFileAudioAdResponseDataAudioInfo> AudioAdAsync(QianchuanFileAudioAdRequest request, string token = "") {
         if (request == null) { request = new QianchuanFileAudioAdRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/audio/ad/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileAudioAdResponseData>.Wrap(raw, MarketingFileAudioAdResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingFileAudioAdResponseDataAudioInfo>.Wrap(raw, MarketingFileAudioAdResponseDataAudioInfo.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "audio_info")));
     }
 
     public async OceanEngineResponse AudioAdRawAsync(OceanEngineMultipart form, string token = "") {
@@ -45,13 +46,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 批量删除图片素材 (POST /open_api/v1.0/qianchuan/file/image/delete/, doc=1763394443752520)
-    public async OceanEngineResult<MarketingFileImageDeleteResponseData> ImageDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<string>> ImageDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/file/image/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileImageDeleteResponseData>.Wrap(raw, MarketingFileImageDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_image_ids"));
     }
 
-    public async OceanEngineResult<MarketingFileImageDeleteResponseData> ImageDeleteAsync(long advertiserId, List<string> imageIds, string token = "") {
+    public async OceanEngineResult<List<string>> ImageDeleteAsync(long advertiserId, List<string> imageIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyStrings("image_ids", imageIds);
@@ -63,10 +64,10 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 获取视频素材评估标签（新版） (GET /open_api/2/file/material_attributes/list/, doc=1872669073010691)
-    public async OceanEngineResult<MarketingFileMaterialAttributesListResponseData> MaterialAttributesListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>> MaterialAttributesListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material_attributes/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileMaterialAttributesListResponseData>.Wrap(raw, MarketingFileMaterialAttributesListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>>.Wrap(raw, OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileMaterialAttributesListResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"), "page"));
     }
 
     public async OceanEngineResponse MaterialAttributesListRawAsync(JsonValue? query = null, string token = "") {
@@ -96,13 +97,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 代理商获取视频素材 (GET /open_api/2/file/video/agent/get/, doc=1827446107102592)
-    public async OceanEngineResult<MarketingFileVideoAgentGetResponseData> VideoAgentGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>> VideoAgentGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/agent/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoAgentGetResponseData>.Wrap(raw, MarketingFileVideoAgentGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileVideoAgentGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoAgentGetResponseData> VideoAgentGetAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>> VideoAgentGetAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("agent_id", agentId);
         req.QueryValue("filtering", filtering);
@@ -116,10 +117,10 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 获取抖音号下的视频 (GET /open_api/v1.0/qianchuan/file/video/aweme/get/, doc=1697466774382599)
-    public async OceanEngineResult<QianchuanFileVideoAwemeGetResponseData> VideoAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanFileVideoAwemeGetResponseDataVideoListItem>> VideoAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/file/video/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanFileVideoAwemeGetResponseData>.Wrap(raw, QianchuanFileVideoAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanFileVideoAwemeGetResponseDataVideoListItem>>.Wrap(raw, OceanEnginePage<QianchuanFileVideoAwemeGetResponseDataVideoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanFileVideoAwemeGetResponseDataVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "video_list"), "page_info"));
     }
 
     public async OceanEngineResponse VideoAwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -127,13 +128,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 批量删除视频素材 (POST /open_api/v1.0/qianchuan/file/video/delete/, doc=1763394567366656)
-    public async OceanEngineResult<QianchuanFileVideoDeleteResponseData> VideoDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<string>> VideoDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/file/video/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanFileVideoDeleteResponseData>.Wrap(raw, QianchuanFileVideoDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_video_ids"));
     }
 
-    public async OceanEngineResult<QianchuanFileVideoDeleteResponseData> VideoDeleteAsync(long advertiserId, List<string> videoIds, string token = "") {
+    public async OceanEngineResult<List<string>> VideoDeleteAsync(long advertiserId, List<string> videoIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyStrings("video_ids", videoIds);
@@ -145,13 +146,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 获取低效素材 (GET /open_api/v1.0/qianchuan/file/video/efficiency/get/, doc=1754607188087808)
-    public async OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData> VideoEfficiencyGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<string>> VideoEfficiencyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/file/video/efficiency/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData>.Wrap(raw, MarketingFileVideoEfficiencyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "inefficient_material_ids"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData> VideoEfficiencyGetAsync(string advertiserId, List<string> materialIds, string token = "") {
+    public async OceanEngineResult<List<string>> VideoEfficiencyGetAsync(string advertiserId, List<string> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryString("advertiser_id", advertiserId);
         req.QueryStrings("material_ids", materialIds);
@@ -163,13 +164,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 获取首发素材 (GET /open_api/v1.0/qianchuan/file/video/original/get/, doc=1754607275560015)
-    public async OceanEngineResult<QianchuanFileVideoOriginalGetResponseData> VideoOriginalGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<string>> VideoOriginalGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/file/video/original/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanFileVideoOriginalGetResponseData>.Wrap(raw, QianchuanFileVideoOriginalGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "original_material_ids"));
     }
 
-    public async OceanEngineResult<QianchuanFileVideoOriginalGetResponseData> VideoOriginalGetAsync(string advertiserId, List<string> materialIds, string token = "") {
+    public async OceanEngineResult<List<string>> VideoOriginalGetAsync(string advertiserId, List<string> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryString("advertiser_id", advertiserId);
         req.QueryStrings("material_ids", materialIds);
@@ -181,13 +182,13 @@ public class OceanEngineQianchuanFileApi {
     }
 
     // 获取异步上传视频文件结果 (GET /open_api/2/file/video/upload_task/list/, doc=1849924610648267)
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> VideoUploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> VideoUploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);

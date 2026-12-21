@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanOverallAwemeApi {
     }
 
     // 删除乘方商品乘方下的抖音号 (POST /open_api/v1.0/qianchuan/overall_aweme/aweme/delete/, doc=1866762361388233)
-    public async OceanEngineResult<QianchuanOverallAwemeDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_aweme/aweme/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanOverallAwemeDeleteResponseData>.Wrap(raw, QianchuanOverallAwemeDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>>.Wrap(raw, QianchuanOverallAwemeDeleteResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
     }
 
-    public async OceanEngineResult<QianchuanOverallAwemeDeleteResponseData> DeleteAsync(long advertiserId, long adId, long awemeUid, string token = "") {
+    public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> DeleteAsync(long advertiserId, long adId, long awemeUid, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLong("ad_id", adId);
@@ -36,13 +37,13 @@ public class OceanEngineQianchuanOverallAwemeApi {
     }
 
     // 乘方商品-抖音号选择列表 (GET /open_api/v1.0/qianchuan/overall_aweme/list/, doc=1870942264507403)
-    public async OceanEngineResult<QianchuanOverallAwemeListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_aweme/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanOverallAwemeListResponseData>.Wrap(raw, QianchuanOverallAwemeListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>>.Wrap(raw, OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "bind_aweme_user_infos"), "pagination"));
     }
 
-    public async OceanEngineResult<QianchuanOverallAwemeListResponseData> ListAsync(long advertiserId, JsonValue? filter, JsonValue? pageParams, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>> ListAsync(long advertiserId, JsonValue? filter, JsonValue? pageParams, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filter", filter);

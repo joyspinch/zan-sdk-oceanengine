@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -22,5 +23,18 @@ public class MarketingDouplusOrderReportResponseDataOrderMetricsItem {
         model.DimensionData = MarketingDouplusOrderReportResponseDataOrderMetricsItemDimensionData.FromJson(OceanEngineJson.GetValue(obj, "dimension_data"));
         model.MetricsData = MarketingDouplusOrderReportResponseDataOrderMetricsItemMetricsData.FromJson(OceanEngineJson.GetValue(obj, "metrics_data"));
         return model;
+    }
+
+    public static List<MarketingDouplusOrderReportResponseDataOrderMetricsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingDouplusOrderReportResponseDataOrderMetricsItem> list = new List<MarketingDouplusOrderReportResponseDataOrderMetricsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingDouplusOrderReportResponseDataOrderMetricsItem? item = MarketingDouplusOrderReportResponseDataOrderMetricsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingDouplusOrderReportResponseDataOrderMetricsItem)item); }
+            }
+        }
+        return list;
     }
 }

@@ -13,7 +13,7 @@ public class LocalPushOcMaterialGetResponseData {
     // 线索素材列表
     public LocalPushOcMaterialGetResponseDataProceduralMaterial? ProceduralMaterial;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static LocalPushOcMaterialGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -21,7 +21,7 @@ public class LocalPushOcMaterialGetResponseData {
         LocalPushOcMaterialGetResponseData model = new LocalPushOcMaterialGetResponseData();
         model.RawJson = obj;
         model.ProceduralMaterial = LocalPushOcMaterialGetResponseDataProceduralMaterial.FromJson(OceanEngineJson.GetValue(obj, "procedural_material"));
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

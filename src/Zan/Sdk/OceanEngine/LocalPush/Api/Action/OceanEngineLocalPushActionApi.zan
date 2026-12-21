@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -34,13 +35,13 @@ public class OceanEngineLocalPushActionApi {
     }
 
     // 行为关键词查询 (GET /open_api/v3.0/local/action/keyword/, doc=1848487896231948)
-    public async OceanEngineResult<LocalPushActionKeywordResponseData> KeywordAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>> KeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/action/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushActionKeywordResponseData>.Wrap(raw, LocalPushActionKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>>.Wrap(raw, LocalPushActionKeywordResponseDataKeywordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "keywords"));
     }
 
-    public async OceanEngineResult<LocalPushActionKeywordResponseData> KeywordAsync(long localAccountId, string queryWords, string actionDays, string token = "") {
+    public async OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>> KeywordAsync(long localAccountId, string queryWords, string actionDays, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("local_account_id", localAccountId);
         req.QueryString("query_words", queryWords);

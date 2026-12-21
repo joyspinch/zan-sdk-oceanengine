@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -43,5 +44,18 @@ public class MarketingToolsCreativeWordSelectResponseDataCreativeWordItem {
         model.Status = OceanEngineJson.GetString(obj, "status", "");
         model.UserRate = OceanEngineJson.GetDouble(obj, "user_rate", 0.0);
         return model;
+    }
+
+    public static List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem> list = new List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsCreativeWordSelectResponseDataCreativeWordItem? item = MarketingToolsCreativeWordSelectResponseDataCreativeWordItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsCreativeWordSelectResponseDataCreativeWordItem)item); }
+            }
+        }
+        return list;
     }
 }

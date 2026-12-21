@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineQianchuanUniPromotionListApi {
     }
 
     // 获取千川投放计划列表 (GET /open_api/v1.0/qianchuan/uni_promotion/list/, doc=1771195810853899)
-    public async OceanEngineResult<QianchuanUniPromotionListListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionListListResponseDataAdListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniPromotionListListResponseData>.Wrap(raw, QianchuanUniPromotionListListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanUniPromotionListListResponseDataAdListItem>>.Wrap(raw, OceanEnginePage<QianchuanUniPromotionListListResponseDataAdListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanUniPromotionListListResponseDataAdListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "ad_list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

@@ -15,7 +15,7 @@ public class QianchuanSharedWalletGetGetResponseData {
     // 分页数据
     public List<QianchuanSharedWalletGetGetResponseDataListItem> List;
     // 分页数据
-    public StarMapClueGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static QianchuanSharedWalletGetGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -31,7 +31,7 @@ public class QianchuanSharedWalletGetGetResponseData {
                 if (item != null) { model.List.Add((QianchuanSharedWalletGetGetResponseDataListItem)item); }
             }
         }
-        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

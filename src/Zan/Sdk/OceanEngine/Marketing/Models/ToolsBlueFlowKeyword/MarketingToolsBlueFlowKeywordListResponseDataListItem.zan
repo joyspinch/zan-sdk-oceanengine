@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -28,5 +29,18 @@ public class MarketingToolsBlueFlowKeywordListResponseDataListItem {
         model.BlueFlowKeywordTopQueryWordList = OceanEngineJson.GetStringList(obj, "blue_flow_keyword_top_query_word_list");
         model.BlueFlowKeywordEstimatedCostRange = OceanEngineJson.GetLongList(obj, "blue_flow_keyword_estimated_cost_range");
         return model;
+    }
+
+    public static List<MarketingToolsBlueFlowKeywordListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsBlueFlowKeywordListResponseDataListItem> list = new List<MarketingToolsBlueFlowKeywordListResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsBlueFlowKeywordListResponseDataListItem? item = MarketingToolsBlueFlowKeywordListResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsBlueFlowKeywordListResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

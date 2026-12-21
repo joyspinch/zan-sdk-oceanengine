@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -208,5 +209,18 @@ public class QianchuanTodayLiveGetResponseDataRoomListItem {
         model.AdAllOrderGmvSettleRate7d = OceanEngineJson.GetDouble(obj, "ad_all_order_gmv_settle_rate_7d", 0.0);
         model.AdAllOrderGmvSettleRate14d = OceanEngineJson.GetDouble(obj, "ad_all_order_gmv_settle_rate_14d", 0.0);
         return model;
+    }
+
+    public static List<QianchuanTodayLiveGetResponseDataRoomListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanTodayLiveGetResponseDataRoomListItem> list = new List<QianchuanTodayLiveGetResponseDataRoomListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanTodayLiveGetResponseDataRoomListItem? item = QianchuanTodayLiveGetResponseDataRoomListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanTodayLiveGetResponseDataRoomListItem)item); }
+            }
+        }
+        return list;
     }
 }

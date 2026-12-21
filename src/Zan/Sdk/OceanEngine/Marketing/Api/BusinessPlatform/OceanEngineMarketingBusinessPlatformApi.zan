@@ -1,4 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.EventManager;
 
 using System;
 using Zan.Json;
@@ -17,13 +19,13 @@ public class OceanEngineMarketingBusinessPlatformApi {
     }
 
     // 获取旧版巨量引擎工作台下主体信息 (GET /open_api/v3.0/business_platform/company_info/get/, doc=1741478619724813)
-    public async OceanEngineResult<MarketingBusinessPlatformGetGetResponseData> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBusinessPlatformGetGetResponseData>.Wrap(raw, MarketingBusinessPlatformGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>>.Wrap(raw, OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "company_info"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingBusinessPlatformGetGetResponseData> GetGetAsync(long organizationId, int page, int pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>> GetGetAsync(long organizationId, int page, int pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("organization_id", organizationId);
         req.QueryInt("page", page);
@@ -36,10 +38,10 @@ public class OceanEngineMarketingBusinessPlatformApi {
     }
 
     // 获取主体下的账户列表 (GET /open_api/v3.0/business_platform/company_account/get/, doc=1741479196149775)
-    public async OceanEngineResult<MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData> GetGetDoc1741479196149775Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>> GetGetDoc1741479196149775Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData>.Wrap(raw, MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>>.Wrap(raw, OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "account_list"), "page_info"));
     }
 
     public async OceanEngineResponse GetGetDoc1741479196149775RawAsync(JsonValue? query = null, string token = "") {

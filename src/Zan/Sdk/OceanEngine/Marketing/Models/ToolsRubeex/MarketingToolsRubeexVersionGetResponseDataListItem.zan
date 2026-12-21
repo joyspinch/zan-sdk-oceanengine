@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -28,5 +29,18 @@ public class MarketingToolsRubeexVersionGetResponseDataListItem {
         model.Name = OceanEngineJson.GetString(obj, "name", "");
         model.PlayableUrl = OceanEngineJson.GetString(obj, "playable_url", "");
         return model;
+    }
+
+    public static List<MarketingToolsRubeexVersionGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsRubeexVersionGetResponseDataListItem> list = new List<MarketingToolsRubeexVersionGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsRubeexVersionGetResponseDataListItem? item = MarketingToolsRubeexVersionGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsRubeexVersionGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

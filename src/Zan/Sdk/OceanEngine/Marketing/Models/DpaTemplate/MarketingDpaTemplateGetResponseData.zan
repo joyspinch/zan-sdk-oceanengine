@@ -13,7 +13,7 @@ public class MarketingDpaTemplateGetResponseData {
     // json返回值
     public JsonValue? List;
     // 分页信息
-    public StarMapClueGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingDpaTemplateGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -21,7 +21,7 @@ public class MarketingDpaTemplateGetResponseData {
         MarketingDpaTemplateGetResponseData model = new MarketingDpaTemplateGetResponseData();
         model.RawJson = obj;
         model.List = OceanEngineJson.GetValue(obj, "list");
-        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsBlueFlowKeywordApi {
     }
 
     // 获取项目下可用蓝海关键词 (GET /open_api/v3.0/tools/blue_flow_keyword/list/, doc=1794683979261140)
-    public async OceanEngineResult<MarketingToolsBlueFlowKeywordListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsBlueFlowKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/blue_flow_keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsBlueFlowKeywordListResponseData>.Wrap(raw, MarketingToolsBlueFlowKeywordListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsBlueFlowKeywordListResponseDataListItem>>.Wrap(raw, MarketingToolsBlueFlowKeywordListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsBlueFlowKeywordListResponseData> ListAsync(long advertiserId, long projectId, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsBlueFlowKeywordListResponseDataListItem>> ListAsync(long advertiserId, long projectId, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("project_id", projectId);

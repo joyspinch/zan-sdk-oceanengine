@@ -35,13 +35,13 @@ public class OceanEngineMarketingAdvertiserDeliveryPkgApi {
     }
 
     // 获取营销产品资质 (GET /open_api/v3.0/advertiser/delivery_pkg/get/, doc=1776711148266572)
-    public async OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_pkg/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseData>.Wrap(raw, MarketingAdvertiserDeliveryPkgGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg>.Wrap(raw, MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "delivery_pkg")));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseData> GetAsync(long advertiserId, long pkgId, string token = "") {
+    public async OceanEngineResult<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg> GetAsync(long advertiserId, long pkgId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("pkg_id", pkgId);

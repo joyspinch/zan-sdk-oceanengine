@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -66,13 +67,13 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 获取自定义报表可用指标和维度 (GET /open_api/v3.0/report/custom/config/get/, doc=1755261744248832)
-    public async OceanEngineResult<MarketingReportCustomConfigGetResponseData> CustomConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>> CustomConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportCustomConfigGetResponseData>.Wrap(raw, MarketingReportCustomConfigGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>>.Wrap(raw, MarketingReportCustomConfigGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingReportCustomConfigGetResponseData> CustomConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
+    public async OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>> CustomConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryStrings("data_topics", dataTopics);
@@ -95,10 +96,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 直播间分析报表【新】 (GET /open_api/v3.0/report/live_room/analysis/get/, doc=1844117189152843)
-    public async OceanEngineResult<MarketingReportLiveRoomAnalysisGetResponseData> LiveRoomAnalysisGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>> LiveRoomAnalysisGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/live_room/analysis/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportLiveRoomAnalysisGetResponseData>.Wrap(raw, MarketingReportLiveRoomAnalysisGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportLiveRoomAnalysisGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse LiveRoomAnalysisGetRawAsync(JsonValue? query = null, string token = "") {
@@ -106,10 +107,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 直播间受众分析报表【新】 (GET /open_api/v3.0/report/report/live_room/audience/portrait/get/, doc=1844124823356825)
-    public async OceanEngineResult<MarketingReportReportLiveRoomAudiencePortraitGetResponseData> ReportLiveRoomAudiencePortraitGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>> ReportLiveRoomAudiencePortraitGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/report/live_room/audience/portrait/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportReportLiveRoomAudiencePortraitGetResponseData>.Wrap(raw, MarketingReportReportLiveRoomAudiencePortraitGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse ReportLiveRoomAudiencePortraitGetRawAsync(JsonValue? query = null, string token = "") {
@@ -117,10 +118,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 获取穿山甲客户分流联合实验数据 (GET /open_api/2/report/rta_cus_exp/get/, doc=1789418134779913)
-    public async OceanEngineResult<MarketingReportRtaCusExpGetResponseData> RtaCusExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingReportRtaCusExpGetResponseDataListItem>> RtaCusExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/report/rta_cus_exp/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportRtaCusExpGetResponseData>.Wrap(raw, MarketingReportRtaCusExpGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingReportRtaCusExpGetResponseDataListItem>>.Wrap(raw, MarketingReportRtaCusExpGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
     public async OceanEngineResponse RtaCusExpGetRawAsync(JsonValue? query = null, string token = "") {
@@ -128,10 +129,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 获取穿山甲渠道RTA联合实验数据 (GET /open_api/2/report/rta_exp/get/, doc=1738683217044484)
-    public async OceanEngineResult<MarketingReportRtaExpGetResponseData> RtaExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingReportRtaExpGetResponseDataDataArrayItem>> RtaExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/report/rta_exp/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportRtaExpGetResponseData>.Wrap(raw, MarketingReportRtaExpGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingReportRtaExpGetResponseDataDataArrayItem>>.Wrap(raw, MarketingReportRtaExpGetResponseDataDataArrayItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data_array"));
     }
 
     public async OceanEngineResponse RtaExpGetRawAsync(JsonValue? query = null, string token = "") {
@@ -139,10 +140,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 获取站内媒体RTA联合实验数据（分天t+1） (GET /open_api/v3.0/report/rta_exp_local_daily/get/, doc=1743460024243204)
-    public async OceanEngineResult<MarketingReportRtaExpLocalDailyGetResponseData> RtaExpLocalDailyGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingReportRtaExpLocalDailyGetResponseDataDataItem>> RtaExpLocalDailyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/rta_exp_local_daily/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportRtaExpLocalDailyGetResponseData>.Wrap(raw, MarketingReportRtaExpLocalDailyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingReportRtaExpLocalDailyGetResponseDataDataItem>>.Wrap(raw, MarketingReportRtaExpLocalDailyGetResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
     }
 
     public async OceanEngineResponse RtaExpLocalDailyGetRawAsync(JsonValue? query = null, string token = "") {
@@ -150,10 +151,10 @@ public class OceanEngineMarketingReportApi {
     }
 
     // 获取站内媒体RTA联合实验数据（分时t+5） (GET /open_api/v3.0/report/rta_exp_local_hourly/get/, doc=1743392244103246)
-    public async OceanEngineResult<MarketingReportRtaExpLocalHourlyGetResponseData> RtaExpLocalHourlyGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingReportRtaExpLocalHourlyGetResponseDataDataItem>> RtaExpLocalHourlyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/rta_exp_local_hourly/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportRtaExpLocalHourlyGetResponseData>.Wrap(raw, MarketingReportRtaExpLocalHourlyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingReportRtaExpLocalHourlyGetResponseDataDataItem>>.Wrap(raw, MarketingReportRtaExpLocalHourlyGetResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
     }
 
     public async OceanEngineResponse RtaExpLocalHourlyGetRawAsync(JsonValue? query = null, string token = "") {

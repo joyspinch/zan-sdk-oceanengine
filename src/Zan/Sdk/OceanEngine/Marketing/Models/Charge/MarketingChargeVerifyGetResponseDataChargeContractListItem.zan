@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -40,5 +41,18 @@ public class MarketingChargeVerifyGetResponseDataChargeContractListItem {
         model.ContEndDate = OceanEngineJson.GetString(obj, "cont_end_date", "");
         model.AllowDeliveryTypeList = OceanEngineJson.GetStringList(obj, "allow_delivery_type_list");
         return model;
+    }
+
+    public static List<MarketingChargeVerifyGetResponseDataChargeContractListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingChargeVerifyGetResponseDataChargeContractListItem> list = new List<MarketingChargeVerifyGetResponseDataChargeContractListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingChargeVerifyGetResponseDataChargeContractListItem? item = MarketingChargeVerifyGetResponseDataChargeContractListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingChargeVerifyGetResponseDataChargeContractListItem)item); }
+            }
+        }
+        return list;
     }
 }

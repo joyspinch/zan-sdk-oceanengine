@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -62,5 +63,18 @@ public class QianchuanUniPromotionProductGetResponseDataProductListItem {
         model.ChannelType = OceanEngineJson.GetString(obj, "channel_type", "");
         model.HasRelatedStarTask = OceanEngineJson.GetBool(obj, "has_related_star_task", false);
         return model;
+    }
+
+    public static List<QianchuanUniPromotionProductGetResponseDataProductListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanUniPromotionProductGetResponseDataProductListItem> list = new List<QianchuanUniPromotionProductGetResponseDataProductListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanUniPromotionProductGetResponseDataProductListItem? item = QianchuanUniPromotionProductGetResponseDataProductListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanUniPromotionProductGetResponseDataProductListItem)item); }
+            }
+        }
+        return list;
     }
 }

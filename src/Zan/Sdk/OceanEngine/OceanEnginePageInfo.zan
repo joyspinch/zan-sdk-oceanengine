@@ -1,0 +1,50 @@
+using System;
+using Zan.Json;
+
+namespace Zan.Sdk.OceanEngine;
+
+// 巨量引擎开放平台统一分页元数据（收敛页码分页与游标分页全部字段并保持 int64 精度）。
+public class OceanEnginePageInfo {
+    public JsonValue? RawJson;
+    public long Page;
+    public long PageNumber;
+    public long PageSize;
+    public long TotalNumber;
+    public long TotalNum;
+    public long TotalCount;
+    public long Total;
+    public long TotalPage;
+    public long PageTotal;
+    public long Cursor;
+    public string CursorToken;
+    public long Count;
+    public long HasMore;
+
+    public static OceanEnginePageInfo? FromJson(JsonValue? obj) {
+        obj = OceanEngineJson.UnwrapObject(obj);
+        if (obj == null) { return null; }
+        OceanEnginePageInfo m = new OceanEnginePageInfo();
+        m.RawJson = obj;
+        m.PageNumber = OceanEngineJson.GetLong(obj, "page_number", 0L);
+        m.Page = OceanEngineJson.GetLong(obj, "page", m.PageNumber);
+        m.PageSize = OceanEngineJson.GetLong(obj, "page_size", 0L);
+        m.TotalNum = OceanEngineJson.GetLong(obj, "total_num", 0L);
+        m.TotalCount = OceanEngineJson.GetLong(obj, "total_count", 0L);
+        m.Total = OceanEngineJson.GetLong(obj, "total", 0L);
+        long tot = OceanEngineJson.GetLong(obj, "total_number", 0L);
+        if (tot == 0L) { tot = m.TotalNum != 0L ? m.TotalNum : (m.TotalCount != 0L ? m.TotalCount : (m.Total != 0L ? m.Total : OceanEngineJson.GetLong(obj, "totol_numer", 0L))); }
+        m.TotalNumber = tot;
+        m.PageTotal = OceanEngineJson.GetLong(obj, "page_total", 0L);
+        m.TotalPage = OceanEngineJson.GetLong(obj, "total_page", m.PageTotal);
+        m.Cursor = OceanEngineJson.GetLong(obj, "cursor", 0L);
+        m.CursorToken = OceanEngineJson.GetString(obj, "cursor", "");
+        m.Count = OceanEngineJson.GetLong(obj, "count", 0L);
+        JsonValue? hm = OceanEngineJson.GetValue(obj, "has_more");
+        if (hm != null && hm.IsBool()) {
+            m.HasMore = hm.AsBool(false) ? 1L : 0L;
+        } else {
+            m.HasMore = OceanEngineJson.GetLong(obj, "has_more", 0L);
+        }
+        return m;
+    }
+}

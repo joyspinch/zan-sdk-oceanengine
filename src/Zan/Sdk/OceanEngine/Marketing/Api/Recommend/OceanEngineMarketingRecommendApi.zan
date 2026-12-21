@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingRecommendApi {
     }
 
     // 获取推荐使用的视频素材 (POST /open_api/v3.0/recommend/video/list/, doc=1806800041632778)
-    public async OceanEngineResult<MarketingRecommendVideoListResponseData> VideoListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/recommend/video/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingRecommendVideoListResponseData>.Wrap(raw, MarketingRecommendVideoListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>>.Wrap(raw, MarketingRecommendVideoListResponseDataRecommendVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "recommend_video_list"));
     }
 
-    public async OceanEngineResult<MarketingRecommendVideoListResponseData> VideoListAsync(long advertiserId, List<string> awemeId, long projectId, string token = "") {
+    public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(long advertiserId, List<string> awemeId, long projectId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyStrings("aweme_id", awemeId);

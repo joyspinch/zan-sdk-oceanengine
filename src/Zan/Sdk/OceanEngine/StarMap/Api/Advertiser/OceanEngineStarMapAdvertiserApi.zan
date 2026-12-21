@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineStarMapAdvertiserApi {
     }
 
     // 查询账户日流水 (GET /open_api/2/advertiser/fund/daily_stat/, doc=1696710526682112)
-    public async OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData>.Wrap(raw, StarMapAdvertiserFundDailyStatResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAdvertiserFundDailyStatResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse FundDailyStatRawAsync(JsonValue? query = null, string token = "") {

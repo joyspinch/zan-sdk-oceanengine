@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -54,5 +55,18 @@ public class LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordI
         model.ViolationMidUrl = OceanEngineJson.GetString(obj, "violation_mid_url", "");
         model.ViolationEvidence = OceanEngineJson.GetString(obj, "violation_evidence", "");
         return model;
+    }
+
+    public static List<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem> list = new List<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem? item = LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem)item); }
+            }
+        }
+        return list;
     }
 }

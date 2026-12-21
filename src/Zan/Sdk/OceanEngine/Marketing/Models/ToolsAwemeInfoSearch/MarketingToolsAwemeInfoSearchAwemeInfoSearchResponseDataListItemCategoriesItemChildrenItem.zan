@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsAwemeMultiLevelCategory;
 
 using System;
 using Zan.Json;
@@ -18,7 +19,7 @@ public class MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCat
     // 覆盖人群数
     public string CoverNumStr;
     // 三级分类信息
-    public List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItemChildrenItem> Children;
+    public List<MarketingToolsAwemeMultiLevelCategoryGetResponseDataDataCategoriesItemChildrenChildren> Children;
 
     public static MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -29,12 +30,12 @@ public class MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCat
         model.ValueField = OceanEngineJson.GetString(obj, "value", "");
         model.FansNumStr = OceanEngineJson.GetString(obj, "fans_num_str", "");
         model.CoverNumStr = OceanEngineJson.GetString(obj, "cover_num_str", "");
-        model.Children = new List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItemChildrenItem>();
+        model.Children = new List<MarketingToolsAwemeMultiLevelCategoryGetResponseDataDataCategoriesItemChildrenChildren>();
         JsonValue? arrChildren = OceanEngineJson.GetValue(obj, "children");
         if (arrChildren != null && arrChildren.IsArray()) {
             for (int i = 0; i < arrChildren.Count(); i = i + 1) {
-                MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItemChildrenItem? item = MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItemChildrenItem.FromJson(arrChildren.At(i));
-                if (item != null) { model.Children.Add((MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemCategoriesItemChildrenItemChildrenItem)item); }
+                MarketingToolsAwemeMultiLevelCategoryGetResponseDataDataCategoriesItemChildrenChildren? item = MarketingToolsAwemeMultiLevelCategoryGetResponseDataDataCategoriesItemChildrenChildren.FromJson(arrChildren.At(i));
+                if (item != null) { model.Children.Add((MarketingToolsAwemeMultiLevelCategoryGetResponseDataDataCategoriesItemChildrenChildren)item); }
             }
         }
         return model;

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsCommentReplyApi {
     }
 
     // 获取评论回复 (GET /open_api/v3.0/tools/comment_reply/get/, doc=1754803965480960)
-    public async OceanEngineResult<MarketingToolsCommentReplyGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsCommentReplyGetResponseDataReplyListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment_reply/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsCommentReplyGetResponseData>.Wrap(raw, MarketingToolsCommentReplyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsCommentReplyGetResponseDataReplyListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsCommentReplyGetResponseDataReplyListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsCommentReplyGetResponseDataReplyListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "reply_list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsCommentReplyGetResponseData> GetAsync(long advertiserId, long commentId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsCommentReplyGetResponseDataReplyListItem>> GetAsync(long advertiserId, long commentId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("comment_id", commentId);

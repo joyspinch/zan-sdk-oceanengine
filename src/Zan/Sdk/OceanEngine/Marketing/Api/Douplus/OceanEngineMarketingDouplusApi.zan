@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -77,10 +78,10 @@ public class OceanEngineMarketingDouplusApi {
     }
 
     // 查询订单列表 (GET /open_api/v3.0/douplus/order/list/, doc=1771736421276680)
-    public async OceanEngineResult<MarketingDouplusOrderListResponseData> OrderListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>> OrderListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOrderListResponseData>.Wrap(raw, MarketingDouplusOrderListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>>.Wrap(raw, OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDouplusOrderListResponseDataOrderListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_list"), "page_info"));
     }
 
     public async OceanEngineResponse OrderListRawAsync(JsonValue? query = null, string token = "") {
@@ -108,10 +109,10 @@ public class OceanEngineMarketingDouplusApi {
     }
 
     // 获取订单数据报表 (GET /open_api/v3.0/douplus/order/report/, doc=1771739377034318)
-    public async OceanEngineResult<MarketingDouplusOrderReportResponseData> OrderReportAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>> OrderReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOrderReportResponseData>.Wrap(raw, MarketingDouplusOrderReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>>.Wrap(raw, OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDouplusOrderReportResponseDataOrderMetricsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_metrics"), "page_info"));
     }
 
     public async OceanEngineResponse OrderReportRawAsync(JsonValue? query = null, string token = "") {

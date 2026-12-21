@@ -1,4 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ToolsThirdSite;
 using System;
@@ -37,13 +39,13 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     }
 
     // 获取站点模版列表 (GET /open_api/2/tools/site_template/get/, doc=1722273219292292)
-    public async OceanEngineResult<MarketingToolsSiteTemplateGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteTemplateGetResponseData>.Wrap(raw, MarketingToolsSiteTemplateGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsSiteTemplateGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsSiteTemplateGetResponseData> GetAsync(long advertiserId, JsonValue? filter, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filter, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filter", filter);
@@ -57,13 +59,13 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     }
 
     // 获取模板/站点URL (GET /open_api/2/tools/site_template/pic_url/get/, doc=1772995231995911)
-    public async OceanEngineResult<MarketingToolsSiteTemplatePicUrlGetResponseData> PicUrlGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> PicUrlGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/site_template/pic_url/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteTemplatePicUrlGetResponseData>.Wrap(raw, MarketingToolsSiteTemplatePicUrlGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList>.Wrap(raw, MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "url_map")));
     }
 
-    public async OceanEngineResult<MarketingToolsSiteTemplatePicUrlGetResponseData> PicUrlGetAsync(long advertiserId, long siteId, long templateId, string token = "") {
+    public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> PicUrlGetAsync(long advertiserId, long siteId, long templateId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("site_id", siteId);
@@ -76,13 +78,13 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     }
 
     // 获取模版预览链接 (GET /open_api/2/tools/site_template/preview/, doc=1722273233146891)
-    public async OceanEngineResult<MarketingToolsSiteTemplatePreviewResponseData> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/preview/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteTemplatePreviewResponseData>.Wrap(raw, MarketingToolsSiteTemplatePreviewResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "preview_url", ""));
     }
 
-    public async OceanEngineResult<MarketingToolsSiteTemplatePreviewResponseData> PreviewAsync(long advertiserId, long templateId, string token = "") {
+    public async OceanEngineResult<string> PreviewAsync(long advertiserId, long templateId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("template_id", templateId);

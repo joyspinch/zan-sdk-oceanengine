@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsExtremeMaterialLimitApi {
     }
 
     // 查询投放账户素材添加限制状态 (GET /open_api/v3.0/tools/extreme_material_limit/get/, doc=1873286070954012)
-    public async OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/extreme_material_limit/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData>.Wrap(raw, MarketingToolsExtremeMaterialLimitGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>>.Wrap(raw, MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "records"));
     }
 
-    public async OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData> GetAsync(long advertiserId, string startDate, string endDate, string notificationType, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>> GetAsync(long advertiserId, string startDate, string endDate, string notificationType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("start_date", startDate);

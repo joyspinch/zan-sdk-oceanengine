@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
@@ -32,5 +33,18 @@ public class MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem {
         model.AllAccountsByBp = OceanEngineJson.GetString(obj, "all_accounts_by_bp", "");
         model.AllAccountsByCompany = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_accounts_by_company"));
         return model;
+    }
+
+    public static List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem> list = new List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem? item = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem)item); }
+            }
+        }
+        return list;
     }
 }

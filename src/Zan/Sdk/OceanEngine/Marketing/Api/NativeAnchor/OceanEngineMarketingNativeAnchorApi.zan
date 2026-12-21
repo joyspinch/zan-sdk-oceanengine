@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -73,13 +74,13 @@ public class OceanEngineMarketingNativeAnchorApi {
     }
 
     // 获取原生锚点列表 (GET /open_api/v3.0/native_anchor/get/, doc=1757715831323652)
-    public async OceanEngineResult<MarketingNativeAnchorGetGetResponseData> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingNativeAnchorGetGetResponseData>.Wrap(raw, MarketingNativeAnchorGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingNativeAnchorGetGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingNativeAnchorGetGetResponseData> GetGetAsync(long advertiserId, int page, int pageSize, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>> GetGetAsync(long advertiserId, int page, int pageSize, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryInt("page", page);
@@ -112,13 +113,13 @@ public class OceanEngineMarketingNativeAnchorApi {
     }
 
     // 更新原生锚点 (POST /open_api/v3.0/native_anchor/update/, doc=1780079786680328)
-    public async OceanEngineResult<MarketingNativeAnchorUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingNativeAnchorUpdateResponseData>.Wrap(raw, MarketingNativeAnchorUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "anchor_id", ""));
     }
 
-    public async OceanEngineResult<MarketingNativeAnchorUpdateResponseData> UpdateAsync(long advertiserId, JsonValue? anchorInfo, string token = "") {
+    public async OceanEngineResult<string> UpdateAsync(long advertiserId, JsonValue? anchorInfo, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("anchor_info", anchorInfo);

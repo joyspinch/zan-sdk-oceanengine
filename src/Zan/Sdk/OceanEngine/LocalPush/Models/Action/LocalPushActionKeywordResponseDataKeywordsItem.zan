@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -25,5 +26,18 @@ public class LocalPushActionKeywordResponseDataKeywordsItem {
         model.Name = OceanEngineJson.GetString(obj, "name", "");
         model.Num = OceanEngineJson.GetString(obj, "num", "");
         return model;
+    }
+
+    public static List<LocalPushActionKeywordResponseDataKeywordsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushActionKeywordResponseDataKeywordsItem> list = new List<LocalPushActionKeywordResponseDataKeywordsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushActionKeywordResponseDataKeywordsItem? item = LocalPushActionKeywordResponseDataKeywordsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushActionKeywordResponseDataKeywordsItem)item); }
+            }
+        }
+        return list;
     }
 }

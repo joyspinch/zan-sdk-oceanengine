@@ -12,7 +12,7 @@ public class MarketingDecorationCouponGetResponseDataData {
     // 卡券列表
     public List<MarketingDecorationCouponGetResponseDataDataListItem> List;
     // 分页信息
-    public MarketingDecorationCouponGetResponseDataDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingDecorationCouponGetResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +27,7 @@ public class MarketingDecorationCouponGetResponseDataData {
                 if (item != null) { model.List.Add((MarketingDecorationCouponGetResponseDataDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingDecorationCouponGetResponseDataDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

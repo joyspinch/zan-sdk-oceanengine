@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.File;
 using System;
@@ -46,13 +47,13 @@ public class OceanEngineMarketingFileRebateApi {
     }
 
     // 【代理返点】查询下载任务-通用 (GET /open_api/2/file/rebate/common_download/get_download_task_list/, doc=1818837922277385)
-    public async OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData> CommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> CommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/get_download_task_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "query_list"));
     }
 
-    public async OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData> CommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> CommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("agent_id", agentId);
         req.QueryString("query_id", queryId);

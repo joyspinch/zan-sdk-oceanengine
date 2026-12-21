@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.File;
 using System;
@@ -29,13 +30,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取同主体下客户视频素材 (GET /open_api/2/file/video/ad/get/, doc=1696710603509772)
-    public async OceanEngineResult<MarketingFileVideoAdGetResponseData> AdGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingFileVideoAdGetResponseDataListItem>> AdGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/file/video/ad/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoAdGetResponseData>.Wrap(raw, MarketingFileVideoAdGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingFileVideoAdGetResponseDataListItem>>.Wrap(raw, MarketingFileVideoAdGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoAdGetResponseData> AdGetAsync(long advertiserId, List<string> videoIds, string token = "") {
+    public async OceanEngineResult<List<MarketingFileVideoAdGetResponseDataListItem>> AdGetAsync(long advertiserId, List<string> videoIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryStrings("video_ids", videoIds);
@@ -47,10 +48,10 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 【代理商】上传自产首发素材至方舟（搬运治理） (POST /open_api/2/file/video/agent/, doc=1792582253929536)
-    public async OceanEngineResult<MarketingFileVideoAgentResponseData> AgentAsync(MarketingFileVideoAgentRequest request, string token = "") {
+    public async OceanEngineResult<LocalPushFileVideoUploadResponseData> AgentAsync(MarketingFileVideoAgentRequest request, string token = "") {
         if (request == null) { request = new MarketingFileVideoAgentRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/video/agent/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoAgentResponseData>.Wrap(raw, MarketingFileVideoAgentResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushFileVideoUploadResponseData>.Wrap(raw, LocalPushFileVideoUploadResponseData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "video_info")));
     }
 
     public async OceanEngineResponse AgentRawAsync(OceanEngineMultipart form, string token = "") {
@@ -58,13 +59,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 代理商获取视频素材 (GET /open_api/2/file/video/agent/get/, doc=1827197414504772)
-    public async OceanEngineResult<MarketingFileVideoAgentGetResponseData> AgentGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>> AgentGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/agent/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoAgentGetResponseData>.Wrap(raw, MarketingFileVideoAgentGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileVideoAgentGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoAgentGetResponseData> AgentGetAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoAgentGetResponseDataListItem>> AgentGetAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("agent_id", agentId);
         req.QueryValue("filtering", filtering);
@@ -108,13 +109,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取低效素材 (GET /open_api/2/file/video/efficiency/get/, doc=1733880964883467)
-    public async OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData> EfficiencyGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<string>> EfficiencyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/file/video/efficiency/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData>.Wrap(raw, MarketingFileVideoEfficiencyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "inefficient_material_ids"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoEfficiencyGetResponseData> EfficiencyGetAsync(string advertiserId, List<string> materialIds, string token = "") {
+    public async OceanEngineResult<List<string>> EfficiencyGetAsync(string advertiserId, List<string> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryString("advertiser_id", advertiserId);
         req.QueryStrings("material_ids", materialIds);
@@ -126,13 +127,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取视频素材 (GET /open_api/2/file/video/get/, doc=1696710601820172)
-    public async OceanEngineResult<MarketingFileVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoGetResponseData>.Wrap(raw, MarketingFileVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileVideoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileVideoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileVideoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);
@@ -164,13 +165,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取清理任务列表 (GET /open_api/2/file/video/material/clear_task/get/, doc=1764210394714119)
-    public async OceanEngineResult<MarketingFileVideoMaterialClearTaskGetResponseData> MaterialClearTaskGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskGetResponseDataListItem>> MaterialClearTaskGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/material/clear_task/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoMaterialClearTaskGetResponseData>.Wrap(raw, MarketingFileVideoMaterialClearTaskGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileVideoMaterialClearTaskGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileVideoMaterialClearTaskGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoMaterialClearTaskGetResponseData> MaterialClearTaskGetAsync(long advertiserId, List<long> clearIds, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskGetResponseDataListItem>> MaterialClearTaskGetAsync(long advertiserId, List<long> clearIds, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("clear_ids", clearIds);
@@ -184,13 +185,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 下载清理任务结果 (GET /open_api/2/file/video/material/clear_task_result/get/, doc=1764216974179400)
-    public async OceanEngineResult<MarketingFileVideoMaterialClearTaskResultGetResponseData> MaterialClearTaskResultGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem>> MaterialClearTaskResultGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/material/clear_task_result/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoMaterialClearTaskResultGetResponseData>.Wrap(raw, MarketingFileVideoMaterialClearTaskResultGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem>>.Wrap(raw, OceanEnginePage<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "clear_result"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoMaterialClearTaskResultGetResponseData> MaterialClearTaskResultGetAsync(long advertiserId, long clearId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem>> MaterialClearTaskResultGetAsync(long advertiserId, long clearId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("clear_id", clearId);
@@ -222,13 +223,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 更新视频 (POST /open_api/2/file/video/update/, doc=1696710605909004)
-    public async OceanEngineResult<MarketingFileVideoUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingFileVideoUpdateResponseDataVideosItem>> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/video/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoUpdateResponseData>.Wrap(raw, MarketingFileVideoUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingFileVideoUpdateResponseDataVideosItem>>.Wrap(raw, MarketingFileVideoUpdateResponseDataVideosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "videos"));
     }
 
-    public async OceanEngineResult<MarketingFileVideoUpdateResponseData> UpdateAsync(long advertiserId, JsonValue? videos, string token = "") {
+    public async OceanEngineResult<List<MarketingFileVideoUpdateResponseDataVideosItem>> UpdateAsync(long advertiserId, JsonValue? videos, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("videos", videos);
@@ -240,13 +241,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取异步上传视频文件结果 (GET /open_api/2/file/video/upload_task/list/, doc=1801544428603604)
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> UploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> UploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);

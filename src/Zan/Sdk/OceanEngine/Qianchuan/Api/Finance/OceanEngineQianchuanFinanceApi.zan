@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineQianchuanFinanceApi {
     }
 
     // 获取财务流水信息 (GET /open_api/v1.0/qianchuan/finance/detail/get/, doc=1725977659075599)
-    public async OceanEngineResult<QianchuanFinanceDetailGetResponseData> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/finance/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanFinanceDetailGetResponseData>.Wrap(raw, QianchuanFinanceDetailGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanFinanceDetailGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse DetailGetRawAsync(JsonValue? query = null, string token = "") {

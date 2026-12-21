@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsProjectDiagnosisApi {
     }
 
     // 获取项目诊断-重复投放建议 (GET /open_api/v3.0/tools/project_diagnosis/suggestion/list/, doc=1872851830768907)
-    public async OceanEngineResult<MarketingToolsProjectDiagnosisSuggestionListResponseData> SuggestionListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_diagnosis/suggestion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsProjectDiagnosisSuggestionListResponseData>.Wrap(raw, MarketingToolsProjectDiagnosisSuggestionListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>>.Wrap(raw, MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
     }
 
-    public async OceanEngineResult<MarketingToolsProjectDiagnosisSuggestionListResponseData> SuggestionListAsync(List<long> projectIds, long advertiserId, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(List<long> projectIds, long advertiserId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("project_ids", projectIds);
         req.QueryLong("advertiser_id", advertiserId);

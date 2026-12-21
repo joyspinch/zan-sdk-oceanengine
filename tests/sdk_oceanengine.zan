@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Zan.Sdk.OceanEngine.LocalPush.Models.Image;
 using System;
 using Zan.Json;
@@ -148,7 +149,7 @@ class Program {
         .QueryValue("filtering", JsonValue.Parse("{\"ids\":[9007199254740993]}"))
         .QueryLong("page", 2L)
         .QueryLong("page_size", 20L);
-        OceanEngineResult<MarketingProjectListResponseData> projResp = await projApi.ListAsync(projReq);
+        OceanEngineResult<OceanEnginePage<MarketingProjectListResponseDataListItem>> projResp = await projApi.ListAsync(projReq);
         Program.CheckRequest("GET", "/open_api/v3.0/project/list/", "mkt-tok", "");
         Program.Check(Program.Query == "advertiser_id=9007199254740993&fields=[\"name\"]"
         + "&filtering={\"ids\":[9007199254740993]}&page=2&page_size=20", "营销项目列表强类型查询");

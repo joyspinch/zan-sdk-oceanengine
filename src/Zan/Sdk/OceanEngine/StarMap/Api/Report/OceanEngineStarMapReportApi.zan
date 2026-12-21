@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取投后每日趋势数据（短视频） (GET /open_api/2/star/report/custom_data_topic_daily_report/, doc=1792833494331403)
-    public async OceanEngineResult<StarMapReportCustomDataTopicDailyReportResponseData> CustomDataTopicDailyReportAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<StarMapReportCustomDataTopicDailyReportResponseDataStatsItem>> CustomDataTopicDailyReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/custom_data_topic_daily_report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapReportCustomDataTopicDailyReportResponseData>.Wrap(raw, StarMapReportCustomDataTopicDailyReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<StarMapReportCustomDataTopicDailyReportResponseDataStatsItem>>.Wrap(raw, StarMapReportCustomDataTopicDailyReportResponseDataStatsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stats"));
     }
 
     public async OceanEngineResponse CustomDataTopicDailyReportRawAsync(JsonValue? query = null, string token = "") {
@@ -48,13 +49,13 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取任务下累计可查询的数据指标 (GET /open_api/2/star/report/data_topic_config/, doc=1792691290570819)
-    public async OceanEngineResult<StarMapReportDataTopicConfigResponseData> DataTopicConfigAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>> DataTopicConfigAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/data_topic_config/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapReportDataTopicConfigResponseData>.Wrap(raw, StarMapReportDataTopicConfigResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>>.Wrap(raw, StarMapReportDataTopicConfigResponseDataStatItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stat"));
     }
 
-    public async OceanEngineResult<StarMapReportDataTopicConfigResponseData> DataTopicConfigAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
+    public async OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>> DataTopicConfigAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("star_id", starId);
         req.QueryLong("work_id", workId);

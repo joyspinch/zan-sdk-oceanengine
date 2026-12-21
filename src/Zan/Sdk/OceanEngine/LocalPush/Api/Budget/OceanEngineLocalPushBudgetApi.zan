@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineLocalPushBudgetApi {
     }
 
     // 更新账户日预算 (POST /open_api/v3.0/local/budget/update/, doc=1866308787374080)
-    public async OceanEngineResult<LocalPushBudgetUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushBudgetUpdateResponseData>.Wrap(raw, LocalPushBudgetUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>>.Wrap(raw, LocalPushBudgetUpdateResponseDataErrorItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error"));
     }
 
-    public async OceanEngineResult<LocalPushBudgetUpdateResponseData> UpdateAsync(long localAccountId, string effectiveMode, string budgetMode, double budget, string token = "") {
+    public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(long localAccountId, string effectiveMode, string budgetMode, double budget, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("local_account_id", localAccountId);
         req.BodyString("effective_mode", effectiveMode);

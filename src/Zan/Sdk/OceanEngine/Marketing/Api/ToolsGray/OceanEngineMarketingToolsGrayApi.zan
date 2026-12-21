@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsGrayApi {
     }
 
     // 查询白名单能力 (GET /open_api/v3.0/tools/gray/get/, doc=1763407285579840)
-    public async OceanEngineResult<MarketingToolsGrayGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/gray/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsGrayGetResponseData>.Wrap(raw, MarketingToolsGrayGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>>.Wrap(raw, MarketingToolsGrayGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsGrayGetResponseData> GetAsync(long advertiserId, List<string> grayKeys, string version, long bpId, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>> GetAsync(long advertiserId, List<string> grayKeys, string version, long bpId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryStrings("gray_keys", grayKeys);

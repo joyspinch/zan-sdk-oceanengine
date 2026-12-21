@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Project;
 using System;
@@ -36,13 +37,13 @@ public class OceanEngineMarketingProjectApi {
     }
 
     // 批量获取项目成本保障状态 (GET /open_api/v3.0/project/cost_protect_status/get/, doc=1802842544128000)
-    public async OceanEngineResult<MarketingProjectCostProtectStatusGetResponseData> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingProjectCostProtectStatusGetResponseData>.Wrap(raw, MarketingProjectCostProtectStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>>.Wrap(raw, MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "compensate_status_info_list"));
     }
 
-    public async OceanEngineResult<MarketingProjectCostProtectStatusGetResponseData> CostProtectStatusGetAsync(long advertiserId, List<long> projectIds, string token = "") {
+    public async OceanEngineResult<List<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(long advertiserId, List<long> projectIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("project_ids", projectIds);
@@ -54,13 +55,13 @@ public class OceanEngineMarketingProjectApi {
     }
 
     // 批量更新项目出价 (POST /open_api/v3.0/project/cpa_bid/update/, doc=1858174581876745)
-    public async OceanEngineResult<MarketingProjectCpaBidUpdateResponseData> CpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> CpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/cpa_bid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingProjectCpaBidUpdateResponseData>.Wrap(raw, MarketingProjectCpaBidUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>>.Wrap(raw, LocalPushProjectDeleteResponseDataErrorsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "errors"));
     }
 
-    public async OceanEngineResult<MarketingProjectCpaBidUpdateResponseData> CpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> CpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -83,13 +84,13 @@ public class OceanEngineMarketingProjectApi {
     }
 
     // 批量更新深层项目出价 (POST /open_api/v3.0/project/deep_cpa_bid/update/, doc=1858175093068809)
-    public async OceanEngineResult<MarketingProjectCpaBidUpdateResponseData> DeepCpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> DeepCpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/deep_cpa_bid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingProjectCpaBidUpdateResponseData>.Wrap(raw, MarketingProjectCpaBidUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>>.Wrap(raw, LocalPushProjectDeleteResponseDataErrorsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "errors"));
     }
 
-    public async OceanEngineResult<MarketingProjectCpaBidUpdateResponseData> DeepCpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> DeepCpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -119,10 +120,10 @@ public class OceanEngineMarketingProjectApi {
     }
 
     // 获取项目列表 (GET /open_api/v3.0/project/list/, doc=1740937147595776)
-    public async OceanEngineResult<MarketingProjectListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingProjectListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingProjectListResponseData>.Wrap(raw, MarketingProjectListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingProjectListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingProjectListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingProjectListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

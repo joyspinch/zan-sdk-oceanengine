@@ -15,7 +15,7 @@ public class LocalPushSharedWalletGetGetDoc1798465996741772ResponseData {
     // 共享钱包ID
     public long SharedWalletId;
     // 分页信息
-    public StarMapClueGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static LocalPushSharedWalletGetGetDoc1798465996741772ResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -31,7 +31,7 @@ public class LocalPushSharedWalletGetGetDoc1798465996741772ResponseData {
             }
         }
         model.SharedWalletId = OceanEngineJson.GetLong(obj, "shared_wallet_id", 0L);
-        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

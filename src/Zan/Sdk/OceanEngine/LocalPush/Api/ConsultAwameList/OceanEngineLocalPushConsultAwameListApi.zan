@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineLocalPushConsultAwameListApi {
     }
 
     // 获取私信接待抖音号 (GET /open_api/v3.0/local/consult_awame_list/get/, doc=1848483292162059)
-    public async OceanEngineResult<LocalPushConsultAwameListGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/consult_awame_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushConsultAwameListGetResponseData>.Wrap(raw, LocalPushConsultAwameListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>>.Wrap(raw, OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushConsultAwameListGetResponseDataConsultAwemeListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "consult_aweme_list"), "page_info"));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

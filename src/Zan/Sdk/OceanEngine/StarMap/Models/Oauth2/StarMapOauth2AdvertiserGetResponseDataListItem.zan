@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -53,5 +54,18 @@ public class StarMapOauth2AdvertiserGetResponseDataListItem {
         model.AdvertiserRole = OceanEngineJson.GetLong(obj, "advertiser_role", 0L);
         model.AccountRole = OceanEngineJson.GetString(obj, "account_role", "");
         return model;
+    }
+
+    public static List<StarMapOauth2AdvertiserGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<StarMapOauth2AdvertiserGetResponseDataListItem> list = new List<StarMapOauth2AdvertiserGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                StarMapOauth2AdvertiserGetResponseDataListItem? item = StarMapOauth2AdvertiserGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((StarMapOauth2AdvertiserGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

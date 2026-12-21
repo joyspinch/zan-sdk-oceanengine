@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
@@ -48,10 +49,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 查询安卓应用分包列表 (GET /open_api/v3.0/tools/ebp/app_extend/list/, doc=1846776873285771)
-    public async OceanEngineResult<MarketingToolsEbpAppExtendListResponseData> AppExtendListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppExtendListResponseDataExtendPackageListItem>> AppExtendListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/app_extend/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpAppExtendListResponseData>.Wrap(raw, MarketingToolsEbpAppExtendListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppExtendListResponseDataExtendPackageListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpAppExtendListResponseDataExtendPackageListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpAppExtendListResponseDataExtendPackageListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "extend_package_list"), "page_info"));
     }
 
     public async OceanEngineResponse AppExtendListRawAsync(JsonValue? query = null, string token = "") {
@@ -70,10 +71,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取游戏预约列表 (GET /open_api/v3.0/tools/ebp/app_game_book/list/, doc=1847487494516931)
-    public async OceanEngineResult<MarketingToolsEbpAppGameBookListResponseData> AppGameBookListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppGameBookListResponseDataBasicAppListItem>> AppGameBookListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/app_game_book/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpAppGameBookListResponseData>.Wrap(raw, MarketingToolsEbpAppGameBookListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppGameBookListResponseDataBasicAppListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpAppGameBookListResponseDataBasicAppListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpAppGameBookListResponseDataBasicAppListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "basic_app_list"), "page_info"));
     }
 
     public async OceanEngineResponse AppGameBookListRawAsync(JsonValue? query = null, string token = "") {
@@ -81,10 +82,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取安卓应用列表 (GET /open_api/v3.0/tools/ebp/app/list/, doc=1846773030696265)
-    public async OceanEngineResult<MarketingToolsEbpAppListResponseData> AppListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppListResponseDataBasicAppListItem>> AppListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/app/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpAppListResponseData>.Wrap(raw, MarketingToolsEbpAppListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpAppListResponseDataBasicAppListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpAppListResponseDataBasicAppListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpAppListResponseDataBasicAppListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "basic_app_list"), "page_info"));
     }
 
     public async OceanEngineResponse AppListRawAsync(JsonValue? query = null, string token = "") {
@@ -122,13 +123,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 添加资产共享 (POST /open_api/v3.0/tools/ebp/asset/auth/, doc=1848327327721671)
-    public async OceanEngineResult<MarketingToolsEbpAssetAuthResponseData> AssetAuthAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem>> AssetAuthAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/asset/auth/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpAssetAuthResponseData>.Wrap(raw, MarketingToolsEbpAssetAuthResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem>>.Wrap(raw, MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "failed_records"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpAssetAuthResponseData> AssetAuthAsync(long accountId, string accountType, JsonValue? authTargets, JsonValue? assets, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem>> AssetAuthAsync(long accountId, string accountType, JsonValue? authTargets, JsonValue? assets, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -172,13 +173,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台素材共享 (POST /open_api/v3.0/tools/ebp/material/auth/create/, doc=1854120947746880)
-    public async OceanEngineResult<MarketingToolsEbpMaterialAuthCreateResponseData> MaterialAuthCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpMaterialAuthCreateResponseDataFailedListItem>> MaterialAuthCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/material/auth/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMaterialAuthCreateResponseData>.Wrap(raw, MarketingToolsEbpMaterialAuthCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsEbpMaterialAuthCreateResponseDataFailedListItem>>.Wrap(raw, MarketingToolsEbpMaterialAuthCreateResponseDataFailedListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "failed_list"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpMaterialAuthCreateResponseData> MaterialAuthCreateAsync(long accountId, string accountType, JsonValue? targetEbps, string materialType, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpMaterialAuthCreateResponseDataFailedListItem>> MaterialAuthCreateAsync(long accountId, string accountType, JsonValue? targetEbps, string materialType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -244,10 +245,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取字节小程序link详情 (GET /open_api/v3.0/tools/ebp/micro_applet/link/list/, doc=1847487745198092)
-    public async OceanEngineResult<MarketingToolsEbpMicroAppletLinkListResponseData> MicroAppletLinkListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroAppletLinkListResponseDataLinksItem>> MicroAppletLinkListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_applet/link/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroAppletLinkListResponseData>.Wrap(raw, MarketingToolsEbpMicroAppletLinkListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroAppletLinkListResponseDataLinksItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpMicroAppletLinkListResponseDataLinksItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpMicroAppletLinkListResponseDataLinksItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "links"), "page_info"));
     }
 
     public async OceanEngineResponse MicroAppletLinkListRawAsync(JsonValue? query = null, string token = "") {
@@ -255,10 +256,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取字节小程序列表 (GET /open_api/v3.0/tools/ebp/micro_applet/list/, doc=1847487562418308)
-    public async OceanEngineResult<MarketingToolsEbpMicroAppletListResponseData> MicroAppletListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroAppletListResponseDataAppletsItem>> MicroAppletListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_applet/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroAppletListResponseData>.Wrap(raw, MarketingToolsEbpMicroAppletListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroAppletListResponseDataAppletsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpMicroAppletListResponseDataAppletsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpMicroAppletListResponseDataAppletsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "applets"), "page_info"));
     }
 
     public async OceanEngineResponse MicroAppletListRawAsync(JsonValue? query = null, string token = "") {
@@ -288,10 +289,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取字节小游戏链接详情 (GET /open_api/v3.0/tools/ebp/micro_game/link/list/, doc=1847487751501836)
-    public async OceanEngineResult<MarketingToolsEbpMicroGameLinkListResponseData> MicroGameLinkListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem>> MicroGameLinkListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_game/link/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroGameLinkListResponseData>.Wrap(raw, MarketingToolsEbpMicroGameLinkListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpMicroGameLinkListResponseDataLinksItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "links"), "page_info"));
     }
 
     public async OceanEngineResponse MicroGameLinkListRawAsync(JsonValue? query = null, string token = "") {
@@ -299,10 +300,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取字节小游戏列表 (GET /open_api/v3.0/tools/ebp/micro_game/list/, doc=1847487579709768)
-    public async OceanEngineResult<MarketingToolsEbpMicroGameListResponseData> MicroGameListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroGameListResponseDataAppletsItem>> MicroGameListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_game/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroGameListResponseData>.Wrap(raw, MarketingToolsEbpMicroGameListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpMicroGameListResponseDataAppletsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpMicroGameListResponseDataAppletsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpMicroGameListResponseDataAppletsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "applets"), "page_info"));
     }
 
     public async OceanEngineResponse MicroGameListRawAsync(JsonValue? query = null, string token = "") {
@@ -321,13 +322,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // EBP组织-删除试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/delete/, doc=1870677089664795)
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<long>> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData>.Wrap(raw, MarketingToolsEbpVideoDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_material_ids"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<List<long>> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -341,10 +342,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取账户可用的组织试玩/直玩素材 (GET /open_api/v3.0/tools/ebp/playable/list/, doc=1870677509430347)
-    public async OceanEngineResult<MarketingToolsEbpPlayableListResponseData> PlayableListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpPlayableListResponseDataMaterialsItem>> PlayableListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpPlayableListResponseData>.Wrap(raw, MarketingToolsEbpPlayableListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpPlayableListResponseDataMaterialsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpPlayableListResponseDataMaterialsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpPlayableListResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"), "page_info"));
     }
 
     public async OceanEngineResponse PlayableListRawAsync(JsonValue? query = null, string token = "") {
@@ -352,10 +353,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台组织上传试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/upload/, doc=1870677384747337)
-    public async OceanEngineResult<MarketingToolsEbpPlayableUploadResponseData> PlayableUploadAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpPlayableUploadResponseDataData> PlayableUploadAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/upload/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpPlayableUploadResponseData>.Wrap(raw, MarketingToolsEbpPlayableUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsEbpPlayableUploadResponseDataData>.Wrap(raw, MarketingToolsEbpPlayableUploadResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
     public async OceanEngineResponse PlayableUploadRawAsync(JsonValue? body = null, string token = "") {
@@ -382,10 +383,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取升级版巨量引擎工作台账户星广联投任务列表 (GET /open_api/v3.0/tools/ebp/star_task/list/, doc=1868949066560512)
-    public async OceanEngineResult<MarketingToolsEbpStarTaskListResponseData> StarTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskListResponseDataListItem>> StarTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/star_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpStarTaskListResponseData>.Wrap(raw, MarketingToolsEbpStarTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpStarTaskListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpStarTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse StarTaskListRawAsync(JsonValue? query = null, string token = "") {
@@ -393,10 +394,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取升级版巨量引擎工作台账户星广联投任务已投稿达人信息 (GET /open_api/v3.0/tools/ebp/star_task/task_author/get/, doc=1868950079138956)
-    public async OceanEngineResult<MarketingToolsEbpStarTaskTaskAuthorGetResponseData> StarTaskTaskAuthorGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem>> StarTaskTaskAuthorGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/star_task/task_author/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpStarTaskTaskAuthorGetResponseData>.Wrap(raw, MarketingToolsEbpStarTaskTaskAuthorGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "task_authors_info"), "page_info"));
     }
 
     public async OceanEngineResponse StarTaskTaskAuthorGetRawAsync(JsonValue? query = null, string token = "") {
@@ -415,10 +416,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取升级版巨量引擎工作台账户星广联投视频数据 (GET /open_api/v3.0/tools/ebp/star_task/task_video_data/get/, doc=1868950518957124)
-    public async OceanEngineResult<MarketingToolsEbpStarTaskTaskVideoDataGetResponseData> StarTaskTaskVideoDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskTaskVideoDataGetResponseDataListItem>> StarTaskTaskVideoDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/star_task/task_video_data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpStarTaskTaskVideoDataGetResponseData>.Wrap(raw, MarketingToolsEbpStarTaskTaskVideoDataGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpStarTaskTaskVideoDataGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpStarTaskTaskVideoDataGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpStarTaskTaskVideoDataGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse StarTaskTaskVideoDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -437,10 +438,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台获取视频素材评估标签 (GET /open_api/v3.0/tools/ebp/video_attributes/list/, doc=1855453250877440)
-    public async OceanEngineResult<MarketingToolsEbpVideoAttributesListResponseData> VideoAttributesListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpVideoAttributesListResponseDataMaterialsItem>> VideoAttributesListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/video_attributes/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoAttributesListResponseData>.Wrap(raw, MarketingToolsEbpVideoAttributesListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpVideoAttributesListResponseDataMaterialsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpVideoAttributesListResponseDataMaterialsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpVideoAttributesListResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"), "page"));
     }
 
     public async OceanEngineResponse VideoAttributesListRawAsync(JsonValue? query = null, string token = "") {
@@ -448,13 +449,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台批量删除视频 (POST /open_api/v3.0/tools/ebp/video/delete/, doc=1855450454372428)
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> VideoDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<long>> VideoDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/video/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData>.Wrap(raw, MarketingToolsEbpVideoDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_material_ids"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> VideoDeleteAsync(long accountId, string accountType, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<List<long>> VideoDeleteAsync(long accountId, string accountType, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -467,13 +468,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台查询视频素材标签 (GET /open_api/v3.0/tools/ebp/video/tags/list/, doc=1881653036258316)
-    public async OceanEngineResult<MarketingToolsEbpVideoTagsListResponseData> VideoTagsListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpVideoTagsListResponseDataData> VideoTagsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/video/tags/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoTagsListResponseData>.Wrap(raw, MarketingToolsEbpVideoTagsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsEbpVideoTagsListResponseDataData>.Wrap(raw, MarketingToolsEbpVideoTagsListResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpVideoTagsListResponseData> VideoTagsListAsync(long accountId, string accountType, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpVideoTagsListResponseDataData> VideoTagsListAsync(long accountId, string accountType, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);
@@ -486,10 +487,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台更新视频标签 (POST /open_api/v3.0/tools/ebp/video/tags/update/, doc=1881652854313100)
-    public async OceanEngineResult<MarketingToolsEbpVideoTagsUpdateResponseData> VideoTagsUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpVideoTagsUpdateResponseDataData> VideoTagsUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/video/tags/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoTagsUpdateResponseData>.Wrap(raw, MarketingToolsEbpVideoTagsUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsEbpVideoTagsUpdateResponseDataData>.Wrap(raw, MarketingToolsEbpVideoTagsUpdateResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
     public async OceanEngineResponse VideoTagsUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -497,13 +498,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 升级版工作台更新视频 (POST /open_api/v3.0/tools/ebp/video/update/, doc=1855449500037184)
-    public async OceanEngineResult<MarketingToolsEbpVideoUpdateResponseData> VideoUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpVideoUpdateResponseDataVideosItem>> VideoUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/video/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoUpdateResponseData>.Wrap(raw, MarketingToolsEbpVideoUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsEbpVideoUpdateResponseDataVideosItem>>.Wrap(raw, MarketingToolsEbpVideoUpdateResponseDataVideosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "videos"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpVideoUpdateResponseData> VideoUpdateAsync(long accountId, string accountType, JsonValue? videos, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEbpVideoUpdateResponseDataVideosItem>> VideoUpdateAsync(long accountId, string accountType, JsonValue? videos, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -538,10 +539,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 获取微信小程序列表 (GET /open_api/v3.0/tools/ebp/wechat_applet/list/, doc=1847487716271104)
-    public async OceanEngineResult<MarketingToolsEbpWechatAppletListResponseData> WechatAppletListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpWechatAppletListResponseDataAppletsItem>> WechatAppletListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_applet/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatAppletListResponseData>.Wrap(raw, MarketingToolsEbpWechatAppletListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpWechatAppletListResponseDataAppletsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpWechatAppletListResponseDataAppletsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpWechatAppletListResponseDataAppletsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "applets"), "page_info"));
     }
 
     public async OceanEngineResponse WechatAppletListRawAsync(JsonValue? query = null, string token = "") {
@@ -571,10 +572,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 微信小游戏列表 (GET /open_api/v3.0/tools/ebp/wechat_game/list/, doc=1847487703955596)
-    public async OceanEngineResult<MarketingToolsEbpWechatGameListResponseData> WechatGameListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEbpWechatGameListResponseDataAppletsItem>> WechatGameListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_game/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatGameListResponseData>.Wrap(raw, MarketingToolsEbpWechatGameListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEbpWechatGameListResponseDataAppletsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEbpWechatGameListResponseDataAppletsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEbpWechatGameListResponseDataAppletsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "applets"), "page_info"));
     }
 
     public async OceanEngineResponse WechatGameListRawAsync(JsonValue? query = null, string token = "") {

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 获取图文素材 (GET /open_api/v3.0/local/file/carousel/list/, doc=1849312906748032)
-    public async OceanEngineResult<LocalPushFileCarouselListResponseData> CarouselListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>> CarouselListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/carousel/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileCarouselListResponseData>.Wrap(raw, LocalPushFileCarouselListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileCarouselListResponseDataCarouselListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "carousel_list"), "page_info"));
     }
 
     public async OceanEngineResponse CarouselListRawAsync(JsonValue? query = null, string token = "") {
@@ -57,13 +58,13 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 【代理返点】查询下载任务-通用 (GET /open_api/2/file/rebate/common_download/get_download_task_list/, doc=1818837922277385)
-    public async OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData> RebateCommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> RebateCommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/get_download_task_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "query_list"));
     }
 
-    public async OceanEngineResult<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseData> RebateCommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> RebateCommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("agent_id", agentId);
         req.QueryString("query_id", queryId);
@@ -105,10 +106,10 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 获取抖音主页视频 (GET /open_api/v3.0/local/file/video/aweme/get/, doc=1808004088768608)
-    public async OceanEngineResult<LocalPushFileVideoAwemeGetResponseData> VideoAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>> VideoAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoAwemeGetResponseData>.Wrap(raw, LocalPushFileVideoAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileVideoAwemeGetResponseDataVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "video_list"), "page_info"));
     }
 
     public async OceanEngineResponse VideoAwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -116,10 +117,10 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 获取素材库视频 (GET /open_api/v3.0/local/file/video/get/, doc=1808613640441882)
-    public async OceanEngineResult<LocalPushFileVideoGetResponseData> VideoGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>> VideoGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoGetResponseData>.Wrap(raw, LocalPushFileVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileVideoGetResponseDataVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "video_list"), "page_info"));
     }
 
     public async OceanEngineResponse VideoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -138,13 +139,13 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 查询异步上传本地推视频结果 (GET /open_api/v3.0/local/file/video/upload_task/list/, doc=1810070318501988)
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> VideoUploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> VideoUploadTaskListAsync(long localAccountId, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(long localAccountId, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("local_account_id", localAccountId);
         req.QueryLongs("task_ids", taskIds);

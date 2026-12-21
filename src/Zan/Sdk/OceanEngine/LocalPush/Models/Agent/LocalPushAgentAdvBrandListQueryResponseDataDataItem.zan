@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -70,5 +71,18 @@ public class LocalPushAgentAdvBrandListQueryResponseDataDataItem {
         model.GrantCost = OceanEngineJson.GetLong(obj, "grant_cost", 0L);
         model.CashCost = OceanEngineJson.GetLong(obj, "cash_cost", 0L);
         return model;
+    }
+
+    public static List<LocalPushAgentAdvBrandListQueryResponseDataDataItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushAgentAdvBrandListQueryResponseDataDataItem> list = new List<LocalPushAgentAdvBrandListQueryResponseDataDataItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushAgentAdvBrandListQueryResponseDataDataItem? item = LocalPushAgentAdvBrandListQueryResponseDataDataItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushAgentAdvBrandListQueryResponseDataDataItem)item); }
+            }
+        }
+        return list;
     }
 }

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineLocalPushAudiencePackageApi {
     }
 
     // 获取定向包 (GET /open_api/v3.0/local/audience_package/get/, doc=1865802661094727)
-    public async OceanEngineResult<LocalPushAudiencePackageGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/audience_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAudiencePackageGetResponseData>.Wrap(raw, LocalPushAudiencePackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>>.Wrap(raw, LocalPushAudiencePackageGetResponseDataAudiencePackagesItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "audience_packages"));
     }
 
-    public async OceanEngineResult<LocalPushAudiencePackageGetResponseData> GetAsync(long localAccountId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<List<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(long localAccountId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("local_account_id", localAccountId);
         req.QueryLong("page", page);

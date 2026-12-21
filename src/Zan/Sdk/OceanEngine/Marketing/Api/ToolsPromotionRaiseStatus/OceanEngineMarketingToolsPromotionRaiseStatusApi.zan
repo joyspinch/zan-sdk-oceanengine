@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsPromotionRaiseStatusApi {
     }
 
     // 获取一键起量方案列表 (GET /open_api/v3.0/tools/promotion_raise_status/get/, doc=1761603513577476)
-    public async OceanEngineResult<MarketingToolsPromotionRaiseStatusGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsPromotionRaiseStatusGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsPromotionRaiseStatusGetResponseData>.Wrap(raw, MarketingToolsPromotionRaiseStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsPromotionRaiseStatusGetResponseDataListItem>>.Wrap(raw, MarketingToolsPromotionRaiseStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsPromotionRaiseStatusGetResponseData> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsPromotionRaiseStatusGetResponseDataListItem>> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("promotion_ids", promotionIds);

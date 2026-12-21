@@ -15,9 +15,9 @@ public class StarMapAgentAdvertiserSelectResponseDataData {
     // 账号列表的账号类型。枚举值：AD客户STAR星图LUBAN鲁班DOMESTIC 入海LOCAL 本地推
     public string AccountSource;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 分页信息
-    public StarMapAgentAdvertiserSelectResponseDataDataCursorPageInfo? CursorPageInfo;
+    public OceanEnginePageInfo? CursorPageInfo;
 
     public static StarMapAgentAdvertiserSelectResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -26,8 +26,8 @@ public class StarMapAgentAdvertiserSelectResponseDataData {
         model.RawJson = obj;
         model.List = OceanEngineJson.GetIntList(obj, "list");
         model.AccountSource = OceanEngineJson.GetString(obj, "account_source", "");
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        model.CursorPageInfo = StarMapAgentAdvertiserSelectResponseDataDataCursorPageInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.CursorPageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_page_info"));
         return model;
     }
 }

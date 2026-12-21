@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Marketing.Models.OcProjectRejectReason;
@@ -40,5 +41,18 @@ public class MarketingPromotionRejectReasonGetResponseDataListItem {
             }
         }
         return model;
+    }
+
+    public static List<MarketingPromotionRejectReasonGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingPromotionRejectReasonGetResponseDataListItem> list = new List<MarketingPromotionRejectReasonGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingPromotionRejectReasonGetResponseDataListItem? item = MarketingPromotionRejectReasonGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingPromotionRejectReasonGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

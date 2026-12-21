@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsRubeexApi {
     }
 
     // 获取作品场景 (GET /open_api/2/tools/rubeex/remark/, doc=1701620936632388)
-    public async OceanEngineResult<MarketingToolsRubeexRemarkResponseData> RemarkAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>> RemarkAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rubeex/remark/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsRubeexRemarkResponseData>.Wrap(raw, MarketingToolsRubeexRemarkResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>>.Wrap(raw, MarketingToolsRubeexRemarkResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsRubeexRemarkResponseData> RemarkAsync(double advertiserId, double projectId, int scene, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>> RemarkAsync(double advertiserId, double projectId, int scene, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryDouble("advertiser_id", advertiserId);
         req.QueryDouble("project_id", projectId);
@@ -37,13 +38,13 @@ public class OceanEngineMarketingToolsRubeexApi {
     }
 
     // 获取作品版本信息 (GET /open_api/2/tools/rubeex/version/get/, doc=1701620989640707)
-    public async OceanEngineResult<MarketingToolsRubeexVersionGetResponseData> VersionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>> VersionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rubeex/version/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsRubeexVersionGetResponseData>.Wrap(raw, MarketingToolsRubeexVersionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>>.Wrap(raw, MarketingToolsRubeexVersionGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsRubeexVersionGetResponseData> VersionGetAsync(long advertiserId, double projectId, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>> VersionGetAsync(long advertiserId, double projectId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryDouble("project_id", projectId);

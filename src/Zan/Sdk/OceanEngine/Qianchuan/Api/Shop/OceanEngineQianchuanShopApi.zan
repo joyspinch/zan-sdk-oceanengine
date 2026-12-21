@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -37,13 +38,13 @@ public class OceanEngineQianchuanShopApi {
     }
 
     // 获取店铺账户信息 (GET /open_api/v1.0/qianchuan/shop/get/, doc=1697467920617483)
-    public async OceanEngineResult<QianchuanShopGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/shop/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanShopGetResponseData>.Wrap(raw, QianchuanShopGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
     }
 
-    public async OceanEngineResult<QianchuanShopGetResponseData> GetAsync(List<long> shopIds, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> GetAsync(List<long> shopIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("shop_ids", shopIds);
         return await this.GetAsync(req, token);

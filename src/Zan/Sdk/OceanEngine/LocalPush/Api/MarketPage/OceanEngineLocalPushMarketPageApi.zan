@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineLocalPushMarketPageApi {
     }
 
     // 查询营销页详情 (GET /open_api/v3.0/local/market_page/get/, doc=1848482831406092)
-    public async OceanEngineResult<LocalPushMarketPageGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushMarketPageGetResponseDataMarkPageInfoItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/market_page/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushMarketPageGetResponseData>.Wrap(raw, LocalPushMarketPageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushMarketPageGetResponseDataMarkPageInfoItem>>.Wrap(raw, LocalPushMarketPageGetResponseDataMarkPageInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "mark_page_info"));
     }
 
-    public async OceanEngineResult<LocalPushMarketPageGetResponseData> GetAsync(long localAccountId, List<long> marketPageIds, string token = "") {
+    public async OceanEngineResult<List<LocalPushMarketPageGetResponseDataMarkPageInfoItem>> GetAsync(long localAccountId, List<long> marketPageIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("local_account_id", localAccountId);
         req.QueryLongs("market_page_ids", marketPageIds);

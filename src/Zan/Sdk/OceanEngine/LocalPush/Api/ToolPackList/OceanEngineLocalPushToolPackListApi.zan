@@ -1,10 +1,11 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.LocalPush.Models.ToolPack;
 
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.LocalPush;
-using Zan.Sdk.OceanEngine.LocalPush.Models.ToolPackList;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Api.ToolPackList;
 
@@ -17,10 +18,10 @@ public class OceanEngineLocalPushToolPackListApi {
     }
 
     // 获取可用留资组件列表 (POST /open_api/v3.0/local/tool_pack_list/get/, doc=1848481263218688)
-    public async OceanEngineResult<LocalPushToolPackListGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack_list/get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushToolPackListGetResponseData>.Wrap(raw, LocalPushToolPackListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>>.Wrap(raw, OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolPackDetailResponseDataToolPackInfo.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "tool_pack_list"), "pagination"));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? body = null, string token = "") {

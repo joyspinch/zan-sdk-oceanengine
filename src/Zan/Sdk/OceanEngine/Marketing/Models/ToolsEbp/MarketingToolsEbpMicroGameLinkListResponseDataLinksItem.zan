@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -60,5 +61,18 @@ public class MarketingToolsEbpMicroGameLinkListResponseDataLinksItem {
         model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
         model.ActiveStatus = OceanEngineJson.GetString(obj, "active_status", "");
         return model;
+    }
+
+    public static List<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem> list = new List<MarketingToolsEbpMicroGameLinkListResponseDataLinksItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsEbpMicroGameLinkListResponseDataLinksItem? item = MarketingToolsEbpMicroGameLinkListResponseDataLinksItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsEbpMicroGameLinkListResponseDataLinksItem)item); }
+            }
+        }
+        return list;
     }
 }

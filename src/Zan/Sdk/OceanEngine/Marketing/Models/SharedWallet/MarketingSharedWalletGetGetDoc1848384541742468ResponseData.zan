@@ -15,7 +15,7 @@ public class MarketingSharedWalletGetGetDoc1848384541742468ResponseData {
     // 分页查询列表
     public List<MarketingSharedWalletGetGetDoc1848384541742468ResponseDataListItem> List;
     // 分页信息
-    public StarMapClueGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingSharedWalletGetGetDoc1848384541742468ResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -31,7 +31,7 @@ public class MarketingSharedWalletGetGetDoc1848384541742468ResponseData {
                 if (item != null) { model.List.Add((MarketingSharedWalletGetGetDoc1848384541742468ResponseDataListItem)item); }
             }
         }
-        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

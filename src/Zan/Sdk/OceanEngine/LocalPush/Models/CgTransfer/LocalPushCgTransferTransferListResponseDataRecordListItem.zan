@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -62,5 +63,18 @@ public class LocalPushCgTransferTransferListResponseDataRecordListItem {
         model.Remark = OceanEngineJson.GetString(obj, "remark", "");
         model.TransferTargetSerial = OceanEngineJson.GetString(obj, "transfer_target_serial", "");
         return model;
+    }
+
+    public static List<LocalPushCgTransferTransferListResponseDataRecordListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushCgTransferTransferListResponseDataRecordListItem> list = new List<LocalPushCgTransferTransferListResponseDataRecordListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushCgTransferTransferListResponseDataRecordListItem? item = LocalPushCgTransferTransferListResponseDataRecordListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushCgTransferTransferListResponseDataRecordListItem)item); }
+            }
+        }
+        return list;
     }
 }

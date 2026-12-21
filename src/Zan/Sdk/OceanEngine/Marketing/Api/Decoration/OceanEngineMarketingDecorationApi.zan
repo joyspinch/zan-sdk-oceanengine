@@ -17,13 +17,13 @@ public class OceanEngineMarketingDecorationApi {
     }
 
     // 获取家装联盟卡券列表 (GET /open_api/v3.0/decoration/coupon/get/, doc=1756248521099331)
-    public async OceanEngineResult<MarketingDecorationCouponGetResponseData> CouponGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDecorationCouponGetResponseDataData> CouponGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/decoration/coupon/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDecorationCouponGetResponseData>.Wrap(raw, MarketingDecorationCouponGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDecorationCouponGetResponseDataData>.Wrap(raw, MarketingDecorationCouponGetResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
-    public async OceanEngineResult<MarketingDecorationCouponGetResponseData> CouponGetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
+    public async OceanEngineResult<MarketingDecorationCouponGetResponseDataData> CouponGetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

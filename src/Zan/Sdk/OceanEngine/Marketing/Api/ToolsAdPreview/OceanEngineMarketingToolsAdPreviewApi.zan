@@ -17,10 +17,10 @@ public class OceanEngineMarketingToolsAdPreviewApi {
     }
 
     // 获取预览二维码（升级版） (GET /open_api/v3.0/tools/ad_preview/qrcode_get/, doc=1763117461145604)
-    public async OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseData> QrcodeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseDataData> QrcodeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ad_preview/qrcode_get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseData>.Wrap(raw, MarketingToolsAdPreviewQrcodeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseDataData>.Wrap(raw, MarketingToolsAdPreviewQrcodeGetResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
     public async OceanEngineResponse QrcodeGetRawAsync(JsonValue? query = null, string token = "") {

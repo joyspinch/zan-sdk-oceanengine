@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.StarMap.Models.Oauth2;
 using System;
@@ -36,10 +37,10 @@ public class OceanEngineMarketingOauth2Api {
     }
 
     // 获取已授权账户 (GET /open_api/oauth2/advertiser/get/, doc=1696710506574848)
-    public async OceanEngineResult<StarMapOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<StarMapOauth2AdvertiserGetResponseDataListItem>> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<StarMapOauth2AdvertiserGetResponseData>.Wrap(raw, StarMapOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<StarMapOauth2AdvertiserGetResponseDataListItem>>.Wrap(raw, StarMapOauth2AdvertiserGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {

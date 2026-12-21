@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 using System;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanToolsEbpApi {
     }
 
     // EBP组织-删除试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/delete/, doc=1870677175437386)
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<long>> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData>.Wrap(raw, MarketingToolsEbpVideoDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_material_ids"));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<List<long>> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -37,10 +38,10 @@ public class OceanEngineQianchuanToolsEbpApi {
     }
 
     // 升级版工作台组织上传试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/upload/, doc=1870677433025546)
-    public async OceanEngineResult<MarketingToolsEbpPlayableUploadResponseData> PlayableUploadAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpPlayableUploadResponseDataData> PlayableUploadAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/upload/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpPlayableUploadResponseData>.Wrap(raw, MarketingToolsEbpPlayableUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsEbpPlayableUploadResponseDataData>.Wrap(raw, MarketingToolsEbpPlayableUploadResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
     public async OceanEngineResponse PlayableUploadRawAsync(JsonValue? body = null, string token = "") {

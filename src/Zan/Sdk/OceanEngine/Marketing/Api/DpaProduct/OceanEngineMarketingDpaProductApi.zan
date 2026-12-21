@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.DpaEbp;
 using System;
@@ -18,13 +19,13 @@ public class OceanEngineMarketingDpaProductApi {
     }
 
     // 获取商品库信息 (GET /open_api/2/dpa/product/availables/, doc=1696710577036288)
-    public async OceanEngineResult<MarketingDpaProductAvailablesResponseData> AvailablesAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaProductAvailablesResponseDataListItem>> AvailablesAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/product/availables/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaProductAvailablesResponseData>.Wrap(raw, MarketingDpaProductAvailablesResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingDpaProductAvailablesResponseDataListItem>>.Wrap(raw, MarketingDpaProductAvailablesResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingDpaProductAvailablesResponseData> AvailablesAsync(long advertiserId, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaProductAvailablesResponseDataListItem>> AvailablesAsync(long advertiserId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         return await this.AvailablesAsync(req, token);

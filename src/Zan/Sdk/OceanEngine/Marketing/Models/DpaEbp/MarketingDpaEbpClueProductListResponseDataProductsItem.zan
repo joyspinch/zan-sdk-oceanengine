@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.DpaDetail;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 using Zan.Sdk.OceanEngine.Marketing.Models.DpaClueProduct;
@@ -66,7 +67,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItem {
     // 库存状态
     public long Stock;
     // 价格信息
-    public MarketingDpaEbpClueProductListResponseDataProductsItemPriceInfo? PriceInfo;
+    public MarketingDpaDetailGetResponseDataListItemPriceInfo? PriceInfo;
     // 历史销量/评价
     public MarketingDpaEbpClueProductListResponseDataProductsItemProductHisEval? ProductHisEval;
     public MarketingDpaEbpClueProductListResponseDataProductsItemDelivery? Delivery;
@@ -152,7 +153,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItem {
         model.OnlineTime = OceanEngineJson.GetLong(obj, "online_time", 0L);
         model.OfflineTime = OceanEngineJson.GetLong(obj, "offline_time", 0L);
         model.Stock = OceanEngineJson.GetLong(obj, "stock", 0L);
-        model.PriceInfo = MarketingDpaEbpClueProductListResponseDataProductsItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
+        model.PriceInfo = MarketingDpaDetailGetResponseDataListItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
         model.ProductHisEval = MarketingDpaEbpClueProductListResponseDataProductsItemProductHisEval.FromJson(OceanEngineJson.GetValue(obj, "product_his_eval"));
         model.Delivery = MarketingDpaEbpClueProductListResponseDataProductsItemDelivery.FromJson(OceanEngineJson.GetValue(obj, "delivery"));
         model.Profession = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "profession"));

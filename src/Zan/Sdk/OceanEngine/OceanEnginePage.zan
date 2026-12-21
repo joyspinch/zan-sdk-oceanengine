@@ -1,0 +1,21 @@
+using System.Collections.Generic;
+using Zan.Json;
+
+namespace Zan.Sdk.OceanEngine;
+
+// 巨量引擎开放平台统一泛型分页响应载荷（消除 150+ 个重复的 List + PageInfo 双字段包装类）。
+public class OceanEnginePage<T> {
+    public JsonValue? RawJson;
+    public List<T> List;
+    public OceanEnginePageInfo? PageInfo;
+
+    public static OceanEnginePage<T>? Wrap(JsonValue? obj, List<T> list, string pageKey = "page_info") {
+        obj = OceanEngineJson.UnwrapObject(obj);
+        if (obj == null) { return null; }
+        OceanEnginePage<T> page = new OceanEnginePage<T>();
+        page.RawJson = obj;
+        page.List = list;
+        page.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, pageKey));
+        return page;
+    }
+}

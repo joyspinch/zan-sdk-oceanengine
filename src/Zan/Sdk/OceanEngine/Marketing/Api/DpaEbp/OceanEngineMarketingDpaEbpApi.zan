@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.DpaCategory;
 using Zan.Sdk.OceanEngine.Marketing.Models.DpaProductStatus;
@@ -22,13 +23,13 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取商品库DPA分类 (GET /open_api/v3.0/dpa/ebp/category/get/, doc=1846200236566720)
-    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> CategoryGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> CategoryGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaCategoryGetResponseData>.Wrap(raw, MarketingDpaCategoryGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>>.Wrap(raw, MarketingDpaCategoryGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> CategoryGetAsync(long accountId, string accountType, long platformId, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> CategoryGetAsync(long accountId, string accountType, long platformId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);
@@ -41,13 +42,13 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 删除升级版商品 (POST /open_api/v3.0/dpa/ebp/clue_product/delete/, doc=1846200682152971)
-    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseData> ClueProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> ClueProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaClueProductDeleteResponseData>.Wrap(raw, MarketingDpaClueProductDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData>.Wrap(raw, MarketingDpaClueProductDeleteResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
-    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseData> ClueProductDeleteAsync(long accountId, string accountType, JsonValue? storeIdAndOuterId, List<long> productIds, string token = "") {
+    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> ClueProductDeleteAsync(long accountId, string accountType, JsonValue? storeIdAndOuterId, List<long> productIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -61,13 +62,13 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取升级版商品详情 (GET /open_api/v3.0/dpa/ebp/clue_product/get/, doc=1846200329551114)
-    public async OceanEngineResult<MarketingDpaEbpClueProductGetResponseData> ClueProductGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>> ClueProductGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpClueProductGetResponseData>.Wrap(raw, MarketingDpaEbpClueProductGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>>.Wrap(raw, MarketingDpaEbpClueProductGetResponseDataProductsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "products"));
     }
 
-    public async OceanEngineResult<MarketingDpaEbpClueProductGetResponseData> ClueProductGetAsync(long accountId, string accountType, List<long> productIds, string token = "") {
+    public async OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>> ClueProductGetAsync(long accountId, string accountType, List<long> productIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);
@@ -110,13 +111,13 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取商品库DPA词包 (GET /open_api/v3.0/dpa/ebp/dict/get/, doc=1846199586366875)
-    public async OceanEngineResult<QianchuanShopGetResponseData> DictGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> DictGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/dict/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanShopGetResponseData>.Wrap(raw, QianchuanShopGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
     }
 
-    public async OceanEngineResult<QianchuanShopGetResponseData> DictGetAsync(long accountId, string accountType, long platformId, string token = "") {
+    public async OceanEngineResult<List<JsonValue>> DictGetAsync(long accountId, string accountType, long platformId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);
@@ -129,10 +130,10 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取商品库列表 (GET /open_api/v3.0/dpa/ebp/library/list/, doc=1846200555058186)
-    public async OceanEngineResult<MarketingDpaEbpLibraryListResponseData> LibraryListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>> LibraryListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/library/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpLibraryListResponseData>.Wrap(raw, MarketingDpaEbpLibraryListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpLibraryListResponseDataProductLibraryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "product_library_list"), "page_info"));
     }
 
     public async OceanEngineResponse LibraryListRawAsync(JsonValue? query = null, string token = "") {
@@ -180,13 +181,13 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 删除通用版商品 (POST /open_api/v3.0/dpa/ebp/product/delete/, doc=1846200772027529)
-    public async OceanEngineResult<MarketingDpaEbpProductDeleteResponseData> ProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> ProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductDeleteResponseData>.Wrap(raw, MarketingDpaEbpProductDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "status", ""));
     }
 
-    public async OceanEngineResult<MarketingDpaEbpProductDeleteResponseData> ProductDeleteAsync(long accountId, string accountType, long platformId, long productId, string token = "") {
+    public async OceanEngineResult<string> ProductDeleteAsync(long accountId, string accountType, long platformId, long productId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -200,10 +201,10 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取通用版商品详情 (GET /open_api/v3.0/dpa/ebp/product/detail/get/, doc=1846200441152906)
-    public async OceanEngineResult<MarketingDpaEbpProductListResponseData> ProductDetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>> ProductDetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductListResponseData>.Wrap(raw, MarketingDpaEbpProductListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpProductListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse ProductDetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -211,10 +212,10 @@ public class OceanEngineMarketingDpaEbpApi {
     }
 
     // 获取通用版商品列表 (GET /open_api/v3.0/dpa/ebp/product/list/, doc=1846200485909513)
-    public async OceanEngineResult<MarketingDpaEbpProductListResponseData> ProductListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>> ProductListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductListResponseData>.Wrap(raw, MarketingDpaEbpProductListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpProductListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse ProductListRawAsync(JsonValue? query = null, string token = "") {

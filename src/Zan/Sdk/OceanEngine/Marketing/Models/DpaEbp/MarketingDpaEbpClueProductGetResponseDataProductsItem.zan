@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
@@ -132,5 +133,18 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
         model.Age = OceanEngineJson.GetLongList(obj, "age");
         model.Profession = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "profession"));
         return model;
+    }
+
+    public static List<MarketingDpaEbpClueProductGetResponseDataProductsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingDpaEbpClueProductGetResponseDataProductsItem> list = new List<MarketingDpaEbpClueProductGetResponseDataProductsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingDpaEbpClueProductGetResponseDataProductsItem? item = MarketingDpaEbpClueProductGetResponseDataProductsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingDpaEbpClueProductGetResponseDataProductsItem)item); }
+            }
+        }
+        return list;
     }
 }

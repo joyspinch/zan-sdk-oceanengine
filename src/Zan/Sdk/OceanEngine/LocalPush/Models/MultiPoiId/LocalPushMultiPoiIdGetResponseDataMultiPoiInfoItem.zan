@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -22,5 +23,18 @@ public class LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem {
         model.MultiPoiId = OceanEngineJson.GetLong(obj, "multi_poi_id", 0L);
         model.PoiIds = OceanEngineJson.GetLongList(obj, "poi_ids");
         return model;
+    }
+
+    public static List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem> list = new List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem? item = LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem)item); }
+            }
+        }
+        return list;
     }
 }

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.AudiencePackage;
 
 using System;
 using Zan.Json;
@@ -10,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectToolsAudience;
 public class MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience {
     public JsonValue? RawJson;
     // 地域定向设置详情
-    public List<MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudienceGeolocationItem> Geolocation;
+    public List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem> Geolocation;
     // 城市定向设置
     public List<long> City;
     public string RegionVersion;
@@ -24,12 +25,12 @@ public class MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudi
         if (obj == null) { return null; }
         MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience model = new MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience();
         model.RawJson = obj;
-        model.Geolocation = new List<MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudienceGeolocationItem>();
+        model.Geolocation = new List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem>();
         JsonValue? arrGeolocation = OceanEngineJson.GetValue(obj, "geolocation");
         if (arrGeolocation != null && arrGeolocation.IsArray()) {
             for (int i = 0; i < arrGeolocation.Count(); i = i + 1) {
-                MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudienceGeolocationItem? item = MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudienceGeolocationItem.FromJson(arrGeolocation.At(i));
-                if (item != null) { model.Geolocation.Add((MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudienceGeolocationItem)item); }
+                MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem? item = MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem.FromJson(arrGeolocation.At(i));
+                if (item != null) { model.Geolocation.Add((MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem)item); }
             }
         }
         model.City = OceanEngineJson.GetLongList(obj, "city");

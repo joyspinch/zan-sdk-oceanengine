@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -48,5 +49,18 @@ public class MarketingToolsClueFormGetResponseDataListItem {
         model.LightingPageUrl = OceanEngineJson.GetString(obj, "lighting_page_url", "");
         model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
         return model;
+    }
+
+    public static List<MarketingToolsClueFormGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsClueFormGetResponseDataListItem> list = new List<MarketingToolsClueFormGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsClueFormGetResponseDataListItem? item = MarketingToolsClueFormGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsClueFormGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

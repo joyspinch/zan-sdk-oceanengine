@@ -11,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsUnion;
 public class MarketingToolsUnionFlowPackageReportResponseDataData {
     public JsonValue? RawJson;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 数据列表
     public List<MarketingToolsUnionFlowPackageReportResponseDataDataListItem> List;
 
@@ -20,7 +20,7 @@ public class MarketingToolsUnionFlowPackageReportResponseDataData {
         if (obj == null) { return null; }
         MarketingToolsUnionFlowPackageReportResponseDataData model = new MarketingToolsUnionFlowPackageReportResponseDataData();
         model.RawJson = obj;
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<MarketingToolsUnionFlowPackageReportResponseDataDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

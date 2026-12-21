@@ -65,7 +65,7 @@ public class MarketingOcProjectMaterialGetResponseData {
     // 直达链接备用链接
     public string UlinkUrl;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 游标分页信息，仅实际采用 cursor 分页时返回。
     public MarketingPromotionListResponseDataCursorInfo? CursorInfo;
 
@@ -163,7 +163,7 @@ public class MarketingOcProjectMaterialGetResponseData {
         model.OpenUrls = OceanEngineJson.GetStringList(obj, "open_urls");
         model.UlinkUrlType = OceanEngineJson.GetString(obj, "ulink_url_type", "");
         model.UlinkUrl = OceanEngineJson.GetString(obj, "ulink_url", "");
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.CursorInfo = MarketingPromotionListResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_info"));
         return model;
     }

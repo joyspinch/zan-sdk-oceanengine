@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -37,13 +38,13 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
     }
 
     // 获取星广联投(星图版)任务列表 (GET /open_api/2/star/star_ad_unite_task/list/, doc=1796659222192234)
-    public async OceanEngineResult<StarMapStarAdUniteTaskListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapStarAdUniteTaskListResponseData>.Wrap(raw, StarMapStarAdUniteTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>>.Wrap(raw, OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapStarAdUniteTaskListResponseDataDemandsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "demands"), "page_info"));
     }
 
-    public async OceanEngineResult<StarMapStarAdUniteTaskListResponseData> ListAsync(long starId, int page, int pageSize, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(long starId, int page, int pageSize, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("star_id", starId);
         req.QueryInt("page", page);

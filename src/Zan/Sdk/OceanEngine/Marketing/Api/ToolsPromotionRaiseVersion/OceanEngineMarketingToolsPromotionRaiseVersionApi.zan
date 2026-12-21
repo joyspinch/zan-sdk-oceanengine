@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsPromotionRaiseVersionApi {
     }
 
     // 获取起量版本信息 (GET /open_api/v3.0/tools/promotion_raise_version/get/, doc=1761603462670403)
-    public async OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_version/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData>.Wrap(raw, MarketingToolsPromotionRaiseVersionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "raise_version_list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData> GetAsync(long advertiserId, long promotionId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>> GetAsync(long advertiserId, long promotionId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("promotion_id", promotionId);

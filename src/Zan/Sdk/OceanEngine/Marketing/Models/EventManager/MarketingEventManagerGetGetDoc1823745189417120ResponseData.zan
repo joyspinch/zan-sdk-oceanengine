@@ -15,7 +15,7 @@ public class MarketingEventManagerGetGetDoc1823745189417120ResponseData {
     // 分包的接入状态信息
     public List<MarketingEventManagerGetGetDoc1823745189417120ResponseDataSingleCaseItem> SingleCase;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingEventManagerGetGetDoc1823745189417120ResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -31,7 +31,7 @@ public class MarketingEventManagerGetGetDoc1823745189417120ResponseData {
                 if (item != null) { model.SingleCase.Add((MarketingEventManagerGetGetDoc1823745189417120ResponseDataSingleCaseItem)item); }
             }
         }
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

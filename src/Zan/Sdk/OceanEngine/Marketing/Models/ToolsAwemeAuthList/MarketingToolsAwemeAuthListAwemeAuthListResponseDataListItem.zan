@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -77,5 +78,18 @@ public class MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem {
         model.HasVideoHpVisibilityLimit = OceanEngineJson.GetBool(obj, "has_video_hp_visibility_limit", false);
         model.OpenId = OceanEngineJson.GetString(obj, "open_id", "");
         return model;
+    }
+
+    public static List<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem> list = new List<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem? item = MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

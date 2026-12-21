@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineMarketingToolsMaterialRaiseRecordsApi {
     }
 
     // 获取素材起量记录列表 (GET /open_api/v3.0/tools/material_raise_records/get/, doc=1843311260215556)
-    public async OceanEngineResult<MarketingToolsMaterialRaiseRecordsGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_records/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMaterialRaiseRecordsGetResponseData>.Wrap(raw, MarketingToolsMaterialRaiseRecordsGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsMaterialRaiseRecordsGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

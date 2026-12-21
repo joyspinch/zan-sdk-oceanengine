@@ -13,7 +13,7 @@ public class MarketingToolsEbpMaterialListResponseData {
     // 返回数据
     public MarketingToolsEbpMaterialListResponseDataData? Data;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingToolsEbpMaterialListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -21,7 +21,7 @@ public class MarketingToolsEbpMaterialListResponseData {
         MarketingToolsEbpMaterialListResponseData model = new MarketingToolsEbpMaterialListResponseData();
         model.RawJson = obj;
         model.Data = MarketingToolsEbpMaterialListResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "data"));
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

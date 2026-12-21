@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -28,10 +29,10 @@ public class OceanEngineQianchuanUniPromotionProductApi {
     }
 
     // 全域&乘方 商家可选商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/product/get/, doc=1825216221095947)
-    public async OceanEngineResult<QianchuanUniPromotionProductGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniPromotionProductGetResponseData>.Wrap(raw, QianchuanUniPromotionProductGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>>.Wrap(raw, OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanUniPromotionProductGetResponseDataProductListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "product_list"), "page_info"));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

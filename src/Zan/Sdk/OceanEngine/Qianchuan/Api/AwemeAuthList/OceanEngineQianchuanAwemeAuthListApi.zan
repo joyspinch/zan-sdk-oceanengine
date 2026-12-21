@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanAwemeAuthListApi {
     }
 
     // 获取千川账户下抖音号授权列表 (GET /open_api/v1.0/qianchuan/aweme_auth_list/get/, doc=1804287262648346)
-    public async OceanEngineResult<QianchuanAwemeAuthListGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme_auth_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanAwemeAuthListGetResponseData>.Wrap(raw, QianchuanAwemeAuthListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>>.Wrap(raw, OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "authorization_infos"), "page_info"));
     }
 
-    public async OceanEngineResult<QianchuanAwemeAuthListGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, int pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, int pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

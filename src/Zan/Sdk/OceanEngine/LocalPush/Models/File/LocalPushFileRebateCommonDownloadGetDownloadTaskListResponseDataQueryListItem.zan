@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -32,5 +33,18 @@ public class LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQue
         }
         model.QueryStatus = OceanEngineJson.GetLong(obj, "query_status", 0L);
         return model;
+    }
+
+    public static List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem> list = new List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem? item = LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem)item); }
+            }
+        }
+        return list;
     }
 }

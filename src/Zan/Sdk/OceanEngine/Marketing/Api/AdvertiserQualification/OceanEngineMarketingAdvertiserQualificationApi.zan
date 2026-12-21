@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Qualification;
 using Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
@@ -55,13 +56,13 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
     }
 
     // 获取投放资质（旧版） (GET /open_api/2/advertiser/qualification/select_v2/, doc=1696710513397775)
-    public async OceanEngineResult<MarketingAdvertiserQualificationSelectV2ResponseData> SelectV2Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>> SelectV2Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/select_v2/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserQualificationSelectV2ResponseData>.Wrap(raw, MarketingAdvertiserQualificationSelectV2ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>>.Wrap(raw, MarketingAdvertiserQualificationSelectV2ResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserQualificationSelectV2ResponseData> SelectV2Async(long advertiserId, string token = "") {
+    public async OceanEngineResult<List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>> SelectV2Async(long advertiserId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         return await this.SelectV2Async(req, token);

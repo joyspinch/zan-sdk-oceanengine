@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.DpaEbp;
 using System;
@@ -47,13 +48,13 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     }
 
     // 查询优选起量任务 (GET /open_api/2/tools/task_raise/get/, doc=1733956250006603)
-    public async OceanEngineResult<MarketingToolsTaskRaiseGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsTaskRaiseGetResponseData>.Wrap(raw, MarketingToolsTaskRaiseGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsTaskRaiseGetResponseDataReportsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "reports"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsTaskRaiseGetResponseData> GetAsync(long advertiserId, long page, long pageSize, string platformVersion, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(long advertiserId, long page, long pageSize, string platformVersion, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("page", page);
@@ -67,13 +68,13 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     }
 
     // 查询优选起量状态 (GET /open_api/2/tools/task_raise/optimization_ids/get/, doc=1733956327213060)
-    public async OceanEngineResult<MarketingDpaEbpProductDeleteResponseData> OptimizationIdsGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> OptimizationIdsGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/optimization_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductDeleteResponseData>.Wrap(raw, MarketingDpaEbpProductDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "status", ""));
     }
 
-    public async OceanEngineResult<MarketingDpaEbpProductDeleteResponseData> OptimizationIdsGetAsync(long advertiserId, string platformVersion, string token = "") {
+    public async OceanEngineResult<string> OptimizationIdsGetAsync(long advertiserId, string platformVersion, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("platform_version", platformVersion);

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -37,13 +38,13 @@ public class OceanEngineQianchuanVideoApi {
     }
 
     // 获取千川素材库视频 (GET /open_api/v1.0/qianchuan/video/get/, doc=1739309912219663)
-    public async OceanEngineResult<QianchuanVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanVideoGetResponseData>.Wrap(raw, QianchuanVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanVideoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanVideoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<QianchuanVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

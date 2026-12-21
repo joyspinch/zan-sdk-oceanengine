@@ -1,3 +1,5 @@
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -140,7 +142,7 @@ public class MarketingStdProjectListResponseDataListItem {
     // 是否开启AIGC动态创意 OFF 关闭 ON 开启
     public string AigcDynamicCreativeSwitch;
     // 监测链接
-    public MarketingStdProjectListResponseDataListItemTrackUrlSetting? TrackUrlSetting;
+    public MarketingProjectListResponseDataListItemTrackUrlSetting? TrackUrlSetting;
     // 定向类型
     public MarketingStdProjectListResponseDataListItemAudience? Audience;
     // 品牌信息
@@ -234,7 +236,7 @@ public class MarketingStdProjectListResponseDataListItem {
         model.StarTaskIdList = OceanEngineJson.GetLongList(obj, "star_task_id_list");
         model.StarAutoDeliverySwitch = OceanEngineJson.GetString(obj, "star_auto_delivery_switch", "");
         model.AigcDynamicCreativeSwitch = OceanEngineJson.GetString(obj, "aigc_dynamic_creative_switch", "");
-        model.TrackUrlSetting = MarketingStdProjectListResponseDataListItemTrackUrlSetting.FromJson(OceanEngineJson.GetValue(obj, "track_url_setting"));
+        model.TrackUrlSetting = MarketingProjectListResponseDataListItemTrackUrlSetting.FromJson(OceanEngineJson.GetValue(obj, "track_url_setting"));
         model.Audience = MarketingStdProjectListResponseDataListItemAudience.FromJson(OceanEngineJson.GetValue(obj, "audience"));
         model.BrandInfo = MarketingStdProjectListResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
         model.GameAddictionId = OceanEngineJson.GetString(obj, "game_addiction_id", "");
@@ -243,5 +245,18 @@ public class MarketingStdProjectListResponseDataListItem {
         model.AssetId = OceanEngineJson.GetLongList(obj, "asset_id");
         model.BookId = OceanEngineJson.GetString(obj, "book_id", "");
         return model;
+    }
+
+    public static List<MarketingStdProjectListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingStdProjectListResponseDataListItem> list = new List<MarketingStdProjectListResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingStdProjectListResponseDataListItem? item = MarketingStdProjectListResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingStdProjectListResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

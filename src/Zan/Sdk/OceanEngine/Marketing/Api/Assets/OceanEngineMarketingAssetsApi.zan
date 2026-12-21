@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -28,13 +29,13 @@ public class OceanEngineMarketingAssetsApi {
     }
 
     // 查询组件列表 (GET /open_api/2/assets/creative_component/get/, doc=1696710673645580)
-    public async OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData> CreativeComponentGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData>.Wrap(raw, MarketingAssetsCreativeComponentGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAssetsCreativeComponentGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData> CreativeComponentGetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("page", page);

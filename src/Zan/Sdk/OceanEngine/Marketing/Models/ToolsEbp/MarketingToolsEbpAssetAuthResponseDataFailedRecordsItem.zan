@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -34,5 +35,18 @@ public class MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem {
         model.IsDefaultAuth = OceanEngineJson.GetBool(obj, "is_default_auth", false);
         model.AccountDepth = OceanEngineJson.GetLong(obj, "account_depth", 0L);
         return model;
+    }
+
+    public static List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem> list = new List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem? item = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem)item); }
+            }
+        }
+        return list;
     }
 }

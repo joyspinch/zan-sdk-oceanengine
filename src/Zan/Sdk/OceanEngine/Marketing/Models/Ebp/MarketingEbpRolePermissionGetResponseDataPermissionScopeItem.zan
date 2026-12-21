@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -32,5 +33,18 @@ public class MarketingEbpRolePermissionGetResponseDataPermissionScopeItem {
             }
         }
         return model;
+    }
+
+    public static List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem> list = new List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingEbpRolePermissionGetResponseDataPermissionScopeItem? item = MarketingEbpRolePermissionGetResponseDataPermissionScopeItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingEbpRolePermissionGetResponseDataPermissionScopeItem)item); }
+            }
+        }
+        return list;
     }
 }

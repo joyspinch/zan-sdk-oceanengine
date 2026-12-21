@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -38,5 +39,18 @@ public class LocalPushFileCarouselListResponseDataCarouselListItem {
         model.Music = LocalPushFileCarouselListResponseDataCarouselListItemMusic.FromJson(OceanEngineJson.GetValue(obj, "music"));
         model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
         return model;
+    }
+
+    public static List<LocalPushFileCarouselListResponseDataCarouselListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushFileCarouselListResponseDataCarouselListItem> list = new List<LocalPushFileCarouselListResponseDataCarouselListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushFileCarouselListResponseDataCarouselListItem? item = LocalPushFileCarouselListResponseDataCarouselListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushFileCarouselListResponseDataCarouselListItem)item); }
+            }
+        }
+        return list;
     }
 }

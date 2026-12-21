@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -30,5 +31,18 @@ public class MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensa
         model.CompensateAmount = OceanEngineJson.GetDouble(obj, "compensate_amount", 0.0);
         model.CompensateUrl = OceanEngineJson.GetString(obj, "compensate_url", "");
         return model;
+    }
+
+    public static List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem> list = new List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem? item = MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem)item); }
+            }
+        }
+        return list;
     }
 }

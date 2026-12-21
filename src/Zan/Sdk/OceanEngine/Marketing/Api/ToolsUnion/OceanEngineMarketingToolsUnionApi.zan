@@ -74,10 +74,10 @@ public class OceanEngineMarketingToolsUnionApi {
     }
 
     // 查看2.0rit数据 (GET /open_api/v3.0/tools/union/flow_package/promotion/report/, doc=1775179912274944)
-    public async OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseData> FlowPackagePromotionReportAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseDataData> FlowPackagePromotionReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/union/flow_package/promotion/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseData>.Wrap(raw, MarketingToolsUnionFlowPackagePromotionReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseDataData>.Wrap(raw, MarketingToolsUnionFlowPackagePromotionReportResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
     }
 
     public async OceanEngineResponse FlowPackagePromotionReportRawAsync(JsonValue? query = null, string token = "") {

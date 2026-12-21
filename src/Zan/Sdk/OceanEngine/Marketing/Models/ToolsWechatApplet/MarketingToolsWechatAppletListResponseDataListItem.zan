@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -116,5 +117,18 @@ public class MarketingToolsWechatAppletListResponseDataListItem {
         model.AccountType = OceanEngineJson.GetString(obj, "account_type", "");
         model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
         return model;
+    }
+
+    public static List<MarketingToolsWechatAppletListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsWechatAppletListResponseDataListItem> list = new List<MarketingToolsWechatAppletListResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsWechatAppletListResponseDataListItem? item = MarketingToolsWechatAppletListResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsWechatAppletListResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

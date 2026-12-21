@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
 using System;
@@ -58,10 +59,10 @@ public class OceanEngineMarketingClueSmartphoneApi {
     }
 
     // 查询智能电话拨打记录 (GET /open_api/2/clue/smartphone/record/, doc=1696710645723148)
-    public async OceanEngineResult<MarketingClueSmartphoneRecordResponseData> RecordAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<JsonValue>> RecordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueSmartphoneRecordResponseData>.Wrap(raw, MarketingClueSmartphoneRecordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<JsonValue>>.Wrap(raw, OceanEnginePage<JsonValue>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"), "page_info"));
     }
 
     public async OceanEngineResponse RecordRawAsync(JsonValue? query = null, string token = "") {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -25,5 +26,18 @@ public class MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem {
         model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
         model.ErrMsg = OceanEngineJson.GetString(obj, "err_msg", "");
         return model;
+    }
+
+    public static List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem> list = new List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem? item = MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem)item); }
+            }
+        }
+        return list;
     }
 }

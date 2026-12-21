@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
@@ -11,7 +12,7 @@ namespace Zan.Sdk.OceanEngine.Qianchuan.Models.OverallAweme;
 public class QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem {
     public JsonValue? RawJson;
     // 抖音号用户信息
-    public QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemAwemeInfo? AwemeUserInfo;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo? AwemeUserInfo;
     // 授权类型 可选值: AWEME_COOPERATOR ：合作达人 OFFICIAL ：官方 ROOM ：直播间授权 SELF ：自运营 VIDEO ：单视频授权
     public List<string> AuthTypes;
     // 是否有全域授权
@@ -46,7 +47,7 @@ public class QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem {
         if (obj == null) { return null; }
         QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem model = new QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem();
         model.RawJson = obj;
-        model.AwemeUserInfo = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemAwemeInfo.FromJson(OceanEngineJson.GetValue(obj, "aweme_user_info"));
+        model.AwemeUserInfo = QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo.FromJson(OceanEngineJson.GetValue(obj, "aweme_user_info"));
         model.AuthTypes = OceanEngineJson.GetStringList(obj, "auth_types");
         model.HasAuthorized = OceanEngineJson.GetBool(obj, "has_authorized", false);
         model.CanControlUniprom = OceanEngineJson.GetBool(obj, "can_control_uniprom", false);
@@ -62,5 +63,18 @@ public class QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem {
         model.ProductUniPromLimitInfo = QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItemProductUniPromLimitInfo.FromJson(OceanEngineJson.GetValue(obj, "product_uni_prom_limit_info"));
         model.MultiAwemeUniPromAuthStatus = OceanEngineJson.GetString(obj, "multi_aweme_uni_prom_auth_status", "");
         return model;
+    }
+
+    public static List<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem> list = new List<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem? item = QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem)item); }
+            }
+        }
+        return list;
     }
 }

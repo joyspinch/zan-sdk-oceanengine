@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingAudiencePackageBindinfoApi {
     }
 
     // 定向包查询关联项目信息 (GET /open_api/v3.0/audience_package_bindinfo/get/, doc=1815599949508922)
-    public async OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package_bindinfo/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData>.Wrap(raw, MarketingAudiencePackageBindinfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAudiencePackageBindinfoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData> GetAsync(long advertiserId, long audiencePackageId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(long advertiserId, long audiencePackageId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("audience_package_id", audiencePackageId);

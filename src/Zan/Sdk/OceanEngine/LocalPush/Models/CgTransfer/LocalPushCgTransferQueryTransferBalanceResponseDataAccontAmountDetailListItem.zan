@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -35,5 +36,18 @@ public class LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDeta
         model.DepositAmount = OceanEngineJson.GetLong(obj, "deposit_amount", 0L);
         model.TotalTransferAmount = OceanEngineJson.GetLong(obj, "total_transfer_amount", 0L);
         return model;
+    }
+
+    public static List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem> list = new List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem? item = LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem)item); }
+            }
+        }
+        return list;
     }
 }

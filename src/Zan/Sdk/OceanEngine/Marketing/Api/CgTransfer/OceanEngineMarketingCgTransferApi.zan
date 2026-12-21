@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Qianchuan.Models.CgTransfer;
 using Zan.Sdk.OceanEngine.LocalPush.Models.CgTransfer;
@@ -18,10 +19,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 工作台转账-发起转账 (POST /open_api/v3.0/cg_transfer/transfer/create/, doc=1816052723776516)
-    public async OceanEngineResult<LocalPushCgTransferCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/transfer/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferCreateResponseData>.Wrap(raw, LocalPushCgTransferCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "transfer_serial", ""));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -29,10 +30,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 转账-发起转账（代理） (POST /open_api/v3.0/cg_transfer/create_transfer/, doc=1789755060558916)
-    public async OceanEngineResult<LocalPushCgTransferCreateResponseData> CreateTransferAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> CreateTransferAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/create_transfer/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferCreateResponseData>.Wrap(raw, LocalPushCgTransferCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "transfer_serial", ""));
     }
 
     public async OceanEngineResponse CreateTransferRawAsync(JsonValue? body = null, string token = "") {
@@ -51,13 +52,13 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 工作台转账-查询账户转账余额 (GET /open_api/v3.0/cg_transfer/transfer_balance/get/, doc=1816052431206464)
-    public async OceanEngineResult<LocalPushCgTransferGetGetDoc1816052431206464ResponseData> GetGetDoc1816052431206464Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem>> GetGetDoc1816052431206464Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/transfer_balance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferGetGetDoc1816052431206464ResponseData>.Wrap(raw, LocalPushCgTransferGetGetDoc1816052431206464ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem>>.Wrap(raw, LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "target_amount_detail_list"));
     }
 
-    public async OceanEngineResult<LocalPushCgTransferGetGetDoc1816052431206464ResponseData> GetGetDoc1816052431206464Async(long organizationId, string bizRequestNo, List<long> targetIdList, string platform, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem>> GetGetDoc1816052431206464Async(long organizationId, string bizRequestNo, List<long> targetIdList, string platform, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("organization_id", organizationId);
         req.QueryString("biz_request_no", bizRequestNo);
@@ -71,10 +72,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 工作台转账-获取最大可转余额 (GET /open_api/v3.0/cg_transfer/can_transfer_balance/get/, doc=1816052561374300)
-    public async OceanEngineResult<QianchuanCgTransferGetGetResponseData> GetGetDoc1816052561374300Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItem>> GetGetDoc1816052561374300Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/can_transfer_balance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanCgTransferGetGetResponseData>.Wrap(raw, QianchuanCgTransferGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItem>>.Wrap(raw, QianchuanCgTransferGetGetResponseDataCanTransferDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "can_transfer_detail_list"));
     }
 
     public async OceanEngineResponse GetGetDoc1816052561374300RawAsync(JsonValue? query = null, string token = "") {
@@ -82,10 +83,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 工作台转账-获取可转列表 (GET /open_api/v3.0/cg_transfer/can_transfer_target/list/, doc=1816052658391124)
-    public async OceanEngineResult<LocalPushCgTransferListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushCgTransferListResponseDataCanTransferTargetListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/can_transfer_target/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferListResponseData>.Wrap(raw, LocalPushCgTransferListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushCgTransferListResponseDataCanTransferTargetListItem>>.Wrap(raw, OceanEnginePage<LocalPushCgTransferListResponseDataCanTransferTargetListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushCgTransferListResponseDataCanTransferTargetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "can_transfer_target_list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -93,10 +94,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 转账-获取最大可转余额（代理） (GET /open_api/v3.0/cg_transfer/query_can_transfer_balance/, doc=1789754975045699)
-    public async OceanEngineResult<LocalPushCgTransferQueryCanTransferBalanceResponseData> QueryCanTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferQueryCanTransferBalanceResponseDataCanTransferDetailListItem>> QueryCanTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/query_can_transfer_balance/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferQueryCanTransferBalanceResponseData>.Wrap(raw, LocalPushCgTransferQueryCanTransferBalanceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushCgTransferQueryCanTransferBalanceResponseDataCanTransferDetailListItem>>.Wrap(raw, LocalPushCgTransferQueryCanTransferBalanceResponseDataCanTransferDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "can_transfer_detail_list"));
     }
 
     public async OceanEngineResponse QueryCanTransferBalanceRawAsync(JsonValue? query = null, string token = "") {
@@ -104,13 +105,13 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 转账-查询账户转账余额（代理） (GET /open_api/v3.0/cg_transfer/query_transfer_balance/, doc=1789754859486282)
-    public async OceanEngineResult<LocalPushCgTransferQueryTransferBalanceResponseData> QueryTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem>> QueryTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/query_transfer_balance/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferQueryTransferBalanceResponseData>.Wrap(raw, LocalPushCgTransferQueryTransferBalanceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem>>.Wrap(raw, LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "accont_amount_detail_list"));
     }
 
-    public async OceanEngineResult<LocalPushCgTransferQueryTransferBalanceResponseData> QueryTransferBalanceAsync(string bizRequestNo, long agentId, List<long> accountIdList, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem>> QueryTransferBalanceAsync(string bizRequestNo, long agentId, List<long> accountIdList, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryString("biz_request_no", bizRequestNo);
         req.QueryLong("agent_id", agentId);
@@ -143,10 +144,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 资金共享-最大可转余额查询 (GET /open_api/v3.0/cg_transfer/wallet/transfer/can_transfer_balance/, doc=1799667820221452)
-    public async OceanEngineResult<LocalPushCgTransferTransferCanTransferBalanceResponseData> TransferCanTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItem>> TransferCanTransferBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/wallet/transfer/can_transfer_balance/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferTransferCanTransferBalanceResponseData>.Wrap(raw, LocalPushCgTransferTransferCanTransferBalanceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItem>>.Wrap(raw, LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "can_transfer_detail_list"));
     }
 
     public async OceanEngineResponse TransferCanTransferBalanceRawAsync(JsonValue? query = null, string token = "") {
@@ -154,10 +155,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 资金共享-发起转账 (POST /open_api/v3.0/cg_transfer/wallet/transfer/create/, doc=1799669807408128)
-    public async OceanEngineResult<LocalPushCgTransferCreateResponseData> TransferCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> TransferCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/wallet/transfer/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferCreateResponseData>.Wrap(raw, LocalPushCgTransferCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "transfer_serial", ""));
     }
 
     public async OceanEngineResponse TransferCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -176,10 +177,10 @@ public class OceanEngineMarketingCgTransferApi {
     }
 
     // 资金共享-查询转账列表 (GET /open_api/v3.0/cg_transfer/wallet/transfer/list/, doc=1799669722480836)
-    public async OceanEngineResult<LocalPushCgTransferTransferListResponseData> TransferListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushCgTransferTransferListResponseDataRecordListItem>> TransferListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cg_transfer/wallet/transfer/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCgTransferTransferListResponseData>.Wrap(raw, LocalPushCgTransferTransferListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushCgTransferTransferListResponseDataRecordListItem>>.Wrap(raw, LocalPushCgTransferTransferListResponseDataRecordListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "record_list"));
     }
 
     public async OceanEngineResponse TransferListRawAsync(JsonValue? query = null, string token = "") {

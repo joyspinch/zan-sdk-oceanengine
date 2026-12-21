@@ -4,7 +4,6 @@ using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.Create;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.Create;
 
@@ -17,10 +16,10 @@ public class OceanEngineMarketingCreateApi {
     }
 
     // 开票-新建开票申请单（代理商版） (POST /open_api/2/create/statement_invoice/, doc=1806785904427155)
-    public async OceanEngineResult<MarketingCreateStatementInvoiceResponseData> StatementInvoiceAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> StatementInvoiceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/create/statement_invoice/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingCreateStatementInvoiceResponseData>.Wrap(raw, MarketingCreateStatementInvoiceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "invoice_serial", ""));
     }
 
     public async OceanEngineResponse StatementInvoiceRawAsync(JsonValue? body = null, string token = "") {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -49,5 +50,18 @@ public class LocalPushImageGetResponseDataListItem {
         model.Filename = OceanEngineJson.GetString(obj, "filename", "");
         model.IsAigc = OceanEngineJson.GetBool(obj, "is_aigc", false);
         return model;
+    }
+
+    public static List<LocalPushImageGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushImageGetResponseDataListItem> list = new List<LocalPushImageGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushImageGetResponseDataListItem? item = LocalPushImageGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushImageGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

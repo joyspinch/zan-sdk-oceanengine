@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -94,5 +95,18 @@ public class QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListIt
         model.TotalRefundOrderGmvForRoi21hAll = OceanEngineJson.GetDouble(obj, "total_refund_order_gmv_for_roi2_1h_all", 0.0);
         model.TotalRefundOrderGmvForRoi21hRate = OceanEngineJson.GetDouble(obj, "total_refund_order_gmv_for_roi2_1h_rate", 0.0);
         return model;
+    }
+
+    public static List<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem> list = new List<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem? item = QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

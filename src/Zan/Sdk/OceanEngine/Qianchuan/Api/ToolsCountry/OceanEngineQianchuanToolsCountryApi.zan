@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Tools;
 using System;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanToolsCountryApi {
     }
 
     // 查询国家/区域信息 (GET /open_api/2/tools/country/info/, doc=1816770002957402)
-    public async OceanEngineResult<LocalPushToolsCountryInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushToolsCountryInfoResponseData>.Wrap(raw, LocalPushToolsCountryInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>>.Wrap(raw, LocalPushToolsCountryInfoResponseDataDistrictsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "districts"));
     }
 
-    public async OceanEngineResult<LocalPushToolsCountryInfoResponseData> InfoAsync(long advertiserId, string language, string token = "") {
+    public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(long advertiserId, string language, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("language", language);

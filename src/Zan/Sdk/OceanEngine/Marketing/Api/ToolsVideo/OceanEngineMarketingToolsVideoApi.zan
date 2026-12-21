@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsVideoApi {
     }
 
     // 查询视频是否挂载下载类锚点 (GET /open_api/2/tools/video/check_available_anchor/, doc=1729984030929924)
-    public async OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData> CheckAvailableAnchorAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>> CheckAvailableAnchorAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/video/check_available_anchor/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData>.Wrap(raw, MarketingToolsVideoCheckAvailableAnchorResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>>.Wrap(raw, MarketingToolsVideoCheckAvailableAnchorResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData> CheckAvailableAnchorAsync(long advertiserId, List<long> itemIds, string landingType, string externalAction, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>> CheckAvailableAnchorAsync(long advertiserId, List<long> itemIds, string landingType, string externalAction, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("item_ids", itemIds);

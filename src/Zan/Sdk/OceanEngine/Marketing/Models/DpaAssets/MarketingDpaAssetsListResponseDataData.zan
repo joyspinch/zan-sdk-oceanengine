@@ -11,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.DpaAssets;
 public class MarketingDpaAssetsListResponseDataData {
     public JsonValue? RawJson;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 商品库商品列表
     public List<MarketingDpaAssetsListResponseDataDataListItem> List;
 
@@ -20,7 +20,7 @@ public class MarketingDpaAssetsListResponseDataData {
         if (obj == null) { return null; }
         MarketingDpaAssetsListResponseDataData model = new MarketingDpaAssetsListResponseDataData();
         model.RawJson = obj;
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<MarketingDpaAssetsListResponseDataDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -28,13 +29,13 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
     }
 
     // 删除关键词调控任务 (POST /open_api/v3.0/oc_project/tools_keyword/delete/, doc=1872037861597259)
-    public async OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData>.Wrap(raw, MarketingOcProjectToolsKeywordDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>>.Wrap(raw, MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
     }
 
-    public async OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
+    public async OceanEngineResult<List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLongs("schedule_ids", scheduleIds);
@@ -46,13 +47,13 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
     }
 
     // 获取关键词调控任务列表 (GET /open_api/v3.0/oc_project/tools_keyword/list/, doc=1872137299017099)
-    public async OceanEngineResult<MarketingOcProjectToolsKeywordListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectToolsKeywordListResponseData>.Wrap(raw, MarketingOcProjectToolsKeywordListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingOcProjectToolsKeywordListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingOcProjectToolsKeywordListResponseData> ListAsync(long advertiserId, JsonValue? filtering, JsonValue? pageInfo, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, JsonValue? pageInfo, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

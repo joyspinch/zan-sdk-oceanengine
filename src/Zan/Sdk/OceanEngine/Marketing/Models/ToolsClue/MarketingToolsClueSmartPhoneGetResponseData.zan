@@ -13,7 +13,7 @@ public class MarketingToolsClueSmartPhoneGetResponseData {
     // 表征创建者信息的字段，历史为加密的advId
     public string AdvKey;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 智能电话列表
     public List<MarketingToolsClueSmartPhoneGetResponseDataListItem> List;
 
@@ -23,7 +23,7 @@ public class MarketingToolsClueSmartPhoneGetResponseData {
         MarketingToolsClueSmartPhoneGetResponseData model = new MarketingToolsClueSmartPhoneGetResponseData();
         model.RawJson = obj;
         model.AdvKey = OceanEngineJson.GetString(obj, "adv_key", "");
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<MarketingToolsClueSmartPhoneGetResponseDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

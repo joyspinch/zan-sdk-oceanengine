@@ -13,7 +13,7 @@ public class MarketingToolsThirdSiteGetResponseDataData {
     // 站点列表
     public List<MarketingToolsThirdSiteGetResponseDataDataListItem> List;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingToolsThirdSiteGetResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -28,7 +28,7 @@ public class MarketingToolsThirdSiteGetResponseDataData {
                 if (item != null) { model.List.Add((MarketingToolsThirdSiteGetResponseDataDataListItem)item); }
             }
         }
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

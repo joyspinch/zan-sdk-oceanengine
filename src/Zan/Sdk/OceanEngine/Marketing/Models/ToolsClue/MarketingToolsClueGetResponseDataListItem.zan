@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -171,5 +172,18 @@ public class MarketingToolsClueGetResponseDataListItem {
         model.ProjectId = OceanEngineJson.GetString(obj, "project_id", "");
         model.SearchBidWord = OceanEngineJson.GetString(obj, "search_bid_word", "");
         return model;
+    }
+
+    public static List<MarketingToolsClueGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsClueGetResponseDataListItem> list = new List<MarketingToolsClueGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsClueGetResponseDataListItem? item = MarketingToolsClueGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsClueGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

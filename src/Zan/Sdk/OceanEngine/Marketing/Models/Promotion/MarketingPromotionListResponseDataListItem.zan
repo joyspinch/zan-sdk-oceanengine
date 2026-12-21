@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
 
 using System;
 using Zan.Json;
@@ -78,7 +79,7 @@ public class MarketingPromotionListResponseDataListItem {
     // 品牌信息
     public MarketingPromotionListResponseDataListItemBrandInfo? BrandInfo;
     // 搜索直投关键词列表
-    public List<MarketingPromotionListResponseDataListItemKeywordsItem> Keywords;
+    public List<MarketingProjectListResponseDataListItemKeywordsItem> Keywords;
     // 蓝海流量投放相关
     public MarketingPromotionListResponseDataListItemBlueFlowPackage? BlueFlowPackage;
     // 智能拓流,允许值： ON 开启（默认值）； OFF 关闭
@@ -156,12 +157,12 @@ public class MarketingPromotionListResponseDataListItem {
         model.CreativeAutoGenerateSwitch = OceanEngineJson.GetString(obj, "creative_auto_generate_switch", "");
         model.ConfigId = OceanEngineJson.GetLong(obj, "config_id", 0L);
         model.BrandInfo = MarketingPromotionListResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
-        model.Keywords = new List<MarketingPromotionListResponseDataListItemKeywordsItem>();
+        model.Keywords = new List<MarketingProjectListResponseDataListItemKeywordsItem>();
         JsonValue? arrKeywords = OceanEngineJson.GetValue(obj, "keywords");
         if (arrKeywords != null && arrKeywords.IsArray()) {
             for (int i = 0; i < arrKeywords.Count(); i = i + 1) {
-                MarketingPromotionListResponseDataListItemKeywordsItem? item = MarketingPromotionListResponseDataListItemKeywordsItem.FromJson(arrKeywords.At(i));
-                if (item != null) { model.Keywords.Add((MarketingPromotionListResponseDataListItemKeywordsItem)item); }
+                MarketingProjectListResponseDataListItemKeywordsItem? item = MarketingProjectListResponseDataListItemKeywordsItem.FromJson(arrKeywords.At(i));
+                if (item != null) { model.Keywords.Add((MarketingProjectListResponseDataListItemKeywordsItem)item); }
             }
         }
         model.BlueFlowPackage = MarketingPromotionListResponseDataListItemBlueFlowPackage.FromJson(OceanEngineJson.GetValue(obj, "blue_flow_package"));

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -35,10 +36,10 @@ public class OceanEngineMarketingAdvertiserDeliveryQualificationApi {
     }
 
     // 获取投放资质（新版） (GET /open_api/v3.0/advertiser/delivery_qualification/list/, doc=1761500990156815)
-    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAdvertiserDeliveryQualificationListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_qualification/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserDeliveryQualificationListResponseData>.Wrap(raw, MarketingAdvertiserDeliveryQualificationListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingAdvertiserDeliveryQualificationListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAdvertiserDeliveryQualificationListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAdvertiserDeliveryQualificationListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -46,13 +47,13 @@ public class OceanEngineMarketingAdvertiserDeliveryQualificationApi {
     }
 
     // 上传/更新投放资质（新版） (POST /open_api/v3.0/advertiser/delivery_qualification/submit/, doc=1761501324513352)
-    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<long>> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_qualification/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData>.Wrap(raw, MarketingAdvertiserDeliveryQualificationSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "qualification_ids"));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData> SubmitAsync(long advertiserId, JsonValue? qualifications, string token = "") {
+    public async OceanEngineResult<List<long>> SubmitAsync(long advertiserId, JsonValue? qualifications, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("qualifications", qualifications);

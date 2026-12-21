@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Promotion;
 using System;
@@ -54,13 +55,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量获取营销成本保障状态 (GET /open_api/v3.0/promotion/cost_protect_status/get/, doc=1755355980850191)
-    public async OceanEngineResult<MarketingPromotionCostProtectStatusGetResponseData> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionCostProtectStatusGetResponseData>.Wrap(raw, MarketingPromotionCostProtectStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>>.Wrap(raw, MarketingPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "compensate_status_info_list"));
     }
 
-    public async OceanEngineResult<MarketingPromotionCostProtectStatusGetResponseData> CostProtectStatusGetAsync(long advertiserId, List<long> promotionIds, string token = "") {
+    public async OceanEngineResult<List<MarketingPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(long advertiserId, List<long> promotionIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("promotion_ids", promotionIds);
@@ -149,13 +150,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量获取广告审核建议 (GET /open_api/v3.0/promotion/reject_reason/get/, doc=1741031528693771)
-    public async OceanEngineResult<MarketingPromotionRejectReasonGetResponseData> RejectReasonGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingPromotionRejectReasonGetResponseDataListItem>> RejectReasonGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/reject_reason/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionRejectReasonGetResponseData>.Wrap(raw, MarketingPromotionRejectReasonGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingPromotionRejectReasonGetResponseDataListItem>>.Wrap(raw, MarketingPromotionRejectReasonGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingPromotionRejectReasonGetResponseData> RejectReasonGetAsync(long advertiserId, List<long> promotionIds, string deliveryMode, bool needMaterialLegoMid, string token = "") {
+    public async OceanEngineResult<List<MarketingPromotionRejectReasonGetResponseDataListItem>> RejectReasonGetAsync(long advertiserId, List<long> promotionIds, string deliveryMode, bool needMaterialLegoMid, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("promotion_ids", promotionIds);

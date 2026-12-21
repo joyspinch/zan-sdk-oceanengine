@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsAwemeAuthListApi {
     }
 
     // 获取抖音授权关系 (GET /open_api/2/tools/aweme_auth_list/, doc=1729983667746823)
-    public async OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData> AwemeAuthListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>> AwemeAuthListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/aweme_auth_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData>.Wrap(raw, MarketingToolsAwemeAuthListAwemeAuthListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData> AwemeAuthListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>> AwemeAuthListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

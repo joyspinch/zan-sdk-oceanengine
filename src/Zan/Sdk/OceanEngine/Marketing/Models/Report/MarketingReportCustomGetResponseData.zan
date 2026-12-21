@@ -15,7 +15,7 @@ public class MarketingReportCustomGetResponseData {
     // 指标汇总数据
     public MarketingDouplusOrderCloseResponseDataFailList? TotalMetrics;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingReportCustomGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -31,7 +31,7 @@ public class MarketingReportCustomGetResponseData {
             }
         }
         model.TotalMetrics = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "total_metrics"));
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsEventApi {
     }
 
     // 获取已创建资产详情（新） (GET /open_api/2/tools/event/all_assets/detail/, doc=1800988620664954)
-    public async OceanEngineResult<MarketingToolsEventAllAssetsDetailResponseData> AllAssetsDetailAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEventAllAssetsDetailResponseData>.Wrap(raw, MarketingToolsEventAllAssetsDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>>.Wrap(raw, MarketingToolsEventAllAssetsDetailResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"));
     }
 
-    public async OceanEngineResult<MarketingToolsEventAllAssetsDetailResponseData> AllAssetsDetailAsync(long advertiserId, List<long> assetIds, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(long advertiserId, List<long> assetIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("asset_ids", assetIds);
@@ -35,13 +36,13 @@ public class OceanEngineMarketingToolsEventApi {
     }
 
     // 获取账户下资产列表 (GET /open_api/2/tools/event/all_assets/list/, doc=1800985709803914)
-    public async OceanEngineResult<MarketingToolsEventAllAssetsListResponseData> AllAssetsListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEventAllAssetsListResponseData>.Wrap(raw, MarketingToolsEventAllAssetsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEventAllAssetsListResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingToolsEventAllAssetsListResponseData> AllAssetsListAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -54,5 +55,18 @@ public class MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem {
         model.AiRepairPreviewUrl = OceanEngineJson.GetString(obj, "ai_repair_preview_url", "");
         model.AiRepairContent = OceanEngineJson.GetStringList(obj, "ai_repair_content");
         return model;
+    }
+
+    public static List<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem> list = new List<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem? item = MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem)item); }
+            }
+        }
+        return list;
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Qianchuan.Models.CgTransfer;
@@ -36,5 +37,18 @@ public class LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmoun
         model.DepositAmount = OceanEngineJson.GetLong(obj, "deposit_amount", 0L);
         model.TotalTransferAmount = OceanEngineJson.GetLong(obj, "total_transfer_amount", 0L);
         return model;
+    }
+
+    public static List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem> list = new List<LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem? item = LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushCgTransferGetGetDoc1816052431206464ResponseDataTargetAmountDetailListItem)item); }
+            }
+        }
+        return list;
     }
 }

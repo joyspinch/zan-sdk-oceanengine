@@ -1,4 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Charge;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Agent;
 using Zan.Sdk.OceanEngine.StarMap.Models.Agent;
@@ -19,13 +21,13 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 更新广告主所属销售 (POST /open_api/2/agent/adv/advertiser/update_sale/, doc=1831550732043264)
-    public async OceanEngineResult<MarketingAgentAdvAdvertiserUpdateSaleResponseData> AdvAdvertiserUpdateSaleAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem>> AdvAdvertiserUpdateSaleAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/advertiser/update_sale/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAgentAdvAdvertiserUpdateSaleResponseData>.Wrap(raw, MarketingAgentAdvAdvertiserUpdateSaleResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem>>.Wrap(raw, MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
     }
 
-    public async OceanEngineResult<MarketingAgentAdvAdvertiserUpdateSaleResponseData> AdvAdvertiserUpdateSaleAsync(long agentId, long saleId, List<long> accountIds, string token = "") {
+    public async OceanEngineResult<List<MarketingAgentAdvAdvertiserUpdateSaleResponseDataResultsItem>> AdvAdvertiserUpdateSaleAsync(long agentId, long saleId, List<long> accountIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("agent_id", agentId);
         req.BodyLong("sale_id", saleId);
@@ -38,10 +40,10 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商竞价投放数据 (GET /open_api/2/agent/adv/bidding/list/query/, doc=1815032517161050)
-    public async OceanEngineResult<LocalPushAgentAdvBiddingListQueryResponseData> AdvBiddingListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>> AdvBiddingListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/bidding/list/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentAdvBiddingListQueryResponseData>.Wrap(raw, LocalPushAgentAdvBiddingListQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>>.Wrap(raw, OceanEnginePage<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAgentAdvBiddingListQueryResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"), "page_info"));
     }
 
     public async OceanEngineResponse AdvBiddingListQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -49,10 +51,10 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商品牌投放数据 (GET /open_api/2/agent/adv/brand/list/query/, doc=1815032592622740)
-    public async OceanEngineResult<LocalPushAgentAdvBrandListQueryResponseData> AdvBrandListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBrandListQueryResponseDataDataItem>> AdvBrandListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/brand/list/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentAdvBrandListQueryResponseData>.Wrap(raw, LocalPushAgentAdvBrandListQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBrandListQueryResponseDataDataItem>>.Wrap(raw, OceanEnginePage<LocalPushAgentAdvBrandListQueryResponseDataDataItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAgentAdvBrandListQueryResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"), "page_info"));
     }
 
     public async OceanEngineResponse AdvBrandListQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -60,10 +62,10 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商消耗报表数据 (POST /open_api/2/agent/adv/cost_report/list/query/, doc=1784979080790218)
-    public async OceanEngineResult<MarketingAgentAdvCostReportListQueryResponseData> AdvCostReportListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAgentAdvCostReportListQueryResponseDataListItem>> AdvCostReportListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/cost_report/list/query/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAgentAdvCostReportListQueryResponseData>.Wrap(raw, MarketingAgentAdvCostReportListQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingAgentAdvCostReportListQueryResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAgentAdvCostReportListQueryResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAgentAdvCostReportListQueryResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse AdvCostReportListQueryRawAsync(JsonValue? body = null, string token = "") {
@@ -93,13 +95,13 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 投放账户信息查询 (GET /open_api/2/agent/advertiser_info/query/, doc=1809915654787136)
-    public async OceanEngineResult<LocalPushAgentAdvertiserInfoQueryResponseData> AdvertiserInfoQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>> AdvertiserInfoQueryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser_info/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentAdvertiserInfoQueryResponseData>.Wrap(raw, LocalPushAgentAdvertiserInfoQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>>.Wrap(raw, LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "account_detail_list"));
     }
 
-    public async OceanEngineResult<LocalPushAgentAdvertiserInfoQueryResponseData> AdvertiserInfoQueryAsync(List<long> accountIds, string token = "") {
+    public async OceanEngineResult<List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>> AdvertiserInfoQueryAsync(List<long> accountIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("account_ids", accountIds);
         return await this.AdvertiserInfoQueryAsync(req, token);
@@ -132,13 +134,13 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商充值校验 (GET /open_api/2/agent/charge/verify/, doc=1832711147925257)
-    public async OceanEngineResult<LocalPushAgentChargeVerifyResponseData> ChargeVerifyAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingChargeVerifyGetResponseDataChargeContractListItem>> ChargeVerifyAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/charge/verify/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentChargeVerifyResponseData>.Wrap(raw, LocalPushAgentChargeVerifyResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingChargeVerifyGetResponseDataChargeContractListItem>>.Wrap(raw, MarketingChargeVerifyGetResponseDataChargeContractListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "charge_contract_list"));
     }
 
-    public async OceanEngineResult<LocalPushAgentChargeVerifyResponseData> ChargeVerifyAsync(long agentId, string chargeType, string token = "") {
+    public async OceanEngineResult<List<MarketingChargeVerifyGetResponseDataChargeContractListItem>> ChargeVerifyAsync(long agentId, string chargeType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("agent_id", agentId);
         req.QueryString("charge_type", chargeType);
@@ -169,13 +171,13 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商提交授信充值 (POST /open_api/2/agent/credit_charge/submit/, doc=1832711098846217)
-    public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseData> CreditChargeSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult> CreditChargeSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/credit_charge/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseData>.Wrap(raw, LocalPushAgentCreditChargeSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult>.Wrap(raw, LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "charge_commit_result")));
     }
 
-    public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseData> CreditChargeSubmitAsync(long agentId, string chargeRequestId, long chargeAmount, JsonValue? contractInfo, string token = "") {
+    public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult> CreditChargeSubmitAsync(long agentId, string chargeRequestId, long chargeAmount, JsonValue? contractInfo, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("agent_id", agentId);
         req.BodyString("charge_request_id", chargeRequestId);
@@ -207,10 +209,10 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 代理商预付充值生成汇款码 (POST /open_api/2/agent/prepay_charge/generate_remittance_code/, doc=1834443692643336)
-    public async OceanEngineResult<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseData> PrepayChargeGenerateRemittanceCodeAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo> PrepayChargeGenerateRemittanceCodeAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/prepay_charge/generate_remittance_code/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseData>.Wrap(raw, LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo>.Wrap(raw, LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "remittance_info")));
     }
 
     public async OceanEngineResponse PrepayChargeGenerateRemittanceCodeRawAsync(JsonValue? body = null, string token = "") {
@@ -229,10 +231,10 @@ public class OceanEngineMarketingAgentApi {
     }
 
     // 查询代理商转账记录 (GET /open_api/2/agent/transfer/transaction_record/, doc=1795124749017235)
-    public async OceanEngineResult<StarMapAgentTransferTransactionRecordResponseData> TransferTransactionRecordAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>> TransferTransactionRecordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/transfer/transaction_record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAgentTransferTransactionRecordResponseData>.Wrap(raw, StarMapAgentTransferTransactionRecordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>>.Wrap(raw, OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAgentTransferTransactionRecordResponseDataRecordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "records"), "page_info"));
     }
 
     public async OceanEngineResponse TransferTransactionRecordRawAsync(JsonValue? query = null, string token = "") {

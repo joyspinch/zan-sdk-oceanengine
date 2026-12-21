@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineQianchuanUniPromotionAuthorizableShopApi {
     }
 
     // 获取千川-商品可授权店铺列表 (GET /open_api/v1.0/qianchuan/uni_promotion/authorizable_shop/list/, doc=1844495918167047)
-    public async OceanEngineResult<QianchuanUniPromotionAuthorizableShopListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorizable_shop/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniPromotionAuthorizableShopListResponseData>.Wrap(raw, QianchuanUniPromotionAuthorizableShopListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>>.Wrap(raw, OceanEnginePage<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "shop_list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

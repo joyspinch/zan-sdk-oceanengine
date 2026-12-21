@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineMarketingDpaAssetV2Api {
     }
 
     // 获取商品投放条件列表（线索版） (POST /open_api/2/dpa/asset_v2/list/, doc=1788119750912003)
-    public async OceanEngineResult<MarketingDpaAssetV2ListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/asset_v2/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaAssetV2ListResponseData>.Wrap(raw, MarketingDpaAssetV2ListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaAssetV2ListResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"), "page_info"));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? body = null, string token = "") {

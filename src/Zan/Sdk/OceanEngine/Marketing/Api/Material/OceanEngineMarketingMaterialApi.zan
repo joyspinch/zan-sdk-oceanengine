@@ -1,4 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 using System;
 using Zan.Json;
@@ -17,13 +19,13 @@ public class OceanEngineMarketingMaterialApi {
     }
 
     // 获取素材诊断-重复投放风险 (GET /open_api/v3.0/material/duplicate_risk/get/, doc=1882253520784460)
-    public async OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData> DuplicateRiskGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingMaterialDuplicateRiskGetResponseDataResultsItem>> DuplicateRiskGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/material/duplicate_risk/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData>.Wrap(raw, MarketingMaterialDuplicateRiskGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingMaterialDuplicateRiskGetResponseDataResultsItem>>.Wrap(raw, MarketingMaterialDuplicateRiskGetResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
     }
 
-    public async OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData> DuplicateRiskGetAsync(long advertiserId, long projectId, JsonValue? projectInfo, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<List<MarketingMaterialDuplicateRiskGetResponseDataResultsItem>> DuplicateRiskGetAsync(long advertiserId, long projectId, JsonValue? projectInfo, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("project_id", projectId);
@@ -56,13 +58,13 @@ public class OceanEngineMarketingMaterialApi {
     }
 
     // 查询素材是否可用 (GET /open_api/v3.0/material/subject/canUse/get/, doc=1880989004154892)
-    public async OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData> SubjectCanUseGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> SubjectCanUseGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/material/subject/canUse/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData>.Wrap(raw, MarketingMaterialSubjectCanUseGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList>.Wrap(raw, MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "results")));
     }
 
-    public async OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData> SubjectCanUseGetAsync(long advertiserId, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> SubjectCanUseGetAsync(long advertiserId, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("material_ids", materialIds);

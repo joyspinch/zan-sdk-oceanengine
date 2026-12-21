@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.StarMap.Models.Advertiser;
 using System;
@@ -18,13 +19,13 @@ public class OceanEngineLocalPushAdvertiserApi {
     }
 
     // 获取账户日预算 (GET /open_api/v3.0/local/advertiser/budget/get/, doc=1848476262968665)
-    public async OceanEngineResult<LocalPushAdvertiserBudgetGetResponseData> BudgetGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> BudgetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/advertiser/budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAdvertiserBudgetGetResponseData>.Wrap(raw, LocalPushAdvertiserBudgetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>>.Wrap(raw, LocalPushAdvertiserBudgetGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<LocalPushAdvertiserBudgetGetResponseData> BudgetGetAsync(List<long> localAccountId, string token = "") {
+    public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> BudgetGetAsync(List<long> localAccountId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("local_account_id", localAccountId);
         return await this.BudgetGetAsync(req, token);
@@ -46,10 +47,10 @@ public class OceanEngineLocalPushAdvertiserApi {
     }
 
     // 查询账户日流水 (GET /open_api/2/advertiser/fund/daily_stat/, doc=1696710526682112)
-    public async OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData>.Wrap(raw, StarMapAdvertiserFundDailyStatResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAdvertiserFundDailyStatResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse FundDailyStatRawAsync(JsonValue? query = null, string token = "") {
@@ -57,10 +58,10 @@ public class OceanEngineLocalPushAdvertiserApi {
     }
 
     // 查询账号流水明细 (GET /open_api/2/advertiser/fund/transaction/get/, doc=1696710527205388)
-    public async OceanEngineResult<LocalPushAdvertiserFundTransactionGetResponseData> FundTransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>> FundTransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/transaction/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAdvertiserFundTransactionGetResponseData>.Wrap(raw, LocalPushAdvertiserFundTransactionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAdvertiserFundTransactionGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
     }
 
     public async OceanEngineResponse FundTransactionGetRawAsync(JsonValue? query = null, string token = "") {

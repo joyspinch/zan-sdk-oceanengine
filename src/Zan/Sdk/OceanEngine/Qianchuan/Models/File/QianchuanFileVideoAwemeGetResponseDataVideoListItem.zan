@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -64,5 +65,18 @@ public class QianchuanFileVideoAwemeGetResponseDataVideoListItem {
         model.CommentCnt = OceanEngineJson.GetLong(obj, "comment_cnt", 0L);
         model.IsAiCreate = OceanEngineJson.GetBool(obj, "is_ai_create", false);
         return model;
+    }
+
+    public static List<QianchuanFileVideoAwemeGetResponseDataVideoListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<QianchuanFileVideoAwemeGetResponseDataVideoListItem> list = new List<QianchuanFileVideoAwemeGetResponseDataVideoListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                QianchuanFileVideoAwemeGetResponseDataVideoListItem? item = QianchuanFileVideoAwemeGetResponseDataVideoListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((QianchuanFileVideoAwemeGetResponseDataVideoListItem)item); }
+            }
+        }
+        return list;
     }
 }

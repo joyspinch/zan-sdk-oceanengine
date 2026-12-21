@@ -12,7 +12,7 @@ public class MarketingToolsLandingGroupGetResponseDataData {
     // 落地页组信息
     public MarketingToolsLandingGroupGetResponseDataDataList? List;
     // 分页信息
-    public MarketingToolsLandingGroupGetResponseDataDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingToolsLandingGroupGetResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,7 +20,7 @@ public class MarketingToolsLandingGroupGetResponseDataData {
         MarketingToolsLandingGroupGetResponseDataData model = new MarketingToolsLandingGroupGetResponseDataData();
         model.RawJson = obj;
         model.List = MarketingToolsLandingGroupGetResponseDataDataList.FromJson(OceanEngineJson.GetValue(obj, "list"));
-        model.PageInfo = MarketingToolsLandingGroupGetResponseDataDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

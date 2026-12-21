@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -42,5 +43,18 @@ public class MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem 
         model.Remark = OceanEngineJson.GetString(obj, "remark", "");
         model.Md5 = OceanEngineJson.GetString(obj, "md5", "");
         return model;
+    }
+
+    public static List<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem> list = new List<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem? item = MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

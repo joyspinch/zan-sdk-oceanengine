@@ -4,7 +4,6 @@ using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.DpaAlbum;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.DpaAlbum;
 
@@ -17,13 +16,13 @@ public class OceanEngineMarketingDpaAlbumApi {
     }
 
     // 上传短剧剧目 (POST /open_api/v3.0/dpa/album/create/, doc=1830808097554259)
-    public async OceanEngineResult<MarketingDpaAlbumCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/album/create/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<MarketingDpaAlbumCreateResponseData>.Wrap(raw, MarketingDpaAlbumCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "album_id", ""));
     }
 
-    public async OceanEngineResult<MarketingDpaAlbumCreateResponseData> CreateAsync(string albumTitle, long seqNum, JsonValue? videoMetaMico, long appId, string token = "") {
+    public async OceanEngineResult<string> CreateAsync(string albumTitle, long seqNum, JsonValue? videoMetaMico, long appId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyString("album_title", albumTitle);
         req.BodyLong("seq_num", seqNum);

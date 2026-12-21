@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingFilePlayableApi {
     }
 
     // 上传试玩/直玩素材 (POST /open_api/v3.0/file/playable/create/, doc=1836623015076167)
-    public async OceanEngineResult<MarketingFilePlayableCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/playable/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFilePlayableCreateResponseData>.Wrap(raw, MarketingFilePlayableCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>>.Wrap(raw, MarketingFilePlayableCreateResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
     }
 
-    public async OceanEngineResult<MarketingFilePlayableCreateResponseData> CreateAsync(long advertiserId, long appMaterialId, string appId, string materialType, string token = "") {
+    public async OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>> CreateAsync(long advertiserId, long appMaterialId, string appId, string materialType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLong("app_material_id", appMaterialId);

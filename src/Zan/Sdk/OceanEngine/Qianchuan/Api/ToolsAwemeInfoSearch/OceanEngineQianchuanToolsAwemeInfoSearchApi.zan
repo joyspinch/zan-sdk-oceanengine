@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ToolsAwemeInfoSearch;
 using System;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanToolsAwemeInfoSearchApi {
     }
 
     // 查询抖音帐号和类目信息 (GET /open_api/2/tools/aweme_info_search/, doc=1754603678777351)
-    public async OceanEngineResult<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseData> AwemeInfoSearchAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>> AwemeInfoSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_info_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseData>.Wrap(raw, MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>>.Wrap(raw, MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseData> AwemeInfoSearchAsync(long advertiserId, string queryWord, List<string> behaviors, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>> AwemeInfoSearchAsync(long advertiserId, string queryWord, List<string> behaviors, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("query_word", queryWord);

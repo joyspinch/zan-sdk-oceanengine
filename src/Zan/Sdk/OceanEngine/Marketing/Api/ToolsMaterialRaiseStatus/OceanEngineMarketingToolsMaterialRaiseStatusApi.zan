@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingToolsMaterialRaiseStatusApi {
     }
 
     // 获取素材起量状态 (GET /open_api/v3.0/tools/material_raise_status/get/, doc=1843312582214784)
-    public async OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData>.Wrap(raw, MarketingToolsMaterialRaiseStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>>.Wrap(raw, MarketingToolsMaterialRaiseStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData> GetAsync(long advertiserId, List<long> projectIds, string token = "") {
+    public async OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>> GetAsync(long advertiserId, List<long> projectIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("project_ids", projectIds);

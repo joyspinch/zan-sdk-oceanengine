@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -43,5 +44,18 @@ public class StarMapInfoInfoResponseDataInfoListItem {
         model.SecondInfo = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(OceanEngineJson.GetValue(obj, "second_info"));
         model.CreateTime = OceanEngineJson.GetLong(obj, "create_time", 0L);
         return model;
+    }
+
+    public static List<StarMapInfoInfoResponseDataInfoListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<StarMapInfoInfoResponseDataInfoListItem> list = new List<StarMapInfoInfoResponseDataInfoListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                StarMapInfoInfoResponseDataInfoListItem? item = StarMapInfoInfoResponseDataInfoListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((StarMapInfoInfoResponseDataInfoListItem)item); }
+            }
+        }
+        return list;
     }
 }

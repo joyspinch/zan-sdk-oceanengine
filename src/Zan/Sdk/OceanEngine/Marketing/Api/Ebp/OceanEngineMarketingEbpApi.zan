@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.File;
 using System;
@@ -18,13 +19,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 工作台组织管理——查看账户绑定组织 (GET /open_api/v3.0/ebp/adv_bind_group/get/, doc=1873740163136728)
-    public async OceanEngineResult<MarketingEbpAdvBindGroupGetResponseData> AdvBindGroupGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpAdvBindGroupGetResponseDataGroupInfosItem>> AdvBindGroupGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/ebp/adv_bind_group/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpAdvBindGroupGetResponseData>.Wrap(raw, MarketingEbpAdvBindGroupGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingEbpAdvBindGroupGetResponseDataGroupInfosItem>>.Wrap(raw, MarketingEbpAdvBindGroupGetResponseDataGroupInfosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "group_infos"));
     }
 
-    public async OceanEngineResult<MarketingEbpAdvBindGroupGetResponseData> AdvBindGroupGetAsync(long advertiserId, string queryType, List<string> groupType, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpAdvBindGroupGetResponseDataGroupInfosItem>> AdvBindGroupGetAsync(long advertiserId, string queryType, List<string> groupType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("query_type", queryType);
@@ -37,10 +38,10 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 获取升级版巨量引擎工作台下账户列表 (GET /open_api/2/ebp/advertiser/list/, doc=1829550825614739)
-    public async OceanEngineResult<MarketingEbpAdvertiserListResponseData> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpAdvertiserListResponseData>.Wrap(raw, MarketingEbpAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>>.Wrap(raw, OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingEbpAdvertiserListResponseDataAccountListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "account_list"), "page_info"));
     }
 
     public async OceanEngineResponse AdvertiserListRawAsync(JsonValue? query = null, string token = "") {
@@ -84,13 +85,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 查询获取升级版巨量引擎工作台账户任务状态 (GET /open_api/2/ebp/advertiser/task/list/, doc=1829552777525449)
-    public async OceanEngineResult<MarketingEbpAdvertiserTaskListResponseData> AdvertiserTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpAdvertiserTaskListResponseDataListItem>> AdvertiserTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpAdvertiserTaskListResponseData>.Wrap(raw, MarketingEbpAdvertiserTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingEbpAdvertiserTaskListResponseDataListItem>>.Wrap(raw, MarketingEbpAdvertiserTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
     }
 
-    public async OceanEngineResult<MarketingEbpAdvertiserTaskListResponseData> AdvertiserTaskListAsync(long enterpriseOrganizationId, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpAdvertiserTaskListResponseDataListItem>> AdvertiserTaskListAsync(long enterpriseOrganizationId, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("enterprise_organization_id", enterpriseOrganizationId);
         req.QueryLongs("task_ids", taskIds);
@@ -158,13 +159,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 获取工作台组织关系（升级版） (GET /open_api/2/ebp/level/get/, doc=1829551362400384)
-    public async OceanEngineResult<MarketingEbpLevelGetResponseData> LevelGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpLevelGetResponseDataSubTeamItem>> LevelGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/level/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpLevelGetResponseData>.Wrap(raw, MarketingEbpLevelGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingEbpLevelGetResponseDataSubTeamItem>>.Wrap(raw, MarketingEbpLevelGetResponseDataSubTeamItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "sub_team"));
     }
 
-    public async OceanEngineResult<MarketingEbpLevelGetResponseData> LevelGetAsync(long enterpriseOrganizationId, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpLevelGetResponseDataSubTeamItem>> LevelGetAsync(long enterpriseOrganizationId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("enterprise_organization_id", enterpriseOrganizationId);
         return await this.LevelGetAsync(req, token);
@@ -175,13 +176,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // EBP用户角色接口权限查询 (GET /open_api/2/ebp/role_permission/get/, doc=1872666215168064)
-    public async OceanEngineResult<MarketingEbpRolePermissionGetResponseData> RolePermissionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem>> RolePermissionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/role_permission/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpRolePermissionGetResponseData>.Wrap(raw, MarketingEbpRolePermissionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem>>.Wrap(raw, MarketingEbpRolePermissionGetResponseDataPermissionScopeItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "permission_scope"));
     }
 
-    public async OceanEngineResult<MarketingEbpRolePermissionGetResponseData> RolePermissionGetAsync(List<long> enterpriseOrganizationIds, string token = "") {
+    public async OceanEngineResult<List<MarketingEbpRolePermissionGetResponseDataPermissionScopeItem>> RolePermissionGetAsync(List<long> enterpriseOrganizationIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("enterprise_organization_ids", enterpriseOrganizationIds);
         return await this.RolePermissionGetAsync(req, token);

@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
 
 using System;
 using Zan.Json;
@@ -18,7 +19,7 @@ public class LocalPushPromotionRejectReasonGetResponseDataListItemMaterialReject
     // 审核拒绝视频素材
     public LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemVideoMaterial? VideoMaterial;
     // 审核拒绝图片素材
-    public List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemImageMaterialItem> ImageMaterial;
+    public List<QianchuanCarouselAwemeGetResponseDataImageAggregateListItemImagesItem> ImageMaterial;
     // 拒绝理由
     public List<string> RejectReason;
     // 审核建议
@@ -33,12 +34,12 @@ public class LocalPushPromotionRejectReasonGetResponseDataListItemMaterialReject
         model.TypeField = OceanEngineJson.GetString(obj, "type", "");
         model.Content = OceanEngineJson.GetString(obj, "content", "");
         model.VideoMaterial = LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemVideoMaterial.FromJson(OceanEngineJson.GetValue(obj, "video_material"));
-        model.ImageMaterial = new List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemImageMaterialItem>();
+        model.ImageMaterial = new List<QianchuanCarouselAwemeGetResponseDataImageAggregateListItemImagesItem>();
         JsonValue? arrImageMaterial = OceanEngineJson.GetValue(obj, "image_material");
         if (arrImageMaterial != null && arrImageMaterial.IsArray()) {
             for (int i = 0; i < arrImageMaterial.Count(); i = i + 1) {
-                LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemImageMaterialItem? item = LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemImageMaterialItem.FromJson(arrImageMaterial.At(i));
-                if (item != null) { model.ImageMaterial.Add((LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItemImageMaterialItem)item); }
+                QianchuanCarouselAwemeGetResponseDataImageAggregateListItemImagesItem? item = QianchuanCarouselAwemeGetResponseDataImageAggregateListItemImagesItem.FromJson(arrImageMaterial.At(i));
+                if (item != null) { model.ImageMaterial.Add((QianchuanCarouselAwemeGetResponseDataImageAggregateListItemImagesItem)item); }
             }
         }
         model.RejectReason = OceanEngineJson.GetStringList(obj, "reject_reason");

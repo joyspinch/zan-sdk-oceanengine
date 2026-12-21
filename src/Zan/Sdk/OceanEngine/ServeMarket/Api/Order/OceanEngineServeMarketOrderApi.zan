@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,13 +18,13 @@ public class OceanEngineServeMarketOrderApi {
     }
 
     // 获取应用订单数据 (GET /open_api/v1.0/serve_market/order/get/, doc=1736319607097355)
-    public async OceanEngineResult<ServeMarketOrderGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Open, "/open_api/v1.0/serve_market/order/get/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<ServeMarketOrderGetResponseData>.Wrap(raw, ServeMarketOrderGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>>.Wrap(raw, OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), ServeMarketOrderGetResponseDataOrderListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_list"), "page_info"));
     }
 
-    public async OceanEngineResult<ServeMarketOrderGetResponseData> GetAsync(long appId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>> GetAsync(long appId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("app_id", appId);
         req.QueryValue("filtering", filtering);

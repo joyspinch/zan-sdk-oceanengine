@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -47,5 +48,18 @@ public class MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConf
             }
         }
         return model;
+    }
+
+    public static List<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem> list = new List<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem? item = MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem)item); }
+            }
+        }
+        return list;
     }
 }

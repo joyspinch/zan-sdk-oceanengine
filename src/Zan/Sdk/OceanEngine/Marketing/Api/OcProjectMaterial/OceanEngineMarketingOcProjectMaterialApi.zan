@@ -1,4 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 
 using System;
 using Zan.Json;
@@ -17,10 +19,10 @@ public class OceanEngineMarketingOcProjectMaterialApi {
     }
 
     // 批量添加投放项目下素材 (POST /open_api/v3.0/oc_project/material/create/, doc=1854929666566346)
-    public async OceanEngineResult<MarketingOcProjectMaterialCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<List<MarketingPromotionCreateResponseDataErrorListItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectMaterialCreateResponseData>.Wrap(raw, MarketingOcProjectMaterialCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<List<MarketingPromotionCreateResponseDataErrorListItem>>.Wrap(raw, MarketingPromotionCreateResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {

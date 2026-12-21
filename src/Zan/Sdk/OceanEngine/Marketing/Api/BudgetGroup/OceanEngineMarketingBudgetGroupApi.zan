@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -46,13 +47,13 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 获取预算组列表 (GET /open_api/v3.0/budget_group/list/, doc=1780644067911818)
-    public async OceanEngineResult<MarketingBudgetGroupListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBudgetGroupListResponseData>.Wrap(raw, MarketingBudgetGroupListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>>.Wrap(raw, OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingBudgetGroupListResponseDataBudgetGroupsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "budget_groups"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingBudgetGroupListResponseData> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

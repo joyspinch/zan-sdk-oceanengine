@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 
 using Zan.Sdk.OceanEngine.Marketing.Models.ToolsAssetLink;
 using System;
@@ -11,7 +12,7 @@ namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionBlockMaterial;
 public class QianchuanUniPromotionBlockMaterialGetResponseData {
     public JsonValue? RawJson;
     // 分页信息
-    public MarketingToolsAssetLinkListResponseDataCursorInfo? PageInfo;
+    public MarketingPromotionListResponseDataCursorInfo? PageInfo;
     // 视频列表
     public List<QianchuanUniPromotionBlockMaterialGetResponseDataVideoListItem> VideoList;
     // 图文素材
@@ -22,7 +23,7 @@ public class QianchuanUniPromotionBlockMaterialGetResponseData {
         if (obj == null) { return null; }
         QianchuanUniPromotionBlockMaterialGetResponseData model = new QianchuanUniPromotionBlockMaterialGetResponseData();
         model.RawJson = obj;
-        model.PageInfo = MarketingToolsAssetLinkListResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = MarketingPromotionListResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.VideoList = new List<QianchuanUniPromotionBlockMaterialGetResponseDataVideoListItem>();
         JsonValue? arrVideoList = OceanEngineJson.GetValue(obj, "video_list");
         if (arrVideoList != null && arrVideoList.IsArray()) {

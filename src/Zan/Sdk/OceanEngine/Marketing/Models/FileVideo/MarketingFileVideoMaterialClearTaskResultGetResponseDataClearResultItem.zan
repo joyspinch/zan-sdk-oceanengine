@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -37,5 +38,18 @@ public class MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResult
         model.PromotionFailCount = OceanEngineJson.GetLong(obj, "promotion_fail_count", 0L);
         model.ClearResult = OceanEngineJson.GetString(obj, "clear_result", "");
         return model;
+    }
+
+    public static List<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem> list = new List<MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem? item = MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingFileVideoMaterialClearTaskResultGetResponseDataClearResultItem)item); }
+            }
+        }
+        return list;
     }
 }

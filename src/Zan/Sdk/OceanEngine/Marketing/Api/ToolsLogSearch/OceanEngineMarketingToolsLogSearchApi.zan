@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Tools;
 using System;
@@ -18,13 +19,13 @@ public class OceanEngineMarketingToolsLogSearchApi {
     }
 
     // 获取操作日志详情 (GET /open_api/2/tools/log_search/detail/get/, doc=1854930515444873)
-    public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseData> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLogSearchDetailGetResponseData>.Wrap(raw, MarketingToolsLogSearchDetailGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog>.Wrap(raw, MarketingToolsLogSearchDetailGetResponseDataLog.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "log")));
     }
 
-    public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseData> DetailGetAsync(long advertiserId, long secondLogId, string token = "") {
+    public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(long advertiserId, long secondLogId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("second_log_id", secondLogId);
@@ -36,10 +37,10 @@ public class OceanEngineMarketingToolsLogSearchApi {
     }
 
     // 操作日志查询 (GET /open_api/2/tools/log_search/, doc=1696710682956815)
-    public async OceanEngineResult<LocalPushToolsLogSearchResponseData> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushToolsLogSearchResponseData>.Wrap(raw, LocalPushToolsLogSearchResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>>.Wrap(raw, OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolsLogSearchResponseDataLogsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "logs"), "page_info"));
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

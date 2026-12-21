@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.LocalPush.Models.Project;
@@ -86,5 +87,18 @@ public class LocalPushOcProjectListResponseDataProjectListItem {
         model.PoiInfo = LocalPushOcProjectListResponseDataProjectListItemPoiInfo.FromJson(OceanEngineJson.GetValue(obj, "poi_info"));
         model.ProductInfo = LocalPushProjectListResponseDataProjectListItemProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
         return model;
+    }
+
+    public static List<LocalPushOcProjectListResponseDataProjectListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushOcProjectListResponseDataProjectListItem> list = new List<LocalPushOcProjectListResponseDataProjectListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushOcProjectListResponseDataProjectListItem? item = LocalPushOcProjectListResponseDataProjectListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushOcProjectListResponseDataProjectListItem)item); }
+            }
+        }
+        return list;
     }
 }

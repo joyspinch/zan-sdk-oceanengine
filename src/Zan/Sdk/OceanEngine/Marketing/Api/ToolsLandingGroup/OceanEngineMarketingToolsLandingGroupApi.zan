@@ -48,13 +48,13 @@ public class OceanEngineMarketingToolsLandingGroupApi {
     }
 
     // 更新落地页组站点状态 (POST /open_api/2/tools/landing_group/site_opt_status/update/, doc=1696710629600256)
-    public async OceanEngineResult<MarketingToolsLandingGroupSiteOptStatusUpdateResponseData> SiteOptStatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<JsonValue> SiteOptStatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/landing_group/site_opt_status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLandingGroupSiteOptStatusUpdateResponseData>.Wrap(raw, MarketingToolsLandingGroupSiteOptStatusUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data"));
     }
 
-    public async OceanEngineResult<MarketingToolsLandingGroupSiteOptStatusUpdateResponseData> SiteOptStatusUpdateAsync(long advertiserId, long groupId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<JsonValue> SiteOptStatusUpdateAsync(long advertiserId, long groupId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLong("group_id", groupId);

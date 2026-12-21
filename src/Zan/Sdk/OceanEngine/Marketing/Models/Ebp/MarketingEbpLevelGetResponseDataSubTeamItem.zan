@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -25,5 +26,18 @@ public class MarketingEbpLevelGetResponseDataSubTeamItem {
         model.TeamName = OceanEngineJson.GetString(obj, "team_name", "");
         model.SubTeam = OceanEngineJson.GetJsonList(obj, "sub_team");
         return model;
+    }
+
+    public static List<MarketingEbpLevelGetResponseDataSubTeamItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingEbpLevelGetResponseDataSubTeamItem> list = new List<MarketingEbpLevelGetResponseDataSubTeamItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingEbpLevelGetResponseDataSubTeamItem? item = MarketingEbpLevelGetResponseDataSubTeamItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingEbpLevelGetResponseDataSubTeamItem)item); }
+            }
+        }
+        return list;
     }
 }

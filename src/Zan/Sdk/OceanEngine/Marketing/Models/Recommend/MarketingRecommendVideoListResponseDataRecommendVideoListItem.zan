@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -46,5 +47,18 @@ public class MarketingRecommendVideoListResponseDataRecommendVideoListItem {
         model.Duration = OceanEngineJson.GetLong(obj, "duration", 0L);
         model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
         return model;
+    }
+
+    public static List<MarketingRecommendVideoListResponseDataRecommendVideoListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingRecommendVideoListResponseDataRecommendVideoListItem> list = new List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingRecommendVideoListResponseDataRecommendVideoListItem? item = MarketingRecommendVideoListResponseDataRecommendVideoListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingRecommendVideoListResponseDataRecommendVideoListItem)item); }
+            }
+        }
+        return list;
     }
 }

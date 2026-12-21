@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
@@ -44,5 +45,18 @@ public class MarketingToolsEbpMicroAppletListResponseDataAppletsItem {
         model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
         model.AssetGeneration = OceanEngineJson.GetString(obj, "asset_generation", "");
         return model;
+    }
+
+    public static List<MarketingToolsEbpMicroAppletListResponseDataAppletsItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingToolsEbpMicroAppletListResponseDataAppletsItem> list = new List<MarketingToolsEbpMicroAppletListResponseDataAppletsItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingToolsEbpMicroAppletListResponseDataAppletsItem? item = MarketingToolsEbpMicroAppletListResponseDataAppletsItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingToolsEbpMicroAppletListResponseDataAppletsItem)item); }
+            }
+        }
+        return list;
     }
 }

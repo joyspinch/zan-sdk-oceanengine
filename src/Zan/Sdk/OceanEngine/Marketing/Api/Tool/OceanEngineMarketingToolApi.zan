@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -17,10 +18,10 @@ public class OceanEngineMarketingToolApi {
     }
 
     // 查询快应用信息 (GET /open_api/2/tool/quick_app_management/quick_app/get/, doc=1758407389420547)
-    public async OceanEngineResult<MarketingToolQuickAppManagementQuickAppGetResponseData> QuickAppManagementQuickAppGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>> QuickAppManagementQuickAppGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tool/quick_app_management/quick_app/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolQuickAppManagementQuickAppGetResponseData>.Wrap(raw, MarketingToolQuickAppManagementQuickAppGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>>.Wrap(raw, OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "quick_app_info"), "page_info"));
     }
 
     public async OceanEngineResponse QuickAppManagementQuickAppGetRawAsync(JsonValue? query = null, string token = "") {

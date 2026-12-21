@@ -19,7 +19,7 @@ public class MarketingAgentAdvRechargeRechargeRecordResponseData {
     // 充值金额汇总（元）
     public double TotalAmount;
     // 分页信息
-    public StarMapClueGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingAgentAdvRechargeRechargeRecordResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -37,7 +37,7 @@ public class MarketingAgentAdvRechargeRechargeRecordResponseData {
             }
         }
         model.TotalAmount = OceanEngineJson.GetDouble(obj, "total_amount", 0.0);
-        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

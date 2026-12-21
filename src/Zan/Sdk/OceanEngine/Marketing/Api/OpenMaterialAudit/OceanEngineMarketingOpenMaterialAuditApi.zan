@@ -35,13 +35,13 @@ public class OceanEngineMarketingOpenMaterialAuditApi {
     }
 
     // 营销素材预审提交接口（连山云视频点播版） (POST /open_api/v3.0/open_material_audit/pro/submit/, doc=1832825155593417)
-    public async OceanEngineResult<LocalPushOpenMaterialAuditSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<string> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/open_material_audit/pro/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushOpenMaterialAuditSubmitResponseData>.Wrap(raw, LocalPushOpenMaterialAuditSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "run_id", ""));
     }
 
-    public async OceanEngineResult<LocalPushOpenMaterialAuditSubmitResponseData> SubmitAsync(long advertiserId, JsonValue? input, string businessType, string token = "") {
+    public async OceanEngineResult<string> SubmitAsync(long advertiserId, JsonValue? input, string businessType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("input", input);

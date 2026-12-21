@@ -13,7 +13,7 @@ public class MarketingClueCouponEmployeeGetResponseDataData {
     // 核销员列表
     public List<MarketingClueCouponEmployeeGetResponseDataDataListItem> List;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
 
     public static MarketingClueCouponEmployeeGetResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -28,7 +28,7 @@ public class MarketingClueCouponEmployeeGetResponseDataData {
                 if (item != null) { model.List.Add((MarketingClueCouponEmployeeGetResponseDataDataListItem)item); }
             }
         }
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

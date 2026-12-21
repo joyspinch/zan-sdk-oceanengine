@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -226,5 +227,18 @@ public class LocalPushToolsClueLifeGetResponseDataListItem {
         model.ComponentEventTypeTags = OceanEngineJson.GetLongList(obj, "component_event_type_tags");
         model.DealSubAmount = OceanEngineJson.GetString(obj, "deal_sub_amount", "");
         return model;
+    }
+
+    public static List<LocalPushToolsClueLifeGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<LocalPushToolsClueLifeGetResponseDataListItem> list = new List<LocalPushToolsClueLifeGetResponseDataListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                LocalPushToolsClueLifeGetResponseDataListItem? item = LocalPushToolsClueLifeGetResponseDataListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((LocalPushToolsClueLifeGetResponseDataListItem)item); }
+            }
+        }
+        return list;
     }
 }

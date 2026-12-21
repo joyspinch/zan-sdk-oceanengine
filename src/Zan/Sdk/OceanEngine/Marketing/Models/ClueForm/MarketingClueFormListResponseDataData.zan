@@ -11,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 public class MarketingClueFormListResponseDataData {
     public JsonValue? RawJson;
     // 分页信息
-    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
+    public OceanEnginePageInfo? PageInfo;
     // 表单列表
     public List<MarketingClueFormListResponseDataDataListItem> List;
 
@@ -20,7 +20,7 @@ public class MarketingClueFormListResponseDataData {
         if (obj == null) { return null; }
         MarketingClueFormListResponseDataData model = new MarketingClueFormListResponseDataData();
         model.RawJson = obj;
-        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<MarketingClueFormListResponseDataDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

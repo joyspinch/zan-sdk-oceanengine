@@ -1,4 +1,5 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
+using System.Collections.Generic;
 
 using System;
 using Zan.Json;
@@ -46,13 +47,13 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 获取定向包 (GET /open_api/v3.0/audience_package/get/, doc=1815573577937932)
-    public async OceanEngineResult<MarketingAudiencePackageGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageGetResponseData>.Wrap(raw, MarketingAudiencePackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>>.Wrap(raw, OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAudiencePackageGetResponseDataAudiencePackagesItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "audience_packages"), "page_info"));
     }
 
-    public async OceanEngineResult<MarketingAudiencePackageGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryValue("filtering", filtering);

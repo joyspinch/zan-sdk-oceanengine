@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
@@ -46,5 +47,18 @@ public class MarketingDpaAssetV2ListResponseDataAssetListItem {
         model.AssetCreateTime = OceanEngineJson.GetString(obj, "asset_create_time", "");
         model.AssetModifyTime = OceanEngineJson.GetString(obj, "asset_modify_time", "");
         return model;
+    }
+
+    public static List<MarketingDpaAssetV2ListResponseDataAssetListItem> FromJsonList(JsonValue? dataObj, string key) {
+        List<MarketingDpaAssetV2ListResponseDataAssetListItem> list = new List<MarketingDpaAssetV2ListResponseDataAssetListItem>();
+        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
+        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
+        if (arr != null && arr.IsArray()) {
+            for (int i = 0; i < arr.Count(); i = i + 1) {
+                MarketingDpaAssetV2ListResponseDataAssetListItem? item = MarketingDpaAssetV2ListResponseDataAssetListItem.FromJson(arr.At(i));
+                if (item != null) { list.Add((MarketingDpaAssetV2ListResponseDataAssetListItem)item); }
+            }
+        }
+        return list;
     }
 }
