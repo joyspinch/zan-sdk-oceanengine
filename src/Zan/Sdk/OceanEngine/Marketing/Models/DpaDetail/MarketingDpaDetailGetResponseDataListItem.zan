@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsSite;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -42,7 +44,7 @@ public class MarketingDpaDetailGetResponseDataListItem {
     // 视频内容，小说库特有字段
     public List<MarketingDpaDetailGetResponseDataListItemVideosItem> Videos;
     // 扩展商品图，商品图片的补充
-    public List<MarketingDpaDetailGetResponseDataListItemImageUrlsItem> ImageUrls;
+    public List<MarketingToolsSitePreviewResponseData> ImageUrls;
     // 品牌信息
     public MarketingDpaDetailGetResponseDataListItemBrandInfo? BrandInfo;
     // 商户信息
@@ -89,7 +91,7 @@ public class MarketingDpaDetailGetResponseDataListItem {
     // 年龄段，用于定向人群，默认不限，数组项允许值如下： 1 2 3 4 5 6 1 代表年龄段<18 2 代表年龄段在18~23之间 3 代表年龄段在24~3...
     public List<long> Age;
     // 额外信息
-    public MarketingDpaDetailGetResponseDataListItemProfession? Profession;
+    public MarketingDouplusOrderCloseResponseDataFailList? Profession;
 
     public static MarketingDpaDetailGetResponseDataListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -127,12 +129,12 @@ public class MarketingDpaDetailGetResponseDataListItem {
                 if (item != null) { model.Videos.Add((MarketingDpaDetailGetResponseDataListItemVideosItem)item); }
             }
         }
-        model.ImageUrls = new List<MarketingDpaDetailGetResponseDataListItemImageUrlsItem>();
+        model.ImageUrls = new List<MarketingToolsSitePreviewResponseData>();
         JsonValue? arrImageUrls = OceanEngineJson.GetValue(obj, "image_urls");
         if (arrImageUrls != null && arrImageUrls.IsArray()) {
             for (int i = 0; i < arrImageUrls.Count(); i = i + 1) {
-                MarketingDpaDetailGetResponseDataListItemImageUrlsItem? item = MarketingDpaDetailGetResponseDataListItemImageUrlsItem.FromJson(arrImageUrls.At(i));
-                if (item != null) { model.ImageUrls.Add((MarketingDpaDetailGetResponseDataListItemImageUrlsItem)item); }
+                MarketingToolsSitePreviewResponseData? item = MarketingToolsSitePreviewResponseData.FromJson(arrImageUrls.At(i));
+                if (item != null) { model.ImageUrls.Add((MarketingToolsSitePreviewResponseData)item); }
             }
         }
         model.BrandInfo = MarketingDpaDetailGetResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
@@ -158,7 +160,7 @@ public class MarketingDpaDetailGetResponseDataListItem {
         model.Province = OceanEngineJson.GetStringList(obj, "province");
         model.City = OceanEngineJson.GetStringList(obj, "city");
         model.Age = OceanEngineJson.GetLongList(obj, "age");
-        model.Profession = MarketingDpaDetailGetResponseDataListItemProfession.FromJson(OceanEngineJson.GetValue(obj, "profession"));
+        model.Profession = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "profession"));
         return model;
     }
 }

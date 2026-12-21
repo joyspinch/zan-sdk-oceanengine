@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -18,7 +19,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemButton {
     // linkEvent事件行为描述
     public MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonLinkEvent? LinkEvent;
     // phoneEvent事件行为描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonPhoneEvent? PhoneEvent;
+    public MarketingClueFormCreateResponseDataData? PhoneEvent;
     // appointEvent事件行为描述
     public MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEvent? AppointEvent;
 
@@ -31,7 +32,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemButton {
         model.BgImageUrl = OceanEngineJson.GetString(obj, "bg_image_url", "");
         model.DownloadEvent = MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonDownloadEvent.FromJson(OceanEngineJson.GetValue(obj, "download_event"));
         model.LinkEvent = MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonLinkEvent.FromJson(OceanEngineJson.GetValue(obj, "link_event"));
-        model.PhoneEvent = MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonPhoneEvent.FromJson(OceanEngineJson.GetValue(obj, "phone_event"));
+        model.PhoneEvent = MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "phone_event"));
         model.AppointEvent = MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEvent.FromJson(OceanEngineJson.GetValue(obj, "appoint_event"));
         return model;
     }

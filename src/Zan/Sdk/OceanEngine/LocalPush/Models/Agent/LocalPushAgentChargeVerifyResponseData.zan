@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Charge;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -10,19 +11,19 @@ namespace Zan.Sdk.OceanEngine.LocalPush.Models.Agent;
 public class LocalPushAgentChargeVerifyResponseData {
     public JsonValue? RawJson;
     // 可用合同列表
-    public List<LocalPushAgentChargeVerifyResponseDataChargeContractListItem> ChargeContractList;
+    public List<MarketingChargeVerifyGetResponseDataChargeContractListItem> ChargeContractList;
 
     public static LocalPushAgentChargeVerifyResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         LocalPushAgentChargeVerifyResponseData model = new LocalPushAgentChargeVerifyResponseData();
         model.RawJson = obj;
-        model.ChargeContractList = new List<LocalPushAgentChargeVerifyResponseDataChargeContractListItem>();
+        model.ChargeContractList = new List<MarketingChargeVerifyGetResponseDataChargeContractListItem>();
         JsonValue? arrChargeContractList = OceanEngineJson.GetValue(obj, "charge_contract_list");
         if (arrChargeContractList != null && arrChargeContractList.IsArray()) {
             for (int i = 0; i < arrChargeContractList.Count(); i = i + 1) {
-                LocalPushAgentChargeVerifyResponseDataChargeContractListItem? item = LocalPushAgentChargeVerifyResponseDataChargeContractListItem.FromJson(arrChargeContractList.At(i));
-                if (item != null) { model.ChargeContractList.Add((LocalPushAgentChargeVerifyResponseDataChargeContractListItem)item); }
+                MarketingChargeVerifyGetResponseDataChargeContractListItem? item = MarketingChargeVerifyGetResponseDataChargeContractListItem.FromJson(arrChargeContractList.At(i));
+                if (item != null) { model.ChargeContractList.Add((MarketingChargeVerifyGetResponseDataChargeContractListItem)item); }
             }
         }
         return model;

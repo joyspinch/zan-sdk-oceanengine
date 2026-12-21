@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.IosApp;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItem {
     // 一级组织id
     public long GroupId;
     // ebp 或虚拟认证主体Id
-    public MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItemAccountParam? AccountParam;
+    public MarketingIosAppListResponseDataAppListItemAccount? AccountParam;
     // 组织主体可用状态 可选值: AVAILABLE 主体可用 AVAILABLE_EVER 对公验证过期、资质认证过期、资质审核中或审核不通过 UNAVALI...
     public string Status;
     // 主体类型，枚举： 1 ：认证主体 2 ：关联认证主体
@@ -28,7 +29,7 @@ public class MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItem {
         MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItem model = new MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItem();
         model.RawJson = obj;
         model.GroupId = OceanEngineJson.GetLong(obj, "group_id", 0L);
-        model.AccountParam = MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItemAccountParam.FromJson(OceanEngineJson.GetValue(obj, "account_param"));
+        model.AccountParam = MarketingIosAppListResponseDataAppListItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account_param"));
         model.Status = OceanEngineJson.GetString(obj, "status", "");
         model.QualificationType = OceanEngineJson.GetLong(obj, "qualification_type", 0L);
         model.CompanyBasicInfo = MarketingToolsEbpSubjectListResponseDataCompanyBasicInfosItemCompanyBasicInfo.FromJson(OceanEngineJson.GetValue(obj, "company_basic_info"));

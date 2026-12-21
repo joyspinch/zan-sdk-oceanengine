@@ -12,7 +12,7 @@ public class MarketingToolsAppManagementBpShareCancelResponseDataData {
     // 成功取消共享列表
     public List<MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem> SuccessList;
     // 取消共享失败列表
-    public List<MarketingToolsAppManagementBpShareCancelResponseDataDataErrorListItem> ErrorList;
+    public List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem> ErrorList;
 
     public static MarketingToolsAppManagementBpShareCancelResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,12 +27,12 @@ public class MarketingToolsAppManagementBpShareCancelResponseDataData {
                 if (item != null) { model.SuccessList.Add((MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem)item); }
             }
         }
-        model.ErrorList = new List<MarketingToolsAppManagementBpShareCancelResponseDataDataErrorListItem>();
+        model.ErrorList = new List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem>();
         JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
         if (arrErrorList != null && arrErrorList.IsArray()) {
             for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingToolsAppManagementBpShareCancelResponseDataDataErrorListItem? item = MarketingToolsAppManagementBpShareCancelResponseDataDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingToolsAppManagementBpShareCancelResponseDataDataErrorListItem)item); }
+                MarketingToolsAppManagementBpShareResponseDataDataErrorListItem? item = MarketingToolsAppManagementBpShareResponseDataDataErrorListItem.FromJson(arrErrorList.At(i));
+                if (item != null) { model.ErrorList.Add((MarketingToolsAppManagementBpShareResponseDataDataErrorListItem)item); }
             }
         }
         return model;

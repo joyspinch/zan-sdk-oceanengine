@@ -73,13 +73,13 @@ public class OceanEngineMarketingToolsThirdSiteApi {
     }
 
     // 修改第三方落地页站点 (POST /open_api/2/tools/third_site/update/, doc=1696710626095116)
-    public async OceanEngineResult<MarketingToolsThirdSiteUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/third_site/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSiteUpdateResponseData>.Wrap(raw, MarketingToolsThirdSiteUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData>.Wrap(raw, MarketingToolsThirdSiteDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingToolsThirdSiteUpdateResponseData> UpdateAsync(long advertiserId, string name, long siteId, string token = "") {
+    public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> UpdateAsync(long advertiserId, string name, long siteId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyString("name", name);

@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsCommentReply;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.ToolsCommentReply;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.ToolsCommentReply;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanToolsCommentReplyApi {
     }
 
     // 获取评论回复 (GET /open_api/v3.0/tools/comment_reply/get/, doc=1783172901160971)
-    public async OceanEngineResult<QianchuanToolsCommentReplyGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsCommentReplyGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment_reply/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsCommentReplyGetResponseData>.Wrap(raw, QianchuanToolsCommentReplyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsCommentReplyGetResponseData>.Wrap(raw, MarketingToolsCommentReplyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsCommentReplyGetResponseData> GetAsync(long advertiserId, long commentId, long page, long pageSize, string token = "") {
+    public async OceanEngineResult<MarketingToolsCommentReplyGetResponseData> GetAsync(long advertiserId, long commentId, long page, long pageSize, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("comment_id", commentId);

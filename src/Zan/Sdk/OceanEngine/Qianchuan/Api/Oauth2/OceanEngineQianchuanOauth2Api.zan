@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Oauth2;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Oauth2;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Oauth2;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanOauth2Api {
     }
 
     // 获取Access Token (POST /open_api/oauth2/access_token/, doc=1697468230144003)
-    public async OceanEngineResult<QianchuanOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/oauth2/access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<QianchuanOauth2AccessTokenResponseData>.Wrap(raw, QianchuanOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2AccessTokenResponseData>.Wrap(raw, StarMapOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string grantType, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string grantType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("app_id", appId);
         req.BodyString("secret", secret);
@@ -37,10 +37,10 @@ public class OceanEngineQianchuanOauth2Api {
     }
 
     // 获取已授权的账户（店铺/代理商/旧版巨量引擎工作台） (GET /open_api/oauth2/advertiser/get/, doc=1697467748096067)
-    public async OceanEngineResult<QianchuanOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<QianchuanOauth2AdvertiserGetResponseData>.Wrap(raw, QianchuanOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2AdvertiserGetResponseData>.Wrap(raw, StarMapOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {
@@ -48,13 +48,13 @@ public class OceanEngineQianchuanOauth2Api {
     }
 
     // 刷新Token (POST /open_api/oauth2/refresh_token/, doc=1697468248190020)
-    public async OceanEngineResult<QianchuanOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/oauth2/refresh_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<QianchuanOauth2RefreshTokenResponseData>.Wrap(raw, QianchuanOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2RefreshTokenResponseData>.Wrap(raw, StarMapOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string grantType, string token = "") {
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string grantType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("app_id", appId);
         req.BodyString("secret", secret);

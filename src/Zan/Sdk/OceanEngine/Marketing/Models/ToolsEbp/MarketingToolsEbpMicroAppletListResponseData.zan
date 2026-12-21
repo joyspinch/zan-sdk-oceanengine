@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingToolsEbpMicroAppletListResponseData {
     // 小程序信息
     public List<MarketingToolsEbpMicroAppletListResponseDataAppletsItem> Applets;
     // 分页信息
-    public MarketingToolsEbpMicroAppletListResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
 
     public static MarketingToolsEbpMicroAppletListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingToolsEbpMicroAppletListResponseData {
                 if (item != null) { model.Applets.Add((MarketingToolsEbpMicroAppletListResponseDataAppletsItem)item); }
             }
         }
-        model.PageInfo = MarketingToolsEbpMicroAppletListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

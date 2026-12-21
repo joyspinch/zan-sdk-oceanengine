@@ -16,7 +16,7 @@ public class MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMa
     // 动态词包ID
     public List<long> WordList;
     // 搜索关键词列表
-    public List<MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItemBidwordListItem> BidwordList;
+    public List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem> BidwordList;
     // DPA词包ID列表
     public List<long> DpaWordList;
 
@@ -28,12 +28,12 @@ public class MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMa
         model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
         model.Title = OceanEngineJson.GetString(obj, "title", "");
         model.WordList = OceanEngineJson.GetLongList(obj, "word_list");
-        model.BidwordList = new List<MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItemBidwordListItem>();
+        model.BidwordList = new List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem>();
         JsonValue? arrBidwordList = OceanEngineJson.GetValue(obj, "bidword_list");
         if (arrBidwordList != null && arrBidwordList.IsArray()) {
             for (int i = 0; i < arrBidwordList.Count(); i = i + 1) {
-                MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItemBidwordListItem? item = MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItemBidwordListItem.FromJson(arrBidwordList.At(i));
-                if (item != null) { model.BidwordList.Add((MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItemBidwordListItem)item); }
+                MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem? item = MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem.FromJson(arrBidwordList.At(i));
+                if (item != null) { model.BidwordList.Add((MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem)item); }
             }
         }
         model.DpaWordList = OceanEngineJson.GetLongList(obj, "dpa_word_list");

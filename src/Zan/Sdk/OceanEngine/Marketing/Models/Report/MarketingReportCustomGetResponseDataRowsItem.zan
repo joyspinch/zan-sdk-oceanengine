@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -9,17 +10,17 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.Report;
 public class MarketingReportCustomGetResponseDataRowsItem {
     public JsonValue? RawJson;
     // 指标数据
-    public MarketingReportCustomGetResponseDataRowsItemMetrics? Metrics;
+    public MarketingDouplusOrderCloseResponseDataFailList? Metrics;
     // 维度数据
-    public MarketingReportCustomGetResponseDataRowsItemDimensions? Dimensions;
+    public MarketingDouplusOrderCloseResponseDataFailList? Dimensions;
 
     public static MarketingReportCustomGetResponseDataRowsItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         MarketingReportCustomGetResponseDataRowsItem model = new MarketingReportCustomGetResponseDataRowsItem();
         model.RawJson = obj;
-        model.Metrics = MarketingReportCustomGetResponseDataRowsItemMetrics.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
-        model.Dimensions = MarketingReportCustomGetResponseDataRowsItemDimensions.FromJson(OceanEngineJson.GetValue(obj, "dimensions"));
+        model.Metrics = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
+        model.Dimensions = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "dimensions"));
         return model;
     }
 }

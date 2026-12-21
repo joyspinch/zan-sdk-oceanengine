@@ -14,7 +14,7 @@ public class MarketingToolsUnionFlowPackageCreateResponseData {
     // 返回信息,详见【附录-返回码】
     public string Message;
     // json返回值
-    public MarketingToolsUnionFlowPackageCreateResponseDataData? Data;
+    public MarketingToolsUnionFlowPackageDeleteResponseData? Data;
     // 请求日志id
     public string RequestIdField;
 
@@ -25,7 +25,7 @@ public class MarketingToolsUnionFlowPackageCreateResponseData {
         model.RawJson = obj;
         model.Code = OceanEngineJson.GetLong(obj, "code", 0L);
         model.Message = OceanEngineJson.GetString(obj, "message", "");
-        model.Data = MarketingToolsUnionFlowPackageCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "data"));
+        model.Data = MarketingToolsUnionFlowPackageDeleteResponseData.FromJson(OceanEngineJson.GetValue(obj, "data"));
         model.RequestIdField = OceanEngineJson.GetString(obj, "request_id", "");
         return model;
     }

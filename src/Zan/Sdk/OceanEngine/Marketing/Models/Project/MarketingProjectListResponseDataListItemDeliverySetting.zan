@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -35,7 +36,7 @@ public class MarketingProjectListResponseDataListItemDeliverySetting {
     // 单ROI系数, 范围(0,5]，精度：保留小数点后四位
     public double RoiGoal;
     // 引流电商多平台投放，多ROI系数及平台信息，可按照电商平台分别确定ROI系数，分平台调控出价。list长度最长为4
-    public List<MarketingProjectListResponseDataListItemDeliverySettingShopMultiRoiGoalsItem> ShopMultiRoiGoals;
+    public List<MarketingPromotionListResponseDataListItemShopMultiRoiGoalsItem> ShopMultiRoiGoals;
     // 支持预算择优分配，枚举值： ON 开启， OFF 不开启
     public string BudgetOptimizeSwitch;
     // 项目成本稳投 允许值： ON 开启（默认值）， OFF 不开启
@@ -73,12 +74,12 @@ public class MarketingProjectListResponseDataListItemDeliverySetting {
         model.Bid = OceanEngineJson.GetDouble(obj, "bid", 0.0);
         model.DeepCpabid = OceanEngineJson.GetDouble(obj, "deep_cpabid", 0.0);
         model.RoiGoal = OceanEngineJson.GetDouble(obj, "roi_goal", 0.0);
-        model.ShopMultiRoiGoals = new List<MarketingProjectListResponseDataListItemDeliverySettingShopMultiRoiGoalsItem>();
+        model.ShopMultiRoiGoals = new List<MarketingPromotionListResponseDataListItemShopMultiRoiGoalsItem>();
         JsonValue? arrShopMultiRoiGoals = OceanEngineJson.GetValue(obj, "shop_multi_roi_goals");
         if (arrShopMultiRoiGoals != null && arrShopMultiRoiGoals.IsArray()) {
             for (int i = 0; i < arrShopMultiRoiGoals.Count(); i = i + 1) {
-                MarketingProjectListResponseDataListItemDeliverySettingShopMultiRoiGoalsItem? item = MarketingProjectListResponseDataListItemDeliverySettingShopMultiRoiGoalsItem.FromJson(arrShopMultiRoiGoals.At(i));
-                if (item != null) { model.ShopMultiRoiGoals.Add((MarketingProjectListResponseDataListItemDeliverySettingShopMultiRoiGoalsItem)item); }
+                MarketingPromotionListResponseDataListItemShopMultiRoiGoalsItem? item = MarketingPromotionListResponseDataListItemShopMultiRoiGoalsItem.FromJson(arrShopMultiRoiGoals.At(i));
+                if (item != null) { model.ShopMultiRoiGoals.Add((MarketingPromotionListResponseDataListItemShopMultiRoiGoalsItem)item); }
             }
         }
         model.BudgetOptimizeSwitch = OceanEngineJson.GetString(obj, "budget_optimize_switch", "");

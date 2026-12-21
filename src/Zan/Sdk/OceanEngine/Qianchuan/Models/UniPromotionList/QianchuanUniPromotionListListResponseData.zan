@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.AwemeAuthList;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class QianchuanUniPromotionListListResponseData {
     // 全域投放列表
     public List<QianchuanUniPromotionListListResponseDataAdListItem> AdList;
     // 分页信息
-    public QianchuanUniPromotionListListResponseDataPageInfo? PageInfo;
+    public QianchuanAwemeAuthListGetResponseDataPageInfo? PageInfo;
 
     public static QianchuanUniPromotionListListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class QianchuanUniPromotionListListResponseData {
                 if (item != null) { model.AdList.Add((QianchuanUniPromotionListListResponseDataAdListItem)item); }
             }
         }
-        model.PageInfo = QianchuanUniPromotionListListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = QianchuanAwemeAuthListGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

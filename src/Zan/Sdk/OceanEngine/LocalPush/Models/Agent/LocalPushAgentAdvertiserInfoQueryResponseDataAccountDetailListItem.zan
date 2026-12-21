@@ -52,7 +52,7 @@ public class LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem 
     public long BrandOptimizerId;
     // 品牌权限负责人姓名
     public string BrandOptimizerName;
-    public List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemBrandCollaboratorsItem> BrandCollaborators;
+    public List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemCollaboratorsItem> BrandCollaborators;
     // 销售ID
     public long SaleId;
     // 销售名称
@@ -92,12 +92,12 @@ public class LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem 
         }
         model.BrandOptimizerId = OceanEngineJson.GetLong(obj, "brand_optimizer_id", 0L);
         model.BrandOptimizerName = OceanEngineJson.GetString(obj, "brand_optimizer_name", "");
-        model.BrandCollaborators = new List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemBrandCollaboratorsItem>();
+        model.BrandCollaborators = new List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemCollaboratorsItem>();
         JsonValue? arrBrandCollaborators = OceanEngineJson.GetValue(obj, "brand_collaborators");
         if (arrBrandCollaborators != null && arrBrandCollaborators.IsArray()) {
             for (int i = 0; i < arrBrandCollaborators.Count(); i = i + 1) {
-                LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemBrandCollaboratorsItem? item = LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemBrandCollaboratorsItem.FromJson(arrBrandCollaborators.At(i));
-                if (item != null) { model.BrandCollaborators.Add((LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemBrandCollaboratorsItem)item); }
+                LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemCollaboratorsItem? item = LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemCollaboratorsItem.FromJson(arrBrandCollaborators.At(i));
+                if (item != null) { model.BrandCollaborators.Add((LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItemCollaboratorsItem)item); }
             }
         }
         model.SaleId = OceanEngineJson.GetLong(obj, "sale_id", 0L);

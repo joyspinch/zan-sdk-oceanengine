@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -26,7 +27,7 @@ public class QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItem {
     // 抖音号ID列表，乘方多号场景用于标识素材关联的 pid-uid pairs
     public List<long> AwemeIdList;
     // 商品信息
-    public List<QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemProductInfoItem> ProductInfo;
+    public List<QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo> ProductInfo;
     // 指标
     public QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemStatsInfo? StatsInfo;
 
@@ -43,12 +44,12 @@ public class QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItem {
         model.MaterialSelectType = OceanEngineJson.GetString(obj, "material_select_type", "");
         model.ProductIdList = OceanEngineJson.GetLongList(obj, "product_id_list");
         model.AwemeIdList = OceanEngineJson.GetLongList(obj, "aweme_id_list");
-        model.ProductInfo = new List<QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemProductInfoItem>();
+        model.ProductInfo = new List<QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo>();
         JsonValue? arrProductInfo = OceanEngineJson.GetValue(obj, "product_info");
         if (arrProductInfo != null && arrProductInfo.IsArray()) {
             for (int i = 0; i < arrProductInfo.Count(); i = i + 1) {
-                QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemProductInfoItem? item = QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemProductInfoItem.FromJson(arrProductInfo.At(i));
-                if (item != null) { model.ProductInfo.Add((QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemProductInfoItem)item); }
+                QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo? item = QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo.FromJson(arrProductInfo.At(i));
+                if (item != null) { model.ProductInfo.Add((QianchuanAwemeUniPromotionOrderGetResponseDataOrderListItemProductInfo)item); }
             }
         }
         model.StatsInfo = QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemStatsInfo.FromJson(OceanEngineJson.GetValue(obj, "stats_info"));

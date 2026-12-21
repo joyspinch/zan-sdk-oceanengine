@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingToolsSiteGetResponseData {
     // 建站列表
     public List<MarketingToolsSiteGetResponseDataListItem> List;
     // 分页信息
-    public MarketingToolsSiteGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
 
     public static MarketingToolsSiteGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingToolsSiteGetResponseData {
                 if (item != null) { model.List.Add((MarketingToolsSiteGetResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingToolsSiteGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingReportLiveRoomAnalysisGetResponseData {
     // 直播间数据
     public List<MarketingReportLiveRoomAnalysisGetResponseDataListItem> List;
     // 分页信息
-    public MarketingReportLiveRoomAnalysisGetResponseDataPageInfo? PageInfo;
+    public StarMapClueGetResponseDataPageInfo? PageInfo;
 
     public static MarketingReportLiveRoomAnalysisGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingReportLiveRoomAnalysisGetResponseData {
                 if (item != null) { model.List.Add((MarketingReportLiveRoomAnalysisGetResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingReportLiveRoomAnalysisGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

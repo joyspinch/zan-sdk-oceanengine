@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,10 +18,10 @@ public class OceanEngineMarketingToolsMicroAppApi {
     }
 
     // 创建字节小程序 (POST /open_api/v3.0/tools/micro_app/create/, doc=1780613896121344)
-    public async OceanEngineResult<MarketingToolsMicroAppCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_app/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMicroAppCreateResponseData>.Wrap(raw, MarketingToolsMicroAppCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +40,10 @@ public class OceanEngineMarketingToolsMicroAppApi {
     }
 
     // 更新字节小程序 (POST /open_api/v3.0/tools/micro_app/update/, doc=1780614097935372)
-    public async OceanEngineResult<MarketingToolsMicroAppUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_app/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMicroAppUpdateResponseData>.Wrap(raw, MarketingToolsMicroAppUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -28,13 +28,13 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 删除定向包 (POST /open_api/2/audience_package/delete/, doc=1696710732991488)
-    public async OceanEngineResult<MarketingAudiencePackageDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageDeleteResponseData>.Wrap(raw, MarketingAudiencePackageDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingAudiencePackageDeleteResponseData> DeleteAsync(long advertiserId, long audiencePackageId, string token = "") {
+    public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> DeleteAsync(long advertiserId, long audiencePackageId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLong("audience_package_id", audiencePackageId);
@@ -66,10 +66,10 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 更新定向包 (POST /open_api/2/audience_package/update/, doc=1696710732349455)
-    public async OceanEngineResult<MarketingAudiencePackageUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageUpdateResponseData>.Wrap(raw, MarketingAudiencePackageUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

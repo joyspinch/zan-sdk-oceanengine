@@ -28,10 +28,10 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     }
 
     // 设置商品库&商品共享 (POST /open_api/v3.0/tools/bp_asset_management/share/, doc=1834652218001420)
-    public async OceanEngineResult<MarketingToolsBpAssetManagementPostShareDoc1834652218001420ResponseData> PostShareDoc1834652218001420Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsBpAssetManagementPostShareResponseData> PostShareDoc1834652218001420Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsBpAssetManagementPostShareDoc1834652218001420ResponseData>.Wrap(raw, MarketingToolsBpAssetManagementPostShareDoc1834652218001420ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsBpAssetManagementPostShareResponseData>.Wrap(raw, MarketingToolsBpAssetManagementPostShareResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PostShareDoc1834652218001420RawAsync(JsonValue? body = null, string token = "") {
@@ -50,10 +50,10 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     }
 
     // 取消商品库&商品共享 (POST /open_api/v3.0/tools/bp_asset_management/share/cancel/, doc=1834829364474954)
-    public async OceanEngineResult<MarketingToolsBpAssetManagementPostShareCancelDoc1834829364474954ResponseData> PostShareCancelDoc1834829364474954Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsBpAssetManagementPostShareCancelResponseData> PostShareCancelDoc1834829364474954Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsBpAssetManagementPostShareCancelDoc1834829364474954ResponseData>.Wrap(raw, MarketingToolsBpAssetManagementPostShareCancelDoc1834829364474954ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsBpAssetManagementPostShareCancelResponseData>.Wrap(raw, MarketingToolsBpAssetManagementPostShareCancelResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PostShareCancelDoc1834829364474954RawAsync(JsonValue? body = null, string token = "") {

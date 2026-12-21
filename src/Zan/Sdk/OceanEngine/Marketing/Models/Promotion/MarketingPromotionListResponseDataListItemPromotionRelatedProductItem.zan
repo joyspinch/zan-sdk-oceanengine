@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.NativeAnchor;
+using Zan.Sdk.OceanEngine.Marketing.Models.OcProjectMaterial;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -24,9 +26,9 @@ public class MarketingPromotionListResponseDataListItemPromotionRelatedProductIt
     // 智能生成行动号召按钮，开启后即对应的文案自动生成，可选项为 OFF （默认）、 ON
     public string IntelligentGeneration;
     // 创意组件信息，数量上限为1
-    public List<MarketingPromotionListResponseDataListItemPromotionRelatedProductItemComponentMaterialListItem> ComponentMaterialList;
+    public List<MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem> ComponentMaterialList;
     // 原生锚点素材，当 anchor_related_type = SELECT 时必填，数量上限为1
-    public List<MarketingPromotionListResponseDataListItemPromotionRelatedProductItemAnchorMaterialListItem> AnchorMaterialList;
+    public List<MarketingNativeAnchorCreateResponseData> AnchorMaterialList;
     // 直达链接
     public string OpenUrl;
     // 直达备用链接
@@ -68,20 +70,20 @@ public class MarketingPromotionListResponseDataListItemPromotionRelatedProductIt
         model.ExternalUrlMaterialList = OceanEngineJson.GetStringList(obj, "external_url_material_list");
         model.CallToActionButtons = OceanEngineJson.GetStringList(obj, "call_to_action_buttons");
         model.IntelligentGeneration = OceanEngineJson.GetString(obj, "intelligent_generation", "");
-        model.ComponentMaterialList = new List<MarketingPromotionListResponseDataListItemPromotionRelatedProductItemComponentMaterialListItem>();
+        model.ComponentMaterialList = new List<MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem>();
         JsonValue? arrComponentMaterialList = OceanEngineJson.GetValue(obj, "component_material_list");
         if (arrComponentMaterialList != null && arrComponentMaterialList.IsArray()) {
             for (int i = 0; i < arrComponentMaterialList.Count(); i = i + 1) {
-                MarketingPromotionListResponseDataListItemPromotionRelatedProductItemComponentMaterialListItem? item = MarketingPromotionListResponseDataListItemPromotionRelatedProductItemComponentMaterialListItem.FromJson(arrComponentMaterialList.At(i));
-                if (item != null) { model.ComponentMaterialList.Add((MarketingPromotionListResponseDataListItemPromotionRelatedProductItemComponentMaterialListItem)item); }
+                MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem? item = MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem.FromJson(arrComponentMaterialList.At(i));
+                if (item != null) { model.ComponentMaterialList.Add((MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem)item); }
             }
         }
-        model.AnchorMaterialList = new List<MarketingPromotionListResponseDataListItemPromotionRelatedProductItemAnchorMaterialListItem>();
+        model.AnchorMaterialList = new List<MarketingNativeAnchorCreateResponseData>();
         JsonValue? arrAnchorMaterialList = OceanEngineJson.GetValue(obj, "anchor_material_list");
         if (arrAnchorMaterialList != null && arrAnchorMaterialList.IsArray()) {
             for (int i = 0; i < arrAnchorMaterialList.Count(); i = i + 1) {
-                MarketingPromotionListResponseDataListItemPromotionRelatedProductItemAnchorMaterialListItem? item = MarketingPromotionListResponseDataListItemPromotionRelatedProductItemAnchorMaterialListItem.FromJson(arrAnchorMaterialList.At(i));
-                if (item != null) { model.AnchorMaterialList.Add((MarketingPromotionListResponseDataListItemPromotionRelatedProductItemAnchorMaterialListItem)item); }
+                MarketingNativeAnchorCreateResponseData? item = MarketingNativeAnchorCreateResponseData.FromJson(arrAnchorMaterialList.At(i));
+                if (item != null) { model.AnchorMaterialList.Add((MarketingNativeAnchorCreateResponseData)item); }
             }
         }
         model.OpenUrl = OceanEngineJson.GetString(obj, "open_url", "");

@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.UniAweme;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Overall;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Overall;
 
@@ -17,10 +17,10 @@ public class OceanEngineQianchuanOverallApi {
     }
 
     // 获取乘方投放控成本计划建议支付ROI目标 (GET /open_api/v1.0/qianchuan/overall/suggest/roi/get/, doc=1871505298758800)
-    public async OceanEngineResult<QianchuanOverallSuggestRoiGetResponseData> SuggestRoiGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<QianchuanUniAwemeRoiResponseData> SuggestRoiGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall/suggest/roi/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanOverallSuggestRoiGetResponseData>.Wrap(raw, QianchuanOverallSuggestRoiGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<QianchuanUniAwemeRoiResponseData>.Wrap(raw, QianchuanUniAwemeRoiResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse SuggestRoiGetRawAsync(JsonValue? query = null, string token = "") {

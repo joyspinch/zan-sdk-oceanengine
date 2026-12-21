@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsInterestAction;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,13 +18,13 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     }
 
     // 行为类目查询 (GET /open_api/2/tools/interest_action/action/category/, doc=1697466903390219)
-    public async OceanEngineResult<QianchuanToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/action/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionActionCategoryResponseData>.Wrap(raw, QianchuanToolsInterestActionActionCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData>.Wrap(raw, MarketingToolsInterestActionActionCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(long advertiserId, List<string> actionScene, long actionDays, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(long advertiserId, List<string> actionScene, long actionDays, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryStrings("action_scene", actionScene);
@@ -36,13 +37,13 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     }
 
     // 行为关键词查询 (GET /open_api/2/tools/interest_action/action/keyword/, doc=1697466916182083)
-    public async OceanEngineResult<QianchuanToolsInterestActionActionKeywordResponseData> ActionKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData> ActionKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/action/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionActionKeywordResponseData>.Wrap(raw, QianchuanToolsInterestActionActionKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData>.Wrap(raw, MarketingToolsInterestActionActionKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsInterestActionActionKeywordResponseData> ActionKeywordAsync(long advertiserId, string queryWords, int actionDays, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData> ActionKeywordAsync(long advertiserId, string queryWords, int actionDays, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("query_words", queryWords);
@@ -66,13 +67,13 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     }
 
     // 兴趣类目查询 (GET /open_api/2/tools/interest_action/interest/category/, doc=1697466937486339)
-    public async OceanEngineResult<QianchuanToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/interest/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionInterestCategoryResponseData>.Wrap(raw, QianchuanToolsInterestActionInterestCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData>.Wrap(raw, MarketingToolsInterestActionInterestCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(long advertiserId, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(long advertiserId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         return await this.InterestCategoryAsync(req, token);
@@ -83,13 +84,13 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     }
 
     // 兴趣关键词查询 (GET /open_api/2/tools/interest_action/interest/keyword/, doc=1697466948442116)
-    public async OceanEngineResult<QianchuanToolsInterestActionInterestKeywordResponseData> InterestKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData> InterestKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/interest/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionInterestKeywordResponseData>.Wrap(raw, QianchuanToolsInterestActionInterestKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData>.Wrap(raw, MarketingToolsInterestActionActionKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsInterestActionInterestKeywordResponseData> InterestKeywordAsync(long advertiserId, string queryWords, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionActionKeywordResponseData> InterestKeywordAsync(long advertiserId, string queryWords, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryString("query_words", queryWords);
@@ -101,10 +102,10 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     }
 
     // 获取行为兴趣推荐关键词 (GET /open_api/2/tools/interest_action/keyword/suggest/, doc=1754604887592974)
-    public async OceanEngineResult<QianchuanToolsInterestActionKeywordSuggestResponseData> KeywordSuggestAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsInterestActionKeywordSuggestResponseData> KeywordSuggestAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/keyword/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionKeywordSuggestResponseData>.Wrap(raw, QianchuanToolsInterestActionKeywordSuggestResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsInterestActionKeywordSuggestResponseData>.Wrap(raw, MarketingToolsInterestActionKeywordSuggestResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse KeywordSuggestRawAsync(JsonValue? query = null, string token = "") {

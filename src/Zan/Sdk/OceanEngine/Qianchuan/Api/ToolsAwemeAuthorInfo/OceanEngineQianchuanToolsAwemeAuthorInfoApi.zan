@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsAwemeAuthorInfo;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.ToolsAwemeAuthorInfo;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.ToolsAwemeAuthorInfo;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanToolsAwemeAuthorInfoApi {
     }
 
     // 查询抖音号id对应的达人信息 (GET /open_api/2/tools/aweme_author_info/get/, doc=1754604074361856)
-    public async OceanEngineResult<QianchuanToolsAwemeAuthorInfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_author_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsAwemeAuthorInfoGetResponseData>.Wrap(raw, QianchuanToolsAwemeAuthorInfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData>.Wrap(raw, MarketingToolsAwemeAuthorInfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsAwemeAuthorInfoGetResponseData> GetAsync(long advertiserId, List<long> labelIds, List<string> behaviors, string token = "") {
+    public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(long advertiserId, List<long> labelIds, List<string> behaviors, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("label_ids", labelIds);

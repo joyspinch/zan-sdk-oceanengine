@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -22,7 +23,7 @@ public class MarketingToolsEbpMicroGameListResponseDataAppletsItem {
     // 审核拒绝原因
     public string Reason;
     // 应管主成分字段
-    public MarketingToolsEbpMicroGameListResponseDataAppletsItemData? Data;
+    public MarketingDouplusOrderCloseResponseDataFailList? Data;
     // 是否为升级版巨量引擎工作台资产
     public bool IsEbpAsset;
     // 资产版本，智擎版仅可使用升级版资产，非智擎版项目搭建两种资产版本均可使用，不传默认筛选全部，允许值: LEGACY 旧版资产 OC_USABLE 升级版资产
@@ -39,7 +40,7 @@ public class MarketingToolsEbpMicroGameListResponseDataAppletsItem {
         model.AuditStatus = OceanEngineJson.GetString(obj, "audit_status", "");
         model.Name = OceanEngineJson.GetString(obj, "name", "");
         model.Reason = OceanEngineJson.GetString(obj, "reason", "");
-        model.Data = MarketingToolsEbpMicroGameListResponseDataAppletsItemData.FromJson(OceanEngineJson.GetValue(obj, "data"));
+        model.Data = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "data"));
         model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
         model.AssetGeneration = OceanEngineJson.GetString(obj, "asset_generation", "");
         return model;

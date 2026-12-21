@@ -12,7 +12,7 @@ public class LocalPushSecurityScoreDisposalInfoGetResponseData {
     // 处置信息
     public List<LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem> DisposalInfoList;
     // 分页信息
-    public LocalPushSecurityScoreDisposalInfoGetResponseDataPageInfo? PageInfo;
+    public LocalPushSecurityScoreTotalGetResponseDataPageInfo? PageInfo;
 
     public static LocalPushSecurityScoreDisposalInfoGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +27,7 @@ public class LocalPushSecurityScoreDisposalInfoGetResponseData {
                 if (item != null) { model.DisposalInfoList.Add((LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem)item); }
             }
         }
-        model.PageInfo = LocalPushSecurityScoreDisposalInfoGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = LocalPushSecurityScoreTotalGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

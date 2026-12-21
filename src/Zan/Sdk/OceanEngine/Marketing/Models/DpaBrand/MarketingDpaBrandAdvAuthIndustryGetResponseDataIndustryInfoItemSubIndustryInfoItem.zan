@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Info;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -14,7 +15,7 @@ public class MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubI
     // 二级行业名称
     public string IndustryName;
     // 三级行业信息
-    public List<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItemSubIndustryInfoItem> SubIndustryInfo;
+    public List<StarMapInfoInfoResponseDataInfoListItemFirstInfo> SubIndustryInfo;
 
     public static MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -23,12 +24,12 @@ public class MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubI
         model.RawJson = obj;
         model.IndustryId = OceanEngineJson.GetLong(obj, "industry_id", 0L);
         model.IndustryName = OceanEngineJson.GetString(obj, "industry_name", "");
-        model.SubIndustryInfo = new List<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItemSubIndustryInfoItem>();
+        model.SubIndustryInfo = new List<StarMapInfoInfoResponseDataInfoListItemFirstInfo>();
         JsonValue? arrSubIndustryInfo = OceanEngineJson.GetValue(obj, "sub_industry_info");
         if (arrSubIndustryInfo != null && arrSubIndustryInfo.IsArray()) {
             for (int i = 0; i < arrSubIndustryInfo.Count(); i = i + 1) {
-                MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItemSubIndustryInfoItem? item = MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItemSubIndustryInfoItem.FromJson(arrSubIndustryInfo.At(i));
-                if (item != null) { model.SubIndustryInfo.Add((MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItemSubIndustryInfoItemSubIndustryInfoItem)item); }
+                StarMapInfoInfoResponseDataInfoListItemFirstInfo? item = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(arrSubIndustryInfo.At(i));
+                if (item != null) { model.SubIndustryInfo.Add((StarMapInfoInfoResponseDataInfoListItemFirstInfo)item); }
             }
         }
         return model;

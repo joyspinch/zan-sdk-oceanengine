@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -232,10 +233,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 新建字节小程序 (POST /open_api/v3.0/tools/ebp/micro_applet/create/, doc=1847487532455299)
-    public async OceanEngineResult<MarketingToolsEbpMicroAppletCreateResponseData> MicroAppletCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> MicroAppletCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_applet/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroAppletCreateResponseData>.Wrap(raw, MarketingToolsEbpMicroAppletCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse MicroAppletCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -265,10 +266,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 更新字节小程序 (POST /open_api/v3.0/tools/ebp/micro_applet/update/, doc=1847487541689347)
-    public async OceanEngineResult<MarketingToolsEbpMicroAppletUpdateResponseData> MicroAppletUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> MicroAppletUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_applet/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroAppletUpdateResponseData>.Wrap(raw, MarketingToolsEbpMicroAppletUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse MicroAppletUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -276,10 +277,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 新增字节小游戏 (POST /open_api/v3.0/tools/ebp/micro_game/create/, doc=1847487590982660)
-    public async OceanEngineResult<MarketingToolsEbpMicroGameCreateResponseData> MicroGameCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> MicroGameCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroGameCreateResponseData>.Wrap(raw, MarketingToolsEbpMicroGameCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse MicroGameCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -309,10 +310,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 更新字节小游戏 (POST /open_api/v3.0/tools/ebp/micro_game/update/, doc=1847487694947340)
-    public async OceanEngineResult<MarketingToolsEbpMicroGameUpdateResponseData> MicroGameUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> MicroGameUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/micro_game/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpMicroGameUpdateResponseData>.Wrap(raw, MarketingToolsEbpMicroGameUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse MicroGameUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -320,13 +321,13 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // EBP组织-删除试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/delete/, doc=1870677089664795)
-    public async OceanEngineResult<MarketingToolsEbpPlayableDeleteResponseData> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpPlayableDeleteResponseData>.Wrap(raw, MarketingToolsEbpPlayableDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData>.Wrap(raw, MarketingToolsEbpVideoDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingToolsEbpPlayableDeleteResponseData> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
+    public async OceanEngineResult<MarketingToolsEbpVideoDeleteResponseData> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);
@@ -526,10 +527,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 新建微信小程序 (POST /open_api/v3.0/tools/ebp/wechat_applet/create/, doc=1847487724040192)
-    public async OceanEngineResult<MarketingToolsEbpWechatAppletCreateResponseData> WechatAppletCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> WechatAppletCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_applet/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatAppletCreateResponseData>.Wrap(raw, MarketingToolsEbpWechatAppletCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse WechatAppletCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -548,10 +549,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 更新微信小程序 (POST /open_api/v3.0/tools/ebp/wechat_applet/update/, doc=1847487757321420)
-    public async OceanEngineResult<MarketingToolsEbpWechatAppletUpdateResponseData> WechatAppletUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> WechatAppletUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_applet/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatAppletUpdateResponseData>.Wrap(raw, MarketingToolsEbpWechatAppletUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse WechatAppletUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -559,10 +560,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 新建微信小游戏 (POST /open_api/v3.0/tools/ebp/wechat_game/create/, doc=1847487731257344)
-    public async OceanEngineResult<MarketingToolsEbpWechatGameCreateResponseData> WechatGameCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> WechatGameCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatGameCreateResponseData>.Wrap(raw, MarketingToolsEbpWechatGameCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse WechatGameCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -581,10 +582,10 @@ public class OceanEngineMarketingToolsEbpApi {
     }
 
     // 更新微信小游戏 (POST /open_api/v3.0/tools/ebp/wechat_game/update/, doc=1847487737913356)
-    public async OceanEngineResult<MarketingToolsEbpWechatGameUpdateResponseData> WechatGameUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> WechatGameUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/wechat_game/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEbpWechatGameUpdateResponseData>.Wrap(raw, MarketingToolsEbpWechatGameUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse WechatGameUpdateRawAsync(JsonValue? body = null, string token = "") {

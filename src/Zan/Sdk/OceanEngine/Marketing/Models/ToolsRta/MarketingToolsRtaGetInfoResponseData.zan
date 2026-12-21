@@ -12,7 +12,7 @@ public class MarketingToolsRtaGetInfoResponseData {
     // RTA配置数据
     public MarketingToolsRtaGetInfoResponseDataInterfaceInfo? InterfaceInfo;
     // RTA策略信息
-    public MarketingToolsRtaGetInfoResponseDataRtaInfo? RtaInfo;
+    public MarketingToolsRtaGetResponseDataListItem? RtaInfo;
 
     public static MarketingToolsRtaGetInfoResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,7 +20,7 @@ public class MarketingToolsRtaGetInfoResponseData {
         MarketingToolsRtaGetInfoResponseData model = new MarketingToolsRtaGetInfoResponseData();
         model.RawJson = obj;
         model.InterfaceInfo = MarketingToolsRtaGetInfoResponseDataInterfaceInfo.FromJson(OceanEngineJson.GetValue(obj, "interface_info"));
-        model.RtaInfo = MarketingToolsRtaGetInfoResponseDataRtaInfo.FromJson(OceanEngineJson.GetValue(obj, "rta_info"));
+        model.RtaInfo = MarketingToolsRtaGetResponseDataListItem.FromJson(OceanEngineJson.GetValue(obj, "rta_info"));
         return model;
     }
 }

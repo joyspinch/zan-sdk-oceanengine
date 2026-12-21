@@ -10,31 +10,31 @@ namespace Zan.Sdk.OceanEngine.StarMap.Models.Report;
 public class StarMapReportOrderUserDistributionGetResponseDataData {
     public JsonValue? RawJson;
     // 活跃度分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataActivityItem> Activity;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Activity;
     // 年龄分布
     public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Age;
     // 城市分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataCityItem> City;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> City;
     // 设备分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataDeviceItem> Device;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Device;
     // 性别分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataGenderItem> Gender;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Gender;
     // 兴趣分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataInterestItem> Interest;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Interest;
     // 省份分布
-    public List<StarMapReportOrderUserDistributionGetResponseDataDataProvinceItem> Province;
+    public List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem> Province;
 
     public static StarMapReportOrderUserDistributionGetResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         StarMapReportOrderUserDistributionGetResponseDataData model = new StarMapReportOrderUserDistributionGetResponseDataData();
         model.RawJson = obj;
-        model.Activity = new List<StarMapReportOrderUserDistributionGetResponseDataDataActivityItem>();
+        model.Activity = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrActivity = OceanEngineJson.GetValue(obj, "activity");
         if (arrActivity != null && arrActivity.IsArray()) {
             for (int i = 0; i < arrActivity.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataActivityItem? item = StarMapReportOrderUserDistributionGetResponseDataDataActivityItem.FromJson(arrActivity.At(i));
-                if (item != null) { model.Activity.Add((StarMapReportOrderUserDistributionGetResponseDataDataActivityItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrActivity.At(i));
+                if (item != null) { model.Activity.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
         model.Age = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
@@ -45,44 +45,44 @@ public class StarMapReportOrderUserDistributionGetResponseDataData {
                 if (item != null) { model.Age.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
-        model.City = new List<StarMapReportOrderUserDistributionGetResponseDataDataCityItem>();
+        model.City = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrCity = OceanEngineJson.GetValue(obj, "city");
         if (arrCity != null && arrCity.IsArray()) {
             for (int i = 0; i < arrCity.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataCityItem? item = StarMapReportOrderUserDistributionGetResponseDataDataCityItem.FromJson(arrCity.At(i));
-                if (item != null) { model.City.Add((StarMapReportOrderUserDistributionGetResponseDataDataCityItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrCity.At(i));
+                if (item != null) { model.City.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
-        model.Device = new List<StarMapReportOrderUserDistributionGetResponseDataDataDeviceItem>();
+        model.Device = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrDevice = OceanEngineJson.GetValue(obj, "device");
         if (arrDevice != null && arrDevice.IsArray()) {
             for (int i = 0; i < arrDevice.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataDeviceItem? item = StarMapReportOrderUserDistributionGetResponseDataDataDeviceItem.FromJson(arrDevice.At(i));
-                if (item != null) { model.Device.Add((StarMapReportOrderUserDistributionGetResponseDataDataDeviceItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrDevice.At(i));
+                if (item != null) { model.Device.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
-        model.Gender = new List<StarMapReportOrderUserDistributionGetResponseDataDataGenderItem>();
+        model.Gender = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrGender = OceanEngineJson.GetValue(obj, "gender");
         if (arrGender != null && arrGender.IsArray()) {
             for (int i = 0; i < arrGender.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataGenderItem? item = StarMapReportOrderUserDistributionGetResponseDataDataGenderItem.FromJson(arrGender.At(i));
-                if (item != null) { model.Gender.Add((StarMapReportOrderUserDistributionGetResponseDataDataGenderItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrGender.At(i));
+                if (item != null) { model.Gender.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
-        model.Interest = new List<StarMapReportOrderUserDistributionGetResponseDataDataInterestItem>();
+        model.Interest = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrInterest = OceanEngineJson.GetValue(obj, "interest");
         if (arrInterest != null && arrInterest.IsArray()) {
             for (int i = 0; i < arrInterest.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataInterestItem? item = StarMapReportOrderUserDistributionGetResponseDataDataInterestItem.FromJson(arrInterest.At(i));
-                if (item != null) { model.Interest.Add((StarMapReportOrderUserDistributionGetResponseDataDataInterestItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrInterest.At(i));
+                if (item != null) { model.Interest.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
-        model.Province = new List<StarMapReportOrderUserDistributionGetResponseDataDataProvinceItem>();
+        model.Province = new List<StarMapReportOrderUserDistributionGetResponseDataDataAgeItem>();
         JsonValue? arrProvince = OceanEngineJson.GetValue(obj, "province");
         if (arrProvince != null && arrProvince.IsArray()) {
             for (int i = 0; i < arrProvince.Count(); i = i + 1) {
-                StarMapReportOrderUserDistributionGetResponseDataDataProvinceItem? item = StarMapReportOrderUserDistributionGetResponseDataDataProvinceItem.FromJson(arrProvince.At(i));
-                if (item != null) { model.Province.Add((StarMapReportOrderUserDistributionGetResponseDataDataProvinceItem)item); }
+                StarMapReportOrderUserDistributionGetResponseDataDataAgeItem? item = StarMapReportOrderUserDistributionGetResponseDataDataAgeItem.FromJson(arrProvince.At(i));
+                if (item != null) { model.Province.Add((StarMapReportOrderUserDistributionGetResponseDataDataAgeItem)item); }
             }
         }
         return model;

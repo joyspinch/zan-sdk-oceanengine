@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsCreativeWord;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.ToolsCreativeWord;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.ToolsCreativeWord;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanToolsCreativeWordApi {
     }
 
     // 查询动态创意词包 (GET /open_api/2/tools/creative_word/select/, doc=1697466866336772)
-    public async OceanEngineResult<QianchuanToolsCreativeWordSelectResponseData> SelectAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsCreativeWordSelectResponseData> SelectAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsCreativeWordSelectResponseData>.Wrap(raw, QianchuanToolsCreativeWordSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsCreativeWordSelectResponseData>.Wrap(raw, MarketingToolsCreativeWordSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanToolsCreativeWordSelectResponseData> SelectAsync(long advertiserId, List<long> creativeWordIds, string token = "") {
+    public async OceanEngineResult<MarketingToolsCreativeWordSelectResponseData> SelectAsync(long advertiserId, List<long> creativeWordIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("creative_word_ids", creativeWordIds);

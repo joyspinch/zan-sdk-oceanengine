@@ -12,7 +12,7 @@ public class MarketingDouplusOrderReportResponseData {
     // 订单数据
     public List<MarketingDouplusOrderReportResponseDataOrderMetricsItem> OrderMetrics;
     // 分页信息
-    public MarketingDouplusOrderReportResponseDataPageInfo? PageInfo;
+    public MarketingDouplusOrderListResponseDataPageInfo? PageInfo;
 
     public static MarketingDouplusOrderReportResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +27,7 @@ public class MarketingDouplusOrderReportResponseData {
                 if (item != null) { model.OrderMetrics.Add((MarketingDouplusOrderReportResponseDataOrderMetricsItem)item); }
             }
         }
-        model.PageInfo = MarketingDouplusOrderReportResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = MarketingDouplusOrderListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

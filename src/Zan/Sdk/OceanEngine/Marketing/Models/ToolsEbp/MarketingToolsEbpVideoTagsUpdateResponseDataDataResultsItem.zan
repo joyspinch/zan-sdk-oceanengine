@@ -18,7 +18,7 @@ public class MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem {
     // 失败原因
     public string ErrorMessage;
     // 标签列表
-    public List<MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItemTagsItem> Tags;
+    public List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem> Tags;
 
     public static MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -29,12 +29,12 @@ public class MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem {
         model.Success = OceanEngineJson.GetBool(obj, "success", false);
         model.ErrorCode = OceanEngineJson.GetLong(obj, "error_code", 0L);
         model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        model.Tags = new List<MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItemTagsItem>();
+        model.Tags = new List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem>();
         JsonValue? arrTags = OceanEngineJson.GetValue(obj, "tags");
         if (arrTags != null && arrTags.IsArray()) {
             for (int i = 0; i < arrTags.Count(); i = i + 1) {
-                MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItemTagsItem? item = MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItemTagsItem.FromJson(arrTags.At(i));
-                if (item != null) { model.Tags.Add((MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItemTagsItem)item); }
+                MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem? item = MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem.FromJson(arrTags.At(i));
+                if (item != null) { model.Tags.Add((MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem)item); }
             }
         }
         return model;

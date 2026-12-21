@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -10,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsClue;
 public class MarketingToolsClueGetResponseData {
     public JsonValue? RawJson;
     // 分页信息
-    public MarketingToolsClueGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
     // 线索列表
     public List<MarketingToolsClueGetResponseDataListItem> List;
 
@@ -19,7 +20,7 @@ public class MarketingToolsClueGetResponseData {
         if (obj == null) { return null; }
         MarketingToolsClueGetResponseData model = new MarketingToolsClueGetResponseData();
         model.RawJson = obj;
-        model.PageInfo = MarketingToolsClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<MarketingToolsClueGetResponseDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

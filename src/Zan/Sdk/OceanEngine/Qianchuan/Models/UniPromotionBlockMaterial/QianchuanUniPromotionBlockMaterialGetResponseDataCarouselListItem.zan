@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -24,7 +25,7 @@ public class QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem {
     // 图文素材库id
     public long MaterialId;
     // 互动指标
-    public QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemMetrics? Metrics;
+    public QianchuanCarouselAwemeGetResponseDataImageAggregateListItemMetrics? Metrics;
     // 低质量图文
     public bool IsPoorQuality;
     // 图文创建时间
@@ -51,7 +52,7 @@ public class QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem {
         model.MusicId = OceanEngineJson.GetString(obj, "music_id", "");
         model.MusicUrl = OceanEngineJson.GetString(obj, "music_url", "");
         model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.Metrics = QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemMetrics.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
+        model.Metrics = QianchuanCarouselAwemeGetResponseDataImageAggregateListItemMetrics.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
         model.IsPoorQuality = OceanEngineJson.GetBool(obj, "is_poor_quality", false);
         model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
         model.ProductId = OceanEngineJson.GetLong(obj, "product_id", 0L);

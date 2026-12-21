@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class LocalPushSharedWalletGetGetDoc1840959608957207ResponseData {
     // 子钱包ID
     public long SubWalletId;
     // 预算信息
-    public LocalPushSharedWalletGetGetDoc1840959608957207ResponseDataBudgetInfo? BudgetInfo;
+    public MarketingDouplusOrderCloseResponseDataFailList? BudgetInfo;
     // 预算设置下限，单位：元
     public long BudgetLowerLimit;
     // 预算设置上限，单位：元
@@ -24,7 +25,7 @@ public class LocalPushSharedWalletGetGetDoc1840959608957207ResponseData {
         LocalPushSharedWalletGetGetDoc1840959608957207ResponseData model = new LocalPushSharedWalletGetGetDoc1840959608957207ResponseData();
         model.RawJson = obj;
         model.SubWalletId = OceanEngineJson.GetLong(obj, "sub_wallet_id", 0L);
-        model.BudgetInfo = LocalPushSharedWalletGetGetDoc1840959608957207ResponseDataBudgetInfo.FromJson(OceanEngineJson.GetValue(obj, "budget_info"));
+        model.BudgetInfo = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "budget_info"));
         model.BudgetLowerLimit = OceanEngineJson.GetLong(obj, "budget_lower_limit", 0L);
         model.BudgetUpperLimit = OceanEngineJson.GetLong(obj, "budget_upper_limit", 0L);
         return model;

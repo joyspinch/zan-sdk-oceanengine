@@ -75,10 +75,10 @@ public class OceanEngineLocalPushFileApi {
     }
 
     // 【代理返点】创建下载任务-返点(非素材)&激励 (POST /open_api/2/file/rebate/rebate_download/create_task/, doc=1812970751420483)
-    public async OceanEngineResult<LocalPushFileRebateRebateDownloadCreateTaskResponseData> RebateRebateDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData> RebateRebateDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/rebate_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateRebateDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateRebateDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse RebateRebateDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {

@@ -16,7 +16,7 @@ public class MarketingToolsSiteTemplateGetResponseDataListItem {
     // 模板名称
     public string TemplateName;
     // 组件列表
-    public List<MarketingToolsSiteTemplateGetResponseDataListItemBricksItem> Bricks;
+    public List<MarketingToolsSiteTemplateCreateResponseDataBricksItem> Bricks;
 
     public static MarketingToolsSiteTemplateGetResponseDataListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -26,12 +26,12 @@ public class MarketingToolsSiteTemplateGetResponseDataListItem {
         model.SiteId = OceanEngineJson.GetLong(obj, "site_id", 0L);
         model.TemplateId = OceanEngineJson.GetLong(obj, "template_id", 0L);
         model.TemplateName = OceanEngineJson.GetString(obj, "template_name", "");
-        model.Bricks = new List<MarketingToolsSiteTemplateGetResponseDataListItemBricksItem>();
+        model.Bricks = new List<MarketingToolsSiteTemplateCreateResponseDataBricksItem>();
         JsonValue? arrBricks = OceanEngineJson.GetValue(obj, "bricks");
         if (arrBricks != null && arrBricks.IsArray()) {
             for (int i = 0; i < arrBricks.Count(); i = i + 1) {
-                MarketingToolsSiteTemplateGetResponseDataListItemBricksItem? item = MarketingToolsSiteTemplateGetResponseDataListItemBricksItem.FromJson(arrBricks.At(i));
-                if (item != null) { model.Bricks.Add((MarketingToolsSiteTemplateGetResponseDataListItemBricksItem)item); }
+                MarketingToolsSiteTemplateCreateResponseDataBricksItem? item = MarketingToolsSiteTemplateCreateResponseDataBricksItem.FromJson(arrBricks.At(i));
+                if (item != null) { model.Bricks.Add((MarketingToolsSiteTemplateCreateResponseDataBricksItem)item); }
             }
         }
         return model;

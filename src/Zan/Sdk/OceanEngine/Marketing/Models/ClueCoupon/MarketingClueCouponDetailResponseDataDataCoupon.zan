@@ -28,7 +28,7 @@ public class MarketingClueCouponDetailResponseDataDataCoupon {
     // 活动状态:UNAUDITED：新建未审核NORMAL：正常PAUSE：暂停AUDIT_DOING：审核中AUDIT_FAIL：审核失败OFFLINE： 已...
     public string Status;
     // 总库存量限制
-    public MarketingClueCouponDetailResponseDataDataCouponGlobalLimit? GlobalLimit;
+    public MarketingClueCouponDetailResponseDataDataCouponUserLimit? GlobalLimit;
     // 单个用户的库存量限制
     public MarketingClueCouponDetailResponseDataDataCouponUserLimit? UserLimit;
     // 优惠券列表
@@ -48,7 +48,7 @@ public class MarketingClueCouponDetailResponseDataDataCoupon {
         model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
         model.UpdateTime = OceanEngineJson.GetString(obj, "update_time", "");
         model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.GlobalLimit = MarketingClueCouponDetailResponseDataDataCouponGlobalLimit.FromJson(OceanEngineJson.GetValue(obj, "global_limit"));
+        model.GlobalLimit = MarketingClueCouponDetailResponseDataDataCouponUserLimit.FromJson(OceanEngineJson.GetValue(obj, "global_limit"));
         model.UserLimit = MarketingClueCouponDetailResponseDataDataCouponUserLimit.FromJson(OceanEngineJson.GetValue(obj, "user_limit"));
         model.ResourceList = new List<MarketingClueCouponDetailResponseDataDataCouponResourceListItem>();
         JsonValue? arrResourceList = OceanEngineJson.GetValue(obj, "resource_list");

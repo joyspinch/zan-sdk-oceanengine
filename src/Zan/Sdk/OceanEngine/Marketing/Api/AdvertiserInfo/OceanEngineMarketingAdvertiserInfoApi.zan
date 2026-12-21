@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Advertiser;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.AdvertiserInfo;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.AdvertiserInfo;
 
@@ -17,13 +17,13 @@ public class OceanEngineMarketingAdvertiserInfoApi {
     }
 
     // 获取投放账户信息 (GET /open_api/2/advertiser/info/, doc=1696710508983311)
-    public async OceanEngineResult<MarketingAdvertiserInfoInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserInfoInfoResponseData>.Wrap(raw, MarketingAdvertiserInfoInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushAdvertiserInfoResponseData>.Wrap(raw, LocalPushAdvertiserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserInfoInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, bool isSearchAgent, string token = "") {
+    public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, bool isSearchAgent, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLongs("advertiser_ids", advertiserIds);
         req.QueryStrings("fields", fields);

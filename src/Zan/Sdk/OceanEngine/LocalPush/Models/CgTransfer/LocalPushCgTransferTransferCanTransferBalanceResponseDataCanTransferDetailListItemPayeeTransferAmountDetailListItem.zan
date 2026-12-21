@@ -14,7 +14,7 @@ public class LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransfe
     // 加款钱包非品牌资金最小转入金额（单位：分）
     public long NonBrandMinTransferBalance;
     // 加款钱包可转资金列表
-    public List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem> CapitalDetailList;
+    public List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem> CapitalDetailList;
 
     public static LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -23,12 +23,12 @@ public class LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransfe
         model.RawJson = obj;
         model.PayeeWalletId = OceanEngineJson.GetLong(obj, "payee_wallet_id", 0L);
         model.NonBrandMinTransferBalance = OceanEngineJson.GetLong(obj, "non_brand_min_transfer_balance", 0L);
-        model.CapitalDetailList = new List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem>();
+        model.CapitalDetailList = new List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem>();
         JsonValue? arrCapitalDetailList = OceanEngineJson.GetValue(obj, "capital_detail_list");
         if (arrCapitalDetailList != null && arrCapitalDetailList.IsArray()) {
             for (int i = 0; i < arrCapitalDetailList.Count(); i = i + 1) {
-                LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem? item = LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem.FromJson(arrCapitalDetailList.At(i));
-                if (item != null) { model.CapitalDetailList.Add((LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem)item); }
+                LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem? item = LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem.FromJson(arrCapitalDetailList.At(i));
+                if (item != null) { model.CapitalDetailList.Add((LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem)item); }
             }
         }
         return model;

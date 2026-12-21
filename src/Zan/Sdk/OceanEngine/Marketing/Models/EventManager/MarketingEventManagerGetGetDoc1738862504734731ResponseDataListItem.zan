@@ -12,7 +12,7 @@ public class MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem 
     // 共享类型
     public string ShareMode;
     // 共享账号信息
-    public MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItemAccountInfo? AccountInfo;
+    public MarketingEventManagerShareResponseDataErrorListItemAccountInfo? AccountInfo;
     // 业务线
     public string AllAccountType;
 
@@ -22,7 +22,7 @@ public class MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem 
         MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem model = new MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem();
         model.RawJson = obj;
         model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
-        model.AccountInfo = MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
+        model.AccountInfo = MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
         model.AllAccountType = OceanEngineJson.GetString(obj, "all_account_type", "");
         return model;
     }

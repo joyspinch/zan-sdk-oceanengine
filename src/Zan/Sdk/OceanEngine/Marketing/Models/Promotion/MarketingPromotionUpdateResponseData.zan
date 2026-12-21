@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingPromotionUpdateResponseData {
     // 单元ID
     public long PromotionId;
     // 错误list，单元为分块更新，存在部分内容更新失败，部分内容更新成功的的情况 若单元更新成功，则返回为空数组 若更新失败，则返回错误的部分及原因
-    public List<MarketingPromotionUpdateResponseDataErrorListItem> ErrorList;
+    public List<MarketingProjectUpdateResponseDataErrorListItem> ErrorList;
 
     public static MarketingPromotionUpdateResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,12 +21,12 @@ public class MarketingPromotionUpdateResponseData {
         MarketingPromotionUpdateResponseData model = new MarketingPromotionUpdateResponseData();
         model.RawJson = obj;
         model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        model.ErrorList = new List<MarketingPromotionUpdateResponseDataErrorListItem>();
+        model.ErrorList = new List<MarketingProjectUpdateResponseDataErrorListItem>();
         JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
         if (arrErrorList != null && arrErrorList.IsArray()) {
             for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingPromotionUpdateResponseDataErrorListItem? item = MarketingPromotionUpdateResponseDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingPromotionUpdateResponseDataErrorListItem)item); }
+                MarketingProjectUpdateResponseDataErrorListItem? item = MarketingProjectUpdateResponseDataErrorListItem.FromJson(arrErrorList.At(i));
+                if (item != null) { model.ErrorList.Add((MarketingProjectUpdateResponseDataErrorListItem)item); }
             }
         }
         return model;

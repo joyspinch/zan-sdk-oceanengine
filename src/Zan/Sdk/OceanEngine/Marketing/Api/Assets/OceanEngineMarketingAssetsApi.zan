@@ -48,10 +48,10 @@ public class OceanEngineMarketingAssetsApi {
     }
 
     // 更新组件 (POST /open_api/2/assets/creative_component/update/, doc=1696710673083407)
-    public async OceanEngineResult<MarketingAssetsCreativeComponentUpdateResponseData> CreativeComponentUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAssetsCreativeComponentUpdateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreativeComponentUpdateRawAsync(JsonValue? body = null, string token = "") {

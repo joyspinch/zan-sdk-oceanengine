@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -16,9 +17,9 @@ public class MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorList
     // 可选值: AD 营销
     public string AllAccountsByBp;
     // 共享账号信息
-    public MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItemAccountInfo? AccountInfo;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount? AccountInfo;
     // 主体共享账号信息
-    public MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItemAllAccountsByCompany? AllAccountsByCompany;
+    public MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany? AllAccountsByCompany;
 
     public static MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -28,8 +29,8 @@ public class MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorList
         model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
         model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
         model.AllAccountsByBp = OceanEngineJson.GetString(obj, "all_accounts_by_bp", "");
-        model.AccountInfo = MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
-        model.AllAccountsByCompany = MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItemAllAccountsByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_accounts_by_company"));
+        model.AccountInfo = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
+        model.AllAccountsByCompany = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_accounts_by_company"));
         return model;
     }
 }

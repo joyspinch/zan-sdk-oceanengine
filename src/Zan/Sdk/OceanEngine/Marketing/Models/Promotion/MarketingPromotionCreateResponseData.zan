@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingPromotionCreateResponseData {
     // 单元id
     public long PromotionId;
     // 设置失败的搜索关键词列表
-    public List<MarketingPromotionCreateResponseDataErrorKeywordsListItem> ErrorKeywordsList;
+    public List<MarketingProjectCreateResponseDataErrorKeywordsListItem> ErrorKeywordsList;
     // 素材添加失败列表
     public List<MarketingPromotionCreateResponseDataErrorListItem> ErrorList;
 
@@ -22,12 +23,12 @@ public class MarketingPromotionCreateResponseData {
         MarketingPromotionCreateResponseData model = new MarketingPromotionCreateResponseData();
         model.RawJson = obj;
         model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        model.ErrorKeywordsList = new List<MarketingPromotionCreateResponseDataErrorKeywordsListItem>();
+        model.ErrorKeywordsList = new List<MarketingProjectCreateResponseDataErrorKeywordsListItem>();
         JsonValue? arrErrorKeywordsList = OceanEngineJson.GetValue(obj, "error_keywords_list");
         if (arrErrorKeywordsList != null && arrErrorKeywordsList.IsArray()) {
             for (int i = 0; i < arrErrorKeywordsList.Count(); i = i + 1) {
-                MarketingPromotionCreateResponseDataErrorKeywordsListItem? item = MarketingPromotionCreateResponseDataErrorKeywordsListItem.FromJson(arrErrorKeywordsList.At(i));
-                if (item != null) { model.ErrorKeywordsList.Add((MarketingPromotionCreateResponseDataErrorKeywordsListItem)item); }
+                MarketingProjectCreateResponseDataErrorKeywordsListItem? item = MarketingProjectCreateResponseDataErrorKeywordsListItem.FromJson(arrErrorKeywordsList.At(i));
+                if (item != null) { model.ErrorKeywordsList.Add((MarketingProjectCreateResponseDataErrorKeywordsListItem)item); }
             }
         }
         model.ErrorList = new List<MarketingPromotionCreateResponseDataErrorListItem>();

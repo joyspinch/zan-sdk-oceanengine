@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.ToolsLogSearch;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class QianchuanUniPromotionAdControlTaskListResponseData {
     // 调控任务列表
     public List<QianchuanUniPromotionAdControlTaskListResponseDataTaskListItem> TaskList;
     // 分页信息
-    public QianchuanUniPromotionAdControlTaskListResponseDataPageInfo? PageInfo;
+    public QianchuanToolsLogSearchLogSearchResponseDataPageInfo? PageInfo;
 
     public static QianchuanUniPromotionAdControlTaskListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class QianchuanUniPromotionAdControlTaskListResponseData {
                 if (item != null) { model.TaskList.Add((QianchuanUniPromotionAdControlTaskListResponseDataTaskListItem)item); }
             }
         }
-        model.PageInfo = QianchuanUniPromotionAdControlTaskListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = QianchuanToolsLogSearchLogSearchResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

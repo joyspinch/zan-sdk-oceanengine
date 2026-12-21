@@ -1,3 +1,4 @@
+using Zan.Sdk.OceanEngine.LocalPush.Models.Image;
 using System;
 using Zan.Json;
 using Zan.Net.External;
@@ -16,7 +17,6 @@ using Zan.Sdk.OceanEngine.Qianchuan.Models.Report;
 using Zan.Sdk.OceanEngine.Qianchuan.Api.File;
 using Zan.Sdk.OceanEngine.Qianchuan.Models.File;
 using Zan.Sdk.OceanEngine.Qianchuan.Api.User;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.User;
 using Zan.Sdk.OceanEngine.LocalPush;
 using Zan.Sdk.OceanEngine.LocalPush.Api.Qualification;
 using Zan.Sdk.OceanEngine.LocalPush.Models.Qualification;
@@ -220,7 +220,7 @@ class Program {
         file[4] = 128;
 
         OceanEngineQianchuanFileApi qcFile = new OceanEngineQianchuanFileApi(qianchuan.WithAccessToken("qc-up"));
-        OceanEngineResult<QianchuanFileImageAdResponseData> qcRes = await qcFile.ImageAdAsync(new QianchuanFileImageAdRequest()
+        OceanEngineResult<LocalPushImageUploadResponseData> qcRes = await qcFile.ImageAdAsync(new QianchuanFileImageAdRequest()
         .AdvertiserId(Program.Id)
         .UploadType("UPLOAD_BY_FILE")
         .ImageFile("image.png", "image/png", file)
@@ -250,7 +250,7 @@ class Program {
         && Program.Body.Contains("name=\"is_aigc\"\r\n\r\nfalse\r\n"), "multipart 文件字段和 MD5");
 
         OceanEngineMarketingFileImageApi mktFile = new OceanEngineMarketingFileImageApi(marketing.WithAccessToken("mkt-up"));
-        OceanEngineResult<MarketingFileImageAdResponseData> mktRes = await mktFile.AdAsync(new MarketingFileImageAdRequest()
+        OceanEngineResult<LocalPushImageUploadResponseData> mktRes = await mktFile.AdAsync(new MarketingFileImageAdRequest()
         .AdvertiserId(Program.Id)
         .UploadType("UPLOAD_BY_URL")
         .ImageUrl("https://example.com/image.png?a=1&b=2"));

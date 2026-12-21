@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.File;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -239,13 +240,13 @@ public class OceanEngineMarketingFileVideoApi {
     }
 
     // 获取异步上传视频文件结果 (GET /open_api/2/file/video/upload_task/list/, doc=1801544428603604)
-    public async OceanEngineResult<MarketingFileVideoUploadTaskListResponseData> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/video/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileVideoUploadTaskListResponseData>.Wrap(raw, MarketingFileVideoUploadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingFileVideoUploadTaskListResponseData> UploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<LocalPushFileVideoUploadTaskListResponseData> UploadTaskListAsync(long accountId, string accountType, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryString("account_type", accountType);

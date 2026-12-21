@@ -26,7 +26,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemGameAnchor {
     // 鸿蒙下载链接
     public string HarmonyDownloadUrl;
     // 顶部头图，推荐尺寸为2：1的横图
-    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorHeadImageListItem> HeadImageList;
+    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem> HeadImageList;
     // 游戏标签列表，每个标签长度1～6，标签个数1～2
     public List<string> AppTags;
     // 引导文案，长度1～15
@@ -48,7 +48,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemGameAnchor {
     // 微信小游戏路径参数
     public string PathParam;
     // 小游戏图片，当前锚点类型且game_type为 MICRO_GAME 微信小游戏必填，比例为1：1，最多一个
-    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorIconImagesItem> IconImages;
+    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem> IconImages;
     // 游戏福利，可选择 TRUE 启用、 FALSE 不启用
     public bool GameBonus;
     // 游戏礼包列表，当game_bonus为 TRUE 时必填，数量限制0-3 （排在首位的礼包，将会在搜索结果页面展示快捷入口）
@@ -69,12 +69,12 @@ public class MarketingNativeAnchorDetailResponseDataListItemGameAnchor {
         model.IosDownloadUrl = OceanEngineJson.GetString(obj, "ios_download_url", "");
         model.IosAnchorTitle = OceanEngineJson.GetString(obj, "ios_anchor_title", "");
         model.HarmonyDownloadUrl = OceanEngineJson.GetString(obj, "harmony_download_url", "");
-        model.HeadImageList = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorHeadImageListItem>();
+        model.HeadImageList = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem>();
         JsonValue? arrHeadImageList = OceanEngineJson.GetValue(obj, "head_image_list");
         if (arrHeadImageList != null && arrHeadImageList.IsArray()) {
             for (int i = 0; i < arrHeadImageList.Count(); i = i + 1) {
-                MarketingNativeAnchorDetailResponseDataListItemGameAnchorHeadImageListItem? item = MarketingNativeAnchorDetailResponseDataListItemGameAnchorHeadImageListItem.FromJson(arrHeadImageList.At(i));
-                if (item != null) { model.HeadImageList.Add((MarketingNativeAnchorDetailResponseDataListItemGameAnchorHeadImageListItem)item); }
+                MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? item = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(arrHeadImageList.At(i));
+                if (item != null) { model.HeadImageList.Add((MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem)item); }
             }
         }
         model.AppTags = OceanEngineJson.GetStringList(obj, "app_tags");
@@ -94,12 +94,12 @@ public class MarketingNativeAnchorDetailResponseDataListItemGameAnchor {
         model.GameType = OceanEngineJson.GetString(obj, "game_type", "");
         model.InstanceId = OceanEngineJson.GetLong(obj, "instance_id", 0L);
         model.PathParam = OceanEngineJson.GetString(obj, "path_param", "");
-        model.IconImages = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorIconImagesItem>();
+        model.IconImages = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem>();
         JsonValue? arrIconImages = OceanEngineJson.GetValue(obj, "icon_images");
         if (arrIconImages != null && arrIconImages.IsArray()) {
             for (int i = 0; i < arrIconImages.Count(); i = i + 1) {
-                MarketingNativeAnchorDetailResponseDataListItemGameAnchorIconImagesItem? item = MarketingNativeAnchorDetailResponseDataListItemGameAnchorIconImagesItem.FromJson(arrIconImages.At(i));
-                if (item != null) { model.IconImages.Add((MarketingNativeAnchorDetailResponseDataListItemGameAnchorIconImagesItem)item); }
+                MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? item = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(arrIconImages.At(i));
+                if (item != null) { model.IconImages.Add((MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem)item); }
             }
         }
         model.GameBonus = OceanEngineJson.GetBool(obj, "game_bonus", false);

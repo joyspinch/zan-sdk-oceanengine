@@ -16,7 +16,7 @@ public class MarketingToolsPrivativeWordProjectAddResponseDataErrorListItem {
     // 失败的短语否定词列表
     public List<MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem> FailPhraseWords;
     // 失败的精确否定词列表
-    public List<MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPreciseWordsItem> FailPreciseWords;
+    public List<MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem> FailPreciseWords;
 
     public static MarketingToolsPrivativeWordProjectAddResponseDataErrorListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -33,12 +33,12 @@ public class MarketingToolsPrivativeWordProjectAddResponseDataErrorListItem {
                 if (item != null) { model.FailPhraseWords.Add((MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem)item); }
             }
         }
-        model.FailPreciseWords = new List<MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPreciseWordsItem>();
+        model.FailPreciseWords = new List<MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem>();
         JsonValue? arrFailPreciseWords = OceanEngineJson.GetValue(obj, "fail_precise_words");
         if (arrFailPreciseWords != null && arrFailPreciseWords.IsArray()) {
             for (int i = 0; i < arrFailPreciseWords.Count(); i = i + 1) {
-                MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPreciseWordsItem? item = MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPreciseWordsItem.FromJson(arrFailPreciseWords.At(i));
-                if (item != null) { model.FailPreciseWords.Add((MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPreciseWordsItem)item); }
+                MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem? item = MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem.FromJson(arrFailPreciseWords.At(i));
+                if (item != null) { model.FailPreciseWords.Add((MarketingToolsPrivativeWordProjectAddResponseDataErrorListItemFailPhraseWordsItem)item); }
             }
         }
         return model;

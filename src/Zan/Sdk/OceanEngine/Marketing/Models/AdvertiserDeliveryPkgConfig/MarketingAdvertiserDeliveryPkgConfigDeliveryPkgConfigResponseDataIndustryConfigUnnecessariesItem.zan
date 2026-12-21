@@ -14,7 +14,7 @@ public class MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIn
     // 规则组合的描述内容
     public string Description;
     // 具体的资质规则
-    public List<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItemRulesItem> Rules;
+    public List<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigNecessariesItemRulesItem> Rules;
 
     public static MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -23,12 +23,12 @@ public class MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIn
         model.RawJson = obj;
         model.CombineId = OceanEngineJson.GetLong(obj, "combine_id", 0L);
         model.Description = OceanEngineJson.GetString(obj, "description", "");
-        model.Rules = new List<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItemRulesItem>();
+        model.Rules = new List<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigNecessariesItemRulesItem>();
         JsonValue? arrRules = OceanEngineJson.GetValue(obj, "rules");
         if (arrRules != null && arrRules.IsArray()) {
             for (int i = 0; i < arrRules.Count(); i = i + 1) {
-                MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItemRulesItem? item = MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItemRulesItem.FromJson(arrRules.At(i));
-                if (item != null) { model.Rules.Add((MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigUnnecessariesItemRulesItem)item); }
+                MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigNecessariesItemRulesItem? item = MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigNecessariesItemRulesItem.FromJson(arrRules.At(i));
+                if (item != null) { model.Rules.Add((MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfigNecessariesItemRulesItem)item); }
             }
         }
         return model;

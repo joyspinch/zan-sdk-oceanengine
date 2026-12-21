@@ -12,7 +12,7 @@ public class LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalle
     // 可用余额(单位元)
     public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance? AvailableBalance;
     // 不可用余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceUnavailableBalance? UnavailableBalance;
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance? UnavailableBalance;
 
     public static LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,7 +20,7 @@ public class LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalle
         LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance model = new LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance();
         model.RawJson = obj;
         model.AvailableBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance.FromJson(OceanEngineJson.GetValue(obj, "available_balance"));
-        model.UnavailableBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceUnavailableBalance.FromJson(OceanEngineJson.GetValue(obj, "unavailable_balance"));
+        model.UnavailableBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance.FromJson(OceanEngineJson.GetValue(obj, "unavailable_balance"));
         return model;
     }
 }

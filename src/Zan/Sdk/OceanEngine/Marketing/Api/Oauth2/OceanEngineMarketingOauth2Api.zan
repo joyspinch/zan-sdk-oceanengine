@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Oauth2;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.Oauth2;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.Oauth2;
 
@@ -17,13 +17,13 @@ public class OceanEngineMarketingOauth2Api {
     }
 
     // 获取Access Token (POST /open_api/oauth2/access_token/, doc=1696710505596940)
-    public async OceanEngineResult<MarketingOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<MarketingOauth2AccessTokenResponseData>.Wrap(raw, MarketingOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2AccessTokenResponseData>.Wrap(raw, StarMapOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("app_id", appId);
         req.BodyString("secret", secret);
@@ -36,10 +36,10 @@ public class OceanEngineMarketingOauth2Api {
     }
 
     // 获取已授权账户 (GET /open_api/oauth2/advertiser/get/, doc=1696710506574848)
-    public async OceanEngineResult<MarketingOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<MarketingOauth2AdvertiserGetResponseData>.Wrap(raw, MarketingOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2AdvertiserGetResponseData>.Wrap(raw, StarMapOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {
@@ -47,13 +47,13 @@ public class OceanEngineMarketingOauth2Api {
     }
 
     // 获取APP Access Token (POST /open_api/oauth2/app_access_token/, doc=1713655428885516)
-    public async OceanEngineResult<MarketingOauth2AppAccessTokenResponseData> AppAccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AppAccessTokenResponseData> AppAccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Open, "/open_api/oauth2/app_access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<MarketingOauth2AppAccessTokenResponseData>.Wrap(raw, MarketingOauth2AppAccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2AppAccessTokenResponseData>.Wrap(raw, StarMapOauth2AppAccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingOauth2AppAccessTokenResponseData> AppAccessTokenAsync(long appId, string secret, string token = "") {
+    public async OceanEngineResult<StarMapOauth2AppAccessTokenResponseData> AppAccessTokenAsync(long appId, string secret, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("app_id", appId);
         req.BodyString("secret", secret);
@@ -65,13 +65,13 @@ public class OceanEngineMarketingOauth2Api {
     }
 
     // 刷新Refresh Token (POST /open_api/oauth2/refresh_token/, doc=1696710506097679)
-    public async OceanEngineResult<MarketingOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/refresh_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<MarketingOauth2RefreshTokenResponseData>.Wrap(raw, MarketingOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapOauth2RefreshTokenResponseData>.Wrap(raw, StarMapOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string token = "") {
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("app_id", appId);
         req.BodyString("secret", secret);

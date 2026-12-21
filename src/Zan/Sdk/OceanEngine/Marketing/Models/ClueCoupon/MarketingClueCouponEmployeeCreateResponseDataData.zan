@@ -10,29 +10,29 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
 public class MarketingClueCouponEmployeeCreateResponseDataData {
     public JsonValue? RawJson;
     // 本次添加已存在的核销员列表
-    public List<MarketingClueCouponEmployeeCreateResponseDataDataExistedListItem> ExistedList;
+    public List<MarketingClueCouponEmployeeGetResponseDataDataListItem> ExistedList;
     // 本次添加成功的核销员列表
-    public List<MarketingClueCouponEmployeeCreateResponseDataDataSuccessListItem> SuccessList;
+    public List<MarketingClueCouponEmployeeGetResponseDataDataListItem> SuccessList;
 
     public static MarketingClueCouponEmployeeCreateResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         MarketingClueCouponEmployeeCreateResponseDataData model = new MarketingClueCouponEmployeeCreateResponseDataData();
         model.RawJson = obj;
-        model.ExistedList = new List<MarketingClueCouponEmployeeCreateResponseDataDataExistedListItem>();
+        model.ExistedList = new List<MarketingClueCouponEmployeeGetResponseDataDataListItem>();
         JsonValue? arrExistedList = OceanEngineJson.GetValue(obj, "existed_list");
         if (arrExistedList != null && arrExistedList.IsArray()) {
             for (int i = 0; i < arrExistedList.Count(); i = i + 1) {
-                MarketingClueCouponEmployeeCreateResponseDataDataExistedListItem? item = MarketingClueCouponEmployeeCreateResponseDataDataExistedListItem.FromJson(arrExistedList.At(i));
-                if (item != null) { model.ExistedList.Add((MarketingClueCouponEmployeeCreateResponseDataDataExistedListItem)item); }
+                MarketingClueCouponEmployeeGetResponseDataDataListItem? item = MarketingClueCouponEmployeeGetResponseDataDataListItem.FromJson(arrExistedList.At(i));
+                if (item != null) { model.ExistedList.Add((MarketingClueCouponEmployeeGetResponseDataDataListItem)item); }
             }
         }
-        model.SuccessList = new List<MarketingClueCouponEmployeeCreateResponseDataDataSuccessListItem>();
+        model.SuccessList = new List<MarketingClueCouponEmployeeGetResponseDataDataListItem>();
         JsonValue? arrSuccessList = OceanEngineJson.GetValue(obj, "success_list");
         if (arrSuccessList != null && arrSuccessList.IsArray()) {
             for (int i = 0; i < arrSuccessList.Count(); i = i + 1) {
-                MarketingClueCouponEmployeeCreateResponseDataDataSuccessListItem? item = MarketingClueCouponEmployeeCreateResponseDataDataSuccessListItem.FromJson(arrSuccessList.At(i));
-                if (item != null) { model.SuccessList.Add((MarketingClueCouponEmployeeCreateResponseDataDataSuccessListItem)item); }
+                MarketingClueCouponEmployeeGetResponseDataDataListItem? item = MarketingClueCouponEmployeeGetResponseDataDataListItem.FromJson(arrSuccessList.At(i));
+                if (item != null) { model.SuccessList.Add((MarketingClueCouponEmployeeGetResponseDataDataListItem)item); }
             }
         }
         return model;

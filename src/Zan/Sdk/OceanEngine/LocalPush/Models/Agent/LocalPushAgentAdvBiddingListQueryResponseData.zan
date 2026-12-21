@@ -12,7 +12,7 @@ public class LocalPushAgentAdvBiddingListQueryResponseData {
     // 竞价数据
     public List<LocalPushAgentAdvBiddingListQueryResponseDataDataItem> Data;
     // 分页信息
-    public LocalPushAgentAdvBiddingListQueryResponseDataPageInfo? PageInfo;
+    public LocalPushAgentAdvBrandListQueryResponseDataPageInfo? PageInfo;
 
     public static LocalPushAgentAdvBiddingListQueryResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +27,7 @@ public class LocalPushAgentAdvBiddingListQueryResponseData {
                 if (item != null) { model.Data.Add((LocalPushAgentAdvBiddingListQueryResponseDataDataItem)item); }
             }
         }
-        model.PageInfo = LocalPushAgentAdvBiddingListQueryResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = LocalPushAgentAdvBrandListQueryResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

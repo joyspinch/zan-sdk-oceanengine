@@ -20,7 +20,7 @@ public class LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordLi
     // 转账业务线 可选值: AD 营销 AD_ALL 营销通用 BENDITUI 本地推 QIANCHUAN 千川 STAR 星图
     public string Platform;
     // 转账资金子类型明细列表
-    public List<LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem> CapitalSubDetailList;
+    public List<LocalPushCgTransferTransferListResponseDataRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem> CapitalSubDetailList;
 
     public static LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -32,12 +32,12 @@ public class LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordLi
         model.TransferStatus = OceanEngineJson.GetString(obj, "transfer_status", "");
         model.FailReason = OceanEngineJson.GetString(obj, "fail_reason", "");
         model.Platform = OceanEngineJson.GetString(obj, "platform", "");
-        model.CapitalSubDetailList = new List<LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem>();
+        model.CapitalSubDetailList = new List<LocalPushCgTransferTransferListResponseDataRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem>();
         JsonValue? arrCapitalSubDetailList = OceanEngineJson.GetValue(obj, "capital_sub_detail_list");
         if (arrCapitalSubDetailList != null && arrCapitalSubDetailList.IsArray()) {
             for (int i = 0; i < arrCapitalSubDetailList.Count(); i = i + 1) {
-                LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem? item = LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem.FromJson(arrCapitalSubDetailList.At(i));
-                if (item != null) { model.CapitalSubDetailList.Add((LocalPushCgTransferTransferDetailResponseDataTransferWalletRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem)item); }
+                LocalPushCgTransferTransferListResponseDataRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem? item = LocalPushCgTransferTransferListResponseDataRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem.FromJson(arrCapitalSubDetailList.At(i));
+                if (item != null) { model.CapitalSubDetailList.Add((LocalPushCgTransferTransferListResponseDataRecordListItemTransferCapitalRecordListItemCapitalSubDetailListItem)item); }
             }
         }
         return model;

@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.OcProject;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -18,11 +19,11 @@ public class LocalPushAudiencePackageGetResponseDataAudiencePackagesItem {
     // 定向包描述
     public string Description;
     // 行政区域信息
-    public LocalPushAudiencePackageGetResponseDataAudiencePackagesItemRegion? Region;
+    public LocalPushOcProjectGetResponseDataAudienceRegion? Region;
     // 过滤已转化的维度 可选值: ADVERTISER 投放账户 CUSTOMER 公司账户 NO_EXCLUDE 不过滤 ORGANIZATION 组织账户 ...
     public string HideIfConverted;
     // 自定义区域设置
-    public LocalPushAudiencePackageGetResponseDataAudiencePackagesItemCustomArea? CustomArea;
+    public LocalPushOcProjectGetResponseDataAudienceCustomArea? CustomArea;
     // 门店附近定向设置
     public LocalPushAudiencePackageGetResponseDataAudiencePackagesItemPoiAround? PoiAround;
     // 性别 可选值: FEMALE 女 MALE 男 NONE 不限
@@ -55,9 +56,9 @@ public class LocalPushAudiencePackageGetResponseDataAudiencePackagesItem {
         model.Name = OceanEngineJson.GetString(obj, "name", "");
         model.District = OceanEngineJson.GetString(obj, "district", "");
         model.Description = OceanEngineJson.GetString(obj, "description", "");
-        model.Region = LocalPushAudiencePackageGetResponseDataAudiencePackagesItemRegion.FromJson(OceanEngineJson.GetValue(obj, "region"));
+        model.Region = LocalPushOcProjectGetResponseDataAudienceRegion.FromJson(OceanEngineJson.GetValue(obj, "region"));
         model.HideIfConverted = OceanEngineJson.GetString(obj, "hide_if_converted", "");
-        model.CustomArea = LocalPushAudiencePackageGetResponseDataAudiencePackagesItemCustomArea.FromJson(OceanEngineJson.GetValue(obj, "custom_area"));
+        model.CustomArea = LocalPushOcProjectGetResponseDataAudienceCustomArea.FromJson(OceanEngineJson.GetValue(obj, "custom_area"));
         model.PoiAround = LocalPushAudiencePackageGetResponseDataAudiencePackagesItemPoiAround.FromJson(OceanEngineJson.GetValue(obj, "poi_around"));
         model.Gender = OceanEngineJson.GetString(obj, "gender", "");
         model.Age = OceanEngineJson.GetStringList(obj, "age");

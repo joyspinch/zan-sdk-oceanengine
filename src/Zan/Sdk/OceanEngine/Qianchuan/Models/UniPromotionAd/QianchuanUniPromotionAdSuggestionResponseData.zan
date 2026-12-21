@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -10,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionAd;
 public class QianchuanUniPromotionAdSuggestionResponseData {
     public JsonValue? RawJson;
     // 分页信息
-    public QianchuanUniPromotionAdSuggestionResponseDataPageInfo? PageInfo;
+    public StarMapClueGetResponseDataPageInfo? PageInfo;
     // 审核建议列表
     public List<QianchuanUniPromotionAdSuggestionResponseDataListItem> List;
 
@@ -19,7 +20,7 @@ public class QianchuanUniPromotionAdSuggestionResponseData {
         if (obj == null) { return null; }
         QianchuanUniPromotionAdSuggestionResponseData model = new QianchuanUniPromotionAdSuggestionResponseData();
         model.RawJson = obj;
-        model.PageInfo = QianchuanUniPromotionAdSuggestionResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.List = new List<QianchuanUniPromotionAdSuggestionResponseDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {

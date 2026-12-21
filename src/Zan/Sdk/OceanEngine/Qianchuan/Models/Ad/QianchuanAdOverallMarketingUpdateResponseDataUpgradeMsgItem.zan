@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Budget;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -14,7 +15,7 @@ public class QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem {
     // 升级是否成功
     public bool Flag;
     // 升级失败原因
-    public QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItemError? Error;
+    public LocalPushBudgetUpdateResponseDataErrorItem? Error;
 
     public static QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -23,7 +24,7 @@ public class QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem {
         model.RawJson = obj;
         model.AdId = OceanEngineJson.GetLong(obj, "ad_id", 0L);
         model.Flag = OceanEngineJson.GetBool(obj, "flag", false);
-        model.Error = QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItemError.FromJson(OceanEngineJson.GetValue(obj, "error"));
+        model.Error = LocalPushBudgetUpdateResponseDataErrorItem.FromJson(OceanEngineJson.GetValue(obj, "error"));
         return model;
     }
 }

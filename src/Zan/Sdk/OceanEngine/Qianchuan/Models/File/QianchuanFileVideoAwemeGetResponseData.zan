@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class QianchuanFileVideoAwemeGetResponseData {
     // 视频列表
     public List<QianchuanFileVideoAwemeGetResponseDataVideoListItem> VideoList;
     // 分页信息
-    public QianchuanFileVideoAwemeGetResponseDataPageInfo? PageInfo;
+    public QianchuanCarouselAwemeGetResponseDataPageInfo? PageInfo;
 
     public static QianchuanFileVideoAwemeGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class QianchuanFileVideoAwemeGetResponseData {
                 if (item != null) { model.VideoList.Add((QianchuanFileVideoAwemeGetResponseDataVideoListItem)item); }
             }
         }
-        model.PageInfo = QianchuanFileVideoAwemeGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = QianchuanCarouselAwemeGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

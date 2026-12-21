@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.AudiencePackage;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingAdvertiserDeliveryQualificationListResponseData {
     // 投放资质列表
     public List<MarketingAdvertiserDeliveryQualificationListResponseDataListItem> List;
     // 分页信息
-    public MarketingAdvertiserDeliveryQualificationListResponseDataPageInfo? PageInfo;
+    public MarketingAudiencePackageGetResponseDataPageInfo? PageInfo;
 
     public static MarketingAdvertiserDeliveryQualificationListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingAdvertiserDeliveryQualificationListResponseData {
                 if (item != null) { model.List.Add((MarketingAdvertiserDeliveryQualificationListResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingAdvertiserDeliveryQualificationListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = MarketingAudiencePackageGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

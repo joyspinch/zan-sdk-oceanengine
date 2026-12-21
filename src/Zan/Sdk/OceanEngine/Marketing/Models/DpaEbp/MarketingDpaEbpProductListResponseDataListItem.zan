@@ -1,5 +1,8 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
+using Zan.Sdk.OceanEngine.Marketing.Models.DpaDetail;
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsSite;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -40,15 +43,15 @@ public class MarketingDpaEbpProductListResponseDataListItem {
     // 商品主图url链接，展示在信息流中的原始素材
     public string ImageUrl;
     // 视频内容，小说库特有字段
-    public List<MarketingDpaEbpProductListResponseDataListItemVideosItem> Videos;
+    public List<MarketingDpaDetailGetResponseDataListItemVideosItem> Videos;
     // 扩展商品图，商品图片的补充
-    public List<MarketingDpaEbpProductListResponseDataListItemImageUrlsItem> ImageUrls;
+    public List<MarketingToolsSitePreviewResponseData> ImageUrls;
     // 品牌信息
-    public MarketingDpaEbpProductListResponseDataListItemBrandInfo? BrandInfo;
+    public MarketingDpaDetailGetResponseDataListItemBrandInfo? BrandInfo;
     // 商户信息
-    public MarketingDpaEbpProductListResponseDataListItemShopKeeperInfo? ShopKeeperInfo;
+    public MarketingDpaDetailGetResponseDataListItemShopKeeperInfo? ShopKeeperInfo;
     // 落地页信息
-    public MarketingDpaEbpProductListResponseDataListItemLandingInfo? LandingInfo;
+    public MarketingDpaDetailGetResponseDataListItemLandingInfo? LandingInfo;
     // 一级分类
     public string FirstCategory;
     // 二级分类
@@ -62,7 +65,7 @@ public class MarketingDpaEbpProductListResponseDataListItem {
     // 三级分类ID
     public string ThirdCategoryId;
     // 价格信息
-    public MarketingDpaEbpProductListResponseDataListItemPriceInfo? PriceInfo;
+    public MarketingDpaDetailGetResponseDataListItemPriceInfo? PriceInfo;
     // 特色信息
     public string Feature;
     // 评分
@@ -90,7 +93,7 @@ public class MarketingDpaEbpProductListResponseDataListItem {
     // 年龄段，用于定向人群，默认不限，数组项允许值如下： 1 2 3 4 5 61代表年龄段<18 2 代表年龄段在18~23之间 3代表年龄段在24~30之间...
     public List<long> Age;
     // 行业信息
-    public MarketingDpaEbpProductListResponseDataListItemProfession? Profession;
+    public MarketingDouplusOrderCloseResponseDataFailList? Profession;
 
     public static MarketingDpaEbpProductListResponseDataListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -112,32 +115,32 @@ public class MarketingDpaEbpProductListResponseDataListItem {
         model.OnlineTime = OceanEngineJson.GetLong(obj, "online_time", 0L);
         model.OfflineTime = OceanEngineJson.GetLong(obj, "offline_time", 0L);
         model.ImageUrl = OceanEngineJson.GetString(obj, "image_url", "");
-        model.Videos = new List<MarketingDpaEbpProductListResponseDataListItemVideosItem>();
+        model.Videos = new List<MarketingDpaDetailGetResponseDataListItemVideosItem>();
         JsonValue? arrVideos = OceanEngineJson.GetValue(obj, "videos");
         if (arrVideos != null && arrVideos.IsArray()) {
             for (int i = 0; i < arrVideos.Count(); i = i + 1) {
-                MarketingDpaEbpProductListResponseDataListItemVideosItem? item = MarketingDpaEbpProductListResponseDataListItemVideosItem.FromJson(arrVideos.At(i));
-                if (item != null) { model.Videos.Add((MarketingDpaEbpProductListResponseDataListItemVideosItem)item); }
+                MarketingDpaDetailGetResponseDataListItemVideosItem? item = MarketingDpaDetailGetResponseDataListItemVideosItem.FromJson(arrVideos.At(i));
+                if (item != null) { model.Videos.Add((MarketingDpaDetailGetResponseDataListItemVideosItem)item); }
             }
         }
-        model.ImageUrls = new List<MarketingDpaEbpProductListResponseDataListItemImageUrlsItem>();
+        model.ImageUrls = new List<MarketingToolsSitePreviewResponseData>();
         JsonValue? arrImageUrls = OceanEngineJson.GetValue(obj, "image_urls");
         if (arrImageUrls != null && arrImageUrls.IsArray()) {
             for (int i = 0; i < arrImageUrls.Count(); i = i + 1) {
-                MarketingDpaEbpProductListResponseDataListItemImageUrlsItem? item = MarketingDpaEbpProductListResponseDataListItemImageUrlsItem.FromJson(arrImageUrls.At(i));
-                if (item != null) { model.ImageUrls.Add((MarketingDpaEbpProductListResponseDataListItemImageUrlsItem)item); }
+                MarketingToolsSitePreviewResponseData? item = MarketingToolsSitePreviewResponseData.FromJson(arrImageUrls.At(i));
+                if (item != null) { model.ImageUrls.Add((MarketingToolsSitePreviewResponseData)item); }
             }
         }
-        model.BrandInfo = MarketingDpaEbpProductListResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
-        model.ShopKeeperInfo = MarketingDpaEbpProductListResponseDataListItemShopKeeperInfo.FromJson(OceanEngineJson.GetValue(obj, "shop_keeper_info"));
-        model.LandingInfo = MarketingDpaEbpProductListResponseDataListItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "landing_info"));
+        model.BrandInfo = MarketingDpaDetailGetResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
+        model.ShopKeeperInfo = MarketingDpaDetailGetResponseDataListItemShopKeeperInfo.FromJson(OceanEngineJson.GetValue(obj, "shop_keeper_info"));
+        model.LandingInfo = MarketingDpaDetailGetResponseDataListItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "landing_info"));
         model.FirstCategory = OceanEngineJson.GetString(obj, "first_category", "");
         model.SubCategory = OceanEngineJson.GetString(obj, "sub_category", "");
         model.ThirdCategory = OceanEngineJson.GetString(obj, "third_category", "");
         model.FirstCategoryId = OceanEngineJson.GetString(obj, "first_category_id", "");
         model.SubCategoryId = OceanEngineJson.GetString(obj, "sub_category_id", "");
         model.ThirdCategoryId = OceanEngineJson.GetString(obj, "third_category_id", "");
-        model.PriceInfo = MarketingDpaEbpProductListResponseDataListItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
+        model.PriceInfo = MarketingDpaDetailGetResponseDataListItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
         model.Feature = OceanEngineJson.GetString(obj, "feature", "");
         model.Mark = OceanEngineJson.GetDouble(obj, "mark", 0.0);
         model.Bought = OceanEngineJson.GetLong(obj, "bought", 0L);
@@ -151,7 +154,7 @@ public class MarketingDpaEbpProductListResponseDataListItem {
         model.Province = OceanEngineJson.GetStringList(obj, "province");
         model.City = OceanEngineJson.GetStringList(obj, "city");
         model.Age = OceanEngineJson.GetLongList(obj, "age");
-        model.Profession = MarketingDpaEbpProductListResponseDataListItemProfession.FromJson(OceanEngineJson.GetValue(obj, "profession"));
+        model.Profession = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "profession"));
         return model;
     }
 }

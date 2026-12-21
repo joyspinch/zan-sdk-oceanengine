@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -24,9 +25,9 @@ public class MarketingClueCouponDetailResponseDataDataForm {
     // 分层提交文案说明，分层信息在Elements中，当不开启分层时，所有分层信息无效。文案长度不超过8个字符
     public string LayerSubmitText;
     // 表单元素
-    public MarketingClueCouponDetailResponseDataDataFormElements? Elements;
+    public MarketingClueFormDetailResponseDataDataFormElements? Elements;
     // 扩展属性
-    public MarketingClueCouponDetailResponseDataDataFormExtendInfo? ExtendInfo;
+    public MarketingClueFormDetailResponseDataDataFormExtendInfo? ExtendInfo;
 
     public static MarketingClueCouponDetailResponseDataDataForm? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -40,8 +41,8 @@ public class MarketingClueCouponDetailResponseDataDataForm {
         model.SubmitText = OceanEngineJson.GetString(obj, "submit_text", "");
         model.EnableLayer = OceanEngineJson.GetLong(obj, "enable_layer", 0L);
         model.LayerSubmitText = OceanEngineJson.GetString(obj, "layer_submit_text", "");
-        model.Elements = MarketingClueCouponDetailResponseDataDataFormElements.FromJson(OceanEngineJson.GetValue(obj, "elements"));
-        model.ExtendInfo = MarketingClueCouponDetailResponseDataDataFormExtendInfo.FromJson(OceanEngineJson.GetValue(obj, "extend_info"));
+        model.Elements = MarketingClueFormDetailResponseDataDataFormElements.FromJson(OceanEngineJson.GetValue(obj, "elements"));
+        model.ExtendInfo = MarketingClueFormDetailResponseDataDataFormExtendInfo.FromJson(OceanEngineJson.GetValue(obj, "extend_info"));
         return model;
     }
 }

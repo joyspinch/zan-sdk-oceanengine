@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingFileVideoAgentGetResponseData {
     // json返回值
     public List<MarketingFileVideoAgentGetResponseDataListItem> List;
     // 分页信息
-    public MarketingFileVideoAgentGetResponseDataPageInfo? PageInfo;
+    public StarMapClueGetResponseDataPageInfo? PageInfo;
 
     public static MarketingFileVideoAgentGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingFileVideoAgentGetResponseData {
                 if (item != null) { model.List.Add((MarketingFileVideoAgentGetResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingFileVideoAgentGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

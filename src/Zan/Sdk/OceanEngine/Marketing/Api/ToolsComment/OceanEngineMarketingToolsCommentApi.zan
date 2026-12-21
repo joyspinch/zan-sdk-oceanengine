@@ -57,13 +57,13 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 回复评论 (POST /open_api/v3.0/tools/comment/reply/, doc=1754803971592192)
-    public async OceanEngineResult<MarketingToolsCommentReplyResponseData> ReplyAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsCommentHideResponseData> ReplyAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/reply/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsCommentReplyResponseData>.Wrap(raw, MarketingToolsCommentReplyResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsCommentHideResponseData>.Wrap(raw, MarketingToolsCommentHideResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingToolsCommentReplyResponseData> ReplyAsync(long advertiserId, List<long> commentIds, string replyText, string token = "") {
+    public async OceanEngineResult<MarketingToolsCommentHideResponseData> ReplyAsync(long advertiserId, List<long> commentIds, string replyText, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLongs("comment_ids", commentIds);

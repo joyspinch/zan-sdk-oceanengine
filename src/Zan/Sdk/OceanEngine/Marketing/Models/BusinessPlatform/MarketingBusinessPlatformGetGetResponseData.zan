@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.FileAudio;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingBusinessPlatformGetGetResponseData {
     // 主体信息列表
     public List<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem> CompanyInfo;
     // 分页信息
-    public MarketingBusinessPlatformGetGetResponseDataPageInfo? PageInfo;
+    public MarketingFileAudioGetResponseDataPageInfo? PageInfo;
 
     public static MarketingBusinessPlatformGetGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingBusinessPlatformGetGetResponseData {
                 if (item != null) { model.CompanyInfo.Add((MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem)item); }
             }
         }
-        model.PageInfo = MarketingBusinessPlatformGetGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = MarketingFileAudioGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

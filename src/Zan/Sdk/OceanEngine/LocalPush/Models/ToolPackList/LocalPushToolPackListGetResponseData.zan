@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.ToolPack;
+using Zan.Sdk.OceanEngine.Qianchuan.Models.AwemeAuthList;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -10,24 +12,24 @@ namespace Zan.Sdk.OceanEngine.LocalPush.Models.ToolPackList;
 public class LocalPushToolPackListGetResponseData {
     public JsonValue? RawJson;
     // 留资组件列表
-    public List<LocalPushToolPackListGetResponseDataToolPackListItem> ToolPackList;
+    public List<LocalPushToolPackDetailResponseDataToolPackInfo> ToolPackList;
     // 分页
-    public LocalPushToolPackListGetResponseDataPagination? Pagination;
+    public QianchuanAwemeAuthListGetResponseDataPageInfo? Pagination;
 
     public static LocalPushToolPackListGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         LocalPushToolPackListGetResponseData model = new LocalPushToolPackListGetResponseData();
         model.RawJson = obj;
-        model.ToolPackList = new List<LocalPushToolPackListGetResponseDataToolPackListItem>();
+        model.ToolPackList = new List<LocalPushToolPackDetailResponseDataToolPackInfo>();
         JsonValue? arrToolPackList = OceanEngineJson.GetValue(obj, "tool_pack_list");
         if (arrToolPackList != null && arrToolPackList.IsArray()) {
             for (int i = 0; i < arrToolPackList.Count(); i = i + 1) {
-                LocalPushToolPackListGetResponseDataToolPackListItem? item = LocalPushToolPackListGetResponseDataToolPackListItem.FromJson(arrToolPackList.At(i));
-                if (item != null) { model.ToolPackList.Add((LocalPushToolPackListGetResponseDataToolPackListItem)item); }
+                LocalPushToolPackDetailResponseDataToolPackInfo? item = LocalPushToolPackDetailResponseDataToolPackInfo.FromJson(arrToolPackList.At(i));
+                if (item != null) { model.ToolPackList.Add((LocalPushToolPackDetailResponseDataToolPackInfo)item); }
             }
         }
-        model.Pagination = LocalPushToolPackListGetResponseDataPagination.FromJson(OceanEngineJson.GetValue(obj, "pagination"));
+        model.Pagination = QianchuanAwemeAuthListGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "pagination"));
         return model;
     }
 }

@@ -18,7 +18,7 @@ public class LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRec
     // 账户间转账状态 可选值: NO_TRANSFER 未转账 TRANSFER_FAILED 转账失败(终态) TRANSFER_ING 转账中 TRANSF...
     public string TransferStatus;
     // 转账资金类型列表
-    public List<LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem> TransferCapitalRecordList;
+    public List<LocalPushCgTransferGetGetResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem> TransferCapitalRecordList;
     // 账户间转账编号
     public string TargetTransferSerial;
 
@@ -31,12 +31,12 @@ public class LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRec
         model.TargetAccountId = OceanEngineJson.GetLong(obj, "target_account_id", 0L);
         model.TransferAmount = OceanEngineJson.GetLong(obj, "transfer_amount", 0L);
         model.TransferStatus = OceanEngineJson.GetString(obj, "transfer_status", "");
-        model.TransferCapitalRecordList = new List<LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem>();
+        model.TransferCapitalRecordList = new List<LocalPushCgTransferGetGetResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem>();
         JsonValue? arrTransferCapitalRecordList = OceanEngineJson.GetValue(obj, "transfer_capital_record_list");
         if (arrTransferCapitalRecordList != null && arrTransferCapitalRecordList.IsArray()) {
             for (int i = 0; i < arrTransferCapitalRecordList.Count(); i = i + 1) {
-                LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem? item = LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem.FromJson(arrTransferCapitalRecordList.At(i));
-                if (item != null) { model.TransferCapitalRecordList.Add((LocalPushCgTransferQueryTransferDetailResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem)item); }
+                LocalPushCgTransferGetGetResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem? item = LocalPushCgTransferGetGetResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem.FromJson(arrTransferCapitalRecordList.At(i));
+                if (item != null) { model.TransferCapitalRecordList.Add((LocalPushCgTransferGetGetResponseDataTransferTargetRecordListItemTransferCapitalRecordListItem)item); }
             }
         }
         model.TargetTransferSerial = OceanEngineJson.GetString(obj, "target_transfer_serial", "");

@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Wallet;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.Wallet;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.Wallet;
 
@@ -17,13 +17,13 @@ public class OceanEngineMarketingWalletApi {
     }
 
     // 钱包充值校验 (GET /open_api/v3.0/wallet/charge/verify/get/, doc=1855620253598148)
-    public async OceanEngineResult<MarketingWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/wallet/charge/verify/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingWalletChargeVerifyGetResponseData>.Wrap(raw, MarketingWalletChargeVerifyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData>.Wrap(raw, LocalPushWalletChargeVerifyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(long accountId, long walletId, string chargeType, string token = "") {
+    public async OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(long accountId, long walletId, string chargeType, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("account_id", accountId);
         req.QueryLong("wallet_id", walletId);
@@ -36,10 +36,10 @@ public class OceanEngineMarketingWalletApi {
     }
 
     // 钱包查询汇款码列表 (GET /open_api/v3.0/wallet/remittance_code/list/get/, doc=1859992775252292)
-    public async OceanEngineResult<MarketingWalletRemittanceCodeListGetResponseData> RemittanceCodeListGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushWalletRemittanceCodeListGetResponseData> RemittanceCodeListGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/wallet/remittance_code/list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingWalletRemittanceCodeListGetResponseData>.Wrap(raw, MarketingWalletRemittanceCodeListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushWalletRemittanceCodeListGetResponseData>.Wrap(raw, LocalPushWalletRemittanceCodeListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse RemittanceCodeListGetRawAsync(JsonValue? query = null, string token = "") {

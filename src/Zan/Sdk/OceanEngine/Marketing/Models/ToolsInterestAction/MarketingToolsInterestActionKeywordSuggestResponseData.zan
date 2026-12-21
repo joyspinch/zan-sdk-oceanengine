@@ -10,19 +10,19 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsInterestAction;
 public class MarketingToolsInterestActionKeywordSuggestResponseData {
     public JsonValue? RawJson;
     // 关键词列表
-    public List<MarketingToolsInterestActionKeywordSuggestResponseDataKeywordsItem> Keywords;
+    public List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem> Keywords;
 
     public static MarketingToolsInterestActionKeywordSuggestResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         MarketingToolsInterestActionKeywordSuggestResponseData model = new MarketingToolsInterestActionKeywordSuggestResponseData();
         model.RawJson = obj;
-        model.Keywords = new List<MarketingToolsInterestActionKeywordSuggestResponseDataKeywordsItem>();
+        model.Keywords = new List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem>();
         JsonValue? arrKeywords = OceanEngineJson.GetValue(obj, "keywords");
         if (arrKeywords != null && arrKeywords.IsArray()) {
             for (int i = 0; i < arrKeywords.Count(); i = i + 1) {
-                MarketingToolsInterestActionKeywordSuggestResponseDataKeywordsItem? item = MarketingToolsInterestActionKeywordSuggestResponseDataKeywordsItem.FromJson(arrKeywords.At(i));
-                if (item != null) { model.Keywords.Add((MarketingToolsInterestActionKeywordSuggestResponseDataKeywordsItem)item); }
+                MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem? item = MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem.FromJson(arrKeywords.At(i));
+                if (item != null) { model.Keywords.Add((MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem)item); }
             }
         }
         return model;

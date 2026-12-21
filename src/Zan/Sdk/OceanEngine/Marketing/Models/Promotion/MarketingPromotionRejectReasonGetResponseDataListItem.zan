@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.OcProjectRejectReason;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingPromotionRejectReasonGetResponseDataListItem {
     // 营销ID
     public long PromotionId;
     // 营销维度审核建议列表
-    public List<MarketingPromotionRejectReasonGetResponseDataListItemPromotionRejectItem> PromotionReject;
+    public List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem> PromotionReject;
     // 素材维度审核建议列表
     public List<MarketingPromotionRejectReasonGetResponseDataListItemMaterialRejectItem> MaterialReject;
 
@@ -22,12 +23,12 @@ public class MarketingPromotionRejectReasonGetResponseDataListItem {
         MarketingPromotionRejectReasonGetResponseDataListItem model = new MarketingPromotionRejectReasonGetResponseDataListItem();
         model.RawJson = obj;
         model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        model.PromotionReject = new List<MarketingPromotionRejectReasonGetResponseDataListItemPromotionRejectItem>();
+        model.PromotionReject = new List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem>();
         JsonValue? arrPromotionReject = OceanEngineJson.GetValue(obj, "promotion_reject");
         if (arrPromotionReject != null && arrPromotionReject.IsArray()) {
             for (int i = 0; i < arrPromotionReject.Count(); i = i + 1) {
-                MarketingPromotionRejectReasonGetResponseDataListItemPromotionRejectItem? item = MarketingPromotionRejectReasonGetResponseDataListItemPromotionRejectItem.FromJson(arrPromotionReject.At(i));
-                if (item != null) { model.PromotionReject.Add((MarketingPromotionRejectReasonGetResponseDataListItemPromotionRejectItem)item); }
+                MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem? item = MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem.FromJson(arrPromotionReject.At(i));
+                if (item != null) { model.PromotionReject.Add((MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem)item); }
             }
         }
         model.MaterialReject = new List<MarketingPromotionRejectReasonGetResponseDataListItemMaterialRejectItem>();

@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -11,9 +13,9 @@ public class MarketingReportCustomGetResponseData {
     public JsonValue? RawJson;
     public List<MarketingReportCustomGetResponseDataRowsItem> Rows;
     // 指标汇总数据
-    public MarketingReportCustomGetResponseDataTotalMetrics? TotalMetrics;
+    public MarketingDouplusOrderCloseResponseDataFailList? TotalMetrics;
     // 分页信息
-    public MarketingReportCustomGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
 
     public static MarketingReportCustomGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -28,8 +30,8 @@ public class MarketingReportCustomGetResponseData {
                 if (item != null) { model.Rows.Add((MarketingReportCustomGetResponseDataRowsItem)item); }
             }
         }
-        model.TotalMetrics = MarketingReportCustomGetResponseDataTotalMetrics.FromJson(OceanEngineJson.GetValue(obj, "total_metrics"));
-        model.PageInfo = MarketingReportCustomGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.TotalMetrics = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "total_metrics"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

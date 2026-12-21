@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.DeliveryQualification;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -20,7 +21,7 @@ public class MarketingAdvertiserDeliveryQualificationListResponseDataListItem {
     // 审核时间，格式：yyyy-mm-dd hh:mm:ss
     public string AuditTime;
     // 资质图片列表
-    public List<MarketingAdvertiserDeliveryQualificationListResponseDataListItemImagesItem> Images;
+    public List<LocalPushDeliveryQualificationListResponseDataQualificationsItemImagesItem> Images;
 
     public static MarketingAdvertiserDeliveryQualificationListResponseDataListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -32,12 +33,12 @@ public class MarketingAdvertiserDeliveryQualificationListResponseDataListItem {
         model.Status = OceanEngineJson.GetString(obj, "status", "");
         model.RejectReason = OceanEngineJson.GetString(obj, "reject_reason", "");
         model.AuditTime = OceanEngineJson.GetString(obj, "audit_time", "");
-        model.Images = new List<MarketingAdvertiserDeliveryQualificationListResponseDataListItemImagesItem>();
+        model.Images = new List<LocalPushDeliveryQualificationListResponseDataQualificationsItemImagesItem>();
         JsonValue? arrImages = OceanEngineJson.GetValue(obj, "images");
         if (arrImages != null && arrImages.IsArray()) {
             for (int i = 0; i < arrImages.Count(); i = i + 1) {
-                MarketingAdvertiserDeliveryQualificationListResponseDataListItemImagesItem? item = MarketingAdvertiserDeliveryQualificationListResponseDataListItemImagesItem.FromJson(arrImages.At(i));
-                if (item != null) { model.Images.Add((MarketingAdvertiserDeliveryQualificationListResponseDataListItemImagesItem)item); }
+                LocalPushDeliveryQualificationListResponseDataQualificationsItemImagesItem? item = LocalPushDeliveryQualificationListResponseDataQualificationsItemImagesItem.FromJson(arrImages.At(i));
+                if (item != null) { model.Images.Add((LocalPushDeliveryQualificationListResponseDataQualificationsItemImagesItem)item); }
             }
         }
         return model;

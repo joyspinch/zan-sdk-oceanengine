@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -24,9 +26,9 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItem {
     // 按钮组件描述
     public MarketingToolsSiteTemplateCreateResponseDataBricksItemButton? Button;
     // 表单组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemForm? Form;
+    public MarketingClueFormCreateResponseDataData? Form;
     // 发券组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemCoupon? Coupon;
+    public MarketingClueCouponCreateResponseDataData? Coupon;
     // 微信小游戏组件描述
     public MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatGame? WechatGame;
     // 微信小程序组件描述
@@ -44,8 +46,8 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItem {
         model.PictureGroup = MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureGroup.FromJson(OceanEngineJson.GetValue(obj, "picture_group"));
         model.Text = MarketingToolsSiteTemplateCreateResponseDataBricksItemText.FromJson(OceanEngineJson.GetValue(obj, "text"));
         model.Button = MarketingToolsSiteTemplateCreateResponseDataBricksItemButton.FromJson(OceanEngineJson.GetValue(obj, "button"));
-        model.Form = MarketingToolsSiteTemplateCreateResponseDataBricksItemForm.FromJson(OceanEngineJson.GetValue(obj, "form"));
-        model.Coupon = MarketingToolsSiteTemplateCreateResponseDataBricksItemCoupon.FromJson(OceanEngineJson.GetValue(obj, "coupon"));
+        model.Form = MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "form"));
+        model.Coupon = MarketingClueCouponCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "coupon"));
         model.WechatGame = MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatGame.FromJson(OceanEngineJson.GetValue(obj, "wechat_game"));
         model.WechatApplet = MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatApplet.FromJson(OceanEngineJson.GetValue(obj, "wechat_applet"));
         return model;

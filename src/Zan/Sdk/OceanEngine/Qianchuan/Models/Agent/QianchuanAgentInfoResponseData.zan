@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Agent;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -14,7 +15,7 @@ public class QianchuanAgentInfoResponseData {
     // 返回信息,详见【附录-返回码】
     public string Message;
     // 代理商列表
-    public List<QianchuanAgentInfoResponseDataDataItem> Data;
+    public List<StarMapAgentInfoResponseDataData> Data;
     // 请求日志id
     public string RequestIdField;
 
@@ -25,12 +26,12 @@ public class QianchuanAgentInfoResponseData {
         model.RawJson = obj;
         model.Code = OceanEngineJson.GetLong(obj, "code", 0L);
         model.Message = OceanEngineJson.GetString(obj, "message", "");
-        model.Data = new List<QianchuanAgentInfoResponseDataDataItem>();
+        model.Data = new List<StarMapAgentInfoResponseDataData>();
         JsonValue? arrData = OceanEngineJson.GetValue(obj, "data");
         if (arrData != null && arrData.IsArray()) {
             for (int i = 0; i < arrData.Count(); i = i + 1) {
-                QianchuanAgentInfoResponseDataDataItem? item = QianchuanAgentInfoResponseDataDataItem.FromJson(arrData.At(i));
-                if (item != null) { model.Data.Add((QianchuanAgentInfoResponseDataDataItem)item); }
+                StarMapAgentInfoResponseDataData? item = StarMapAgentInfoResponseDataData.FromJson(arrData.At(i));
+                if (item != null) { model.Data.Add((StarMapAgentInfoResponseDataData)item); }
             }
         }
         model.RequestIdField = OceanEngineJson.GetString(obj, "request_id", "");

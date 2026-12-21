@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingRejectMaterialGetResponseData {
     // 原素材及修复素材列表
     public List<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem> RepairMaterialInfo;
     // 分页信息
-    public MarketingRejectMaterialGetResponseDataPageInfo? PageInfo;
+    public StarMapClueGetResponseDataPageInfo? PageInfo;
 
     public static MarketingRejectMaterialGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingRejectMaterialGetResponseData {
                 if (item != null) { model.RepairMaterialInfo.Add((MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem)item); }
             }
         }
-        model.PageInfo = MarketingRejectMaterialGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

@@ -12,7 +12,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppoint
     // 游戏站ID
     public string GameId;
     // 链接信息
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEventLink? Link;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemTextLinkDto? Link;
 
     public static MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEvent? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,7 +20,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppoint
         MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEvent model = new MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEvent();
         model.RawJson = obj;
         model.GameId = OceanEngineJson.GetString(obj, "game_id", "");
-        model.Link = MarketingToolsSiteTemplateCreateResponseDataBricksItemButtonAppointEventLink.FromJson(OceanEngineJson.GetValue(obj, "link"));
+        model.Link = MarketingToolsSiteTemplateCreateResponseDataBricksItemTextLinkDto.FromJson(OceanEngineJson.GetValue(obj, "link"));
         return model;
     }
 }

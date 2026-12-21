@@ -10,7 +10,7 @@ namespace Zan.Sdk.OceanEngine.Qianchuan.Models.ToolsInterestAction;
 public class QianchuanToolsInterestActionId2wordResponseDataData {
     public JsonValue? RawJson;
     // 类目列表
-    public List<QianchuanToolsInterestActionId2wordResponseDataDataCategoriesItem> Categories;
+    public List<QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem> Categories;
     // 关键词列表
     public List<QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem> Keywords;
 
@@ -19,12 +19,12 @@ public class QianchuanToolsInterestActionId2wordResponseDataData {
         if (obj == null) { return null; }
         QianchuanToolsInterestActionId2wordResponseDataData model = new QianchuanToolsInterestActionId2wordResponseDataData();
         model.RawJson = obj;
-        model.Categories = new List<QianchuanToolsInterestActionId2wordResponseDataDataCategoriesItem>();
+        model.Categories = new List<QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem>();
         JsonValue? arrCategories = OceanEngineJson.GetValue(obj, "categories");
         if (arrCategories != null && arrCategories.IsArray()) {
             for (int i = 0; i < arrCategories.Count(); i = i + 1) {
-                QianchuanToolsInterestActionId2wordResponseDataDataCategoriesItem? item = QianchuanToolsInterestActionId2wordResponseDataDataCategoriesItem.FromJson(arrCategories.At(i));
-                if (item != null) { model.Categories.Add((QianchuanToolsInterestActionId2wordResponseDataDataCategoriesItem)item); }
+                QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem? item = QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem.FromJson(arrCategories.At(i));
+                if (item != null) { model.Categories.Add((QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem)item); }
             }
         }
         model.Keywords = new List<QianchuanToolsInterestActionId2wordResponseDataDataKeywordsItem>();

@@ -19,7 +19,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItemShopKeeperInf
     public string Contact;
     // 客服电话
     public string ServicePhone;
-    public MarketingDpaEbpClueProductListResponseDataProductsItemShopKeeperInfoTargetUrl? TargetUrl;
+    public MarketingDpaEbpClueProductListResponseDataProductsItemLandingInfo? TargetUrl;
     // 商家Logo
     public string Logo;
 
@@ -33,7 +33,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItemShopKeeperInf
         model.Address = OceanEngineJson.GetString(obj, "address", "");
         model.Contact = OceanEngineJson.GetString(obj, "contact", "");
         model.ServicePhone = OceanEngineJson.GetString(obj, "service_phone", "");
-        model.TargetUrl = MarketingDpaEbpClueProductListResponseDataProductsItemShopKeeperInfoTargetUrl.FromJson(OceanEngineJson.GetValue(obj, "target_url"));
+        model.TargetUrl = MarketingDpaEbpClueProductListResponseDataProductsItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "target_url"));
         model.Logo = OceanEngineJson.GetString(obj, "logo", "");
         return model;
     }

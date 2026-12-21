@@ -66,13 +66,13 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 更新预算组 (POST /open_api/v3.0/budget_group/update/, doc=1780643450710028)
-    public async OceanEngineResult<MarketingBudgetGroupUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBudgetGroupUpdateResponseData>.Wrap(raw, MarketingBudgetGroupUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingBudgetGroupCreateResponseData>.Wrap(raw, MarketingBudgetGroupCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingBudgetGroupUpdateResponseData> UpdateAsync(long advertiserId, long budgetGroupId, string budgetGroupName, double budgetGroupBudget, string token = "") {
+    public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> UpdateAsync(long advertiserId, long budgetGroupId, string budgetGroupName, double budgetGroupBudget, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLong("budget_group_id", budgetGroupId);

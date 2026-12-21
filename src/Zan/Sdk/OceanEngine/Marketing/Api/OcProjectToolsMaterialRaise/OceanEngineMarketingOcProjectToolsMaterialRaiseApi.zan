@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.OcProjectToolsKeyword;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -28,13 +29,13 @@ public class OceanEngineMarketingOcProjectToolsMaterialRaiseApi {
     }
 
     // 删除素材起量调控任务 (POST /open_api/v3.0/oc_project/tools_material_raise/delete/, doc=1872038932102156)
-    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_material_raise/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData>.Wrap(raw, MarketingOcProjectToolsMaterialRaiseDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData>.Wrap(raw, MarketingOcProjectToolsKeywordDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
+    public async OceanEngineResult<MarketingOcProjectToolsKeywordDeleteResponseData> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLongs("schedule_ids", scheduleIds);

@@ -10,19 +10,19 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.DpaClueProduct;
 public class MarketingDpaClueProductDetailResponseData {
     public JsonValue? RawJson;
     // 商品信息
-    public List<MarketingDpaClueProductDetailResponseDataProductsItem> Products;
+    public List<MarketingDpaClueProductListResponseDataProductsItem> Products;
 
     public static MarketingDpaClueProductDetailResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         MarketingDpaClueProductDetailResponseData model = new MarketingDpaClueProductDetailResponseData();
         model.RawJson = obj;
-        model.Products = new List<MarketingDpaClueProductDetailResponseDataProductsItem>();
+        model.Products = new List<MarketingDpaClueProductListResponseDataProductsItem>();
         JsonValue? arrProducts = OceanEngineJson.GetValue(obj, "products");
         if (arrProducts != null && arrProducts.IsArray()) {
             for (int i = 0; i < arrProducts.Count(); i = i + 1) {
-                MarketingDpaClueProductDetailResponseDataProductsItem? item = MarketingDpaClueProductDetailResponseDataProductsItem.FromJson(arrProducts.At(i));
-                if (item != null) { model.Products.Add((MarketingDpaClueProductDetailResponseDataProductsItem)item); }
+                MarketingDpaClueProductListResponseDataProductsItem? item = MarketingDpaClueProductListResponseDataProductsItem.FromJson(arrProducts.At(i));
+                if (item != null) { model.Products.Add((MarketingDpaClueProductListResponseDataProductsItem)item); }
             }
         }
         return model;

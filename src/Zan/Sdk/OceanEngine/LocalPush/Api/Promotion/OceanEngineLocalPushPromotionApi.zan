@@ -122,13 +122,13 @@ public class OceanEngineLocalPushPromotionApi {
     }
 
     // 批量更新单元状态 (POST /open_api/v3.0/local/promotion/status/update/, doc=1809958381935689)
-    public async OceanEngineResult<LocalPushPromotionStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushPromotionStatusUpdateResponseData>.Wrap(raw, LocalPushPromotionStatusUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<LocalPushPromotionStatusUpdateResponseData> StatusUpdateAsync(long localAccountId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(long localAccountId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("local_account_id", localAccountId);
         req.BodyValue("data", data);

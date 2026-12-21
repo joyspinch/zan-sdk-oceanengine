@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingToolsAppManagementExtendPackageListV2ResponseData {
     // 分包数据列表
     public List<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem> List;
     // 分页信息
-    public MarketingToolsAppManagementExtendPackageListV2ResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
 
     public static MarketingToolsAppManagementExtendPackageListV2ResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingToolsAppManagementExtendPackageListV2ResponseData {
                 if (item != null) { model.List.Add((MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingToolsAppManagementExtendPackageListV2ResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

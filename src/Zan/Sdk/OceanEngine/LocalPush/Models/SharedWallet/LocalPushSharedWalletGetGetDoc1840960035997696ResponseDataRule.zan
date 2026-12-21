@@ -10,7 +10,7 @@ namespace Zan.Sdk.OceanEngine.LocalPush.Models.SharedWallet;
 public class LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRule {
     public JsonValue? RawJson;
     // 余额预警规则组
-    public List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBalanceAlertRulesItem> BalanceAlertRules;
+    public List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetAlertRulesItem> BalanceAlertRules;
     // 预算使用率预警规则组
     public List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetUsageAlertRulesItem> BudgetUsageAlertRules;
     // 预算剩余预警规则组
@@ -25,12 +25,12 @@ public class LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRule {
         if (obj == null) { return null; }
         LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRule model = new LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRule();
         model.RawJson = obj;
-        model.BalanceAlertRules = new List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBalanceAlertRulesItem>();
+        model.BalanceAlertRules = new List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetAlertRulesItem>();
         JsonValue? arrBalanceAlertRules = OceanEngineJson.GetValue(obj, "balance_alert_rules");
         if (arrBalanceAlertRules != null && arrBalanceAlertRules.IsArray()) {
             for (int i = 0; i < arrBalanceAlertRules.Count(); i = i + 1) {
-                LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBalanceAlertRulesItem? item = LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBalanceAlertRulesItem.FromJson(arrBalanceAlertRules.At(i));
-                if (item != null) { model.BalanceAlertRules.Add((LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBalanceAlertRulesItem)item); }
+                LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetAlertRulesItem? item = LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetAlertRulesItem.FromJson(arrBalanceAlertRules.At(i));
+                if (item != null) { model.BalanceAlertRules.Add((LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetAlertRulesItem)item); }
             }
         }
         model.BudgetUsageAlertRules = new List<LocalPushSharedWalletGetGetDoc1840960035997696ResponseDataRuleBudgetUsageAlertRulesItem>();

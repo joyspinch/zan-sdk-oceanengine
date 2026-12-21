@@ -106,13 +106,13 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 删除核销员 (POST /open_api/2/clue/coupon/employee/delete/, doc=1696710642825228)
-    public async OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData> EmployeeDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> EmployeeDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/employee/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData>.Wrap(raw, MarketingClueCouponEmployeeDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueCouponCodeConsumeResponseData>.Wrap(raw, MarketingClueCouponCodeConsumeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData> EmployeeDeleteAsync(long advertiserId, JsonValue? list, string token = "") {
+    public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> EmployeeDeleteAsync(long advertiserId, JsonValue? list, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("list", list);

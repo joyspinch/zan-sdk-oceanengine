@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.OcProject;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,11 +13,11 @@ public class LocalPushProjectDetailResponseDataAudience {
     // 地域设置，枚举值： ALL 不限 LOCAL 自定义区域 POI 门店附近 REGION 按行政区域
     public string District;
     // 行政区域定向设置
-    public LocalPushProjectDetailResponseDataAudienceRegion? Region;
+    public LocalPushOcProjectGetResponseDataAudienceRegion? Region;
     // 自定义区域定向设置
     public List<LocalPushProjectDetailResponseDataAudienceCustomAreaItem> CustomArea;
     // 门店附近定向设置
-    public LocalPushProjectDetailResponseDataAudiencePoiAround? PoiAround;
+    public LocalPushOcProjectGetResponseDataAudiencePoiAround? PoiAround;
     // 性别，枚举值： FEMALE 女 MALE 男 NONE 不限
     public string Gender;
     // 年龄，枚举值： 5分段（age_5_part_set） AGE_BETWEEN_18_19 AGE_BETWEEN_20_23 AGE_BETWEEN_2...
@@ -35,8 +36,8 @@ public class LocalPushProjectDetailResponseDataAudience {
     public string FilterAwemeFansCount;
     // 行为兴趣设置，仅线索单元支持返回，可选值: INTERESTACTION_AUTO 系统推荐 INTERESTACTION_CUSTOM 自定义 INTE...
     public string CustomizedInterestAction;
-    public LocalPushProjectDetailResponseDataAudienceInterestConfig? InterestConfig;
-    public LocalPushProjectDetailResponseDataAudienceActionConfig? ActionConfig;
+    public LocalPushOcProjectGetResponseDataAudienceInterestConfig? InterestConfig;
+    public LocalPushOcProjectGetResponseDataAudienceActionConfig? ActionConfig;
 
     public static LocalPushProjectDetailResponseDataAudience? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -44,7 +45,7 @@ public class LocalPushProjectDetailResponseDataAudience {
         LocalPushProjectDetailResponseDataAudience model = new LocalPushProjectDetailResponseDataAudience();
         model.RawJson = obj;
         model.District = OceanEngineJson.GetString(obj, "district", "");
-        model.Region = LocalPushProjectDetailResponseDataAudienceRegion.FromJson(OceanEngineJson.GetValue(obj, "region"));
+        model.Region = LocalPushOcProjectGetResponseDataAudienceRegion.FromJson(OceanEngineJson.GetValue(obj, "region"));
         model.CustomArea = new List<LocalPushProjectDetailResponseDataAudienceCustomAreaItem>();
         JsonValue? arrCustomArea = OceanEngineJson.GetValue(obj, "custom_area");
         if (arrCustomArea != null && arrCustomArea.IsArray()) {
@@ -53,7 +54,7 @@ public class LocalPushProjectDetailResponseDataAudience {
                 if (item != null) { model.CustomArea.Add((LocalPushProjectDetailResponseDataAudienceCustomAreaItem)item); }
             }
         }
-        model.PoiAround = LocalPushProjectDetailResponseDataAudiencePoiAround.FromJson(OceanEngineJson.GetValue(obj, "poi_around"));
+        model.PoiAround = LocalPushOcProjectGetResponseDataAudiencePoiAround.FromJson(OceanEngineJson.GetValue(obj, "poi_around"));
         model.Gender = OceanEngineJson.GetString(obj, "gender", "");
         model.Age = OceanEngineJson.GetStringList(obj, "age");
         model.RetargetingTags = OceanEngineJson.GetLongList(obj, "retargeting_tags");
@@ -63,8 +64,8 @@ public class LocalPushProjectDetailResponseDataAudience {
         model.FilterAwemeAbnormalActive = OceanEngineJson.GetString(obj, "filter_aweme_abnormal_active", "");
         model.FilterAwemeFansCount = OceanEngineJson.GetString(obj, "filter_aweme_fans_count", "");
         model.CustomizedInterestAction = OceanEngineJson.GetString(obj, "customized_interest_action", "");
-        model.InterestConfig = LocalPushProjectDetailResponseDataAudienceInterestConfig.FromJson(OceanEngineJson.GetValue(obj, "interest_config"));
-        model.ActionConfig = LocalPushProjectDetailResponseDataAudienceActionConfig.FromJson(OceanEngineJson.GetValue(obj, "action_config"));
+        model.InterestConfig = LocalPushOcProjectGetResponseDataAudienceInterestConfig.FromJson(OceanEngineJson.GetValue(obj, "interest_config"));
+        model.ActionConfig = LocalPushOcProjectGetResponseDataAudienceActionConfig.FromJson(OceanEngineJson.GetValue(obj, "action_config"));
         return model;
     }
 }

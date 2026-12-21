@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Project;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -54,7 +55,7 @@ public class LocalPushOcProjectListResponseDataProjectListItem {
     // 门店详情信息
     public LocalPushOcProjectListResponseDataProjectListItemPoiInfo? PoiInfo;
     // 商品信息
-    public LocalPushOcProjectListResponseDataProjectListItemProductInfo? ProductInfo;
+    public LocalPushProjectListResponseDataProjectListItemProductInfo? ProductInfo;
 
     public static LocalPushOcProjectListResponseDataProjectListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -83,7 +84,7 @@ public class LocalPushOcProjectListResponseDataProjectListItem {
         model.AudiencePackageId = OceanEngineJson.GetLong(obj, "audience_package_id", 0L);
         model.OptStatus = OceanEngineJson.GetLong(obj, "opt_status", 0L);
         model.PoiInfo = LocalPushOcProjectListResponseDataProjectListItemPoiInfo.FromJson(OceanEngineJson.GetValue(obj, "poi_info"));
-        model.ProductInfo = LocalPushOcProjectListResponseDataProjectListItemProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
+        model.ProductInfo = LocalPushProjectListResponseDataProjectListItemProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
         return model;
     }
 }

@@ -24,7 +24,7 @@ public class StarMapInfoInfoResponseDataInfoListItem {
     // 一级行业
     public StarMapInfoInfoResponseDataInfoListItemFirstInfo? FirstInfo;
     // 二级行业
-    public StarMapInfoInfoResponseDataInfoListItemSecondInfo? SecondInfo;
+    public StarMapInfoInfoResponseDataInfoListItemFirstInfo? SecondInfo;
     // 创建时间
     public long CreateTime;
 
@@ -40,7 +40,7 @@ public class StarMapInfoInfoResponseDataInfoListItem {
         model.CategoryId = OceanEngineJson.GetLong(obj, "category_id", 0L);
         model.CompanyId = OceanEngineJson.GetLong(obj, "company_id", 0L);
         model.FirstInfo = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(OceanEngineJson.GetValue(obj, "first_info"));
-        model.SecondInfo = StarMapInfoInfoResponseDataInfoListItemSecondInfo.FromJson(OceanEngineJson.GetValue(obj, "second_info"));
+        model.SecondInfo = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(OceanEngineJson.GetValue(obj, "second_info"));
         model.CreateTime = OceanEngineJson.GetLong(obj, "create_time", 0L);
         return model;
     }

@@ -16,7 +16,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchor {
     // 鸿蒙锚点入口标题
     public string HarmonyAnchorTitle;
     // 商品大图，推荐比例 1：1
-    public MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorProductImage? ProductImage;
+    public MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? ProductImage;
     // 商品名称，长度1～10
     public string ProductName;
     // 商品标签列表，每个标签长度：1～4，标签个数：1～3
@@ -30,7 +30,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchor {
     // APP名称，长度：1～6
     public string AppName;
     // APP图标，推荐比例1：1
-    public MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorAppIcon? AppIcon;
+    public MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? AppIcon;
     // APP下载引导文案，长度：1～12
     public string DownloadGuideText;
     // 跳转链接类型枚举， 1 ：橙子建站，橙子建站落地页设置字段必填； 2 ：第三方落地页，第三方落地页设置字段必填
@@ -44,7 +44,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchor {
     // 安卓包名
     public string AndroidPkgName;
     // 官方互动banner图，推荐尺寸1032*360px
-    public MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorOfficialActiBannerImage? OfficialActiBannerImage;
+    public MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? OfficialActiBannerImage;
     // 官方活动描述详情，长度：1～15
     public string OfficialActiText;
     // 商品价格（允许2位小数，且单位：元）
@@ -58,21 +58,21 @@ public class MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchor {
         model.IosAnchorTitle = OceanEngineJson.GetString(obj, "ios_anchor_title", "");
         model.AndroidAnchorTitle = OceanEngineJson.GetString(obj, "android_anchor_title", "");
         model.HarmonyAnchorTitle = OceanEngineJson.GetString(obj, "harmony_anchor_title", "");
-        model.ProductImage = MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorProductImage.FromJson(OceanEngineJson.GetValue(obj, "product_image"));
+        model.ProductImage = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(OceanEngineJson.GetValue(obj, "product_image"));
         model.ProductName = OceanEngineJson.GetString(obj, "product_name", "");
         model.ProductTags = OceanEngineJson.GetStringList(obj, "product_tags");
         model.ActivitiyInfo = OceanEngineJson.GetString(obj, "activitiy_info", "");
         model.ServiceInfo = OceanEngineJson.GetString(obj, "service_info", "");
         model.DetailInfo = OceanEngineJson.GetString(obj, "detail_info", "");
         model.AppName = OceanEngineJson.GetString(obj, "app_name", "");
-        model.AppIcon = MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorAppIcon.FromJson(OceanEngineJson.GetValue(obj, "app_icon"));
+        model.AppIcon = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(OceanEngineJson.GetValue(obj, "app_icon"));
         model.DownloadGuideText = OceanEngineJson.GetString(obj, "download_guide_text", "");
         model.ExternalType = OceanEngineJson.GetLong(obj, "external_type", 0L);
         model.OrangeSiteInfo = MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorOrangeSiteInfo.FromJson(OceanEngineJson.GetValue(obj, "orange_site_info"));
         model.ThirdSiteInfo = MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorThirdSiteInfo.FromJson(OceanEngineJson.GetValue(obj, "third_site_info"));
         model.AppOpenUrl = OceanEngineJson.GetString(obj, "app_open_url", "");
         model.AndroidPkgName = OceanEngineJson.GetString(obj, "android_pkg_name", "");
-        model.OfficialActiBannerImage = MarketingNativeAnchorDetailResponseDataListItemAppEcommerceAnchorOfficialActiBannerImage.FromJson(OceanEngineJson.GetValue(obj, "official_acti_banner_image"));
+        model.OfficialActiBannerImage = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(OceanEngineJson.GetValue(obj, "official_acti_banner_image"));
         model.OfficialActiText = OceanEngineJson.GetString(obj, "official_acti_text", "");
         model.ProductPrice = OceanEngineJson.GetDouble(obj, "product_price", 0.0);
         return model;

@@ -16,7 +16,7 @@ public class LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransfe
     // 可转余额（单位：分）
     public long TransferBalance;
     // 可转资金子类型明细列表
-    public List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItemCapitalSubDetailsItem> CapitalSubDetails;
+    public List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItemCapitalSubDetailsItem> CapitalSubDetails;
 
     public static LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -26,12 +26,12 @@ public class LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransfe
         model.Platform = OceanEngineJson.GetString(obj, "platform", "");
         model.CapitalType = OceanEngineJson.GetString(obj, "capital_type", "");
         model.TransferBalance = OceanEngineJson.GetLong(obj, "transfer_balance", 0L);
-        model.CapitalSubDetails = new List<LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItemCapitalSubDetailsItem>();
+        model.CapitalSubDetails = new List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItemCapitalSubDetailsItem>();
         JsonValue? arrCapitalSubDetails = OceanEngineJson.GetValue(obj, "capital_sub_details");
         if (arrCapitalSubDetails != null && arrCapitalSubDetails.IsArray()) {
             for (int i = 0; i < arrCapitalSubDetails.Count(); i = i + 1) {
-                LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItemCapitalSubDetailsItem? item = LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItemCapitalSubDetailsItem.FromJson(arrCapitalSubDetails.At(i));
-                if (item != null) { model.CapitalSubDetails.Add((LocalPushCgTransferTransferCanTransferBalanceResponseDataCanTransferDetailListItemRemitterCapitalDetailListItemCapitalSubDetailsItem)item); }
+                LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItemCapitalSubDetailsItem? item = LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItemCapitalSubDetailsItem.FromJson(arrCapitalSubDetails.At(i));
+                if (item != null) { model.CapitalSubDetails.Add((LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItemCapitalSubDetailsItem)item); }
             }
         }
         return model;

@@ -16,7 +16,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItemBrandInfo {
     // 品牌英文名
     public string EnBrand;
     // 品牌落地页信息
-    public MarketingDpaEbpClueProductListResponseDataProductsItemBrandInfoTargetUrl? TargetUrl;
+    public MarketingDpaEbpClueProductListResponseDataProductsItemLandingInfo? TargetUrl;
     // 品牌logo
     public string BrandLogo;
     // 所属集团名称
@@ -30,7 +30,7 @@ public class MarketingDpaEbpClueProductListResponseDataProductsItemBrandInfo {
         model.BrandId = OceanEngineJson.GetString(obj, "brand_id", "");
         model.BrandName = OceanEngineJson.GetString(obj, "brand_name", "");
         model.EnBrand = OceanEngineJson.GetString(obj, "en_brand", "");
-        model.TargetUrl = MarketingDpaEbpClueProductListResponseDataProductsItemBrandInfoTargetUrl.FromJson(OceanEngineJson.GetValue(obj, "target_url"));
+        model.TargetUrl = MarketingDpaEbpClueProductListResponseDataProductsItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "target_url"));
         model.BrandLogo = OceanEngineJson.GetString(obj, "brand_logo", "");
         model.BrandOwner = OceanEngineJson.GetString(obj, "brand_owner", "");
         return model;

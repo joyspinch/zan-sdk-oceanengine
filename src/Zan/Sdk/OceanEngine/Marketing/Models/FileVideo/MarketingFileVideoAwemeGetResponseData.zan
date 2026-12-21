@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -11,7 +12,7 @@ public class MarketingFileVideoAwemeGetResponseData {
     public JsonValue? RawJson;
     // 抖音视频列表
     public List<MarketingFileVideoAwemeGetResponseDataListItem> List;
-    public MarketingFileVideoAwemeGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
     // 游标分页信息，当分页方式为cursor+count时返回
     public MarketingFileVideoAwemeGetResponseDataCursorInfo? CursorInfo;
 
@@ -28,7 +29,7 @@ public class MarketingFileVideoAwemeGetResponseData {
                 if (item != null) { model.List.Add((MarketingFileVideoAwemeGetResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingFileVideoAwemeGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.CursorInfo = MarketingFileVideoAwemeGetResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_info"));
         return model;
     }

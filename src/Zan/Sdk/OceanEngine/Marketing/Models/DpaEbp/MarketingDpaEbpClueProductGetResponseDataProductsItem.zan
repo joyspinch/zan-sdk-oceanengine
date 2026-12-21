@@ -1,5 +1,9 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
+using Zan.Sdk.OceanEngine.Marketing.Models.DpaClueProduct;
+using Zan.Sdk.OceanEngine.Marketing.Models.DpaDetail;
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsSite;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -25,19 +29,19 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
     // 下线时间，精确到秒
     public string OfflineTime;
     // 商品类目信息
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemCategory? Category;
+    public MarketingDpaClueProductListResponseDataProductsItemCategory? Category;
     // 商品头图url
     public string ImageUrl;
     // 商品组图
-    public List<MarketingDpaEbpClueProductGetResponseDataProductsItemImagesUrlItem> ImagesUrl;
+    public List<MarketingToolsSitePreviewResponseData> ImagesUrl;
     // 商品视频列表
-    public List<MarketingDpaEbpClueProductGetResponseDataProductsItemVideosItem> Videos;
+    public List<MarketingDpaDetailGetResponseDataListItemVideosItem> Videos;
     // 品牌信息
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemBrandInfo? BrandInfo;
+    public MarketingDpaDetailGetResponseDataListItemBrandInfo? BrandInfo;
     // 商家信息
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemShopKeeperInfo? ShopKeeperInfo;
+    public MarketingDpaClueProductListResponseDataProductsItemShopKeeperInfo? ShopKeeperInfo;
     // 落地页信息
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemLandingInfo? LandingInfo;
+    public MarketingDpaDetailGetResponseDataListItemLandingInfo? LandingInfo;
     // 商品状态，枚举值： STATUS_OFFLINE 线下不可投放状态 STATUS_ONLINE 线上可投放状态
     public string Status;
     // 审核状态，枚举值： AUDIT_STATUS_APPROVE 审核通过 AUDIT_STATUS_INIT 审核中 AUDIT_STATUS_REJECT...
@@ -45,7 +49,7 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
     // 字段填充状态，枚举值： AD_COMPLETED 营销场景已完善 ALL_COMPLETED 必填字段已完善 LEADS_COMPLETED 经营场景（企...
     public string CompletionStatus;
     // 价格信息
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemPriceInfo? PriceInfo;
+    public MarketingDpaDetailGetResponseDataListItemPriceInfo? PriceInfo;
     // 特点
     public string Feature;
     // 评分
@@ -73,7 +77,7 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
     // 定向年龄
     public List<long> Age;
     // 行业特定字段
-    public MarketingDpaEbpClueProductGetResponseDataProductsItemProfession? Profession;
+    public MarketingDouplusOrderCloseResponseDataFailList? Profession;
 
     public static MarketingDpaEbpClueProductGetResponseDataProductsItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -88,31 +92,31 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
         model.Description = OceanEngineJson.GetString(obj, "description", "");
         model.OnlineTime = OceanEngineJson.GetString(obj, "online_time", "");
         model.OfflineTime = OceanEngineJson.GetString(obj, "offline_time", "");
-        model.Category = MarketingDpaEbpClueProductGetResponseDataProductsItemCategory.FromJson(OceanEngineJson.GetValue(obj, "category"));
+        model.Category = MarketingDpaClueProductListResponseDataProductsItemCategory.FromJson(OceanEngineJson.GetValue(obj, "category"));
         model.ImageUrl = OceanEngineJson.GetString(obj, "image_url", "");
-        model.ImagesUrl = new List<MarketingDpaEbpClueProductGetResponseDataProductsItemImagesUrlItem>();
+        model.ImagesUrl = new List<MarketingToolsSitePreviewResponseData>();
         JsonValue? arrImagesUrl = OceanEngineJson.GetValue(obj, "images_url");
         if (arrImagesUrl != null && arrImagesUrl.IsArray()) {
             for (int i = 0; i < arrImagesUrl.Count(); i = i + 1) {
-                MarketingDpaEbpClueProductGetResponseDataProductsItemImagesUrlItem? item = MarketingDpaEbpClueProductGetResponseDataProductsItemImagesUrlItem.FromJson(arrImagesUrl.At(i));
-                if (item != null) { model.ImagesUrl.Add((MarketingDpaEbpClueProductGetResponseDataProductsItemImagesUrlItem)item); }
+                MarketingToolsSitePreviewResponseData? item = MarketingToolsSitePreviewResponseData.FromJson(arrImagesUrl.At(i));
+                if (item != null) { model.ImagesUrl.Add((MarketingToolsSitePreviewResponseData)item); }
             }
         }
-        model.Videos = new List<MarketingDpaEbpClueProductGetResponseDataProductsItemVideosItem>();
+        model.Videos = new List<MarketingDpaDetailGetResponseDataListItemVideosItem>();
         JsonValue? arrVideos = OceanEngineJson.GetValue(obj, "videos");
         if (arrVideos != null && arrVideos.IsArray()) {
             for (int i = 0; i < arrVideos.Count(); i = i + 1) {
-                MarketingDpaEbpClueProductGetResponseDataProductsItemVideosItem? item = MarketingDpaEbpClueProductGetResponseDataProductsItemVideosItem.FromJson(arrVideos.At(i));
-                if (item != null) { model.Videos.Add((MarketingDpaEbpClueProductGetResponseDataProductsItemVideosItem)item); }
+                MarketingDpaDetailGetResponseDataListItemVideosItem? item = MarketingDpaDetailGetResponseDataListItemVideosItem.FromJson(arrVideos.At(i));
+                if (item != null) { model.Videos.Add((MarketingDpaDetailGetResponseDataListItemVideosItem)item); }
             }
         }
-        model.BrandInfo = MarketingDpaEbpClueProductGetResponseDataProductsItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
-        model.ShopKeeperInfo = MarketingDpaEbpClueProductGetResponseDataProductsItemShopKeeperInfo.FromJson(OceanEngineJson.GetValue(obj, "shop_keeper_info"));
-        model.LandingInfo = MarketingDpaEbpClueProductGetResponseDataProductsItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "landing_info"));
+        model.BrandInfo = MarketingDpaDetailGetResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
+        model.ShopKeeperInfo = MarketingDpaClueProductListResponseDataProductsItemShopKeeperInfo.FromJson(OceanEngineJson.GetValue(obj, "shop_keeper_info"));
+        model.LandingInfo = MarketingDpaDetailGetResponseDataListItemLandingInfo.FromJson(OceanEngineJson.GetValue(obj, "landing_info"));
         model.Status = OceanEngineJson.GetString(obj, "status", "");
         model.AuditStatus = OceanEngineJson.GetString(obj, "audit_status", "");
         model.CompletionStatus = OceanEngineJson.GetString(obj, "completion_status", "");
-        model.PriceInfo = MarketingDpaEbpClueProductGetResponseDataProductsItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
+        model.PriceInfo = MarketingDpaDetailGetResponseDataListItemPriceInfo.FromJson(OceanEngineJson.GetValue(obj, "price_info"));
         model.Feature = OceanEngineJson.GetString(obj, "feature", "");
         model.Mark = OceanEngineJson.GetDouble(obj, "mark", 0.0);
         model.Bought = OceanEngineJson.GetLong(obj, "bought", 0L);
@@ -126,7 +130,7 @@ public class MarketingDpaEbpClueProductGetResponseDataProductsItem {
         model.Province = OceanEngineJson.GetStringList(obj, "province");
         model.City = OceanEngineJson.GetStringList(obj, "city");
         model.Age = OceanEngineJson.GetLongList(obj, "age");
-        model.Profession = MarketingDpaEbpClueProductGetResponseDataProductsItemProfession.FromJson(OceanEngineJson.GetValue(obj, "profession"));
+        model.Profession = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "profession"));
         return model;
     }
 }

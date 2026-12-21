@@ -28,10 +28,10 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     }
 
     // Adv创建前测任务 (POST /open_api/2/diagnosis_task/adv/create/, doc=1816971004339210)
-    public async OceanEngineResult<MarketingDiagnosisTaskPostCreateDoc1816971004339210ResponseData> PostCreateDoc1816971004339210Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData> PostCreateDoc1816971004339210Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/adv/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDiagnosisTaskPostCreateDoc1816971004339210ResponseData>.Wrap(raw, MarketingDiagnosisTaskPostCreateDoc1816971004339210ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData>.Wrap(raw, MarketingDiagnosisTaskPostCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PostCreateDoc1816971004339210RawAsync(JsonValue? body = null, string token = "") {
@@ -57,13 +57,13 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     }
 
     // Adv轮询任务结果 (GET /open_api/2/diagnosis_task/adv/get/, doc=1816971088404715)
-    public async OceanEngineResult<MarketingDiagnosisTaskGetGetDoc1816971088404715ResponseData> GetGetDoc1816971088404715Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingDiagnosisTaskGetGetResponseData> GetGetDoc1816971088404715Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/adv/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDiagnosisTaskGetGetDoc1816971088404715ResponseData>.Wrap(raw, MarketingDiagnosisTaskGetGetDoc1816971088404715ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingDiagnosisTaskGetGetResponseData>.Wrap(raw, MarketingDiagnosisTaskGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingDiagnosisTaskGetGetDoc1816971088404715ResponseData> GetGetDoc1816971088404715Async(long advertiserId, List<long> taskIds, string token = "") {
+    public async OceanEngineResult<MarketingDiagnosisTaskGetGetResponseData> GetGetDoc1816971088404715Async(long advertiserId, List<long> taskIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLongs("task_ids", taskIds);

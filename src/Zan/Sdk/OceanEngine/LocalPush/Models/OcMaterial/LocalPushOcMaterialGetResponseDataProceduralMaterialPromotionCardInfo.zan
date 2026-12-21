@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Promotion;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -14,9 +15,9 @@ public class LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardIn
     // 卡片配图，长度[1,10]
     public List<LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductImagesItem> ProductImages;
     // 投放卖点，长度[1,10]
-    public List<LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductSellingPointsItem> ProductSellingPoints;
+    public List<LocalPushPromotionDetailResponseDataPromotionCardInfoProductSellingPointsItem> ProductSellingPoints;
     // 行动号召，长度[1,10]
-    public List<LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoCallToActionsItem> CallToActions;
+    public List<LocalPushPromotionDetailResponseDataPromotionCardInfoCallToActionsItem> CallToActions;
     // 行动号召是否开启智能生成，允许值： true 开启 false 关闭（默认值） 当local_delivery_scene = EXTERNAL 获取线索...
     public string EnablePersonalCallToAction;
 
@@ -34,20 +35,20 @@ public class LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardIn
                 if (item != null) { model.ProductImages.Add((LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductImagesItem)item); }
             }
         }
-        model.ProductSellingPoints = new List<LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductSellingPointsItem>();
+        model.ProductSellingPoints = new List<LocalPushPromotionDetailResponseDataPromotionCardInfoProductSellingPointsItem>();
         JsonValue? arrProductSellingPoints = OceanEngineJson.GetValue(obj, "product_selling_points");
         if (arrProductSellingPoints != null && arrProductSellingPoints.IsArray()) {
             for (int i = 0; i < arrProductSellingPoints.Count(); i = i + 1) {
-                LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductSellingPointsItem? item = LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductSellingPointsItem.FromJson(arrProductSellingPoints.At(i));
-                if (item != null) { model.ProductSellingPoints.Add((LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoProductSellingPointsItem)item); }
+                LocalPushPromotionDetailResponseDataPromotionCardInfoProductSellingPointsItem? item = LocalPushPromotionDetailResponseDataPromotionCardInfoProductSellingPointsItem.FromJson(arrProductSellingPoints.At(i));
+                if (item != null) { model.ProductSellingPoints.Add((LocalPushPromotionDetailResponseDataPromotionCardInfoProductSellingPointsItem)item); }
             }
         }
-        model.CallToActions = new List<LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoCallToActionsItem>();
+        model.CallToActions = new List<LocalPushPromotionDetailResponseDataPromotionCardInfoCallToActionsItem>();
         JsonValue? arrCallToActions = OceanEngineJson.GetValue(obj, "call_to_actions");
         if (arrCallToActions != null && arrCallToActions.IsArray()) {
             for (int i = 0; i < arrCallToActions.Count(); i = i + 1) {
-                LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoCallToActionsItem? item = LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoCallToActionsItem.FromJson(arrCallToActions.At(i));
-                if (item != null) { model.CallToActions.Add((LocalPushOcMaterialGetResponseDataProceduralMaterialPromotionCardInfoCallToActionsItem)item); }
+                LocalPushPromotionDetailResponseDataPromotionCardInfoCallToActionsItem? item = LocalPushPromotionDetailResponseDataPromotionCardInfoCallToActionsItem.FromJson(arrCallToActions.At(i));
+                if (item != null) { model.CallToActions.Add((LocalPushPromotionDetailResponseDataPromotionCardInfoCallToActionsItem)item); }
             }
         }
         model.EnablePersonalCallToAction = OceanEngineJson.GetString(obj, "enable_personal_call_to_action", "");

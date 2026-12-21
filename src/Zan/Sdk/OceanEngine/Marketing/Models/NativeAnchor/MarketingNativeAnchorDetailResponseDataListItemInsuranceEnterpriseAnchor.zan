@@ -10,7 +10,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.NativeAnchor;
 public class MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchor {
     public JsonValue? RawJson;
     // 服务主图
-    public MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchorProductImage? ProductImage;
+    public MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? ProductImage;
     // 产品名称，1-15字
     public string ProductTitle;
     // 点击按钮时的跳转链接，此处填写的跳转链接会应用到“转化按钮”与“详情介绍”，以http开头
@@ -24,7 +24,7 @@ public class MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseA
     // 产品描述
     public List<string> ProductDescriptions;
     // 详情介绍banner,大小不超过10M的图片，尺寸1032*360px
-    public MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchorBannerImage? BannerImage;
+    public MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? BannerImage;
     // 详情介绍，1-18个字
     public string BannerDescription;
     // 产品详情下的产品名称
@@ -37,14 +37,14 @@ public class MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseA
         if (obj == null) { return null; }
         MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchor model = new MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchor();
         model.RawJson = obj;
-        model.ProductImage = MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchorProductImage.FromJson(OceanEngineJson.GetValue(obj, "product_image"));
+        model.ProductImage = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(OceanEngineJson.GetValue(obj, "product_image"));
         model.ProductTitle = OceanEngineJson.GetString(obj, "product_title", "");
         model.DetailUrl = OceanEngineJson.GetString(obj, "detail_url", "");
         model.ProductTags = OceanEngineJson.GetStringList(obj, "product_tags");
         model.ProductServiceDescription = OceanEngineJson.GetString(obj, "product_service_description", "");
         model.ConversionBtn = OceanEngineJson.GetString(obj, "conversion_btn", "");
         model.ProductDescriptions = OceanEngineJson.GetStringList(obj, "product_descriptions");
-        model.BannerImage = MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchorBannerImage.FromJson(OceanEngineJson.GetValue(obj, "banner_image"));
+        model.BannerImage = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(OceanEngineJson.GetValue(obj, "banner_image"));
         model.BannerDescription = OceanEngineJson.GetString(obj, "banner_description", "");
         model.ProductName = OceanEngineJson.GetString(obj, "product_name", "");
         model.SingleProductInfo = new List<MarketingNativeAnchorDetailResponseDataListItemInsuranceEnterpriseAnchorSingleProductInfoItem>();

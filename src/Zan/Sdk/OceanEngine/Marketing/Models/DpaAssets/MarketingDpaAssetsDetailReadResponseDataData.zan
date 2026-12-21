@@ -10,19 +10,19 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.DpaAssets;
 public class MarketingDpaAssetsDetailReadResponseDataData {
     public JsonValue? RawJson;
     // 商品库商品列表
-    public List<MarketingDpaAssetsDetailReadResponseDataDataListItem> List;
+    public List<MarketingDpaAssetsListResponseDataDataListItem> List;
 
     public static MarketingDpaAssetsDetailReadResponseDataData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
         if (obj == null) { return null; }
         MarketingDpaAssetsDetailReadResponseDataData model = new MarketingDpaAssetsDetailReadResponseDataData();
         model.RawJson = obj;
-        model.List = new List<MarketingDpaAssetsDetailReadResponseDataDataListItem>();
+        model.List = new List<MarketingDpaAssetsListResponseDataDataListItem>();
         JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
         if (arrList != null && arrList.IsArray()) {
             for (int i = 0; i < arrList.Count(); i = i + 1) {
-                MarketingDpaAssetsDetailReadResponseDataDataListItem? item = MarketingDpaAssetsDetailReadResponseDataDataListItem.FromJson(arrList.At(i));
-                if (item != null) { model.List.Add((MarketingDpaAssetsDetailReadResponseDataDataListItem)item); }
+                MarketingDpaAssetsListResponseDataDataListItem? item = MarketingDpaAssetsListResponseDataDataListItem.FromJson(arrList.At(i));
+                if (item != null) { model.List.Add((MarketingDpaAssetsListResponseDataDataListItem)item); }
             }
         }
         return model;

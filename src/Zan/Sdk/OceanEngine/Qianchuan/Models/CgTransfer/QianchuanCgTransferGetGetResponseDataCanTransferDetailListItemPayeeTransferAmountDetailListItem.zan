@@ -12,7 +12,7 @@ public class QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayee
     // 转入方账户id
     public long PayeeTargetId;
     // 转入方可转资金列表
-    public List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem> CapitalDetailList;
+    public List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemCapitalDetailListItem> CapitalDetailList;
 
     public static QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItem? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,12 +20,12 @@ public class QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayee
         QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItem model = new QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItem();
         model.RawJson = obj;
         model.PayeeTargetId = OceanEngineJson.GetLong(obj, "payee_target_id", 0L);
-        model.CapitalDetailList = new List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem>();
+        model.CapitalDetailList = new List<QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemCapitalDetailListItem>();
         JsonValue? arrCapitalDetailList = OceanEngineJson.GetValue(obj, "capital_detail_list");
         if (arrCapitalDetailList != null && arrCapitalDetailList.IsArray()) {
             for (int i = 0; i < arrCapitalDetailList.Count(); i = i + 1) {
-                QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem? item = QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem.FromJson(arrCapitalDetailList.At(i));
-                if (item != null) { model.CapitalDetailList.Add((QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemPayeeTransferAmountDetailListItemCapitalDetailListItem)item); }
+                QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemCapitalDetailListItem? item = QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemCapitalDetailListItem.FromJson(arrCapitalDetailList.At(i));
+                if (item != null) { model.CapitalDetailList.Add((QianchuanCgTransferGetGetResponseDataCanTransferDetailListItemCapitalDetailListItem)item); }
             }
         }
         return model;

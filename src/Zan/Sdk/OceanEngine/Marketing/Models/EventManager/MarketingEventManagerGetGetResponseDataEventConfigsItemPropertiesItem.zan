@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -16,7 +17,7 @@ public class MarketingEventManagerGetGetResponseDataEventConfigsItemPropertiesIt
     // 附加属性值类型
     public string VariableType;
     // 附加属性枚举值
-    public MarketingEventManagerGetGetResponseDataEventConfigsItemPropertiesItemEnumValue? EnumValue;
+    public MarketingDouplusOrderCloseResponseDataFailList? EnumValue;
     // 附加属性单位
     public string Unit;
     // 附加属性描述
@@ -30,7 +31,7 @@ public class MarketingEventManagerGetGetResponseDataEventConfigsItemPropertiesIt
         model.Field = OceanEngineJson.GetString(obj, "field", "");
         model.FieldName = OceanEngineJson.GetString(obj, "field_name", "");
         model.VariableType = OceanEngineJson.GetString(obj, "variable_type", "");
-        model.EnumValue = MarketingEventManagerGetGetResponseDataEventConfigsItemPropertiesItemEnumValue.FromJson(OceanEngineJson.GetValue(obj, "enum_value"));
+        model.EnumValue = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "enum_value"));
         model.Unit = OceanEngineJson.GetString(obj, "unit", "");
         model.Description = OceanEngineJson.GetString(obj, "description", "");
         return model;

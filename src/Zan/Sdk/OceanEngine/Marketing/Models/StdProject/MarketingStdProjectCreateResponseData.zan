@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -14,11 +16,11 @@ public class MarketingStdProjectCreateResponseData {
     // 星广联投投放协议查看地址，仅短剧行业投放星广联投项目时会返回
     public string SupplementaryAgreementInfo;
     // 自定义关键词上传失败的关键词list，关键词添加失败不会影响项目创建结果
-    public List<MarketingStdProjectCreateResponseDataErrorKeywordsListItem> ErrorKeywordsList;
+    public List<MarketingProjectCreateResponseDataErrorKeywordsListItem> ErrorKeywordsList;
     // 创编消息提示
     public List<MarketingStdProjectCreateResponseDataNoticeItem> Notice;
     // 上传素材时失败的素材list，素材添加失败不会影响项目创建结果
-    public List<MarketingStdProjectCreateResponseDataErrorListItem> ErrorList;
+    public List<MarketingPromotionCreateResponseDataErrorListItem> ErrorList;
 
     public static MarketingStdProjectCreateResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,12 +29,12 @@ public class MarketingStdProjectCreateResponseData {
         model.RawJson = obj;
         model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
         model.SupplementaryAgreementInfo = OceanEngineJson.GetString(obj, "supplementary_agreement_info", "");
-        model.ErrorKeywordsList = new List<MarketingStdProjectCreateResponseDataErrorKeywordsListItem>();
+        model.ErrorKeywordsList = new List<MarketingProjectCreateResponseDataErrorKeywordsListItem>();
         JsonValue? arrErrorKeywordsList = OceanEngineJson.GetValue(obj, "error_keywords_list");
         if (arrErrorKeywordsList != null && arrErrorKeywordsList.IsArray()) {
             for (int i = 0; i < arrErrorKeywordsList.Count(); i = i + 1) {
-                MarketingStdProjectCreateResponseDataErrorKeywordsListItem? item = MarketingStdProjectCreateResponseDataErrorKeywordsListItem.FromJson(arrErrorKeywordsList.At(i));
-                if (item != null) { model.ErrorKeywordsList.Add((MarketingStdProjectCreateResponseDataErrorKeywordsListItem)item); }
+                MarketingProjectCreateResponseDataErrorKeywordsListItem? item = MarketingProjectCreateResponseDataErrorKeywordsListItem.FromJson(arrErrorKeywordsList.At(i));
+                if (item != null) { model.ErrorKeywordsList.Add((MarketingProjectCreateResponseDataErrorKeywordsListItem)item); }
             }
         }
         model.Notice = new List<MarketingStdProjectCreateResponseDataNoticeItem>();
@@ -43,12 +45,12 @@ public class MarketingStdProjectCreateResponseData {
                 if (item != null) { model.Notice.Add((MarketingStdProjectCreateResponseDataNoticeItem)item); }
             }
         }
-        model.ErrorList = new List<MarketingStdProjectCreateResponseDataErrorListItem>();
+        model.ErrorList = new List<MarketingPromotionCreateResponseDataErrorListItem>();
         JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
         if (arrErrorList != null && arrErrorList.IsArray()) {
             for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingStdProjectCreateResponseDataErrorListItem? item = MarketingStdProjectCreateResponseDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingStdProjectCreateResponseDataErrorListItem)item); }
+                MarketingPromotionCreateResponseDataErrorListItem? item = MarketingPromotionCreateResponseDataErrorListItem.FromJson(arrErrorList.At(i));
+                if (item != null) { model.ErrorList.Add((MarketingPromotionCreateResponseDataErrorListItem)item); }
             }
         }
         return model;

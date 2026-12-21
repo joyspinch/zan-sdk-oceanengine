@@ -24,7 +24,7 @@ public class MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg {
     // 必填资质模块
     public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine? NecessaryCombine;
     // 选填资质模块
-    public List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgUnnecessaryCombinesItem> UnnecessaryCombines;
+    public List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine> UnnecessaryCombines;
     // 权限信息
     public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgPermission? Permission;
 
@@ -40,12 +40,12 @@ public class MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg {
         model.IndustryId = OceanEngineJson.GetLongList(obj, "industry_id");
         model.IndustryName = OceanEngineJson.GetStringList(obj, "industry_name");
         model.NecessaryCombine = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine.FromJson(OceanEngineJson.GetValue(obj, "necessary_combine"));
-        model.UnnecessaryCombines = new List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgUnnecessaryCombinesItem>();
+        model.UnnecessaryCombines = new List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine>();
         JsonValue? arrUnnecessaryCombines = OceanEngineJson.GetValue(obj, "unnecessary_combines");
         if (arrUnnecessaryCombines != null && arrUnnecessaryCombines.IsArray()) {
             for (int i = 0; i < arrUnnecessaryCombines.Count(); i = i + 1) {
-                MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgUnnecessaryCombinesItem? item = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgUnnecessaryCombinesItem.FromJson(arrUnnecessaryCombines.At(i));
-                if (item != null) { model.UnnecessaryCombines.Add((MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgUnnecessaryCombinesItem)item); }
+                MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine? item = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine.FromJson(arrUnnecessaryCombines.At(i));
+                if (item != null) { model.UnnecessaryCombines.Add((MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine)item); }
             }
         }
         model.Permission = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgPermission.FromJson(OceanEngineJson.GetValue(obj, "permission"));

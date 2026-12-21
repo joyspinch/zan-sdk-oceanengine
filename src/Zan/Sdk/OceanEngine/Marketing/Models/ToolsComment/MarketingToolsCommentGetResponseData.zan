@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -10,7 +11,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsComment;
 public class MarketingToolsCommentGetResponseData {
     public JsonValue? RawJson;
     // 分页信息
-    public MarketingToolsCommentGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
     // 评论列表
     public List<MarketingToolsCommentGetResponseDataCommentListItem> CommentList;
 
@@ -19,7 +20,7 @@ public class MarketingToolsCommentGetResponseData {
         if (obj == null) { return null; }
         MarketingToolsCommentGetResponseData model = new MarketingToolsCommentGetResponseData();
         model.RawJson = obj;
-        model.PageInfo = MarketingToolsCommentGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         model.CommentList = new List<MarketingToolsCommentGetResponseDataCommentListItem>();
         JsonValue? arrCommentList = OceanEngineJson.GetValue(obj, "comment_list");
         if (arrCommentList != null && arrCommentList.IsArray()) {

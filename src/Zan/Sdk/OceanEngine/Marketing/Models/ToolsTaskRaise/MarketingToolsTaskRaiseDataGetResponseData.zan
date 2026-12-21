@@ -12,11 +12,11 @@ public class MarketingToolsTaskRaiseDataGetResponseData {
     // 消耗数据
     public MarketingToolsTaskRaiseDataGetResponseDataCost? Cost;
     // 展示数据
-    public MarketingToolsTaskRaiseDataGetResponseDataShowCnt? ShowCnt;
+    public MarketingToolsTaskRaiseDataGetResponseDataCost? ShowCnt;
     // 点击数据
-    public MarketingToolsTaskRaiseDataGetResponseDataClickCnt? ClickCnt;
+    public MarketingToolsTaskRaiseDataGetResponseDataCost? ClickCnt;
     // 转化数据
-    public MarketingToolsTaskRaiseDataGetResponseDataConvertCnt? ConvertCnt;
+    public MarketingToolsTaskRaiseDataGetResponseDataCost? ConvertCnt;
 
     public static MarketingToolsTaskRaiseDataGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -24,9 +24,9 @@ public class MarketingToolsTaskRaiseDataGetResponseData {
         MarketingToolsTaskRaiseDataGetResponseData model = new MarketingToolsTaskRaiseDataGetResponseData();
         model.RawJson = obj;
         model.Cost = MarketingToolsTaskRaiseDataGetResponseDataCost.FromJson(OceanEngineJson.GetValue(obj, "cost"));
-        model.ShowCnt = MarketingToolsTaskRaiseDataGetResponseDataShowCnt.FromJson(OceanEngineJson.GetValue(obj, "show_cnt"));
-        model.ClickCnt = MarketingToolsTaskRaiseDataGetResponseDataClickCnt.FromJson(OceanEngineJson.GetValue(obj, "click_cnt"));
-        model.ConvertCnt = MarketingToolsTaskRaiseDataGetResponseDataConvertCnt.FromJson(OceanEngineJson.GetValue(obj, "convert_cnt"));
+        model.ShowCnt = MarketingToolsTaskRaiseDataGetResponseDataCost.FromJson(OceanEngineJson.GetValue(obj, "show_cnt"));
+        model.ClickCnt = MarketingToolsTaskRaiseDataGetResponseDataCost.FromJson(OceanEngineJson.GetValue(obj, "click_cnt"));
+        model.ConvertCnt = MarketingToolsTaskRaiseDataGetResponseDataCost.FromJson(OceanEngineJson.GetValue(obj, "convert_cnt"));
         return model;
     }
 }

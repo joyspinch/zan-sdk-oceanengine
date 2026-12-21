@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Ebp;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Ebp;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Ebp;
 
@@ -17,10 +17,10 @@ public class OceanEngineQianchuanEbpApi {
     }
 
     // 获取升级版巨量引擎工作台下账户列表 (GET /open_api/2/ebp/advertiser/list/, doc=1829551614262412)
-    public async OceanEngineResult<QianchuanEbpAdvertiserListResponseData> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingEbpAdvertiserListResponseData> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanEbpAdvertiserListResponseData>.Wrap(raw, QianchuanEbpAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingEbpAdvertiserListResponseData>.Wrap(raw, MarketingEbpAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserListRawAsync(JsonValue? query = null, string token = "") {

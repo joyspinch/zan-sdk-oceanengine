@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingToolsEbpStarTaskListResponseData {
     // 任务列表
     public List<MarketingToolsEbpStarTaskListResponseDataListItem> List;
     // 分页信息
-    public MarketingToolsEbpStarTaskListResponseDataPageInfo? PageInfo;
+    public StarMapClueGetResponseDataPageInfo? PageInfo;
 
     public static MarketingToolsEbpStarTaskListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingToolsEbpStarTaskListResponseData {
                 if (item != null) { model.List.Add((MarketingToolsEbpStarTaskListResponseDataListItem)item); }
             }
         }
-        model.PageInfo = MarketingToolsEbpStarTaskListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = StarMapClueGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

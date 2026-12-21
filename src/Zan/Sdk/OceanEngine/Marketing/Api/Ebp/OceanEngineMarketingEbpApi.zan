@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.File;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -47,13 +48,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 创建获取升级版巨量引擎工作台账户任务 (POST /open_api/2/ebp/advertiser/task/create/, doc=1829552494525707)
-    public async OceanEngineResult<MarketingEbpAdvertiserTaskCreateResponseData> AdvertiserTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> AdvertiserTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpAdvertiserTaskCreateResponseData>.Wrap(raw, MarketingEbpAdvertiserTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushFileUploadTaskCreateResponseData>.Wrap(raw, LocalPushFileUploadTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingEbpAdvertiserTaskCreateResponseData> AdvertiserTaskCreateAsync(long enterpriseOrganizationId, string accountSource, string token = "") {
+    public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> AdvertiserTaskCreateAsync(long enterpriseOrganizationId, string accountSource, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("enterprise_organization_id", enterpriseOrganizationId);
         req.BodyString("account_source", accountSource);
@@ -120,13 +121,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 工作台组织管理——解绑账户 (POST /open_api/v3.0/ebp/group_bind_account/delete/, doc=1873738023776650)
-    public async OceanEngineResult<MarketingEbpGroupBindAccountDeleteResponseData> GroupBindAccountDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData> GroupBindAccountDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/ebp/group_bind_account/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpGroupBindAccountDeleteResponseData>.Wrap(raw, MarketingEbpGroupBindAccountDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData>.Wrap(raw, MarketingEbpGroupBindAccountCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingEbpGroupBindAccountDeleteResponseData> GroupBindAccountDeleteAsync(long enterpriseOrganizationId, JsonValue? accounts, string token = "") {
+    public async OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData> GroupBindAccountDeleteAsync(long enterpriseOrganizationId, JsonValue? accounts, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("enterprise_organization_id", enterpriseOrganizationId);
         req.BodyValue("accounts", accounts);
@@ -138,13 +139,13 @@ public class OceanEngineMarketingEbpApi {
     }
 
     // 工作台组织管理——组织内账户转移 (POST /open_api/v3.0/ebp/group_bind_account/update/, doc=1873738841264328)
-    public async OceanEngineResult<MarketingEbpGroupBindAccountUpdateResponseData> GroupBindAccountUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData> GroupBindAccountUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/ebp/group_bind_account/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingEbpGroupBindAccountUpdateResponseData>.Wrap(raw, MarketingEbpGroupBindAccountUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData>.Wrap(raw, MarketingEbpGroupBindAccountCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingEbpGroupBindAccountUpdateResponseData> GroupBindAccountUpdateAsync(long enterpriseOrganizationId, long toGroupId, JsonValue? accounts, string token = "") {
+    public async OceanEngineResult<MarketingEbpGroupBindAccountCreateResponseData> GroupBindAccountUpdateAsync(long enterpriseOrganizationId, long toGroupId, JsonValue? accounts, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("enterprise_organization_id", enterpriseOrganizationId);
         req.BodyLong("to_group_id", toGroupId);

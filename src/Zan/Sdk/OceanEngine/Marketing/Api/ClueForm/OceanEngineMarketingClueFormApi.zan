@@ -75,10 +75,10 @@ public class OceanEngineMarketingClueFormApi {
     }
 
     // 更新表单 (POST /open_api/2/clue/form/update/, doc=1696710635816975)
-    public async OceanEngineResult<MarketingClueFormUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormUpdateResponseData>.Wrap(raw, MarketingClueFormUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseData>.Wrap(raw, MarketingClueFormCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

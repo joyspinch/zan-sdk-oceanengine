@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -48,10 +49,10 @@ public class OceanEngineMarketingToolsMicroGameApi {
     }
 
     // 创建字节小游戏 (POST /open_api/v3.0/tools/micro_game/create/, doc=1780614284853257)
-    public async OceanEngineResult<MarketingToolsMicroGameCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMicroGameCreateResponseData>.Wrap(raw, MarketingToolsMicroGameCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -70,10 +71,10 @@ public class OceanEngineMarketingToolsMicroGameApi {
     }
 
     // 更新字节小游戏 (POST /open_api/v3.0/tools/micro_game/update/, doc=1780614388338698)
-    public async OceanEngineResult<MarketingToolsMicroGameUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueFormCreateResponseDataData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsMicroGameUpdateResponseData>.Wrap(raw, MarketingToolsMicroGameUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

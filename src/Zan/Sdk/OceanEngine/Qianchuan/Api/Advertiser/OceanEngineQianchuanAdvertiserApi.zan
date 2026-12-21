@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Advertiser;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,10 +18,10 @@ public class OceanEngineQianchuanAdvertiserApi {
     }
 
     // 查询财务流水明细 (GET /open_api/2/advertiser/fund/transaction/get/, doc=1780627317170250)
-    public async OceanEngineResult<QianchuanAdvertiserFundTransactionGetResponseData> FundTransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushAdvertiserFundTransactionGetResponseData> FundTransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/fund/transaction/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanAdvertiserFundTransactionGetResponseData>.Wrap(raw, QianchuanAdvertiserFundTransactionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushAdvertiserFundTransactionGetResponseData>.Wrap(raw, LocalPushAdvertiserFundTransactionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse FundTransactionGetRawAsync(JsonValue? query = null, string token = "") {

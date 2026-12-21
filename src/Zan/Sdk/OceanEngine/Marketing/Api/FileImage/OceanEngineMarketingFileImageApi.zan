@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Image;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,10 +18,10 @@ public class OceanEngineMarketingFileImageApi {
     }
 
     // 上传广告图片 (POST /open_api/2/file/image/ad/, doc=1696710600176640)
-    public async OceanEngineResult<MarketingFileImageAdResponseData> AdAsync(MarketingFileImageAdRequest request, string token = "") {
+    public async OceanEngineResult<LocalPushImageUploadResponseData> AdAsync(MarketingFileImageAdRequest request, string token = "") {
         if (request == null) { request = new MarketingFileImageAdRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/image/ad/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileImageAdResponseData>.Wrap(raw, MarketingFileImageAdResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushImageUploadResponseData>.Wrap(raw, LocalPushImageUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdRawAsync(OceanEngineMultipart form, string token = "") {

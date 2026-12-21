@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -12,7 +13,7 @@ public class MarketingCarouselListResponseData {
     // 账户下图文素材列表，对应素材中心-图文库列表
     public List<MarketingCarouselListResponseDataCarouselsItem> Carousels;
     // 分页信息
-    public MarketingCarouselListResponseDataPageInfo? PageInfo;
+    public QianchuanCarouselGetResponseDataPageInfo? PageInfo;
 
     public static MarketingCarouselListResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -27,7 +28,7 @@ public class MarketingCarouselListResponseData {
                 if (item != null) { model.Carousels.Add((MarketingCarouselListResponseDataCarouselsItem)item); }
             }
         }
-        model.PageInfo = MarketingCarouselListResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.PageInfo = QianchuanCarouselGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
         return model;
     }
 }

@@ -12,9 +12,9 @@ public class MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItem {
     // 共享记录ID
     public long Id;
     // 操作共享的账户
-    public MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItemAccount? Account;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount? Account;
     // 共享账户范围
-    public MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItemAuthTarget? AuthTarget;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAuthTarget? AuthTarget;
     // true代表为默认授权，不可取消
     public bool IsDefaultAuth;
     // 共享发起方在升级版组织中的层级，根节点=0
@@ -26,8 +26,8 @@ public class MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItem {
         MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItem model = new MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItem();
         model.RawJson = obj;
         model.Id = OceanEngineJson.GetLong(obj, "id", 0L);
-        model.Account = MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account"));
-        model.AuthTarget = MarketingToolsEbpAssetAuthListResponseDataAuthorizationsItemAuthTarget.FromJson(OceanEngineJson.GetValue(obj, "auth_target"));
+        model.Account = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account"));
+        model.AuthTarget = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAuthTarget.FromJson(OceanEngineJson.GetValue(obj, "auth_target"));
         model.IsDefaultAuth = OceanEngineJson.GetBool(obj, "is_default_auth", false);
         model.AccountDepth = OceanEngineJson.GetLong(obj, "account_depth", 0L);
         return model;

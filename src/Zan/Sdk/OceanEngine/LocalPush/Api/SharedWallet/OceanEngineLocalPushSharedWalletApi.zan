@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.SharedWallet;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -164,10 +165,10 @@ public class OceanEngineLocalPushSharedWalletApi {
     }
 
     // 资金共享-设置子钱包预算 (POST /open_api/v3.0/shared_wallet/budget/submit/, doc=1841044638550027)
-    public async OceanEngineResult<LocalPushSharedWalletPostSubmitResponseData> PostSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<QianchuanSharedWalletSubmitResponseData> PostSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/budget/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushSharedWalletPostSubmitResponseData>.Wrap(raw, LocalPushSharedWalletPostSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<QianchuanSharedWalletSubmitResponseData>.Wrap(raw, QianchuanSharedWalletSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PostSubmitRawAsync(JsonValue? body = null, string token = "") {
@@ -175,13 +176,13 @@ public class OceanEngineLocalPushSharedWalletApi {
     }
 
     // 资金共享-设置子钱包盯盘规则 (POST /open_api/v3.0/shared_wallet/watch_rule/submit/, doc=1841044864825417)
-    public async OceanEngineResult<LocalPushSharedWalletPostSubmitDoc1841044864825417ResponseData> PostSubmitDoc1841044864825417Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<QianchuanSharedWalletSubmitResponseData> PostSubmitDoc1841044864825417Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/watch_rule/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushSharedWalletPostSubmitDoc1841044864825417ResponseData>.Wrap(raw, LocalPushSharedWalletPostSubmitDoc1841044864825417ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<QianchuanSharedWalletSubmitResponseData>.Wrap(raw, QianchuanSharedWalletSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<LocalPushSharedWalletPostSubmitDoc1841044864825417ResponseData> PostSubmitDoc1841044864825417Async(long accountId, string accountType, JsonValue? rule, string token = "") {
+    public async OceanEngineResult<QianchuanSharedWalletSubmitResponseData> PostSubmitDoc1841044864825417Async(long accountId, string accountType, JsonValue? rule, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("account_id", accountId);
         req.BodyString("account_type", accountType);

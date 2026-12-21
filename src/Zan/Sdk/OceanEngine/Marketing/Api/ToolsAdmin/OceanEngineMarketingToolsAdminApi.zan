@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Tools;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.ToolsAdmin;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.ToolsAdmin;
 
@@ -17,10 +17,10 @@ public class OceanEngineMarketingToolsAdminApi {
     }
 
     // 获取行政信息 (GET /open_api/2/tools/admin/info/, doc=1709606596424718)
-    public async OceanEngineResult<MarketingToolsAdminInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushToolsAdminInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAdminInfoResponseData>.Wrap(raw, MarketingToolsAdminInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushToolsAdminInfoResponseData>.Wrap(raw, LocalPushToolsAdminInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

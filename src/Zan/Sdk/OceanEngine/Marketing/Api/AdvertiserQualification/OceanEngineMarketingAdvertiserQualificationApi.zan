@@ -1,5 +1,7 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Qualification;
+using Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,13 +19,13 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
     }
 
     // 上传投放资质（旧版） (POST /open_api/2/advertiser/qualification/create_v2/, doc=1696710514343951)
-    public async OceanEngineResult<MarketingAdvertiserQualificationCreateV2ResponseData> CreateV2Async(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> CreateV2Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/create_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserQualificationCreateV2ResponseData>.Wrap(raw, MarketingAdvertiserQualificationCreateV2ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingClueCouponCodeConsumeResponseData>.Wrap(raw, MarketingClueCouponCodeConsumeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserQualificationCreateV2ResponseData> CreateV2Async(long advertiserId, string qualificationType, JsonValue? qualifications, string token = "") {
+    public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> CreateV2Async(long advertiserId, string qualificationType, JsonValue? qualifications, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyString("qualification_type", qualificationType);
@@ -36,13 +38,13 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
     }
 
     // 获取主体资质（新版） (GET /open_api/v3.0/advertiser/qualification/get/, doc=1743294338713611)
-    public async OceanEngineResult<MarketingAdvertiserQualificationGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/qualification/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserQualificationGetResponseData>.Wrap(raw, MarketingAdvertiserQualificationGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushQualificationGetResponseData>.Wrap(raw, LocalPushQualificationGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingAdvertiserQualificationGetResponseData> GetAsync(long advertiserId, string token = "") {
+    public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(long advertiserId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         return await this.GetAsync(req, token);

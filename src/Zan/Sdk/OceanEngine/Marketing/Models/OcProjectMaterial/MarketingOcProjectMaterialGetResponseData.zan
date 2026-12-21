@@ -1,5 +1,8 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.NativeAnchor;
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
+using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -44,7 +47,7 @@ public class MarketingOcProjectMaterialGetResponseData {
     // 创意组件信息。数量上限为2
     public List<MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem> ComponentMaterialList;
     // 原生锚点素材
-    public List<MarketingOcProjectMaterialGetResponseDataAnchorMaterialListItem> AnchorMaterialList;
+    public List<MarketingNativeAnchorCreateResponseData> AnchorMaterialList;
     // 可选值: AUTO 自动生成 OFF 不启用 SELECT 手动选择
     public string AnchorRelatedType;
     // 直达链接类型，可选值: CUSTOM 自定义链接 DPA 商品库所含链接 NONE 不启用
@@ -62,9 +65,9 @@ public class MarketingOcProjectMaterialGetResponseData {
     // 直达链接备用链接
     public string UlinkUrl;
     // 分页信息
-    public MarketingOcProjectMaterialGetResponseDataPageInfo? PageInfo;
+    public ServeMarketOrderGetResponseDataPageInfo? PageInfo;
     // 游标分页信息，仅实际采用 cursor 分页时返回。
-    public MarketingOcProjectMaterialGetResponseDataCursorInfo? CursorInfo;
+    public MarketingPromotionListResponseDataCursorInfo? CursorInfo;
 
     public static MarketingOcProjectMaterialGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -144,12 +147,12 @@ public class MarketingOcProjectMaterialGetResponseData {
                 if (item != null) { model.ComponentMaterialList.Add((MarketingOcProjectMaterialGetResponseDataComponentMaterialListItem)item); }
             }
         }
-        model.AnchorMaterialList = new List<MarketingOcProjectMaterialGetResponseDataAnchorMaterialListItem>();
+        model.AnchorMaterialList = new List<MarketingNativeAnchorCreateResponseData>();
         JsonValue? arrAnchorMaterialList = OceanEngineJson.GetValue(obj, "anchor_material_list");
         if (arrAnchorMaterialList != null && arrAnchorMaterialList.IsArray()) {
             for (int i = 0; i < arrAnchorMaterialList.Count(); i = i + 1) {
-                MarketingOcProjectMaterialGetResponseDataAnchorMaterialListItem? item = MarketingOcProjectMaterialGetResponseDataAnchorMaterialListItem.FromJson(arrAnchorMaterialList.At(i));
-                if (item != null) { model.AnchorMaterialList.Add((MarketingOcProjectMaterialGetResponseDataAnchorMaterialListItem)item); }
+                MarketingNativeAnchorCreateResponseData? item = MarketingNativeAnchorCreateResponseData.FromJson(arrAnchorMaterialList.At(i));
+                if (item != null) { model.AnchorMaterialList.Add((MarketingNativeAnchorCreateResponseData)item); }
             }
         }
         model.AnchorRelatedType = OceanEngineJson.GetString(obj, "anchor_related_type", "");
@@ -160,8 +163,8 @@ public class MarketingOcProjectMaterialGetResponseData {
         model.OpenUrls = OceanEngineJson.GetStringList(obj, "open_urls");
         model.UlinkUrlType = OceanEngineJson.GetString(obj, "ulink_url_type", "");
         model.UlinkUrl = OceanEngineJson.GetString(obj, "ulink_url", "");
-        model.PageInfo = MarketingOcProjectMaterialGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        model.CursorInfo = MarketingOcProjectMaterialGetResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_info"));
+        model.PageInfo = ServeMarketOrderGetResponseDataPageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
+        model.CursorInfo = MarketingPromotionListResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_info"));
         return model;
     }
 }

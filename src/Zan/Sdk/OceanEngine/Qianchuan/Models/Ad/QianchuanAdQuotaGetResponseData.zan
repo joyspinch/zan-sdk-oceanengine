@@ -12,7 +12,7 @@ public class QianchuanAdQuotaGetResponseData {
     // 通投在投计划配额信息
     public QianchuanAdQuotaGetResponseDataQuotaFeed? QuotaFeed;
     // 搜索在投计划配额信息
-    public QianchuanAdQuotaGetResponseDataQuotaSearch? QuotaSearch;
+    public QianchuanAdQuotaGetResponseDataQuotaFeed? QuotaSearch;
 
     public static QianchuanAdQuotaGetResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,7 +20,7 @@ public class QianchuanAdQuotaGetResponseData {
         QianchuanAdQuotaGetResponseData model = new QianchuanAdQuotaGetResponseData();
         model.RawJson = obj;
         model.QuotaFeed = QianchuanAdQuotaGetResponseDataQuotaFeed.FromJson(OceanEngineJson.GetValue(obj, "quota_feed"));
-        model.QuotaSearch = QianchuanAdQuotaGetResponseDataQuotaSearch.FromJson(OceanEngineJson.GetValue(obj, "quota_search"));
+        model.QuotaSearch = QianchuanAdQuotaGetResponseDataQuotaFeed.FromJson(OceanEngineJson.GetValue(obj, "quota_search"));
         return model;
     }
 }

@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -70,7 +71,7 @@ public class MarketingStdProjectListResponseDataListItemAudience {
     // RTA推荐策略 - ONLY 仅RTA推荐商品 - MORE 基于RTA推荐更多商品 可选值: MORE 基于RTA推荐更多商品 ONLY 仅RTA推荐商品
     public string DpaRtaRecommendType;
     // 自定义筛选条件（商品投放条件）
-    public List<MarketingStdProjectListResponseDataListItemAudienceDpaProductTargetItem> DpaProductTarget;
+    public List<MarketingProjectListResponseDataListItemDpaProductTargetItem> DpaProductTarget;
     // 手机品牌, 详见 【附录-手机品牌】
     public List<string> DeviceBrand;
     // 可放开定向，枚举值： AGE 年龄、 REGION 地域、 GENDER 性别、 CUSTOM_AUDIENCE 自定人群-定向
@@ -119,12 +120,12 @@ public class MarketingStdProjectListResponseDataListItemAudience {
         model.DpaRtaSwitch = OceanEngineJson.GetString(obj, "dpa_rta_switch", "");
         model.RtaId = OceanEngineJson.GetLong(obj, "rta_id", 0L);
         model.DpaRtaRecommendType = OceanEngineJson.GetString(obj, "dpa_rta_recommend_type", "");
-        model.DpaProductTarget = new List<MarketingStdProjectListResponseDataListItemAudienceDpaProductTargetItem>();
+        model.DpaProductTarget = new List<MarketingProjectListResponseDataListItemDpaProductTargetItem>();
         JsonValue? arrDpaProductTarget = OceanEngineJson.GetValue(obj, "dpa_product_target");
         if (arrDpaProductTarget != null && arrDpaProductTarget.IsArray()) {
             for (int i = 0; i < arrDpaProductTarget.Count(); i = i + 1) {
-                MarketingStdProjectListResponseDataListItemAudienceDpaProductTargetItem? item = MarketingStdProjectListResponseDataListItemAudienceDpaProductTargetItem.FromJson(arrDpaProductTarget.At(i));
-                if (item != null) { model.DpaProductTarget.Add((MarketingStdProjectListResponseDataListItemAudienceDpaProductTargetItem)item); }
+                MarketingProjectListResponseDataListItemDpaProductTargetItem? item = MarketingProjectListResponseDataListItemDpaProductTargetItem.FromJson(arrDpaProductTarget.At(i));
+                if (item != null) { model.DpaProductTarget.Add((MarketingProjectListResponseDataListItemDpaProductTargetItem)item); }
             }
         }
         model.DeviceBrand = OceanEngineJson.GetStringList(obj, "device_brand");

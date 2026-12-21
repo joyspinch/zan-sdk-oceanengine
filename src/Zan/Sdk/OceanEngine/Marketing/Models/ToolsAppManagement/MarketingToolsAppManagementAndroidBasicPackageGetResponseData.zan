@@ -10,7 +10,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsAppManagement;
 public class MarketingToolsAppManagementAndroidBasicPackageGetResponseData {
     public JsonValue? RawJson;
     // 当前版本
-    public MarketingToolsAppManagementAndroidBasicPackageGetResponseDataCurrentVersion? CurrentVersion;
+    public MarketingToolsAppManagementAndroidBasicPackageGetResponseDataNextVersion? CurrentVersion;
     // 待发布版本信息
     public MarketingToolsAppManagementAndroidBasicPackageGetResponseDataNextVersion? NextVersion;
     // 应用类型
@@ -21,7 +21,7 @@ public class MarketingToolsAppManagementAndroidBasicPackageGetResponseData {
         if (obj == null) { return null; }
         MarketingToolsAppManagementAndroidBasicPackageGetResponseData model = new MarketingToolsAppManagementAndroidBasicPackageGetResponseData();
         model.RawJson = obj;
-        model.CurrentVersion = MarketingToolsAppManagementAndroidBasicPackageGetResponseDataCurrentVersion.FromJson(OceanEngineJson.GetValue(obj, "current_version"));
+        model.CurrentVersion = MarketingToolsAppManagementAndroidBasicPackageGetResponseDataNextVersion.FromJson(OceanEngineJson.GetValue(obj, "current_version"));
         model.NextVersion = MarketingToolsAppManagementAndroidBasicPackageGetResponseDataNextVersion.FromJson(OceanEngineJson.GetValue(obj, "next_version"));
         model.CategoryId = OceanEngineJson.GetLong(obj, "category_id", 0L);
         return model;

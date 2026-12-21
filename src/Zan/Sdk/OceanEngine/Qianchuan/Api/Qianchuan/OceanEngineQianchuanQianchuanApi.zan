@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Report;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Qianchuan;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Qianchuan;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanQianchuanApi {
     }
 
     // 获取直播大屏可用指标和维度 (GET /open_api/v1.0/qianchuan/qianchuan/report/today_live/room/config/get/, doc=1807424096554059)
-    public async OceanEngineResult<QianchuanQianchuanReportTodayLiveRoomConfigGetResponseData> ReportTodayLiveRoomConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<QianchuanReportLongTransferOrderConfigGetResponseData> ReportTodayLiveRoomConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/qianchuan/report/today_live/room/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanQianchuanReportTodayLiveRoomConfigGetResponseData>.Wrap(raw, QianchuanQianchuanReportTodayLiveRoomConfigGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<QianchuanReportLongTransferOrderConfigGetResponseData>.Wrap(raw, QianchuanReportLongTransferOrderConfigGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanQianchuanReportTodayLiveRoomConfigGetResponseData> ReportTodayLiveRoomConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
+    public async OceanEngineResult<QianchuanReportLongTransferOrderConfigGetResponseData> ReportTodayLiveRoomConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryStrings("data_topics", dataTopics);

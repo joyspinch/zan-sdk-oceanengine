@@ -28,10 +28,10 @@ public class OceanEngineMarketingToolsAwemeBannedApi {
     }
 
     // 删除屏蔽用户 (POST /open_api/v3.0/tools/aweme_banned/delete/, doc=1754804392604743)
-    public async OceanEngineResult<MarketingToolsAwemeBannedDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeBannedDeleteResponseData>.Wrap(raw, MarketingToolsAwemeBannedDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData>.Wrap(raw, MarketingToolsAwemeBannedCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {

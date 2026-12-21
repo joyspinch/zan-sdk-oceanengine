@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Charge;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Charge;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Charge;
 
@@ -17,13 +17,13 @@ public class OceanEngineQianchuanChargeApi {
     }
 
     // 查询充值结果 (GET /open_api/v3.0/charge/result/, doc=1832807350934532)
-    public async OceanEngineResult<QianchuanChargeResultResponseData> ResultAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/result/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanChargeResultResponseData>.Wrap(raw, QianchuanChargeResultResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushChargeResultResponseData>.Wrap(raw, LocalPushChargeResultResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<QianchuanChargeResultResponseData> ResultAsync(long advertiserId, long chargeOrderId, string token = "") {
+    public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(long advertiserId, long chargeOrderId, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.QueryLong("advertiser_id", advertiserId);
         req.QueryLong("charge_order_id", chargeOrderId);

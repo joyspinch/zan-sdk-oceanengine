@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.StarMap.Models.User;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Marketing;
-using Zan.Sdk.OceanEngine.Marketing.Models.User;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Api.User;
 
@@ -17,13 +17,13 @@ public class OceanEngineMarketingUserApi {
     }
 
     // 获取授权User信息 (GET /open_api/2/user/info/, doc=1696710507039756)
-    public async OceanEngineResult<MarketingUserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingUserInfoResponseData>.Wrap(raw, MarketingUserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<StarMapUserInfoResponseData>.Wrap(raw, StarMapUserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingUserInfoResponseData> InfoAsync(string token = "") {
+    public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(string token = "") {
         return await this.InfoAsync(new OceanEngineTypedRequest(), token);
     }
 

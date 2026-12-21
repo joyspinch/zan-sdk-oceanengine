@@ -1,10 +1,10 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Subscribe;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Subscribe;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.Subscribe;
 
@@ -17,10 +17,10 @@ public class OceanEngineQianchuanSubscribeApi {
     }
 
     // 新增 Adv 订阅 (POST /open_api/v3.0/subscribe/accounts/add/, doc=1818568008750363)
-    public async OceanEngineResult<QianchuanSubscribeAccountsAddResponseData> AccountsAddAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushSubscribeAccountsAddResponseData> AccountsAddAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/add/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<QianchuanSubscribeAccountsAddResponseData>.Wrap(raw, QianchuanSubscribeAccountsAddResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushSubscribeAccountsAddResponseData>.Wrap(raw, LocalPushSubscribeAccountsAddResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AccountsAddRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanSubscribeApi {
     }
 
     // 查询订阅 Adv (GET /open_api/v3.0/subscribe/accounts/list/, doc=1818567554191363)
-    public async OceanEngineResult<QianchuanSubscribeAccountsListResponseData> AccountsListAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushSubscribeAccountsListResponseData> AccountsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/list/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<QianchuanSubscribeAccountsListResponseData>.Wrap(raw, QianchuanSubscribeAccountsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushSubscribeAccountsListResponseData>.Wrap(raw, LocalPushSubscribeAccountsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AccountsListRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineQianchuanSubscribeApi {
     }
 
     // 取消 Adv 订阅 (POST /open_api/v3.0/subscribe/accounts/remove/, doc=1818567121016212)
-    public async OceanEngineResult<QianchuanSubscribeAccountsRemoveResponseData> AccountsRemoveAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushSubscribeAccountsRemoveResponseData> AccountsRemoveAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/remove/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<QianchuanSubscribeAccountsRemoveResponseData>.Wrap(raw, QianchuanSubscribeAccountsRemoveResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushSubscribeAccountsRemoveResponseData>.Wrap(raw, LocalPushSubscribeAccountsRemoveResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AccountsRemoveRawAsync(JsonValue? body = null, string token = "") {

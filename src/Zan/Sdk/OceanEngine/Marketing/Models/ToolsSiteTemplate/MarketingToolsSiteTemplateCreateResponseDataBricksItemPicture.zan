@@ -12,7 +12,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture {
     // 图片url，当 picture 不为空时，有返回值
     public string Url;
     // 图片跳转链接信息
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureLinkDto? LinkDto;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemTextLinkDto? LinkDto;
     // 标签，用户自定义标注
     public string Tag;
 
@@ -22,7 +22,7 @@ public class MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture {
         MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture model = new MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture();
         model.RawJson = obj;
         model.Url = OceanEngineJson.GetString(obj, "url", "");
-        model.LinkDto = MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureLinkDto.FromJson(OceanEngineJson.GetValue(obj, "link_dto"));
+        model.LinkDto = MarketingToolsSiteTemplateCreateResponseDataBricksItemTextLinkDto.FromJson(OceanEngineJson.GetValue(obj, "link_dto"));
         model.Tag = OceanEngineJson.GetString(obj, "tag", "");
         return model;
     }

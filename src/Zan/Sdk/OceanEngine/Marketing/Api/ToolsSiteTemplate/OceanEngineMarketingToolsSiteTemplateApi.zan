@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsThirdSite;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -93,10 +94,10 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     }
 
     // 基于模板创建站点 (POST /open_api/2/tools/site_template/site/create/, doc=1722273197263875)
-    public async OceanEngineResult<MarketingToolsSiteTemplateSiteCreateResponseData> SiteCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseDataData> SiteCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/site/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteTemplateSiteCreateResponseData>.Wrap(raw, MarketingToolsSiteTemplateSiteCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<MarketingToolsThirdSiteDeleteResponseDataData>.Wrap(raw, MarketingToolsThirdSiteDeleteResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse SiteCreateRawAsync(JsonValue? body = null, string token = "") {

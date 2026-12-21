@@ -10,7 +10,7 @@ namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 public class MarketingToolsEbpAppDetailResponseData {
     public JsonValue? RawJson;
     // 当前最新审核通过版本应用详情
-    public MarketingToolsEbpAppDetailResponseDataCurrentVersion? CurrentVersion;
+    public MarketingToolsEbpAppDetailResponseDataNextVersion? CurrentVersion;
     // 应用题材标签id 应用-游戏类目下该参数必填 填写题材标签的末级分类ID category_id，分类及ID详见 【应用管理标签及类目】
     public MarketingToolsEbpAppDetailResponseDataNextVersion? NextVersion;
     // 应用类型， 填写末级分类id，分类及id详见 【应用管理标签及类目】
@@ -21,7 +21,7 @@ public class MarketingToolsEbpAppDetailResponseData {
         if (obj == null) { return null; }
         MarketingToolsEbpAppDetailResponseData model = new MarketingToolsEbpAppDetailResponseData();
         model.RawJson = obj;
-        model.CurrentVersion = MarketingToolsEbpAppDetailResponseDataCurrentVersion.FromJson(OceanEngineJson.GetValue(obj, "current_version"));
+        model.CurrentVersion = MarketingToolsEbpAppDetailResponseDataNextVersion.FromJson(OceanEngineJson.GetValue(obj, "current_version"));
         model.NextVersion = MarketingToolsEbpAppDetailResponseDataNextVersion.FromJson(OceanEngineJson.GetValue(obj, "next_version"));
         model.CategoryId = OceanEngineJson.GetLong(obj, "category_id", 0L);
         return model;

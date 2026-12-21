@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.Report;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -18,7 +19,7 @@ public class QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasIt
     // 该过滤项是否必填
     public bool FilterRequired;
     // 维度指标过滤
-    public List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfigRangeValuesItem> RangeValues;
+    public List<MarketingReportCustomConfigGetResponseDataListItemDimensionsItemFilterConfigRangeValueItem> RangeValues;
 
     public static QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfig? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -29,12 +30,12 @@ public class QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasIt
         model.OperatorField = OceanEngineJson.GetLong(obj, "operator", 0L);
         model.ValueLimit = OceanEngineJson.GetLong(obj, "value_limit", 0L);
         model.FilterRequired = OceanEngineJson.GetBool(obj, "filter_required", false);
-        model.RangeValues = new List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfigRangeValuesItem>();
+        model.RangeValues = new List<MarketingReportCustomConfigGetResponseDataListItemDimensionsItemFilterConfigRangeValueItem>();
         JsonValue? arrRangeValues = OceanEngineJson.GetValue(obj, "range_values");
         if (arrRangeValues != null && arrRangeValues.IsArray()) {
             for (int i = 0; i < arrRangeValues.Count(); i = i + 1) {
-                QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfigRangeValuesItem? item = QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfigRangeValuesItem.FromJson(arrRangeValues.At(i));
-                if (item != null) { model.RangeValues.Add((QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItemDimensionsItemFilterConfigRangeValuesItem)item); }
+                MarketingReportCustomConfigGetResponseDataListItemDimensionsItemFilterConfigRangeValueItem? item = MarketingReportCustomConfigGetResponseDataListItemDimensionsItemFilterConfigRangeValueItem.FromJson(arrRangeValues.At(i));
+                if (item != null) { model.RangeValues.Add((MarketingReportCustomConfigGetResponseDataListItemDimensionsItemFilterConfigRangeValueItem)item); }
             }
         }
         return model;

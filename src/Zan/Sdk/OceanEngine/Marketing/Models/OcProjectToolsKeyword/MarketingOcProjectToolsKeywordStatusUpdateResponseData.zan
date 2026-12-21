@@ -12,7 +12,7 @@ public class MarketingOcProjectToolsKeywordStatusUpdateResponseData {
     // 调控任务ID
     public List<long> ScheduleIds;
     // 更新失败的调控任务ID列表
-    public List<MarketingOcProjectToolsKeywordStatusUpdateResponseDataErrorListItem> ErrorList;
+    public List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem> ErrorList;
 
     public static MarketingOcProjectToolsKeywordStatusUpdateResponseData? FromJson(JsonValue? obj) {
         obj = OceanEngineJson.UnwrapObject(obj);
@@ -20,12 +20,12 @@ public class MarketingOcProjectToolsKeywordStatusUpdateResponseData {
         MarketingOcProjectToolsKeywordStatusUpdateResponseData model = new MarketingOcProjectToolsKeywordStatusUpdateResponseData();
         model.RawJson = obj;
         model.ScheduleIds = OceanEngineJson.GetLongList(obj, "schedule_ids");
-        model.ErrorList = new List<MarketingOcProjectToolsKeywordStatusUpdateResponseDataErrorListItem>();
+        model.ErrorList = new List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>();
         JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
         if (arrErrorList != null && arrErrorList.IsArray()) {
             for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingOcProjectToolsKeywordStatusUpdateResponseDataErrorListItem? item = MarketingOcProjectToolsKeywordStatusUpdateResponseDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingOcProjectToolsKeywordStatusUpdateResponseDataErrorListItem)item); }
+                MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem? item = MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem.FromJson(arrErrorList.At(i));
+                if (item != null) { model.ErrorList.Add((MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem)item); }
             }
         }
         return model;

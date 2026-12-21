@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.LocalPush.Models.Promotion;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -17,13 +18,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量更新营销出价 (POST /open_api/v3.0/promotion/bid/update/, doc=1741031138305028)
-    public async OceanEngineResult<MarketingPromotionBidUpdateResponseData> BidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> BidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/bid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionBidUpdateResponseData>.Wrap(raw, MarketingPromotionBidUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionBidUpdateResponseData> BidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> BidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -35,13 +36,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量更新营销预算 (POST /open_api/v3.0/promotion/budget/update/, doc=1741030872454148)
-    public async OceanEngineResult<MarketingPromotionBudgetUpdateResponseData> BudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> BudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionBudgetUpdateResponseData>.Wrap(raw, MarketingPromotionBudgetUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionBudgetUpdateResponseData> BudgetUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> BudgetUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -82,13 +83,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量修改深度出价 (POST /open_api/v3.0/promotion/deepbid/update/, doc=1755355890182159)
-    public async OceanEngineResult<MarketingPromotionDeepbidUpdateResponseData> DeepbidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeepbidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/deepbid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionDeepbidUpdateResponseData>.Wrap(raw, MarketingPromotionDeepbidUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionDeepbidUpdateResponseData> DeepbidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeepbidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -100,13 +101,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量删除营销 (POST /open_api/v3.0/promotion/delete/, doc=1741031376580675)
-    public async OceanEngineResult<MarketingPromotionDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionDeleteResponseData>.Wrap(raw, MarketingPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionDeleteResponseData> DeleteAsync(long advertiserId, List<long> promotionIds, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeleteAsync(long advertiserId, List<long> promotionIds, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyLongs("promotion_ids", promotionIds);
@@ -168,13 +169,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量更新营销投放时段 (POST /open_api/v3.0/promotion/schedule_time/update/, doc=1769912402184199)
-    public async OceanEngineResult<MarketingPromotionScheduleTimeUpdateResponseData> ScheduleTimeUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> ScheduleTimeUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/schedule_time/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionScheduleTimeUpdateResponseData>.Wrap(raw, MarketingPromotionScheduleTimeUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionScheduleTimeUpdateResponseData> ScheduleTimeUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> ScheduleTimeUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);
@@ -186,13 +187,13 @@ public class OceanEngineMarketingPromotionApi {
     }
 
     // 批量更新营销启用状态 (POST /open_api/v3.0/promotion/status/update/, doc=1741031308559364)
-    public async OceanEngineResult<MarketingPromotionStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/promotion/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPromotionStatusUpdateResponseData>.Wrap(raw, MarketingPromotionStatusUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResult<LocalPushPromotionDeleteResponseData>.Wrap(raw, LocalPushPromotionDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async OceanEngineResult<MarketingPromotionStatusUpdateResponseData> StatusUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
+    public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
         OceanEngineTypedRequest req = new OceanEngineTypedRequest();
         req.BodyLong("advertiser_id", advertiserId);
         req.BodyValue("data", data);

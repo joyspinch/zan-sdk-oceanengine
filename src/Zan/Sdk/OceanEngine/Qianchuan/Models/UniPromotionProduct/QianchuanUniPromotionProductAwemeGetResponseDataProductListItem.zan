@@ -1,5 +1,6 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsSite;
 using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
@@ -24,7 +25,7 @@ public class QianchuanUniPromotionProductAwemeGetResponseDataProductListItem {
     // 不可投放的原因
     public List<string> GrayReason;
     // 商品库方图链接
-    public List<QianchuanUniPromotionProductAwemeGetResponseDataProductListItemSquareImageListItem> SquareImageList;
+    public List<MarketingToolsSitePreviewResponseData> SquareImageList;
     // 渠道ID，如果渠道品生效，价格、销量等信息需要返回渠道品信息 渠道品相关介绍见《 【抖店】销售渠道品功能操作手册 》
     public long ChannelId;
     // 渠道类型，可选值: SHOP_SELL 商家自卖 STAR_SELL 达人自播
@@ -42,12 +43,12 @@ public class QianchuanUniPromotionProductAwemeGetResponseDataProductListItem {
         model.CategoryName = OceanEngineJson.GetString(obj, "category_name", "");
         model.SellNum = OceanEngineJson.GetLong(obj, "sell_num", 0L);
         model.GrayReason = OceanEngineJson.GetStringList(obj, "gray_reason");
-        model.SquareImageList = new List<QianchuanUniPromotionProductAwemeGetResponseDataProductListItemSquareImageListItem>();
+        model.SquareImageList = new List<MarketingToolsSitePreviewResponseData>();
         JsonValue? arrSquareImageList = OceanEngineJson.GetValue(obj, "square_image_list");
         if (arrSquareImageList != null && arrSquareImageList.IsArray()) {
             for (int i = 0; i < arrSquareImageList.Count(); i = i + 1) {
-                QianchuanUniPromotionProductAwemeGetResponseDataProductListItemSquareImageListItem? item = QianchuanUniPromotionProductAwemeGetResponseDataProductListItemSquareImageListItem.FromJson(arrSquareImageList.At(i));
-                if (item != null) { model.SquareImageList.Add((QianchuanUniPromotionProductAwemeGetResponseDataProductListItemSquareImageListItem)item); }
+                MarketingToolsSitePreviewResponseData? item = MarketingToolsSitePreviewResponseData.FromJson(arrSquareImageList.At(i));
+                if (item != null) { model.SquareImageList.Add((MarketingToolsSitePreviewResponseData)item); }
             }
         }
         model.ChannelId = OceanEngineJson.GetLong(obj, "channel_id", 0L);
