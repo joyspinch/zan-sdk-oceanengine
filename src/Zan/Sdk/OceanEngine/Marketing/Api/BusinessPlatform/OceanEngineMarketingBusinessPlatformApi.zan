@@ -17,10 +17,18 @@ public class OceanEngineMarketingBusinessPlatformApi {
     }
 
     // 获取旧版巨量引擎工作台下主体信息 (GET /open_api/v3.0/business_platform/company_info/get/, doc=1741478619724813)
-    public async MarketingBusinessPlatformGetGetResponse GetGetAsync(MarketingBusinessPlatformGetGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingBusinessPlatformGetGetRequest(); }
+    public async OceanEngineResult<MarketingBusinessPlatformGetGetResponseData> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBusinessPlatformGetGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingBusinessPlatformGetGetResponseData>.Wrap(raw, MarketingBusinessPlatformGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingBusinessPlatformGetGetResponseData> GetGetAsync(long organizationId, int page, int pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("organization_id", organizationId);
+        req.QueryInt("page", page);
+        req.QueryInt("page_size", pageSize);
+        return await this.GetGetAsync(req, token);
     }
 
     public async OceanEngineResponse GetGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +36,10 @@ public class OceanEngineMarketingBusinessPlatformApi {
     }
 
     // 获取主体下的账户列表 (GET /open_api/v3.0/business_platform/company_account/get/, doc=1741479196149775)
-    public async MarketingBusinessPlatformGetGetDoc1741479196149775Response GetGetDoc1741479196149775Async(MarketingBusinessPlatformGetGetDoc1741479196149775Request request, string token = "") {
-        if (request == null) { request = new MarketingBusinessPlatformGetGetDoc1741479196149775Request(); }
+    public async OceanEngineResult<MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData> GetGetDoc1741479196149775Async(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBusinessPlatformGetGetDoc1741479196149775Response.FromResponse(raw);
+        return OceanEngineResult<MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData>.Wrap(raw, MarketingBusinessPlatformGetGetDoc1741479196149775ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetGetDoc1741479196149775RawAsync(JsonValue? query = null, string token = "") {

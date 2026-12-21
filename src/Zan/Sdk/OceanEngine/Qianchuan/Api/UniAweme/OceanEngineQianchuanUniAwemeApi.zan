@@ -17,10 +17,10 @@ public class OceanEngineQianchuanUniAwemeApi {
     }
 
     // 获取全域建议预算 (GET /open_api/v1.0/qianchuan/uni_aweme/suggest/budget/, doc=1828257556490251)
-    public async QianchuanUniAwemeBudgetResponse BudgetAsync(QianchuanUniAwemeBudgetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniAwemeBudgetRequest(); }
+    public async OceanEngineResult<QianchuanUniAwemeBudgetResponseData> BudgetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/budget/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniAwemeBudgetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniAwemeBudgetResponseData>.Wrap(raw, QianchuanUniAwemeBudgetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse BudgetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanUniAwemeApi {
     }
 
     // 新建全域投放计划 (POST /open_api/v1.0/qianchuan/uni_aweme/ad/create/, doc=1804360384937988)
-    public async QianchuanUniAwemeCreateResponse CreateAsync(QianchuanUniAwemeCreateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniAwemeCreateRequest(); }
+    public async OceanEngineResult<QianchuanUniAwemeCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniAwemeCreateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniAwemeCreateResponseData>.Wrap(raw, QianchuanUniAwemeCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +39,19 @@ public class OceanEngineQianchuanUniAwemeApi {
     }
 
     // 获取乘方&全域投放抖音号列表 (GET /open_api/v1.0/qianchuan/uni_aweme/authorized/get/, doc=1771196800070656)
-    public async QianchuanUniAwemeGetResponse GetAsync(QianchuanUniAwemeGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniAwemeGetRequest(); }
+    public async OceanEngineResult<QianchuanUniAwemeGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniAwemeGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniAwemeGetResponseData>.Wrap(raw, QianchuanUniAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanUniAwemeGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +59,10 @@ public class OceanEngineQianchuanUniAwemeApi {
     }
 
     // 获取全域投放控成本计划建议支付ROI目标 (GET /open_api/v1.0/qianchuan/uni_aweme/suggest/roi/, doc=1851652691167244)
-    public async QianchuanUniAwemeRoiResponse RoiAsync(QianchuanUniAwemeRoiRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniAwemeRoiRequest(); }
+    public async OceanEngineResult<QianchuanUniAwemeRoiResponseData> RoiAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/roi/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniAwemeRoiResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniAwemeRoiResponseData>.Wrap(raw, QianchuanUniAwemeRoiResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse RoiRawAsync(JsonValue? query = null, string token = "") {
@@ -61,10 +70,10 @@ public class OceanEngineQianchuanUniAwemeApi {
     }
 
     // 编辑全域投放计划 (POST /open_api/v1.0/qianchuan/uni_aweme/ad/update/, doc=1804361214022656)
-    public async QianchuanUniAwemeUpdateResponse UpdateAsync(QianchuanUniAwemeUpdateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniAwemeUpdateRequest(); }
+    public async OceanEngineResult<QianchuanUniAwemeUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniAwemeUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniAwemeUpdateResponseData>.Wrap(raw, QianchuanUniAwemeUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

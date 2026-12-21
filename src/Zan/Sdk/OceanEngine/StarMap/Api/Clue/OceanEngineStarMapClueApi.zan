@@ -17,10 +17,10 @@ public class OceanEngineStarMapClueApi {
     }
 
     // 获取星图订单投后线索 (GET /open_api/2/star/clue/get/, doc=1703055296121864)
-    public async StarMapClueGetResponse GetAsync(StarMapClueGetRequest request, string token = "") {
-        if (request == null) { request = new StarMapClueGetRequest(); }
+    public async OceanEngineResult<StarMapClueGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/clue/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapClueGetResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapClueGetResponseData>.Wrap(raw, StarMapClueGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

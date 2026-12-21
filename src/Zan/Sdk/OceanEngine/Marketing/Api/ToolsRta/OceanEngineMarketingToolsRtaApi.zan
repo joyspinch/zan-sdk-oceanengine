@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsRtaApi {
     }
 
     // 获取可用的RTA策略 (GET /open_api/2/tools/rta/get/, doc=1696710749917196)
-    public async MarketingToolsRtaGetResponse GetAsync(MarketingToolsRtaGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsRtaGetRequest(); }
+    public async OceanEngineResult<MarketingToolsRtaGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsRtaGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsRtaGetResponseData>.Wrap(raw, MarketingToolsRtaGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsRtaGetResponseData> GetAsync(long advertiserId, string accountType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryString("account_type", accountType);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,18 @@ public class OceanEngineMarketingToolsRtaApi {
     }
 
     // 获取RTA策略数据 (GET /open_api/2/tools/rta/get_info/, doc=1696710749205519)
-    public async MarketingToolsRtaGetInfoResponse GetInfoAsync(MarketingToolsRtaGetInfoRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsRtaGetInfoRequest(); }
+    public async OceanEngineResult<MarketingToolsRtaGetInfoResponseData> GetInfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/get_info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsRtaGetInfoResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsRtaGetInfoResponseData>.Wrap(raw, MarketingToolsRtaGetInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsRtaGetInfoResponseData> GetInfoAsync(long advertiserId, long campaignId, string accountType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("campaign_id", campaignId);
+        req.QueryString("account_type", accountType);
+        return await this.GetInfoAsync(req, token);
     }
 
     public async OceanEngineResponse GetInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +54,17 @@ public class OceanEngineMarketingToolsRtaApi {
     }
 
     // 获取RTA策略绑定信息列表 (GET /open_api/v3.0/tools/rta/scope/get/, doc=1760867710819341)
-    public async MarketingToolsRtaScopeGetResponse ScopeGetAsync(MarketingToolsRtaScopeGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsRtaScopeGetRequest(); }
+    public async OceanEngineResult<MarketingToolsRtaScopeGetResponseData> ScopeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/rta/scope/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsRtaScopeGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsRtaScopeGetResponseData>.Wrap(raw, MarketingToolsRtaScopeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsRtaScopeGetResponseData> ScopeGetAsync(long advertiserId, long rtaId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("rta_id", rtaId);
+        return await this.ScopeGetAsync(req, token);
     }
 
     public async OceanEngineResponse ScopeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +72,10 @@ public class OceanEngineMarketingToolsRtaApi {
     }
 
     // 设置账户下RTA策略生效范围 (POST /open_api/2/tools/rta/set_scope/, doc=1727976691326976)
-    public async MarketingToolsRtaSetScopeResponse SetScopeAsync(MarketingToolsRtaSetScopeRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsRtaSetScopeRequest(); }
+    public async OceanEngineResult<JsonValue> SetScopeAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/set_scope/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsRtaSetScopeResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
     }
 
     public async OceanEngineResponse SetScopeRawAsync(JsonValue? body = null, string token = "") {
@@ -61,10 +83,19 @@ public class OceanEngineMarketingToolsRtaApi {
     }
 
     // 批量启停账户下RTA策略 (POST /open_api/2/tools/rta/status_update/, doc=1727976605031439)
-    public async MarketingToolsRtaStatusUpdateResponse StatusUpdateAsync(MarketingToolsRtaStatusUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsRtaStatusUpdateRequest(); }
+    public async OceanEngineResult<JsonValue> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/status_update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsRtaStatusUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> StatusUpdateAsync(long advertiserId, List<long> rtaIds, string status, string accountType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("rta_ids", rtaIds);
+        req.BodyString("status", status);
+        req.BodyString("account_type", accountType);
+        return await this.StatusUpdateAsync(req, token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {

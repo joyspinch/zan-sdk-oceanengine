@@ -17,10 +17,18 @@ public class OceanEngineMarketingDpaTemplateApi {
     }
 
     // 获取DPA私有模板 (GET /open_api/2/dpa/template/get/, doc=1696710581781519)
-    public async MarketingDpaTemplateGetResponse GetAsync(MarketingDpaTemplateGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaTemplateGetRequest(); }
+    public async OceanEngineResult<MarketingDpaTemplateGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/template/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaTemplateGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaTemplateGetResponseData>.Wrap(raw, MarketingDpaTemplateGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaTemplateGetResponseData> GetAsync(long advertiserId, string page, string pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryString("page", page);
+        req.QueryString("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

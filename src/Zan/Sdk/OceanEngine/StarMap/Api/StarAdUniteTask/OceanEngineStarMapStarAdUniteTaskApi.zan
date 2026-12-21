@@ -17,10 +17,19 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
     }
 
     // 获取星广联投(星图版)任务维度数据 (GET /open_api/2/star/star_ad_unite_task/detail/, doc=1796659328192516)
-    public async StarMapStarAdUniteTaskDetailResponse DetailAsync(StarMapStarAdUniteTaskDetailRequest request, string token = "") {
-        if (request == null) { request = new StarMapStarAdUniteTaskDetailRequest(); }
+    public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapStarAdUniteTaskDetailResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData>.Wrap(raw, StarMapStarAdUniteTaskDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(long starId, long demandId, string statStartDate, string statEndDate, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryLong("demand_id", demandId);
+        req.QueryString("stat_start_date", statStartDate);
+        req.QueryString("stat_end_date", statEndDate);
+        return await this.DetailAsync(req, token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +37,19 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
     }
 
     // 获取星广联投(星图版)任务列表 (GET /open_api/2/star/star_ad_unite_task/list/, doc=1796659222192234)
-    public async StarMapStarAdUniteTaskListResponse ListAsync(StarMapStarAdUniteTaskListRequest request, string token = "") {
-        if (request == null) { request = new StarMapStarAdUniteTaskListRequest(); }
+    public async OceanEngineResult<StarMapStarAdUniteTaskListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapStarAdUniteTaskListResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapStarAdUniteTaskListResponseData>.Wrap(raw, StarMapStarAdUniteTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapStarAdUniteTaskListResponseData> ListAsync(long starId, int page, int pageSize, JsonValue? filtering, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryInt("page", page);
+        req.QueryInt("page_size", pageSize);
+        req.QueryValue("filtering", filtering);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

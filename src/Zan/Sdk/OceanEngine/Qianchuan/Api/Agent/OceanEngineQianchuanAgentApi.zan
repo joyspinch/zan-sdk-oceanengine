@@ -17,10 +17,10 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 代理商消耗报表 (POST /open_api/2/agent/adv/cost_report/list/query/, doc=1784978302450756)
-    public async QianchuanAgentAdvCostReportListQueryResponse AdvCostReportListQueryAsync(QianchuanAgentAdvCostReportListQueryRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentAdvCostReportListQueryRequest(); }
+    public async OceanEngineResult<QianchuanAgentAdvCostReportListQueryResponseData> AdvCostReportListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/cost_report/list/query/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentAdvCostReportListQueryResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentAdvCostReportListQueryResponseData>.Wrap(raw, QianchuanAgentAdvCostReportListQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvCostReportListQueryRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 查询代理商充值记录 (GET /open_api/2/agent/adv/recharge/recharge_record/, doc=1836524891344154)
-    public async QianchuanAgentAdvRechargeRechargeRecordResponse AdvRechargeRechargeRecordAsync(QianchuanAgentAdvRechargeRechargeRecordRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentAdvRechargeRechargeRecordRequest(); }
+    public async OceanEngineResult<QianchuanAgentAdvRechargeRechargeRecordResponseData> AdvRechargeRechargeRecordAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/recharge/recharge_record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentAdvRechargeRechargeRecordResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentAdvRechargeRechargeRecordResponseData>.Wrap(raw, QianchuanAgentAdvRechargeRechargeRecordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvRechargeRechargeRecordRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,16 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 投放账户信息查询 (GET /open_api/2/agent/advertiser_info/query/, doc=1809915753481348)
-    public async QianchuanAgentAdvertiserInfoQueryResponse AdvertiserInfoQueryAsync(QianchuanAgentAdvertiserInfoQueryRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentAdvertiserInfoQueryRequest(); }
+    public async OceanEngineResult<QianchuanAgentAdvertiserInfoQueryResponseData> AdvertiserInfoQueryAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser_info/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentAdvertiserInfoQueryResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentAdvertiserInfoQueryResponseData>.Wrap(raw, QianchuanAgentAdvertiserInfoQueryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAgentAdvertiserInfoQueryResponseData> AdvertiserInfoQueryAsync(List<long> accountIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLongs("account_ids", accountIds);
+        return await this.AdvertiserInfoQueryAsync(req, token);
     }
 
     public async OceanEngineResponse AdvertiserInfoQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +56,10 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 获取代理商账户关联的投放账户列表 (GET /open_api/2/agent/advertiser/select/, doc=1697467832592392)
-    public async QianchuanAgentAdvertiserSelectResponse AdvertiserSelectAsync(QianchuanAgentAdvertiserSelectRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentAdvertiserSelectRequest(); }
+    public async OceanEngineResult<QianchuanAgentAdvertiserSelectResponseData> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentAdvertiserSelectResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentAdvertiserSelectResponseData>.Wrap(raw, QianchuanAgentAdvertiserSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -61,10 +67,17 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 代理商充值校验 (GET /open_api/2/agent/charge/verify/, doc=1832711149796937)
-    public async QianchuanAgentChargeVerifyResponse ChargeVerifyAsync(QianchuanAgentChargeVerifyRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentChargeVerifyRequest(); }
+    public async OceanEngineResult<QianchuanAgentChargeVerifyResponseData> ChargeVerifyAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/charge/verify/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentChargeVerifyResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentChargeVerifyResponseData>.Wrap(raw, QianchuanAgentChargeVerifyResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAgentChargeVerifyResponseData> ChargeVerifyAsync(long agentId, string chargeType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("agent_id", agentId);
+        req.QueryString("charge_type", chargeType);
+        return await this.ChargeVerifyAsync(req, token);
     }
 
     public async OceanEngineResponse ChargeVerifyRawAsync(JsonValue? query = null, string token = "") {
@@ -72,10 +85,19 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 代理商提交授信充值 (POST /open_api/2/agent/credit_charge/submit/, doc=1832711102253065)
-    public async QianchuanAgentCreditChargeSubmitResponse CreditChargeSubmitAsync(QianchuanAgentCreditChargeSubmitRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentCreditChargeSubmitRequest(); }
+    public async OceanEngineResult<QianchuanAgentCreditChargeSubmitResponseData> CreditChargeSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/credit_charge/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentCreditChargeSubmitResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentCreditChargeSubmitResponseData>.Wrap(raw, QianchuanAgentCreditChargeSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAgentCreditChargeSubmitResponseData> CreditChargeSubmitAsync(long agentId, string chargeRequestId, long chargeAmount, JsonValue? contractInfo, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("agent_id", agentId);
+        req.BodyString("charge_request_id", chargeRequestId);
+        req.BodyLong("charge_amount", chargeAmount);
+        req.BodyValue("contract_info", contractInfo);
+        return await this.CreditChargeSubmitAsync(req, token);
     }
 
     public async OceanEngineResponse CreditChargeSubmitRawAsync(JsonValue? body = null, string token = "") {
@@ -83,10 +105,17 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 获取代理商账户信息 (GET /open_api/2/agent/info/, doc=1697467936570371)
-    public async QianchuanAgentInfoResponse InfoAsync(QianchuanAgentInfoRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentInfoRequest(); }
+    public async OceanEngineResult<QianchuanAgentInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentInfoResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentInfoResponseData>.Wrap(raw, QianchuanAgentInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAgentInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLongs("advertiser_ids", advertiserIds);
+        req.QueryStrings("fields", fields);
+        return await this.InfoAsync(req, token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {
@@ -94,10 +123,10 @@ public class OceanEngineQianchuanAgentApi {
     }
 
     // 代理商预付充值生成汇款码 (POST /open_api/2/agent/prepay_charge/generate_remittance_code/, doc=1834443695913476)
-    public async QianchuanAgentPrepayChargeGenerateRemittanceCodeResponse PrepayChargeGenerateRemittanceCodeAsync(QianchuanAgentPrepayChargeGenerateRemittanceCodeRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAgentPrepayChargeGenerateRemittanceCodeRequest(); }
+    public async OceanEngineResult<QianchuanAgentPrepayChargeGenerateRemittanceCodeResponseData> PrepayChargeGenerateRemittanceCodeAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/prepay_charge/generate_remittance_code/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAgentPrepayChargeGenerateRemittanceCodeResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAgentPrepayChargeGenerateRemittanceCodeResponseData>.Wrap(raw, QianchuanAgentPrepayChargeGenerateRemittanceCodeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PrepayChargeGenerateRemittanceCodeRawAsync(JsonValue? body = null, string token = "") {

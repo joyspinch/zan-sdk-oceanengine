@@ -17,10 +17,10 @@ public class OceanEngineLocalPushFixRemittanceCodeApi {
     }
 
     // 投放账户查询汇款码列表 (GET /open_api/v3.0/fix_remittance_code/list/get/, doc=1860068101111872)
-    public async LocalPushFixRemittanceCodeGetResponse GetAsync(LocalPushFixRemittanceCodeGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushFixRemittanceCodeGetRequest(); }
+    public async OceanEngineResult<LocalPushFixRemittanceCodeGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/fix_remittance_code/list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushFixRemittanceCodeGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushFixRemittanceCodeGetResponseData>.Wrap(raw, LocalPushFixRemittanceCodeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,10 @@ public class OceanEngineMarketingDpaMetaApi {
     }
 
     // 获取商品库元信息 (GET /open_api/2/dpa/meta/get/, doc=1696710577566735)
-    public async MarketingDpaMetaGetResponse GetAsync(MarketingDpaMetaGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaMetaGetRequest(); }
+    public async OceanEngineResult<MarketingDpaMetaGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/meta/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaMetaGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaMetaGetResponseData>.Wrap(raw, MarketingDpaMetaGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

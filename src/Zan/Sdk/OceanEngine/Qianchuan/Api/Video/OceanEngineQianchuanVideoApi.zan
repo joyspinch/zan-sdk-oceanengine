@@ -17,10 +17,19 @@ public class OceanEngineQianchuanVideoApi {
     }
 
     // 获取抖音主页视频对应素材库视频 (GET /open_api/v1.0/qianchuan/video/by_aweme/get/, doc=1814938748938240)
-    public async QianchuanVideoByAwemeGetResponse ByAwemeGetAsync(QianchuanVideoByAwemeGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanVideoByAwemeGetRequest(); }
+    public async OceanEngineResult<QianchuanVideoByAwemeGetResponseData> ByAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/video/by_aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanVideoByAwemeGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanVideoByAwemeGetResponseData>.Wrap(raw, QianchuanVideoByAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanVideoByAwemeGetResponseData> ByAwemeGetAsync(long advertiserId, long awemeId, string awemeItemUrl, long awemeItemId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("aweme_id", awemeId);
+        req.QueryString("aweme_item_url", awemeItemUrl);
+        req.QueryLong("aweme_item_id", awemeItemId);
+        return await this.ByAwemeGetAsync(req, token);
     }
 
     public async OceanEngineResponse ByAwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +37,19 @@ public class OceanEngineQianchuanVideoApi {
     }
 
     // 获取千川素材库视频 (GET /open_api/v1.0/qianchuan/video/get/, doc=1739309912219663)
-    public async QianchuanVideoGetResponse GetAsync(QianchuanVideoGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanVideoGetRequest(); }
+    public async OceanEngineResult<QianchuanVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanVideoGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanVideoGetResponseData>.Wrap(raw, QianchuanVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryInt("page", page);
+        req.QueryInt("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

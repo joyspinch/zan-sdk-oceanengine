@@ -17,10 +17,17 @@ public class OceanEngineMarketingDpaDictApi {
     }
 
     // 获取DPA词包 (GET /open_api/2/dpa/dict/get/, doc=1696710580712463)
-    public async MarketingDpaDictGetResponse GetAsync(MarketingDpaDictGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaDictGetRequest(); }
+    public async OceanEngineResult<MarketingDpaDictGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/dict/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaDictGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaDictGetResponseData>.Wrap(raw, MarketingDpaDictGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaDictGetResponseData> GetAsync(long advertiserId, long platformId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("platform_id", platformId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

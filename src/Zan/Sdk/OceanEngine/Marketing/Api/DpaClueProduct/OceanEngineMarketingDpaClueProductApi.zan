@@ -17,10 +17,18 @@ public class OceanEngineMarketingDpaClueProductApi {
     }
 
     // 删除升级版商品 (POST /open_api/2/dpa/clue_product/delete/, doc=1817606743728155)
-    public async MarketingDpaClueProductDeleteResponse DeleteAsync(MarketingDpaClueProductDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaClueProductDeleteRequest(); }
+    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaClueProductDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaClueProductDeleteResponseData>.Wrap(raw, MarketingDpaClueProductDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaClueProductDeleteResponseData> DeleteAsync(long advertiserId, JsonValue? storeIdAndOuterId, List<long> productIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("store_id_and_outer_id", storeIdAndOuterId);
+        req.BodyLongs("product_ids", productIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +36,17 @@ public class OceanEngineMarketingDpaClueProductApi {
     }
 
     // 获取升级版商品详情 (GET /open_api/2/dpa/clue_product/detail/, doc=1779436000953415)
-    public async MarketingDpaClueProductDetailResponse DetailAsync(MarketingDpaClueProductDetailRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaClueProductDetailRequest(); }
+    public async OceanEngineResult<MarketingDpaClueProductDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaClueProductDetailResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaClueProductDetailResponseData>.Wrap(raw, MarketingDpaClueProductDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaClueProductDetailResponseData> DetailAsync(long advertiserId, List<long> productIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("product_ids", productIds);
+        return await this.DetailAsync(req, token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +54,19 @@ public class OceanEngineMarketingDpaClueProductApi {
     }
 
     // 获取升级版商品列表 (GET /open_api/2/dpa/clue_product/list/, doc=1779430442685440)
-    public async MarketingDpaClueProductListResponse ListAsync(MarketingDpaClueProductListRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaClueProductListRequest(); }
+    public async OceanEngineResult<MarketingDpaClueProductListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaClueProductListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaClueProductListResponseData>.Wrap(raw, MarketingDpaClueProductListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaClueProductListResponseData> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +74,17 @@ public class OceanEngineMarketingDpaClueProductApi {
     }
 
     // 创建/编辑升级版商品 (POST /open_api/2/dpa/clue_product/save/, doc=1802816766094363)
-    public async MarketingDpaClueProductSaveResponse SaveAsync(MarketingDpaClueProductSaveRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaClueProductSaveRequest(); }
+    public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> SaveAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/save/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaClueProductSaveResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaClueProductSaveResponseData>.Wrap(raw, MarketingDpaClueProductSaveResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> SaveAsync(long advertiserId, JsonValue? product, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("product", product);
+        return await this.SaveAsync(req, token);
     }
 
     public async OceanEngineResponse SaveRawAsync(JsonValue? body = null, string token = "") {

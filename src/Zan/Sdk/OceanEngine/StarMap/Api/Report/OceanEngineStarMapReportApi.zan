@@ -17,10 +17,10 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取投后每日趋势数据（短视频） (GET /open_api/2/star/report/custom_data_topic_daily_report/, doc=1792833494331403)
-    public async StarMapReportCustomDataTopicDailyReportResponse CustomDataTopicDailyReportAsync(StarMapReportCustomDataTopicDailyReportRequest request, string token = "") {
-        if (request == null) { request = new StarMapReportCustomDataTopicDailyReportRequest(); }
+    public async OceanEngineResult<StarMapReportCustomDataTopicDailyReportResponseData> CustomDataTopicDailyReportAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/custom_data_topic_daily_report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapReportCustomDataTopicDailyReportResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapReportCustomDataTopicDailyReportResponseData>.Wrap(raw, StarMapReportCustomDataTopicDailyReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CustomDataTopicDailyReportRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,19 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取投后数据主题累计数据 (GET /open_api/2/star/report/custom_data_topic_report/, doc=1792052602066947)
-    public async StarMapReportCustomDataTopicReportResponse CustomDataTopicReportAsync(StarMapReportCustomDataTopicReportRequest request, string token = "") {
-        if (request == null) { request = new StarMapReportCustomDataTopicReportRequest(); }
+    public async OceanEngineResult<StarMapReportCustomDataTopicReportResponseData> CustomDataTopicReportAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/custom_data_topic_report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapReportCustomDataTopicReportResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapReportCustomDataTopicReportResponseData>.Wrap(raw, StarMapReportCustomDataTopicReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapReportCustomDataTopicReportResponseData> CustomDataTopicReportAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryLong("work_id", workId);
+        req.QueryLong("demand_id", demandId);
+        req.QueryStrings("topics", topics);
+        return await this.CustomDataTopicReportAsync(req, token);
     }
 
     public async OceanEngineResponse CustomDataTopicReportRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +48,19 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取任务下累计可查询的数据指标 (GET /open_api/2/star/report/data_topic_config/, doc=1792691290570819)
-    public async StarMapReportDataTopicConfigResponse DataTopicConfigAsync(StarMapReportDataTopicConfigRequest request, string token = "") {
-        if (request == null) { request = new StarMapReportDataTopicConfigRequest(); }
+    public async OceanEngineResult<StarMapReportDataTopicConfigResponseData> DataTopicConfigAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/data_topic_config/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapReportDataTopicConfigResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapReportDataTopicConfigResponseData>.Wrap(raw, StarMapReportDataTopicConfigResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapReportDataTopicConfigResponseData> DataTopicConfigAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryLong("work_id", workId);
+        req.QueryLong("demand_id", demandId);
+        req.QueryStrings("topics", topics);
+        return await this.DataTopicConfigAsync(req, token);
     }
 
     public async OceanEngineResponse DataTopicConfigRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +68,17 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取订单投后分析报表 (GET /open_api/2/star/report/order_overview/get/, doc=1696710608099328)
-    public async StarMapReportOrderOverviewGetResponse OrderOverviewGetAsync(StarMapReportOrderOverviewGetRequest request, string token = "") {
-        if (request == null) { request = new StarMapReportOrderOverviewGetRequest(); }
+    public async OceanEngineResult<StarMapReportOrderOverviewGetResponseData> OrderOverviewGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/report/order_overview/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapReportOrderOverviewGetResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapReportOrderOverviewGetResponseData>.Wrap(raw, StarMapReportOrderOverviewGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapReportOrderOverviewGetResponseData> OrderOverviewGetAsync(long orderId, long starId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("order_id", orderId);
+        req.QueryLong("star_id", starId);
+        return await this.OrderOverviewGetAsync(req, token);
     }
 
     public async OceanEngineResponse OrderOverviewGetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,10 +86,17 @@ public class OceanEngineStarMapReportApi {
     }
 
     // 获取订单投后受众报表 (GET /open_api/2/star/report/order_user_distribution/get/, doc=1696710608627712)
-    public async StarMapReportOrderUserDistributionGetResponse OrderUserDistributionGetAsync(StarMapReportOrderUserDistributionGetRequest request, string token = "") {
-        if (request == null) { request = new StarMapReportOrderUserDistributionGetRequest(); }
+    public async OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData> OrderUserDistributionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/report/order_user_distribution/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapReportOrderUserDistributionGetResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData>.Wrap(raw, StarMapReportOrderUserDistributionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData> OrderUserDistributionGetAsync(long starId, long orderId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryLong("order_id", orderId);
+        return await this.OrderUserDistributionGetAsync(req, token);
     }
 
     public async OceanEngineResponse OrderUserDistributionGetRawAsync(JsonValue? query = null, string token = "") {

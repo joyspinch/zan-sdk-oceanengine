@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsSuggestBudgetApi {
     }
 
     // 获取营销建议起量预算 (GET /open_api/v3.0/tools/suggest_budget/get/, doc=1761603631358979)
-    public async MarketingToolsSuggestBudgetGetResponse GetAsync(MarketingToolsSuggestBudgetGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsSuggestBudgetGetRequest(); }
+    public async OceanEngineResult<MarketingToolsSuggestBudgetGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/suggest_budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsSuggestBudgetGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsSuggestBudgetGetResponseData>.Wrap(raw, MarketingToolsSuggestBudgetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsSuggestBudgetGetResponseData> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("promotion_ids", promotionIds);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

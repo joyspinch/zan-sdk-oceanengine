@@ -17,10 +17,16 @@ public class OceanEngineMarketingCdpApi {
     }
 
     // 获取关联云图的投放账户信息 (GET /open_api/v3.0/cdp/brand/get/, doc=1768100113310735)
-    public async MarketingCdpBrandGetResponse BrandGetAsync(MarketingCdpBrandGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingCdpBrandGetRequest(); }
+    public async OceanEngineResult<MarketingCdpBrandGetResponseData> BrandGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/cdp/brand/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingCdpBrandGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingCdpBrandGetResponseData>.Wrap(raw, MarketingCdpBrandGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingCdpBrandGetResponseData> BrandGetAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        return await this.BrandGetAsync(req, token);
     }
 
     public async OceanEngineResponse BrandGetRawAsync(JsonValue? query = null, string token = "") {

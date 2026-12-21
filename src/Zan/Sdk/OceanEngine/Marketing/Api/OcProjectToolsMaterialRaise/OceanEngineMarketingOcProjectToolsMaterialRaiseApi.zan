@@ -17,10 +17,10 @@ public class OceanEngineMarketingOcProjectToolsMaterialRaiseApi {
     }
 
     // 创建素材起量调控任务 (POST /open_api/v3.0/oc_project/tools_material_raise/create/, doc=1872041259727386)
-    public async MarketingOcProjectToolsMaterialRaiseCreateResponse CreateAsync(MarketingOcProjectToolsMaterialRaiseCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingOcProjectToolsMaterialRaiseCreateRequest(); }
+    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_material_raise/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingOcProjectToolsMaterialRaiseCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingOcProjectToolsMaterialRaiseCreateResponseData>.Wrap(raw, MarketingOcProjectToolsMaterialRaiseCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingOcProjectToolsMaterialRaiseApi {
     }
 
     // 删除素材起量调控任务 (POST /open_api/v3.0/oc_project/tools_material_raise/delete/, doc=1872038932102156)
-    public async MarketingOcProjectToolsMaterialRaiseDeleteResponse DeleteAsync(MarketingOcProjectToolsMaterialRaiseDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingOcProjectToolsMaterialRaiseDeleteRequest(); }
+    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_material_raise/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingOcProjectToolsMaterialRaiseDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData>.Wrap(raw, MarketingOcProjectToolsMaterialRaiseDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseDeleteResponseData> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("schedule_ids", scheduleIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +46,19 @@ public class OceanEngineMarketingOcProjectToolsMaterialRaiseApi {
     }
 
     // 获取素材起量调控任务列表 (GET /open_api/v3.0/oc_project/tools_material_raise/get/, doc=1872033559772938)
-    public async MarketingOcProjectToolsMaterialRaiseGetResponse GetAsync(MarketingOcProjectToolsMaterialRaiseGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingOcProjectToolsMaterialRaiseGetRequest(); }
+    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_material_raise/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingOcProjectToolsMaterialRaiseGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingOcProjectToolsMaterialRaiseGetResponseData>.Wrap(raw, MarketingOcProjectToolsMaterialRaiseGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingOcProjectToolsMaterialRaiseGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

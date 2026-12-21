@@ -17,10 +17,10 @@ public class OceanEngineStarMapAdvertiserApi {
     }
 
     // 查询账户日流水 (GET /open_api/2/advertiser/fund/daily_stat/, doc=1696710526682112)
-    public async StarMapAdvertiserFundDailyStatResponse FundDailyStatAsync(StarMapAdvertiserFundDailyStatRequest request, string token = "") {
-        if (request == null) { request = new StarMapAdvertiserFundDailyStatRequest(); }
+    public async OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapAdvertiserFundDailyStatResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapAdvertiserFundDailyStatResponseData>.Wrap(raw, StarMapAdvertiserFundDailyStatResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse FundDailyStatRawAsync(JsonValue? query = null, string token = "") {

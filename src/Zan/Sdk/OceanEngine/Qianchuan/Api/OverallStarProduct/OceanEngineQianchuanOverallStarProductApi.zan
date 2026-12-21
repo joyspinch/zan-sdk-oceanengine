@@ -17,10 +17,19 @@ public class OceanEngineQianchuanOverallStarProductApi {
     }
 
     // 获取直播-乘方星选素材可投商品 (GET /open_api/v1.0/qianchuan/overall_star_product/get/, doc=1872489111561108)
-    public async QianchuanOverallStarProductGetResponse GetAsync(QianchuanOverallStarProductGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOverallStarProductGetRequest(); }
+    public async OceanEngineResult<QianchuanOverallStarProductGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_star_product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOverallStarProductGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOverallStarProductGetResponseData>.Wrap(raw, QianchuanOverallStarProductGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanOverallStarProductGetResponseData> GetAsync(long advertiserId, long shopId, long awemeId, JsonValue? pageParams, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("shop_id", shopId);
+        req.QueryLong("aweme_id", awemeId);
+        req.QueryValue("page_params", pageParams);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

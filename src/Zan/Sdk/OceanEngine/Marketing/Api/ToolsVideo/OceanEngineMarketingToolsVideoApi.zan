@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsVideoApi {
     }
 
     // 查询视频是否挂载下载类锚点 (GET /open_api/2/tools/video/check_available_anchor/, doc=1729984030929924)
-    public async MarketingToolsVideoCheckAvailableAnchorResponse CheckAvailableAnchorAsync(MarketingToolsVideoCheckAvailableAnchorRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsVideoCheckAvailableAnchorRequest(); }
+    public async OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData> CheckAvailableAnchorAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/video/check_available_anchor/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsVideoCheckAvailableAnchorResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData>.Wrap(raw, MarketingToolsVideoCheckAvailableAnchorResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsVideoCheckAvailableAnchorResponseData> CheckAvailableAnchorAsync(long advertiserId, List<long> itemIds, string landingType, string externalAction, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("item_ids", itemIds);
+        req.QueryString("landing_type", landingType);
+        req.QueryString("external_action", externalAction);
+        return await this.CheckAvailableAnchorAsync(req, token);
     }
 
     public async OceanEngineResponse CheckAvailableAnchorRawAsync(JsonValue? query = null, string token = "") {

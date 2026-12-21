@@ -17,10 +17,19 @@ public class OceanEngineMarketingAudiencePackageBindinfoApi {
     }
 
     // 定向包查询关联项目信息 (GET /open_api/v3.0/audience_package_bindinfo/get/, doc=1815599949508922)
-    public async MarketingAudiencePackageBindinfoGetResponse GetAsync(MarketingAudiencePackageBindinfoGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingAudiencePackageBindinfoGetRequest(); }
+    public async OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package_bindinfo/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAudiencePackageBindinfoGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData>.Wrap(raw, MarketingAudiencePackageBindinfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAudiencePackageBindinfoGetResponseData> GetAsync(long advertiserId, long audiencePackageId, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("audience_package_id", audiencePackageId);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

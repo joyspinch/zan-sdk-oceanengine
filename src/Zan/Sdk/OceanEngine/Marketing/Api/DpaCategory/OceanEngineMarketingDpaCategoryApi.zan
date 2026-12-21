@@ -17,10 +17,17 @@ public class OceanEngineMarketingDpaCategoryApi {
     }
 
     // 获取DPA分类 (GET /open_api/2/dpa/category/get/, doc=1696710580168716)
-    public async MarketingDpaCategoryGetResponse GetAsync(MarketingDpaCategoryGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaCategoryGetRequest(); }
+    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaCategoryGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaCategoryGetResponseData>.Wrap(raw, MarketingDpaCategoryGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaCategoryGetResponseData> GetAsync(long advertiserId, long platformId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("platform_id", platformId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

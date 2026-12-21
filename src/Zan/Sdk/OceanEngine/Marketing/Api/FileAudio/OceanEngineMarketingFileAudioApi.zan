@@ -17,10 +17,10 @@ public class OceanEngineMarketingFileAudioApi {
     }
 
     // 上传图文内的音频素材 (POST /open_api/2/file/audio/ad/, doc=1780005237921792)
-    public async MarketingFileAudioAdResponse AdAsync(MarketingFileAudioAdRequest request, string token = "") {
+    public async OceanEngineResult<MarketingFileAudioAdResponseData> AdAsync(MarketingFileAudioAdRequest request, string token = "") {
         if (request == null) { request = new MarketingFileAudioAdRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/audio/ad/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileAudioAdResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileAudioAdResponseData>.Wrap(raw, MarketingFileAudioAdResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdRawAsync(OceanEngineMultipart form, string token = "") {
@@ -28,10 +28,19 @@ public class OceanEngineMarketingFileAudioApi {
     }
 
     // 获取音频素材（用于图文新建） (GET /open_api/2/file/audio/get/, doc=1797569167671364)
-    public async MarketingFileAudioGetResponse GetAsync(MarketingFileAudioGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileAudioGetRequest(); }
+    public async OceanEngineResult<MarketingFileAudioGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/audio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileAudioGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileAudioGetResponseData>.Wrap(raw, MarketingFileAudioGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingFileAudioGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryInt("page", page);
+        req.QueryInt("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

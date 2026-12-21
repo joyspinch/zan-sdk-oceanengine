@@ -17,10 +17,16 @@ public class OceanEngineMarketingToolsEstimatedPriceApi {
     }
 
     // 获取预估点击成本 (GET /open_api/2/tools/estimated_price/get/, doc=1717213696709710)
-    public async MarketingToolsEstimatedPriceGetResponse GetAsync(MarketingToolsEstimatedPriceGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsEstimatedPriceGetRequest(); }
+    public async OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/estimated_price/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsEstimatedPriceGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData>.Wrap(raw, MarketingToolsEstimatedPriceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData> GetAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

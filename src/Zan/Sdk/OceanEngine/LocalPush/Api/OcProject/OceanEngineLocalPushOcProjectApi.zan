@@ -17,10 +17,10 @@ public class OceanEngineLocalPushOcProjectApi {
     }
 
     // 新版-创建项目 (POST /open_api/v3.0/local/oc_project/create/, doc=1881349503464536)
-    public async LocalPushOcProjectCreateResponse CreateAsync(LocalPushOcProjectCreateRequest request, string token = "") {
-        if (request == null) { request = new LocalPushOcProjectCreateRequest(); }
+    public async OceanEngineResult<LocalPushOcProjectCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_project/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushOcProjectCreateResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushOcProjectCreateResponseData>.Wrap(raw, LocalPushOcProjectCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineLocalPushOcProjectApi {
     }
 
     // 获取标准投放项目详情 (GET /open_api/v3.0/local/oc_project/get/, doc=1872563621154816)
-    public async LocalPushOcProjectGetResponse GetAsync(LocalPushOcProjectGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushOcProjectGetRequest(); }
+    public async OceanEngineResult<LocalPushOcProjectGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_project/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushOcProjectGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushOcProjectGetResponseData>.Wrap(raw, LocalPushOcProjectGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushOcProjectGetResponseData> GetAsync(long localAccountId, long projectId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryLong("project_id", projectId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +46,19 @@ public class OceanEngineLocalPushOcProjectApi {
     }
 
     // 获取标准投放项目列表（新版） (GET /open_api/v3.0/local/oc_project/list/, doc=1872561465118212)
-    public async LocalPushOcProjectListResponse ListAsync(LocalPushOcProjectListRequest request, string token = "") {
-        if (request == null) { request = new LocalPushOcProjectListRequest(); }
+    public async OceanEngineResult<LocalPushOcProjectListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_project/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushOcProjectListResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushOcProjectListResponseData>.Wrap(raw, LocalPushOcProjectListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushOcProjectListResponseData> ListAsync(long localAccountId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +66,10 @@ public class OceanEngineLocalPushOcProjectApi {
     }
 
     // 新版-更新项目 (POST /open_api/v3.0/local/oc_project/update/, doc=1881101948738568)
-    public async LocalPushOcProjectUpdateResponse UpdateAsync(LocalPushOcProjectUpdateRequest request, string token = "") {
-        if (request == null) { request = new LocalPushOcProjectUpdateRequest(); }
+    public async OceanEngineResult<LocalPushOcProjectUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_project/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushOcProjectUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushOcProjectUpdateResponseData>.Wrap(raw, LocalPushOcProjectUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -17,10 +17,16 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     }
 
     // 查询投放账户头像 (GET /open_api/2/advertiser/avatar/get/, doc=1696710512904192)
-    public async MarketingAdvertiserAvatarGetResponse GetAsync(MarketingAdvertiserAvatarGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserAvatarGetRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserAvatarGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/avatar/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserAvatarGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserAvatarGetResponseData>.Wrap(raw, MarketingAdvertiserAvatarGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAdvertiserAvatarGetResponseData> GetAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +34,18 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     }
 
     // 更新投放账户头像 (POST /open_api/2/advertiser/avatar/submit/, doc=1696710512435215)
-    public async MarketingAdvertiserAvatarSubmitResponse SubmitAsync(MarketingAdvertiserAvatarSubmitRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserAvatarSubmitRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserAvatarSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/avatar/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserAvatarSubmitResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserAvatarSubmitResponseData>.Wrap(raw, MarketingAdvertiserAvatarSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAdvertiserAvatarSubmitResponseData> SubmitAsync(long advertiserId, string imageId, string sourceInfo, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyString("image_id", imageId);
+        req.BodyString("source_info", sourceInfo);
+        return await this.SubmitAsync(req, token);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +53,10 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     }
 
     // 获取投放账户头像ID (POST /open_api/2/advertiser/avatar/upload/, doc=1794039016601604)
-    public async MarketingAdvertiserAvatarUploadResponse UploadAsync(MarketingAdvertiserAvatarUploadRequest request, string token = "") {
+    public async OceanEngineResult<MarketingAdvertiserAvatarUploadResponseData> UploadAsync(MarketingAdvertiserAvatarUploadRequest request, string token = "") {
         if (request == null) { request = new MarketingAdvertiserAvatarUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/avatar/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserAvatarUploadResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserAvatarUploadResponseData>.Wrap(raw, MarketingAdvertiserAvatarUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UploadRawAsync(OceanEngineMultipart form, string token = "") {

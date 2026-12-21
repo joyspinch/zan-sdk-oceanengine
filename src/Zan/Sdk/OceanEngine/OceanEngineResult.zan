@@ -1,0 +1,24 @@
+using Zan.Json;
+
+namespace Zan.Sdk.OceanEngine;
+
+// 巨量引擎开放平台统一泛型响应信封，收敛各业务接口共享的元数据与强类型 Data 载荷。
+public class OceanEngineResult<T> where T : class {
+    public int StatusCode;
+    public string RequestId;
+    public string Raw;
+    public JsonValue? RawJson;
+    public JsonValue? DataJson;
+    public T? Data;
+
+    public static OceanEngineResult<T> Wrap(OceanEngineResponse resp, T? data) {
+        OceanEngineResult<T> model = new OceanEngineResult<T>();
+        model.StatusCode = resp.StatusCode;
+        model.RequestId = resp.RequestId;
+        model.Raw = resp.Raw;
+        model.RawJson = resp.Value;
+        model.DataJson = resp.Data;
+        model.Data = data;
+        return model;
+    }
+}

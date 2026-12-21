@@ -17,10 +17,10 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 创建预算组 (POST /open_api/v3.0/budget_group/create/, doc=1780159359081540)
-    public async MarketingBudgetGroupCreateResponse CreateAsync(MarketingBudgetGroupCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingBudgetGroupCreateRequest(); }
+    public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBudgetGroupCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingBudgetGroupCreateResponseData>.Wrap(raw, MarketingBudgetGroupCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 批量删除预算组 (POST /open_api/v3.0/budget_group/delete/, doc=1780643886635008)
-    public async MarketingBudgetGroupDeleteResponse DeleteAsync(MarketingBudgetGroupDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingBudgetGroupDeleteRequest(); }
+    public async OceanEngineResult<MarketingBudgetGroupDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBudgetGroupDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingBudgetGroupDeleteResponseData>.Wrap(raw, MarketingBudgetGroupDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingBudgetGroupDeleteResponseData> DeleteAsync(long advertiserId, List<long> budgetGroupIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("budget_group_ids", budgetGroupIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +46,19 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 获取预算组列表 (GET /open_api/v3.0/budget_group/list/, doc=1780644067911818)
-    public async MarketingBudgetGroupListResponse ListAsync(MarketingBudgetGroupListRequest request, string token = "") {
-        if (request == null) { request = new MarketingBudgetGroupListRequest(); }
+    public async OceanEngineResult<MarketingBudgetGroupListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBudgetGroupListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingBudgetGroupListResponseData>.Wrap(raw, MarketingBudgetGroupListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingBudgetGroupListResponseData> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +66,19 @@ public class OceanEngineMarketingBudgetGroupApi {
     }
 
     // 更新预算组 (POST /open_api/v3.0/budget_group/update/, doc=1780643450710028)
-    public async MarketingBudgetGroupUpdateResponse UpdateAsync(MarketingBudgetGroupUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingBudgetGroupUpdateRequest(); }
+    public async OceanEngineResult<MarketingBudgetGroupUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingBudgetGroupUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingBudgetGroupUpdateResponseData>.Wrap(raw, MarketingBudgetGroupUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingBudgetGroupUpdateResponseData> UpdateAsync(long advertiserId, long budgetGroupId, string budgetGroupName, double budgetGroupBudget, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("budget_group_id", budgetGroupId);
+        req.BodyString("budget_group_name", budgetGroupName);
+        req.BodyDouble("budget_group_budget", budgetGroupBudget);
+        return await this.UpdateAsync(req, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

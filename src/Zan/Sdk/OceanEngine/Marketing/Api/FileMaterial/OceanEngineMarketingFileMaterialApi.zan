@@ -17,10 +17,10 @@ public class OceanEngineMarketingFileMaterialApi {
     }
 
     // 素材推送 (POST /open_api/2/file/material/bind/, doc=1696710604852236)
-    public async MarketingFileMaterialBindResponse BindAsync(MarketingFileMaterialBindRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileMaterialBindRequest(); }
+    public async OceanEngineResult<MarketingFileMaterialBindResponseData> BindAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/material/bind/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileMaterialBindResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileMaterialBindResponseData>.Wrap(raw, MarketingFileMaterialBindResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse BindRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingFileMaterialApi {
     }
 
     // 查询素材标签信息 (GET /open_api/2/file/material/detail/, doc=1763768835703812)
-    public async MarketingFileMaterialDetailResponse DetailAsync(MarketingFileMaterialDetailRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileMaterialDetailRequest(); }
+    public async OceanEngineResult<MarketingFileMaterialDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileMaterialDetailResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileMaterialDetailResponseData>.Wrap(raw, MarketingFileMaterialDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingFileMaterialDetailResponseData> DetailAsync(long advertiserId, List<long> materialIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("material_ids", materialIds);
+        return await this.DetailAsync(req, token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +46,10 @@ public class OceanEngineMarketingFileMaterialApi {
     }
 
     // 获取素材标签列表 (GET /open_api/2/file/material/list/, doc=1761499216182279)
-    public async MarketingFileMaterialListResponse ListAsync(MarketingFileMaterialListRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileMaterialListRequest(); }
+    public async OceanEngineResult<MarketingFileMaterialListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileMaterialListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileMaterialListResponseData>.Wrap(raw, MarketingFileMaterialListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

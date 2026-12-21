@@ -17,10 +17,10 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     }
 
     // 设置优词提量系数和生效维度 (POST /open_api/v3.0/tools/keywords_bid_ratio/create/, doc=1760582291523597)
-    public async MarketingToolsKeywordsBidRatioCreateResponse CreateAsync(MarketingToolsKeywordsBidRatioCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsKeywordsBidRatioCreateRequest(); }
+    public async OceanEngineResult<MarketingToolsKeywordsBidRatioCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsKeywordsBidRatioCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsKeywordsBidRatioCreateResponseData>.Wrap(raw, MarketingToolsKeywordsBidRatioCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     }
 
     // 删除优词计划 (POST /open_api/v3.0/tools/keywords_bid_ratio/delete/, doc=1760582420219982)
-    public async MarketingToolsKeywordsBidRatioDeleteResponse DeleteAsync(MarketingToolsKeywordsBidRatioDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsKeywordsBidRatioDeleteRequest(); }
+    public async OceanEngineResult<JsonValue> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsKeywordsBidRatioDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> DeleteAsync(long advertiserId, List<string> promotionWordIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyStrings("promotion_word_ids", promotionWordIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +46,17 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     }
 
     // 查询优词提量系数信息 (GET /open_api/v3.0/tools/keywords_bid_ratio/get/, doc=1760582415753224)
-    public async MarketingToolsKeywordsBidRatioGetResponse GetAsync(MarketingToolsKeywordsBidRatioGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsKeywordsBidRatioGetRequest(); }
+    public async OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsKeywordsBidRatioGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData>.Wrap(raw, MarketingToolsKeywordsBidRatioGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +64,19 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     }
 
     // 更新优词提量系数和生效维度 (POST /open_api/v3.0/tools/keywords_bid_ratio/update/, doc=1760582412101703)
-    public async MarketingToolsKeywordsBidRatioUpdateResponse UpdateAsync(MarketingToolsKeywordsBidRatioUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsKeywordsBidRatioUpdateRequest(); }
+    public async OceanEngineResult<JsonValue> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsKeywordsBidRatioUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> UpdateAsync(long advertiserId, string promotionWordId, double bidRatio, List<long> projectIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyString("promotion_word_id", promotionWordId);
+        req.BodyDouble("bid_ratio", bidRatio);
+        req.BodyLongs("project_ids", projectIds);
+        return await this.UpdateAsync(req, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

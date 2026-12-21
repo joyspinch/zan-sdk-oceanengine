@@ -17,10 +17,10 @@ public class OceanEngineQianchuanToolsEstimateAudienceApi {
     }
 
     // 获取定向受众预估 (GET /open_api/v1.0/qianchuan/tools/estimate_audience/, doc=1757702925729792)
-    public async QianchuanToolsEstimateAudienceEstimateAudienceResponse EstimateAudienceAsync(QianchuanToolsEstimateAudienceEstimateAudienceRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsEstimateAudienceEstimateAudienceRequest(); }
+    public async OceanEngineResult<QianchuanToolsEstimateAudienceEstimateAudienceResponseData> EstimateAudienceAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/estimate_audience/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsEstimateAudienceEstimateAudienceResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsEstimateAudienceEstimateAudienceResponseData>.Wrap(raw, QianchuanToolsEstimateAudienceEstimateAudienceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse EstimateAudienceRawAsync(JsonValue? query = null, string token = "") {

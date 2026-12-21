@@ -17,10 +17,10 @@ public class OceanEngineMarketingIosAppApi {
     }
 
     // 查询IOS应用列表 (GET /open_api/v3.0/ios_app/list/, doc=1866322298595340)
-    public async MarketingIosAppListResponse ListAsync(MarketingIosAppListRequest request, string token = "") {
-        if (request == null) { request = new MarketingIosAppListRequest(); }
+    public async OceanEngineResult<MarketingIosAppListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/ios_app/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingIosAppListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingIosAppListResponseData>.Wrap(raw, MarketingIosAppListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

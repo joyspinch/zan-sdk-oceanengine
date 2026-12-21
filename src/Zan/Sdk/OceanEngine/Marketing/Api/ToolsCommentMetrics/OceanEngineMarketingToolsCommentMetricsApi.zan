@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsCommentMetricsApi {
     }
 
     // 获取评论统计指标 (GET /open_api/v3.0/tools/comment_metrics/get/, doc=1779551814119427)
-    public async MarketingToolsCommentMetricsGetResponse GetAsync(MarketingToolsCommentMetricsGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentMetricsGetRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentMetricsGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment_metrics/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentMetricsGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentMetricsGetResponseData>.Wrap(raw, MarketingToolsCommentMetricsGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsCommentMetricsGetResponseData> GetAsync(long advertiserId, string startTime, string endTime, JsonValue? filtering, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryString("start_time", startTime);
+        req.QueryString("end_time", endTime);
+        req.QueryValue("filtering", filtering);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,10 @@ public class OceanEngineQianchuanToolsAwemeBannedApi {
     }
 
     // 添加屏蔽用户 (POST /open_api/v3.0/tools/aweme_banned/create/, doc=1783173428352000)
-    public async QianchuanToolsAwemeBannedCreateResponse CreateAsync(QianchuanToolsAwemeBannedCreateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsAwemeBannedCreateRequest(); }
+    public async OceanEngineResult<QianchuanToolsAwemeBannedCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsAwemeBannedCreateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsAwemeBannedCreateResponseData>.Wrap(raw, QianchuanToolsAwemeBannedCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanToolsAwemeBannedApi {
     }
 
     // 删除屏蔽用户 (POST /open_api/v3.0/tools/aweme_banned/delete/, doc=1783173530049612)
-    public async QianchuanToolsAwemeBannedDeleteResponse DeleteAsync(QianchuanToolsAwemeBannedDeleteRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsAwemeBannedDeleteRequest(); }
+    public async OceanEngineResult<QianchuanToolsAwemeBannedDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsAwemeBannedDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsAwemeBannedDeleteResponseData>.Wrap(raw, QianchuanToolsAwemeBannedDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineQianchuanToolsAwemeBannedApi {
     }
 
     // 获取屏蔽用户列表 (GET /open_api/v3.0/tools/aweme_banned/list/, doc=1783173626394698)
-    public async QianchuanToolsAwemeBannedListResponse ListAsync(QianchuanToolsAwemeBannedListRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsAwemeBannedListRequest(); }
+    public async OceanEngineResult<QianchuanToolsAwemeBannedListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsAwemeBannedListResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsAwemeBannedListResponseData>.Wrap(raw, QianchuanToolsAwemeBannedListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

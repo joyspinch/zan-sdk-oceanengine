@@ -17,10 +17,18 @@ public class OceanEngineQianchuanToolsGrayApi {
     }
 
     // 获取白名单能力 (GET /open_api/v1.0/qianchuan/tools/gray/, doc=1763675121890315)
-    public async QianchuanToolsGrayGrayResponse GrayAsync(QianchuanToolsGrayGrayRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsGrayGrayRequest(); }
+    public async OceanEngineResult<QianchuanToolsGrayGrayResponseData> GrayAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/gray/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsGrayGrayResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsGrayGrayResponseData>.Wrap(raw, QianchuanToolsGrayGrayResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanToolsGrayGrayResponseData> GrayAsync(long advertiserId, List<string> grayKeys, List<long> awemeIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryStrings("gray_keys", grayKeys);
+        req.QueryLongs("aweme_ids", awemeIds);
+        return await this.GrayAsync(req, token);
     }
 
     public async OceanEngineResponse GrayRawAsync(JsonValue? query = null, string token = "") {

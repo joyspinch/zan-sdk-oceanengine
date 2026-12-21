@@ -17,10 +17,19 @@ public class OceanEngineMarketingFileEbpVideoApi {
     }
 
     // 获取账户可用的组织视频列表 (GET /open_api/v3.0/file/ebp_video/get/, doc=1847847898159115)
-    public async MarketingFileEbpVideoGetResponse GetAsync(MarketingFileEbpVideoGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileEbpVideoGetRequest(); }
+    public async OceanEngineResult<MarketingFileEbpVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/ebp_video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileEbpVideoGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileEbpVideoGetResponseData>.Wrap(raw, MarketingFileEbpVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingFileEbpVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,10 @@ public class OceanEngineMarketingGameplayApi {
     }
 
     // 查询游戏玩法列表 (GET /open_api/v3.0/gameplay/list/, doc=1849726032553225)
-    public async MarketingGameplayListResponse ListAsync(MarketingGameplayListRequest request, string token = "") {
-        if (request == null) { request = new MarketingGameplayListRequest(); }
+    public async OceanEngineResult<MarketingGameplayListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/gameplay/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingGameplayListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingGameplayListResponseData>.Wrap(raw, MarketingGameplayListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

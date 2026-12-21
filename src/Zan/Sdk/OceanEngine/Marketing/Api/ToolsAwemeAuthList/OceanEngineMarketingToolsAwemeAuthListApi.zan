@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsAwemeAuthListApi {
     }
 
     // 获取抖音授权关系 (GET /open_api/2/tools/aweme_auth_list/, doc=1729983667746823)
-    public async MarketingToolsAwemeAuthListAwemeAuthListResponse AwemeAuthListAsync(MarketingToolsAwemeAuthListAwemeAuthListRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsAwemeAuthListAwemeAuthListRequest(); }
+    public async OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData> AwemeAuthListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/aweme_auth_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsAwemeAuthListAwemeAuthListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData>.Wrap(raw, MarketingToolsAwemeAuthListAwemeAuthListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsAwemeAuthListAwemeAuthListResponseData> AwemeAuthListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.AwemeAuthListAsync(req, token);
     }
 
     public async OceanEngineResponse AwemeAuthListRawAsync(JsonValue? query = null, string token = "") {

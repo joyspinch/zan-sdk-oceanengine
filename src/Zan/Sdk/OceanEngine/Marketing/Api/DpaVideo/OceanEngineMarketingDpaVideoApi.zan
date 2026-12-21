@@ -17,10 +17,19 @@ public class OceanEngineMarketingDpaVideoApi {
     }
 
     // 获取 DPA 商品库视频模板 (GET /open_api/2/dpa/video/get/, doc=1696710582303744)
-    public async MarketingDpaVideoGetResponse GetAsync(MarketingDpaVideoGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingDpaVideoGetRequest(); }
+    public async OceanEngineResult<MarketingDpaVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingDpaVideoGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingDpaVideoGetResponseData>.Wrap(raw, MarketingDpaVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingDpaVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

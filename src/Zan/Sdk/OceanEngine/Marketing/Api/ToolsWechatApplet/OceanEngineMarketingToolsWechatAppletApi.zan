@@ -17,10 +17,10 @@ public class OceanEngineMarketingToolsWechatAppletApi {
     }
 
     // 创建微信小程序 (POST /open_api/v3.0/tools/wechat_applet/create/, doc=1771744149686286)
-    public async MarketingToolsWechatAppletCreateResponse CreateAsync(MarketingToolsWechatAppletCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsWechatAppletCreateRequest(); }
+    public async OceanEngineResult<MarketingToolsWechatAppletCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_applet/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsWechatAppletCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsWechatAppletCreateResponseData>.Wrap(raw, MarketingToolsWechatAppletCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineMarketingToolsWechatAppletApi {
     }
 
     // 获取微信小程序列表 (GET /open_api/v3.0/tools/wechat_applet/list/, doc=1771203622020111)
-    public async MarketingToolsWechatAppletListResponse ListAsync(MarketingToolsWechatAppletListRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsWechatAppletListRequest(); }
+    public async OceanEngineResult<MarketingToolsWechatAppletListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_applet/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsWechatAppletListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsWechatAppletListResponseData>.Wrap(raw, MarketingToolsWechatAppletListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineMarketingToolsWechatAppletApi {
     }
 
     // 更新微信小程序 (POST /open_api/v3.0/tools/wechat_applet/update/, doc=1771744756803659)
-    public async MarketingToolsWechatAppletUpdateResponse UpdateAsync(MarketingToolsWechatAppletUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsWechatAppletUpdateRequest(); }
+    public async OceanEngineResult<MarketingToolsWechatAppletUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_applet/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsWechatAppletUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsWechatAppletUpdateResponseData>.Wrap(raw, MarketingToolsWechatAppletUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

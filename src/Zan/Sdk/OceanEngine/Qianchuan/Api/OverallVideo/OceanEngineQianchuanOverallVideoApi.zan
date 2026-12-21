@@ -17,10 +17,10 @@ public class OceanEngineQianchuanOverallVideoApi {
     }
 
     // 新建乘方商品投放计划 (POST /open_api/v1.0/qianchuan/overall_video/create/, doc=1872485038037385)
-    public async QianchuanOverallVideoCreateResponse CreateAsync(QianchuanOverallVideoCreateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOverallVideoCreateRequest(); }
+    public async OceanEngineResult<QianchuanOverallVideoCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_video/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOverallVideoCreateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOverallVideoCreateResponseData>.Wrap(raw, QianchuanOverallVideoCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanOverallVideoApi {
     }
 
     // 编辑乘方商品投放计划 (POST /open_api/v1.0/qianchuan/overall_video/update/, doc=1872485645689866)
-    public async QianchuanOverallVideoUpdateResponse UpdateAsync(QianchuanOverallVideoUpdateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOverallVideoUpdateRequest(); }
+    public async OceanEngineResult<QianchuanOverallVideoUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_video/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOverallVideoUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOverallVideoUpdateResponseData>.Wrap(raw, QianchuanOverallVideoUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsExtremeMaterialLimitApi {
     }
 
     // 查询投放账户素材添加限制状态 (GET /open_api/v3.0/tools/extreme_material_limit/get/, doc=1873286070954012)
-    public async MarketingToolsExtremeMaterialLimitGetResponse GetAsync(MarketingToolsExtremeMaterialLimitGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsExtremeMaterialLimitGetRequest(); }
+    public async OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/extreme_material_limit/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsExtremeMaterialLimitGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData>.Wrap(raw, MarketingToolsExtremeMaterialLimitGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsExtremeMaterialLimitGetResponseData> GetAsync(long advertiserId, string startDate, string endDate, string notificationType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryString("start_date", startDate);
+        req.QueryString("end_date", endDate);
+        req.QueryString("notification_type", notificationType);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,18 @@ public class OceanEngineLocalPushAccountApi {
     }
 
     // 批量查询账户余额 (GET /open_api/v3.0/account/fund/get/, doc=1799006604968971)
-    public async LocalPushAccountFundGetResponse FundGetAsync(LocalPushAccountFundGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushAccountFundGetRequest(); }
+    public async OceanEngineResult<LocalPushAccountFundGetResponseData> FundGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushAccountFundGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushAccountFundGetResponseData>.Wrap(raw, LocalPushAccountFundGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushAccountFundGetResponseData> FundGetAsync(List<long> accountIds, string accountType, string grantTypeSplit, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLongs("account_ids", accountIds);
+        req.QueryString("account_type", accountType);
+        req.QueryString("grant_type_split", grantTypeSplit);
+        return await this.FundGetAsync(req, token);
     }
 
     public async OceanEngineResponse FundGetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,17 @@ public class OceanEngineMarketingAdvertiserDeliveryQualificationApi {
     }
 
     // 批量删除投放资质 (POST /open_api/v3.0/advertiser/delivery_qualification/delete/, doc=1783952358997067)
-    public async MarketingAdvertiserDeliveryQualificationDeleteResponse DeleteAsync(MarketingAdvertiserDeliveryQualificationDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserDeliveryQualificationDeleteRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_qualification/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserDeliveryQualificationDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserDeliveryQualificationDeleteResponseData>.Wrap(raw, MarketingAdvertiserDeliveryQualificationDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationDeleteResponseData> DeleteAsync(long advertiserId, List<long> qualificationIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("qualification_ids", qualificationIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +35,10 @@ public class OceanEngineMarketingAdvertiserDeliveryQualificationApi {
     }
 
     // 获取投放资质（新版） (GET /open_api/v3.0/advertiser/delivery_qualification/list/, doc=1761500990156815)
-    public async MarketingAdvertiserDeliveryQualificationListResponse ListAsync(MarketingAdvertiserDeliveryQualificationListRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserDeliveryQualificationListRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_qualification/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserDeliveryQualificationListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserDeliveryQualificationListResponseData>.Wrap(raw, MarketingAdvertiserDeliveryQualificationListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +46,17 @@ public class OceanEngineMarketingAdvertiserDeliveryQualificationApi {
     }
 
     // 上传/更新投放资质（新版） (POST /open_api/v3.0/advertiser/delivery_qualification/submit/, doc=1761501324513352)
-    public async MarketingAdvertiserDeliveryQualificationSubmitResponse SubmitAsync(MarketingAdvertiserDeliveryQualificationSubmitRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserDeliveryQualificationSubmitRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_qualification/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserDeliveryQualificationSubmitResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData>.Wrap(raw, MarketingAdvertiserDeliveryQualificationSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAdvertiserDeliveryQualificationSubmitResponseData> SubmitAsync(long advertiserId, JsonValue? qualifications, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("qualifications", qualifications);
+        return await this.SubmitAsync(req, token);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {

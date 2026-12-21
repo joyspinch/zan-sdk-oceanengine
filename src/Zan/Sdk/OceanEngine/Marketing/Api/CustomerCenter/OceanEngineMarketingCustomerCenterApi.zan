@@ -17,10 +17,10 @@ public class OceanEngineMarketingCustomerCenterApi {
     }
 
     // 获取旧版巨量引擎工作台下账户列表 (GET /open_api/2/customer_center/advertiser/list/, doc=1696710520884224)
-    public async MarketingCustomerCenterListResponse ListAsync(MarketingCustomerCenterListRequest request, string token = "") {
-        if (request == null) { request = new MarketingCustomerCenterListRequest(); }
+    public async OceanEngineResult<MarketingCustomerCenterListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/customer_center/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingCustomerCenterListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingCustomerCenterListResponseData>.Wrap(raw, MarketingCustomerCenterListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

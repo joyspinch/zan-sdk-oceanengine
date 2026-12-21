@@ -17,10 +17,19 @@ public class OceanEngineMarketingKeywordApi {
     }
 
     // 创建关键词 (POST /open_api/v3.0/keyword/create/, doc=1768010379579407)
-    public async MarketingKeywordCreateResponse CreateAsync(MarketingKeywordCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingKeywordCreateRequest(); }
+    public async OceanEngineResult<MarketingKeywordCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingKeywordCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingKeywordCreateResponseData>.Wrap(raw, MarketingKeywordCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingKeywordCreateResponseData> CreateAsync(long advertiserId, long promotionId, long projectId, JsonValue? keywords, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("promotion_id", promotionId);
+        req.BodyLong("project_id", projectId);
+        req.BodyValue("keywords", keywords);
+        return await this.CreateAsync(req, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +37,17 @@ public class OceanEngineMarketingKeywordApi {
     }
 
     // 删除关键词 (POST /open_api/v3.0/keyword/delete/, doc=1768012737961092)
-    public async MarketingKeywordDeleteResponse DeleteAsync(MarketingKeywordDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingKeywordDeleteRequest(); }
+    public async OceanEngineResult<MarketingKeywordDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingKeywordDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingKeywordDeleteResponseData>.Wrap(raw, MarketingKeywordDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingKeywordDeleteResponseData> DeleteAsync(long advertiserId, List<long> keywordIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("keyword_ids", keywordIds);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +55,17 @@ public class OceanEngineMarketingKeywordApi {
     }
 
     // 获取关键词列表 (GET /open_api/v3.0/keyword/list/, doc=1768012871181443)
-    public async MarketingKeywordListResponse ListAsync(MarketingKeywordListRequest request, string token = "") {
-        if (request == null) { request = new MarketingKeywordListRequest(); }
+    public async OceanEngineResult<MarketingKeywordListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingKeywordListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingKeywordListResponseData>.Wrap(raw, MarketingKeywordListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingKeywordListResponseData> ListAsync(long advertiserId, JsonValue? filtering, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +73,19 @@ public class OceanEngineMarketingKeywordApi {
     }
 
     // 更新关键词属性 (POST /open_api/v3.0/keyword/update/, doc=1768011243105411)
-    public async MarketingKeywordUpdateResponse UpdateAsync(MarketingKeywordUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingKeywordUpdateRequest(); }
+    public async OceanEngineResult<MarketingKeywordUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingKeywordUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingKeywordUpdateResponseData>.Wrap(raw, MarketingKeywordUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingKeywordUpdateResponseData> UpdateAsync(long advertiserId, long promotionId, long projectId, JsonValue? keywords, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("promotion_id", promotionId);
+        req.BodyLong("project_id", projectId);
+        req.BodyValue("keywords", keywords);
+        return await this.UpdateAsync(req, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

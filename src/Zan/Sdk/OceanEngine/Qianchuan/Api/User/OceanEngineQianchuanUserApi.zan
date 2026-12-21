@@ -17,14 +17,14 @@ public class OceanEngineQianchuanUserApi {
     }
 
     // 获取授权时登录用户信息 (GET /open_api/2/user/info/, doc=1697819831388174)
-    public async QianchuanUserGetInfoResponse GetInfoAsync(QianchuanUserGetInfoRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUserGetInfoRequest(); }
+    public async OceanEngineResult<QianchuanUserGetInfoResponseData> GetInfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUserGetInfoResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUserGetInfoResponseData>.Wrap(raw, QianchuanUserGetInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async QianchuanUserGetInfoResponse GetInfoAsync(string token = "") {
-        return await this.GetInfoAsync(new QianchuanUserGetInfoRequest(), token);
+    public async OceanEngineResult<QianchuanUserGetInfoResponseData> GetInfoAsync(string token = "") {
+        return await this.GetInfoAsync(new OceanEngineTypedRequest(), token);
     }
 
     public async OceanEngineResponse GetInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -32,14 +32,14 @@ public class OceanEngineQianchuanUserApi {
     }
 
     // 获取授权User信息 (GET /open_api/2/user/info/, doc=1806175583735835)
-    public async QianchuanUserGetInfoDoc1806175583735835Response GetInfoDoc1806175583735835Async(QianchuanUserGetInfoDoc1806175583735835Request request, string token = "") {
-        if (request == null) { request = new QianchuanUserGetInfoDoc1806175583735835Request(); }
+    public async OceanEngineResult<QianchuanUserGetInfoDoc1806175583735835ResponseData> GetInfoDoc1806175583735835Async(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUserGetInfoDoc1806175583735835Response.FromResponse(raw);
+        return OceanEngineResult<QianchuanUserGetInfoDoc1806175583735835ResponseData>.Wrap(raw, QianchuanUserGetInfoDoc1806175583735835ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async QianchuanUserGetInfoDoc1806175583735835Response GetInfoDoc1806175583735835Async(string token = "") {
-        return await this.GetInfoDoc1806175583735835Async(new QianchuanUserGetInfoDoc1806175583735835Request(), token);
+    public async OceanEngineResult<QianchuanUserGetInfoDoc1806175583735835ResponseData> GetInfoDoc1806175583735835Async(string token = "") {
+        return await this.GetInfoDoc1806175583735835Async(new OceanEngineTypedRequest(), token);
     }
 
     public async OceanEngineResponse GetInfoDoc1806175583735835RawAsync(JsonValue? query = null, string token = "") {

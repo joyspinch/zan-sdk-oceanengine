@@ -17,10 +17,10 @@ public class OceanEngineLocalPushReportApi {
     }
 
     // 查询账户数据 (GET /open_api/v3.0/local/report/account/get/, doc=1819564415845708)
-    public async LocalPushReportAccountGetResponse AccountGetAsync(LocalPushReportAccountGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushReportAccountGetRequest(); }
+    public async OceanEngineResult<LocalPushReportAccountGetResponseData> AccountGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushReportAccountGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushReportAccountGetResponseData>.Wrap(raw, LocalPushReportAccountGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AccountGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineLocalPushReportApi {
     }
 
     // 获取本地推受众分析数据 (GET /open_api/v3.0/local/report/audience/get/, doc=1830268904570887)
-    public async LocalPushReportAudienceGetResponse AudienceGetAsync(LocalPushReportAudienceGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushReportAudienceGetRequest(); }
+    public async OceanEngineResult<LocalPushReportAudienceGetResponseData> AudienceGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/audience/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushReportAudienceGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushReportAudienceGetResponseData>.Wrap(raw, LocalPushReportAudienceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AudienceGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineLocalPushReportApi {
     }
 
     // 获取素材数据 (GET /open_api/v3.0/local/report/material/get/, doc=1804001258474595)
-    public async LocalPushReportMaterialGetResponse MaterialGetAsync(LocalPushReportMaterialGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushReportMaterialGetRequest(); }
+    public async OceanEngineResult<LocalPushReportMaterialGetResponseData> MaterialGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushReportMaterialGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushReportMaterialGetResponseData>.Wrap(raw, LocalPushReportMaterialGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse MaterialGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +50,10 @@ public class OceanEngineLocalPushReportApi {
     }
 
     // 获取项目数据 (GET /open_api/v3.0/local/report/project/get/, doc=1804000847733786)
-    public async LocalPushReportProjectGetResponse ProjectGetAsync(LocalPushReportProjectGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushReportProjectGetRequest(); }
+    public async OceanEngineResult<LocalPushReportProjectGetResponseData> ProjectGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/project/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushReportProjectGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushReportProjectGetResponseData>.Wrap(raw, LocalPushReportProjectGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ProjectGetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,10 +61,10 @@ public class OceanEngineLocalPushReportApi {
     }
 
     // 获取单元数据 (GET /open_api/v3.0/local/report/promotion/get/, doc=1804001121909835)
-    public async LocalPushReportPromotionGetResponse PromotionGetAsync(LocalPushReportPromotionGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushReportPromotionGetRequest(); }
+    public async OceanEngineResult<LocalPushReportPromotionGetResponseData> PromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushReportPromotionGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushReportPromotionGetResponseData>.Wrap(raw, LocalPushReportPromotionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PromotionGetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,16 @@ public class OceanEngineLocalPushActionApi {
     }
 
     // 行为类目查询 (GET /open_api/v3.0/local/action/category/, doc=1848487707954248)
-    public async LocalPushActionCategoryResponse CategoryAsync(LocalPushActionCategoryRequest request, string token = "") {
-        if (request == null) { request = new LocalPushActionCategoryRequest(); }
+    public async OceanEngineResult<LocalPushActionCategoryResponseData> CategoryAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/action/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushActionCategoryResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushActionCategoryResponseData>.Wrap(raw, LocalPushActionCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushActionCategoryResponseData> CategoryAsync(long localAccountId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        return await this.CategoryAsync(req, token);
     }
 
     public async OceanEngineResponse CategoryRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +34,18 @@ public class OceanEngineLocalPushActionApi {
     }
 
     // 行为关键词查询 (GET /open_api/v3.0/local/action/keyword/, doc=1848487896231948)
-    public async LocalPushActionKeywordResponse KeywordAsync(LocalPushActionKeywordRequest request, string token = "") {
-        if (request == null) { request = new LocalPushActionKeywordRequest(); }
+    public async OceanEngineResult<LocalPushActionKeywordResponseData> KeywordAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/action/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushActionKeywordResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushActionKeywordResponseData>.Wrap(raw, LocalPushActionKeywordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushActionKeywordResponseData> KeywordAsync(long localAccountId, string queryWords, string actionDays, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryString("query_words", queryWords);
+        req.QueryString("action_days", actionDays);
+        return await this.KeywordAsync(req, token);
     }
 
     public async OceanEngineResponse KeywordRawAsync(JsonValue? query = null, string token = "") {

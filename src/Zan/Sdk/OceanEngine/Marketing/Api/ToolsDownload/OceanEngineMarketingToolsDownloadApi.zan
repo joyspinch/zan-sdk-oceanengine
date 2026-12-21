@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsDownloadApi {
     }
 
     // 查询包解析状态 (GET /open_api/2/tools/download/package/get/, doc=1696710744774656)
-    public async MarketingToolsDownloadPackageGetResponse PackageGetAsync(MarketingToolsDownloadPackageGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsDownloadPackageGetRequest(); }
+    public async OceanEngineResult<MarketingToolsDownloadPackageGetResponseData> PackageGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/download/package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsDownloadPackageGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsDownloadPackageGetResponseData>.Wrap(raw, MarketingToolsDownloadPackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsDownloadPackageGetResponseData> PackageGetAsync(string advertiserId, string eventId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryString("advertiser_id", advertiserId);
+        req.QueryString("event_id", eventId);
+        return await this.PackageGetAsync(req, token);
     }
 
     public async OceanEngineResponse PackageGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,17 @@ public class OceanEngineMarketingToolsDownloadApi {
     }
 
     // 提交解析应用包任务 (POST /open_api/2/tools/download/package/parse/, doc=1696710744089612)
-    public async MarketingToolsDownloadPackageParseResponse PackageParseAsync(MarketingToolsDownloadPackageParseRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsDownloadPackageParseRequest(); }
+    public async OceanEngineResult<MarketingToolsDownloadPackageParseResponseData> PackageParseAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/download/package/parse/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsDownloadPackageParseResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsDownloadPackageParseResponseData>.Wrap(raw, MarketingToolsDownloadPackageParseResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsDownloadPackageParseResponseData> PackageParseAsync(long advertiserId, string downloadUrl, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyString("download_url", downloadUrl);
+        return await this.PackageParseAsync(req, token);
     }
 
     public async OceanEngineResponse PackageParseRawAsync(JsonValue? body = null, string token = "") {

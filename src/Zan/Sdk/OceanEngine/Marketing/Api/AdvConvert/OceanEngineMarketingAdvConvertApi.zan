@@ -17,10 +17,10 @@ public class OceanEngineMarketingAdvConvertApi {
     }
 
     // 引流下单转化信息获取 (POST /open_api/2/adv_convert/ole/convert/, doc=1774836168252548)
-    public async MarketingAdvConvertConvertResponse ConvertAsync(MarketingAdvConvertConvertRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvConvertConvertRequest(); }
+    public async OceanEngineResult<MarketingAdvConvertConvertResponseData> ConvertAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/adv_convert/ole/convert/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvConvertConvertResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvConvertConvertResponseData>.Wrap(raw, MarketingAdvConvertConvertResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ConvertRawAsync(JsonValue? body = null, string token = "") {

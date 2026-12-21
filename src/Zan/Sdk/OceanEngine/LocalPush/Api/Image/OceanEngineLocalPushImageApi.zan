@@ -17,10 +17,19 @@ public class OceanEngineLocalPushImageApi {
     }
 
     // 获取图片素材 (GET /open_api/v3.0/local/image/get/, doc=1881480222378008)
-    public async LocalPushImageGetResponse GetAsync(LocalPushImageGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushImageGetRequest(); }
+    public async OceanEngineResult<LocalPushImageGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushImageGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushImageGetResponseData>.Wrap(raw, LocalPushImageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushImageGetResponseData> GetAsync(long localAccountId, JsonValue? filtering, long pageSize, long page, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page_size", pageSize);
+        req.QueryLong("page", page);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +37,10 @@ public class OceanEngineLocalPushImageApi {
     }
 
     // 上传图片素材 (POST /open_api/v3.0/local/image/upload/, doc=1851654919296067)
-    public async LocalPushImageUploadResponse UploadAsync(LocalPushImageUploadRequest request, string token = "") {
+    public async OceanEngineResult<LocalPushImageUploadResponseData> UploadAsync(LocalPushImageUploadRequest request, string token = "") {
         if (request == null) { request = new LocalPushImageUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/image/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return LocalPushImageUploadResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushImageUploadResponseData>.Wrap(raw, LocalPushImageUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UploadRawAsync(OceanEngineMultipart form, string token = "") {

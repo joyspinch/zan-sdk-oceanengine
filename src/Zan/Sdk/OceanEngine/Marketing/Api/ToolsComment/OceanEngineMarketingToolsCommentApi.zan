@@ -17,10 +17,10 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 获取评论列表 (GET /open_api/v3.0/tools/comment/get/, doc=1754803808580608)
-    public async MarketingToolsCommentGetResponse GetAsync(MarketingToolsCommentGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentGetRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentGetResponseData>.Wrap(raw, MarketingToolsCommentGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 隐藏评论 (POST /open_api/v3.0/tools/comment/hide/, doc=1754804147204108)
-    public async MarketingToolsCommentHideResponse HideAsync(MarketingToolsCommentHideRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentHideRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentHideResponseData> HideAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/hide/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentHideResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentHideResponseData>.Wrap(raw, MarketingToolsCommentHideResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsCommentHideResponseData> HideAsync(long advertiserId, List<long> commentIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("comment_ids", commentIds);
+        return await this.HideAsync(req, token);
     }
 
     public async OceanEngineResponse HideRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +46,10 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 获取评论视频ID列表 (GET /open_api/v3.0/tools/comment/mid2item_id/, doc=1773084580896776)
-    public async MarketingToolsCommentMid2itemIdResponse Mid2itemIdAsync(MarketingToolsCommentMid2itemIdRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentMid2itemIdRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentMid2itemIdResponseData> Mid2itemIdAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/mid2item_id/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentMid2itemIdResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentMid2itemIdResponseData>.Wrap(raw, MarketingToolsCommentMid2itemIdResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse Mid2itemIdRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +57,18 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 回复评论 (POST /open_api/v3.0/tools/comment/reply/, doc=1754803971592192)
-    public async MarketingToolsCommentReplyResponse ReplyAsync(MarketingToolsCommentReplyRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentReplyRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentReplyResponseData> ReplyAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/reply/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentReplyResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentReplyResponseData>.Wrap(raw, MarketingToolsCommentReplyResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsCommentReplyResponseData> ReplyAsync(long advertiserId, List<long> commentIds, string replyText, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLongs("comment_ids", commentIds);
+        req.BodyString("reply_text", replyText);
+        return await this.ReplyAsync(req, token);
     }
 
     public async OceanEngineResponse ReplyRawAsync(JsonValue? body = null, string token = "") {
@@ -61,10 +76,19 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 批量添加屏蔽词 (POST /open_api/v3.0/tools/comment/terms_banned/add/, doc=1754804283302926)
-    public async MarketingToolsCommentTermsBannedAddResponse TermsBannedAddAsync(MarketingToolsCommentTermsBannedAddRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentTermsBannedAddRequest(); }
+    public async OceanEngineResult<JsonValue> TermsBannedAddAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/terms_banned/add/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentTermsBannedAddResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> TermsBannedAddAsync(long advertiserId, string awemeId, List<string> terms, bool isApplyToAdv, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyString("aweme_id", awemeId);
+        req.BodyStrings("terms", terms);
+        req.BodyBool("is_apply_to_adv", isApplyToAdv);
+        return await this.TermsBannedAddAsync(req, token);
     }
 
     public async OceanEngineResponse TermsBannedAddRawAsync(JsonValue? body = null, string token = "") {
@@ -72,10 +96,19 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 批量删除屏蔽词 (POST /open_api/v3.0/tools/comment/terms_banned/delete/, doc=1754804370901006)
-    public async MarketingToolsCommentTermsBannedDeleteResponse TermsBannedDeleteAsync(MarketingToolsCommentTermsBannedDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentTermsBannedDeleteRequest(); }
+    public async OceanEngineResult<JsonValue> TermsBannedDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/terms_banned/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentTermsBannedDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> TermsBannedDeleteAsync(long advertiserId, List<string> terms, string awemeId, bool isApplyToAdv, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyStrings("terms", terms);
+        req.BodyString("aweme_id", awemeId);
+        req.BodyBool("is_apply_to_adv", isApplyToAdv);
+        return await this.TermsBannedDeleteAsync(req, token);
     }
 
     public async OceanEngineResponse TermsBannedDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -83,10 +116,10 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 获取屏蔽词 (GET /open_api/v3.0/tools/comment/terms_banned/get/, doc=1754804382543880)
-    public async MarketingToolsCommentTermsBannedGetResponse TermsBannedGetAsync(MarketingToolsCommentTermsBannedGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentTermsBannedGetRequest(); }
+    public async OceanEngineResult<MarketingToolsCommentTermsBannedGetResponseData> TermsBannedGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/terms_banned/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentTermsBannedGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCommentTermsBannedGetResponseData>.Wrap(raw, MarketingToolsCommentTermsBannedGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse TermsBannedGetRawAsync(JsonValue? query = null, string token = "") {
@@ -94,10 +127,10 @@ public class OceanEngineMarketingToolsCommentApi {
     }
 
     // 更新屏蔽词 (POST /open_api/v3.0/tools/comment/terms_banned/update/, doc=1754804376185863)
-    public async MarketingToolsCommentTermsBannedUpdateResponse TermsBannedUpdateAsync(MarketingToolsCommentTermsBannedUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCommentTermsBannedUpdateRequest(); }
+    public async OceanEngineResult<JsonValue> TermsBannedUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment/terms_banned/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCommentTermsBannedUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
     }
 
     public async OceanEngineResponse TermsBannedUpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -17,10 +17,10 @@ public class OceanEngineQianchuanEbpApi {
     }
 
     // 获取升级版巨量引擎工作台下账户列表 (GET /open_api/2/ebp/advertiser/list/, doc=1829551614262412)
-    public async QianchuanEbpAdvertiserListResponse AdvertiserListAsync(QianchuanEbpAdvertiserListRequest request, string token = "") {
-        if (request == null) { request = new QianchuanEbpAdvertiserListRequest(); }
+    public async OceanEngineResult<QianchuanEbpAdvertiserListResponseData> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanEbpAdvertiserListResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanEbpAdvertiserListResponseData>.Wrap(raw, QianchuanEbpAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserListRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,10 @@ public class OceanEngineQianchuanUniPromotionProductApi {
     }
 
     // 乘方&全域-达人/机构获取可选商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/, doc=1825216033296576)
-    public async QianchuanUniPromotionProductAwemeGetResponse AwemeGetAsync(QianchuanUniPromotionProductAwemeGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniPromotionProductAwemeGetRequest(); }
+    public async OceanEngineResult<QianchuanUniPromotionProductAwemeGetResponseData> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniPromotionProductAwemeGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniPromotionProductAwemeGetResponseData>.Wrap(raw, QianchuanUniPromotionProductAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanUniPromotionProductApi {
     }
 
     // 全域&乘方 商家可选商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/product/get/, doc=1825216221095947)
-    public async QianchuanUniPromotionProductGetResponse GetAsync(QianchuanUniPromotionProductGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniPromotionProductGetRequest(); }
+    public async OceanEngineResult<QianchuanUniPromotionProductGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniPromotionProductGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniPromotionProductGetResponseData>.Wrap(raw, QianchuanUniPromotionProductGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

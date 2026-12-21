@@ -17,10 +17,19 @@ public class OceanEngineLocalPushCustomAudienceApi {
     }
 
     // 查询本地推创编可用人群包 (GET /open_api/v3.0/local/custom_audience/get/, doc=1808003891639609)
-    public async LocalPushCustomAudienceGetResponse GetAsync(LocalPushCustomAudienceGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushCustomAudienceGetRequest(); }
+    public async OceanEngineResult<LocalPushCustomAudienceGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/custom_audience/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushCustomAudienceGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushCustomAudienceGetResponseData>.Wrap(raw, LocalPushCustomAudienceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushCustomAudienceGetResponseData> GetAsync(long localAccountId, string tagsType, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryString("tags_type", tagsType);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

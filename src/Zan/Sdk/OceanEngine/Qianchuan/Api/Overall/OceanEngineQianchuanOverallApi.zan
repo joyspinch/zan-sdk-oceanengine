@@ -17,10 +17,10 @@ public class OceanEngineQianchuanOverallApi {
     }
 
     // 获取乘方投放控成本计划建议支付ROI目标 (GET /open_api/v1.0/qianchuan/overall/suggest/roi/get/, doc=1871505298758800)
-    public async QianchuanOverallSuggestRoiGetResponse SuggestRoiGetAsync(QianchuanOverallSuggestRoiGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOverallSuggestRoiGetRequest(); }
+    public async OceanEngineResult<QianchuanOverallSuggestRoiGetResponseData> SuggestRoiGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall/suggest/roi/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOverallSuggestRoiGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOverallSuggestRoiGetResponseData>.Wrap(raw, QianchuanOverallSuggestRoiGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse SuggestRoiGetRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,17 @@ public class OceanEngineQianchuanAdApi {
     }
 
     // 获取计划成本保障状态 (GET /open_api/v1.0/qianchuan/ad/compensate_status/get/, doc=1778157489597440)
-    public async QianchuanAdCompensateStatusGetResponse CompensateStatusGetAsync(QianchuanAdCompensateStatusGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAdCompensateStatusGetRequest(); }
+    public async OceanEngineResult<QianchuanAdCompensateStatusGetResponseData> CompensateStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/compensate_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAdCompensateStatusGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAdCompensateStatusGetResponseData>.Wrap(raw, QianchuanAdCompensateStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAdCompensateStatusGetResponseData> CompensateStatusGetAsync(long advertiserId, List<long> adIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("ad_ids", adIds);
+        return await this.CompensateStatusGetAsync(req, token);
     }
 
     public async OceanEngineResponse CompensateStatusGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,17 @@ public class OceanEngineQianchuanAdApi {
     }
 
     // 获取计划学习期状态 (GET /open_api/v1.0/qianchuan/ad/learing_status/get/, doc=1778158222500876)
-    public async QianchuanAdLearingStatusGetResponse LearingStatusGetAsync(QianchuanAdLearingStatusGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAdLearingStatusGetRequest(); }
+    public async OceanEngineResult<QianchuanAdLearingStatusGetResponseData> LearingStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/learing_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAdLearingStatusGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAdLearingStatusGetResponseData>.Wrap(raw, QianchuanAdLearingStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAdLearingStatusGetResponseData> LearingStatusGetAsync(long advertiserId, List<long> adIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("ad_ids", adIds);
+        return await this.LearingStatusGetAsync(req, token);
     }
 
     public async OceanEngineResponse LearingStatusGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +53,17 @@ public class OceanEngineQianchuanAdApi {
     }
 
     // 全域计划升级为乘方计划 (POST /open_api/v1.0/qianchuan/ad/overall_marketing/update/, doc=1866761206705753)
-    public async QianchuanAdOverallMarketingUpdateResponse OverallMarketingUpdateAsync(QianchuanAdOverallMarketingUpdateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAdOverallMarketingUpdateRequest(); }
+    public async OceanEngineResult<QianchuanAdOverallMarketingUpdateResponseData> OverallMarketingUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/overall_marketing/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAdOverallMarketingUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAdOverallMarketingUpdateResponseData>.Wrap(raw, QianchuanAdOverallMarketingUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAdOverallMarketingUpdateResponseData> OverallMarketingUpdateAsync(long advertiserId, JsonValue? adIdList, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("ad_id_list", adIdList);
+        return await this.OverallMarketingUpdateAsync(req, token);
     }
 
     public async OceanEngineResponse OverallMarketingUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -50,10 +71,16 @@ public class OceanEngineQianchuanAdApi {
     }
 
     // 获取在投计划配额信息 (GET /open_api/v1.0/qianchuan/ad/quota/get/, doc=1731182713398283)
-    public async QianchuanAdQuotaGetResponse QuotaGetAsync(QianchuanAdQuotaGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAdQuotaGetRequest(); }
+    public async OceanEngineResult<QianchuanAdQuotaGetResponseData> QuotaGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/ad/quota/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAdQuotaGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAdQuotaGetResponseData>.Wrap(raw, QianchuanAdQuotaGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAdQuotaGetResponseData> QuotaGetAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        return await this.QuotaGetAsync(req, token);
     }
 
     public async OceanEngineResponse QuotaGetRawAsync(JsonValue? query = null, string token = "") {

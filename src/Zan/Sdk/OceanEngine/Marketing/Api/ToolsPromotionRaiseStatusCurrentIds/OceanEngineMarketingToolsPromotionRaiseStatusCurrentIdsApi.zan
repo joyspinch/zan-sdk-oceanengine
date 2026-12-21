@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsPromotionRaiseStatusCurrentIdsApi {
     }
 
     // 获取营销起量状态 (GET /open_api/v3.0/tools/promotion_raise_status_current_ids/get/, doc=1765406483367948)
-    public async MarketingToolsPromotionRaiseStatusCurrentIdsGetResponse GetAsync(MarketingToolsPromotionRaiseStatusCurrentIdsGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsPromotionRaiseStatusCurrentIdsGetRequest(); }
+    public async OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_status_current_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsPromotionRaiseStatusCurrentIdsGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData>.Wrap(raw, MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("promotion_ids", promotionIds);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

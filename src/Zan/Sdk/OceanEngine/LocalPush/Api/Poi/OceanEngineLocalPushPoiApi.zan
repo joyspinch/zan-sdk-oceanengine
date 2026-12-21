@@ -17,10 +17,10 @@ public class OceanEngineLocalPushPoiApi {
     }
 
     // 获取可投门店列表 (GET /open_api/v3.0/local/poi/get/, doc=1807977760174122)
-    public async LocalPushPoiGetResponse GetAsync(LocalPushPoiGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushPoiGetRequest(); }
+    public async OceanEngineResult<LocalPushPoiGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/poi/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushPoiGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushPoiGetResponseData>.Wrap(raw, LocalPushPoiGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

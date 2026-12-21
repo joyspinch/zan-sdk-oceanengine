@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsMaterialRaiseStatusApi {
     }
 
     // 获取素材起量状态 (GET /open_api/v3.0/tools/material_raise_status/get/, doc=1843312582214784)
-    public async MarketingToolsMaterialRaiseStatusGetResponse GetAsync(MarketingToolsMaterialRaiseStatusGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsMaterialRaiseStatusGetRequest(); }
+    public async OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsMaterialRaiseStatusGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData>.Wrap(raw, MarketingToolsMaterialRaiseStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsMaterialRaiseStatusGetResponseData> GetAsync(long advertiserId, List<long> projectIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("project_ids", projectIds);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

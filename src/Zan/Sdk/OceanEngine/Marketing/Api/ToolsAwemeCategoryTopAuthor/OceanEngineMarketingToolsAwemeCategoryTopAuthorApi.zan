@@ -17,10 +17,18 @@ public class OceanEngineMarketingToolsAwemeCategoryTopAuthorApi {
     }
 
     // 查询抖音类目下的推荐达人 (GET /open_api/2/tools/aweme_category_top_author/get/, doc=1696710689096719)
-    public async MarketingToolsAwemeCategoryTopAuthorGetResponse GetAsync(MarketingToolsAwemeCategoryTopAuthorGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsAwemeCategoryTopAuthorGetRequest(); }
+    public async OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_category_top_author/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsAwemeCategoryTopAuthorGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData>.Wrap(raw, MarketingToolsAwemeCategoryTopAuthorGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData> GetAsync(long advertiserId, long categoryId, List<string> behaviors, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("category_id", categoryId);
+        req.QueryStrings("behaviors", behaviors);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

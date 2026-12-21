@@ -17,10 +17,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域订单下素材列表 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/ad/material/get/, doc=1844129152007108)
-    public async QianchuanAwemeUniPromotionAdMaterialGetResponse UniPromotionAdMaterialGetAsync(QianchuanAwemeUniPromotionAdMaterialGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionAdMaterialGetRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionAdMaterialGetResponseData> UniPromotionAdMaterialGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/ad/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionAdMaterialGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionAdMaterialGetResponseData>.Wrap(raw, QianchuanAwemeUniPromotionAdMaterialGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionAdMaterialGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域投放效果预估 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/estimate/effect/, doc=1834804152700935)
-    public async QianchuanAwemeUniPromotionEstimateEffectResponse UniPromotionEstimateEffectAsync(QianchuanAwemeUniPromotionEstimateEffectRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionEstimateEffectRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionEstimateEffectResponseData> UniPromotionEstimateEffectAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/estimate/effect/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionEstimateEffectResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionEstimateEffectResponseData>.Wrap(raw, QianchuanAwemeUniPromotionEstimateEffectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionEstimateEffectRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,19 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 追加随心推全域订单预算 (POST /open_api/v1.0/qianchuan/aweme/uni_promotion/order/budget/add/, doc=1836629305445384)
-    public async QianchuanAwemeUniPromotionOrderBudgetAddResponse UniPromotionOrderBudgetAddAsync(QianchuanAwemeUniPromotionOrderBudgetAddRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderBudgetAddRequest(); }
+    public async OceanEngineResult<JsonValue> UniPromotionOrderBudgetAddAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/budget/add/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderBudgetAddResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> UniPromotionOrderBudgetAddAsync(long advertiserId, long orderId, long addAmount, double addDeliveryTime, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("order_id", orderId);
+        req.BodyLong("add_amount", addAmount);
+        req.BodyDouble("add_delivery_time", addDeliveryTime);
+        return await this.UniPromotionOrderBudgetAddAsync(req, token);
     }
 
     public async OceanEngineResponse UniPromotionOrderBudgetAddRawAsync(JsonValue? body = null, string token = "") {
@@ -50,10 +59,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 创建随心推全域订单 (POST /open_api/v1.0/qianchuan/aweme/uni_promotion/order/create/, doc=1834781332397449)
-    public async QianchuanAwemeUniPromotionOrderCreateResponse UniPromotionOrderCreateAsync(QianchuanAwemeUniPromotionOrderCreateRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderCreateRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderCreateResponseData> UniPromotionOrderCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderCreateResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionOrderCreateResponseData>.Wrap(raw, QianchuanAwemeUniPromotionOrderCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionOrderCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -61,10 +70,17 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域订单详情 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/order/detail/, doc=1834798638887948)
-    public async QianchuanAwemeUniPromotionOrderDetailResponse UniPromotionOrderDetailAsync(QianchuanAwemeUniPromotionOrderDetailRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderDetailRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderDetailResponseData> UniPromotionOrderDetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderDetailResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionOrderDetailResponseData>.Wrap(raw, QianchuanAwemeUniPromotionOrderDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderDetailResponseData> UniPromotionOrderDetailAsync(long advertiserId, long orderId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("order_id", orderId);
+        return await this.UniPromotionOrderDetailAsync(req, token);
     }
 
     public async OceanEngineResponse UniPromotionOrderDetailRawAsync(JsonValue? query = null, string token = "") {
@@ -72,10 +88,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域订单列表 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/order/get/, doc=1834797699331148)
-    public async QianchuanAwemeUniPromotionOrderGetResponse UniPromotionOrderGetAsync(QianchuanAwemeUniPromotionOrderGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderGetRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderGetResponseData> UniPromotionOrderGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionOrderGetResponseData>.Wrap(raw, QianchuanAwemeUniPromotionOrderGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionOrderGetRawAsync(JsonValue? query = null, string token = "") {
@@ -83,10 +99,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域订单数据 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/order/report/get/, doc=1844129628513816)
-    public async QianchuanAwemeUniPromotionOrderReportGetResponse UniPromotionOrderReportGetAsync(QianchuanAwemeUniPromotionOrderReportGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderReportGetRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderReportGetResponseData> UniPromotionOrderReportGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/report/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderReportGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionOrderReportGetResponseData>.Wrap(raw, QianchuanAwemeUniPromotionOrderReportGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionOrderReportGetRawAsync(JsonValue? query = null, string token = "") {
@@ -94,10 +110,18 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域续费建议延长时长 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/order/suggest/delivery_time/get/, doc=1836628495717452)
-    public async QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponse UniPromotionOrderSuggestDeliveryTimeGetAsync(QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponseData> UniPromotionOrderSuggestDeliveryTimeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/order/suggest/delivery_time/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponseData>.Wrap(raw, QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAwemeUniPromotionOrderSuggestDeliveryTimeGetResponseData> UniPromotionOrderSuggestDeliveryTimeGetAsync(long advertiserId, long orderId, long addAmount, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("order_id", orderId);
+        req.QueryLong("add_amount", addAmount);
+        return await this.UniPromotionOrderSuggestDeliveryTimeGetAsync(req, token);
     }
 
     public async OceanEngineResponse UniPromotionOrderSuggestDeliveryTimeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -105,10 +129,10 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域账户数据 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/report/, doc=1834802422645760)
-    public async QianchuanAwemeUniPromotionReportResponse UniPromotionReportAsync(QianchuanAwemeUniPromotionReportRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionReportRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionReportResponseData> UniPromotionReportAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionReportResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionReportResponseData>.Wrap(raw, QianchuanAwemeUniPromotionReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UniPromotionReportRawAsync(JsonValue? query = null, string token = "") {
@@ -116,10 +140,19 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域投放建议 (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/suggest/, doc=1834803969912960)
-    public async QianchuanAwemeUniPromotionSuggestResponse UniPromotionSuggestAsync(QianchuanAwemeUniPromotionSuggestRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionSuggestRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionSuggestResponseData> UniPromotionSuggestAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionSuggestResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionSuggestResponseData>.Wrap(raw, QianchuanAwemeUniPromotionSuggestResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAwemeUniPromotionSuggestResponseData> UniPromotionSuggestAsync(long advertiserId, long awemeId, long productId, string bidType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("aweme_id", awemeId);
+        req.QueryLong("product_id", productId);
+        req.QueryString("bid_type", bidType);
+        return await this.UniPromotionSuggestAsync(req, token);
     }
 
     public async OceanEngineResponse UniPromotionSuggestRawAsync(JsonValue? query = null, string token = "") {
@@ -127,10 +160,18 @@ public class OceanEngineQianchuanAwemeApi {
     }
 
     // 获取随心推全域手动出价计划建议ROI (GET /open_api/v1.0/qianchuan/aweme/uni_promotion/suggest/roi/, doc=1834804305062915)
-    public async QianchuanAwemeUniPromotionSuggestRoiResponse UniPromotionSuggestRoiAsync(QianchuanAwemeUniPromotionSuggestRoiRequest request, string token = "") {
-        if (request == null) { request = new QianchuanAwemeUniPromotionSuggestRoiRequest(); }
+    public async OceanEngineResult<QianchuanAwemeUniPromotionSuggestRoiResponseData> UniPromotionSuggestRoiAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme/uni_promotion/suggest/roi/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanAwemeUniPromotionSuggestRoiResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanAwemeUniPromotionSuggestRoiResponseData>.Wrap(raw, QianchuanAwemeUniPromotionSuggestRoiResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanAwemeUniPromotionSuggestRoiResponseData> UniPromotionSuggestRoiAsync(long advertiserId, long awemeId, long productId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("aweme_id", awemeId);
+        req.QueryLong("product_id", productId);
+        return await this.UniPromotionSuggestRoiAsync(req, token);
     }
 
     public async OceanEngineResponse UniPromotionSuggestRoiRawAsync(JsonValue? query = null, string token = "") {

@@ -17,10 +17,16 @@ public class OceanEngineMarketingMajordomoApi {
     }
 
     // 获取旧版巨量引擎工作台下账户列表 (GET /open_api/2/majordomo/advertiser/select/, doc=1696710519607296)
-    public async MarketingMajordomoAdvertiserSelectResponse AdvertiserSelectAsync(MarketingMajordomoAdvertiserSelectRequest request, string token = "") {
-        if (request == null) { request = new MarketingMajordomoAdvertiserSelectRequest(); }
+    public async OceanEngineResult<MarketingMajordomoAdvertiserSelectResponseData> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/majordomo/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingMajordomoAdvertiserSelectResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingMajordomoAdvertiserSelectResponseData>.Wrap(raw, MarketingMajordomoAdvertiserSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingMajordomoAdvertiserSelectResponseData> AdvertiserSelectAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        return await this.AdvertiserSelectAsync(req, token);
     }
 
     public async OceanEngineResponse AdvertiserSelectRawAsync(JsonValue? query = null, string token = "") {

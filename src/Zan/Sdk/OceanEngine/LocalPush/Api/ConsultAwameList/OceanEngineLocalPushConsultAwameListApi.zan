@@ -17,10 +17,10 @@ public class OceanEngineLocalPushConsultAwameListApi {
     }
 
     // 获取私信接待抖音号 (GET /open_api/v3.0/local/consult_awame_list/get/, doc=1848483292162059)
-    public async LocalPushConsultAwameListGetResponse GetAsync(LocalPushConsultAwameListGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushConsultAwameListGetRequest(); }
+    public async OceanEngineResult<LocalPushConsultAwameListGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/consult_awame_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushConsultAwameListGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushConsultAwameListGetResponseData>.Wrap(raw, LocalPushConsultAwameListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

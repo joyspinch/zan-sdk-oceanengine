@@ -17,10 +17,16 @@ public class OceanEngineStarMapVasApi {
     }
 
     // 查询助推组标签定向的选项值 (GET /open_api/2/star/vas/get_boost_group_options/, doc=1851090583270855)
-    public async StarMapVasGetBoostGroupOptionsResponse GetBoostGroupOptionsAsync(StarMapVasGetBoostGroupOptionsRequest request, string token = "") {
-        if (request == null) { request = new StarMapVasGetBoostGroupOptionsRequest(); }
+    public async OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData> GetBoostGroupOptionsAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/vas/get_boost_group_options/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapVasGetBoostGroupOptionsResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData>.Wrap(raw, StarMapVasGetBoostGroupOptionsResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData> GetBoostGroupOptionsAsync(long starId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        return await this.GetBoostGroupOptionsAsync(req, token);
     }
 
     public async OceanEngineResponse GetBoostGroupOptionsRawAsync(JsonValue? query = null, string token = "") {

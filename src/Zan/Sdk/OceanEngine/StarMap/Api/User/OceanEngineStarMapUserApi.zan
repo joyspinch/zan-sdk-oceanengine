@@ -17,14 +17,14 @@ public class OceanEngineStarMapUserApi {
     }
 
     // 获取授权User信息 (GET /open_api/2/user/info/, doc=1696710507039756)
-    public async StarMapUserInfoResponse InfoAsync(StarMapUserInfoRequest request, string token = "") {
-        if (request == null) { request = new StarMapUserInfoRequest(); }
+    public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapUserInfoResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapUserInfoResponseData>.Wrap(raw, StarMapUserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
-    public async StarMapUserInfoResponse InfoAsync(string token = "") {
-        return await this.InfoAsync(new StarMapUserInfoRequest(), token);
+    public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(string token = "") {
+        return await this.InfoAsync(new OceanEngineTypedRequest(), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

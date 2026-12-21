@@ -17,10 +17,10 @@ public class OceanEngineQianchuanToolsAdminApi {
     }
 
     // 获取行政信息 (GET /open_api/2/tools/admin/info/, doc=1816770040511488)
-    public async QianchuanToolsAdminInfoResponse InfoAsync(QianchuanToolsAdminInfoRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsAdminInfoRequest(); }
+    public async OceanEngineResult<QianchuanToolsAdminInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsAdminInfoResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsAdminInfoResponseData>.Wrap(raw, QianchuanToolsAdminInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

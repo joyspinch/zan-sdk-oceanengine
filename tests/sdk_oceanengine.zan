@@ -142,13 +142,13 @@ class Program {
         OceanEngineMarketingProjectApi projApi = new OceanEngineMarketingProjectApi(marketing.WithAccessToken("mkt-tok"));
         List<string> projFields = new List<string>();
         projFields.Add("name");
-        MarketingProjectListRequest projReq = new MarketingProjectListRequest()
-        .AdvertiserId(Program.Id)
-        .Fields(projFields)
-        .Filtering(JsonValue.Parse("{\"ids\":[9007199254740993]}"))
-        .Page(2L)
-        .PageSize(20L);
-        MarketingProjectListResponse projResp = await projApi.ListAsync(projReq);
+        OceanEngineTypedRequest projReq = new OceanEngineTypedRequest()
+        .QueryLong("advertiser_id", Program.Id)
+        .QueryStrings("fields", projFields)
+        .QueryValue("filtering", JsonValue.Parse("{\"ids\":[9007199254740993]}"))
+        .QueryLong("page", 2L)
+        .QueryLong("page_size", 20L);
+        OceanEngineResult<MarketingProjectListResponseData> projResp = await projApi.ListAsync(projReq);
         Program.CheckRequest("GET", "/open_api/v3.0/project/list/", "mkt-tok", "");
         Program.Check(Program.Query == "advertiser_id=9007199254740993&fields=[\"name\"]"
         + "&filtering={\"ids\":[9007199254740993]}&page=2&page_size=20", "营销项目列表强类型查询");
@@ -163,16 +163,16 @@ class Program {
         dims.Add("stat_time_day");
         List<string> metrics = new List<string>();
         metrics.Add("stat_cost");
-        QianchuanReportUniPromotionDataGetRequest repReq = new QianchuanReportUniPromotionDataGetRequest()
-        .AdvertiserId(Program.Id)
-        .DataTopic("SITE_PROMOTION_PRODUCT_AD")
-        .StartTime("2026-10-05 00:00:00")
-        .EndTime("2026-10-05 23:59:59")
-        .Dimensions(dims)
-        .Metrics(metrics)
-        .Filters(JsonValue.Parse("[{\"field\":\"project_id\",\"operator\":7,\"values\":[\"9007199254740993\"]}]"))
-        .OrderBy(JsonValue.Parse("[{\"type\":2,\"field\":\"stat_cost\"}]"))
-        .PageSize(50L);
+        OceanEngineTypedRequest repReq = new OceanEngineTypedRequest()
+        .QueryLong("advertiser_id", Program.Id)
+        .QueryString("data_topic", "SITE_PROMOTION_PRODUCT_AD")
+        .QueryString("start_time", "2026-10-05 00:00:00")
+        .QueryString("end_time", "2026-10-05 23:59:59")
+        .QueryStrings("dimensions", dims)
+        .QueryStrings("metrics", metrics)
+        .QueryValue("filters", JsonValue.Parse("[{\"field\":\"project_id\",\"operator\":7,\"values\":[\"9007199254740993\"]}]"))
+        .QueryValue("order_by", JsonValue.Parse("[{\"type\":2,\"field\":\"stat_cost\"}]"))
+        .QueryLong("page_size", 50L);
         await qcReportApi.UniPromotionDataGetAsync(repReq);
         Program.CheckRequest("GET", "/open_api/v1.0/qianchuan/report/uni_promotion/data/get/", "qc-tok", "");
         Program.Check(Program.Query == "advertiser_id=9007199254740993&data_topic=SITE_PROMOTION_PRODUCT_AD"
@@ -187,25 +187,25 @@ class Program {
         Program.CheckRequest("GET", "/open_api/2/user/info/", "qc-tok", "");
 
         OceanEngineLocalPushQualificationApi localApi = new OceanEngineLocalPushQualificationApi(local.WithAccessToken("loc-tok"));
-        await localApi.GetAsync(new LocalPushQualificationGetRequest().LocalAccountId(Program.Id));
+        await localApi.GetAsync(Program.Id);
         Program.CheckRequest("GET", "/open_api/v3.0/local/qualification/get/", "loc-tok", "");
         Program.Check(Program.Query == "local_account_id=9007199254740993", "本地推强类型查询");
 
         OceanEngineStarMapInfoApi starApi = new OceanEngineStarMapInfoApi(star.WithAccessToken("star-tok"));
         List<long> starIds = new List<long>();
         starIds.Add(Program.Id);
-        await starApi.InfoAsync(new StarMapInfoInfoRequest().StarIds(starIds));
+        await starApi.InfoAsync(starIds);
         Program.CheckRequest("GET", "/open_api/2/star/info/", "star-tok", "");
         Program.Check(Program.Query == "star_ids=[9007199254740993]", "星图强类型查询");
 
         OceanEngineServeMarketActiveFuncApi funcApi = new OceanEngineServeMarketActiveFuncApi(
         market.WithAppAccessToken("app-tok"));
         ServeMarketActiveFuncGetResponse wrapped = await funcApi.GetAsync(
-        new ServeMarketActiveFuncGetRequest().AppId(Program.Id).UseUid(2L));
+        new OceanEngineTypedRequest().QueryLong("app_id", Program.Id).QueryLong("use_uid", 2L));
         Program.CheckRequest("GET", "/open_api/v1.0/serve_market/active_func/get", "", "app-tok");
         Program.Check(Program.Query == "app_id=9007199254740993&use_uid=2", "群峰查询参数");
         ServeMarketActiveFuncGetResponse direct = await funcApi.GetAsync(
-        new ServeMarketActiveFuncGetRequest().AppId(Program.Id).UseUid(1L));
+        new OceanEngineTypedRequest().QueryLong("app_id", Program.Id).QueryLong("use_uid", 1L));
         Program.Check(wrapped.FuncList.Count == 1 && wrapped.FuncList[0].Key == "reports"
         && direct.FuncList.Count == 1 && direct.FuncList[0].Key == "reports", "群峰强类型应答信封");
     }
@@ -220,7 +220,7 @@ class Program {
         file[4] = 128;
 
         OceanEngineQianchuanFileApi qcFile = new OceanEngineQianchuanFileApi(qianchuan.WithAccessToken("qc-up"));
-        QianchuanFileImageAdResponse qcRes = await qcFile.ImageAdAsync(new QianchuanFileImageAdRequest()
+        OceanEngineResult<QianchuanFileImageAdResponseData> qcRes = await qcFile.ImageAdAsync(new QianchuanFileImageAdRequest()
         .AdvertiserId(Program.Id)
         .UploadType("UPLOAD_BY_FILE")
         .ImageFile("image.png", "image/png", file)
@@ -250,7 +250,7 @@ class Program {
         && Program.Body.Contains("name=\"is_aigc\"\r\n\r\nfalse\r\n"), "multipart 文件字段和 MD5");
 
         OceanEngineMarketingFileImageApi mktFile = new OceanEngineMarketingFileImageApi(marketing.WithAccessToken("mkt-up"));
-        MarketingFileImageAdResponse mktRes = await mktFile.AdAsync(new MarketingFileImageAdRequest()
+        OceanEngineResult<MarketingFileImageAdResponseData> mktRes = await mktFile.AdAsync(new MarketingFileImageAdRequest()
         .AdvertiserId(Program.Id)
         .UploadType("UPLOAD_BY_URL")
         .ImageUrl("https://example.com/image.png?a=1&b=2"));

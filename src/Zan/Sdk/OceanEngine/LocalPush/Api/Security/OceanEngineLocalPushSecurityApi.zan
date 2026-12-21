@@ -17,10 +17,10 @@ public class OceanEngineLocalPushSecurityApi {
     }
 
     // 查询非积分处置数据 (GET /open_api/v3.0/security/non_score_disposal_info/get/, doc=1861973228570762)
-    public async LocalPushSecurityNonScoreDisposalInfoGetResponse NonScoreDisposalInfoGetAsync(LocalPushSecurityNonScoreDisposalInfoGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushSecurityNonScoreDisposalInfoGetRequest(); }
+    public async OceanEngineResult<LocalPushSecurityNonScoreDisposalInfoGetResponseData> NonScoreDisposalInfoGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/non_score_disposal_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushSecurityNonScoreDisposalInfoGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushSecurityNonScoreDisposalInfoGetResponseData>.Wrap(raw, LocalPushSecurityNonScoreDisposalInfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse NonScoreDisposalInfoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineLocalPushSecurityApi {
     }
 
     // 查看积分处置详情 (GET /open_api/v3.0/security/score_disposal_info/get/, doc=1807434405738569)
-    public async LocalPushSecurityScoreDisposalInfoGetResponse ScoreDisposalInfoGetAsync(LocalPushSecurityScoreDisposalInfoGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushSecurityScoreDisposalInfoGetRequest(); }
+    public async OceanEngineResult<LocalPushSecurityScoreDisposalInfoGetResponseData> ScoreDisposalInfoGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_disposal_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushSecurityScoreDisposalInfoGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushSecurityScoreDisposalInfoGetResponseData>.Wrap(raw, LocalPushSecurityScoreDisposalInfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ScoreDisposalInfoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineLocalPushSecurityApi {
     }
 
     // 查询账户累计积分 (GET /open_api/v3.0/security/score_total/get/, doc=1807434247414986)
-    public async LocalPushSecurityScoreTotalGetResponse ScoreTotalGetAsync(LocalPushSecurityScoreTotalGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushSecurityScoreTotalGetRequest(); }
+    public async OceanEngineResult<LocalPushSecurityScoreTotalGetResponseData> ScoreTotalGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_total/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushSecurityScoreTotalGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushSecurityScoreTotalGetResponseData>.Wrap(raw, LocalPushSecurityScoreTotalGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ScoreTotalGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +50,10 @@ public class OceanEngineLocalPushSecurityApi {
     }
 
     // 查询违规积分明细 (GET /open_api/v3.0/security/score_violation_event/get/, doc=1807434338681868)
-    public async LocalPushSecurityScoreViolationEventGetResponse ScoreViolationEventGetAsync(LocalPushSecurityScoreViolationEventGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushSecurityScoreViolationEventGetRequest(); }
+    public async OceanEngineResult<LocalPushSecurityScoreViolationEventGetResponseData> ScoreViolationEventGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_violation_event/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushSecurityScoreViolationEventGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushSecurityScoreViolationEventGetResponseData>.Wrap(raw, LocalPushSecurityScoreViolationEventGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ScoreViolationEventGetRawAsync(JsonValue? query = null, string token = "") {

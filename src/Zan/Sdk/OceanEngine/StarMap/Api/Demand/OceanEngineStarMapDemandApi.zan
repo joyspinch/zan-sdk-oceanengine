@@ -17,10 +17,19 @@ public class OceanEngineStarMapDemandApi {
     }
 
     // 获取星图客户任务列表 (GET /open_api/2/star/demand/list/, doc=1696710606998540)
-    public async StarMapDemandListResponse ListAsync(StarMapDemandListRequest request, string token = "") {
-        if (request == null) { request = new StarMapDemandListRequest(); }
+    public async OceanEngineResult<StarMapDemandListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/demand/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapDemandListResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapDemandListResponseData>.Wrap(raw, StarMapDemandListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapDemandListResponseData> ListAsync(long starId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("star_id", starId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +37,10 @@ public class OceanEngineStarMapDemandApi {
     }
 
     // 获取星图客户任务订单列表 (GET /open_api/2/star/demand/order/list/, doc=1696710607541263)
-    public async StarMapDemandOrderListResponse OrderListAsync(StarMapDemandOrderListRequest request, string token = "") {
-        if (request == null) { request = new StarMapDemandOrderListRequest(); }
+    public async OceanEngineResult<StarMapDemandOrderListResponseData> OrderListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/demand/order/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapDemandOrderListResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapDemandOrderListResponseData>.Wrap(raw, StarMapDemandOrderListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse OrderListRawAsync(JsonValue? query = null, string token = "") {

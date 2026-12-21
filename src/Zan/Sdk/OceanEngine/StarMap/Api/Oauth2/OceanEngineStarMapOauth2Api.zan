@@ -17,10 +17,18 @@ public class OceanEngineStarMapOauth2Api {
     }
 
     // 获取Access Token (POST /open_api/oauth2/access_token/, doc=1696710505596940)
-    public async StarMapOauth2AccessTokenResponse AccessTokenAsync(StarMapOauth2AccessTokenRequest request, string token = "") {
-        if (request == null) { request = new StarMapOauth2AccessTokenRequest(); }
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return StarMapOauth2AccessTokenResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapOauth2AccessTokenResponseData>.Wrap(raw, StarMapOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("app_id", appId);
+        req.BodyString("secret", secret);
+        req.BodyString("auth_code", authCode);
+        return await this.AccessTokenAsync(req, token);
     }
 
     public async OceanEngineResponse AccessTokenRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +36,10 @@ public class OceanEngineStarMapOauth2Api {
     }
 
     // 获取已授权账户 (GET /open_api/oauth2/advertiser/get/, doc=1696710506574848)
-    public async StarMapOauth2AdvertiserGetResponse AdvertiserGetAsync(StarMapOauth2AdvertiserGetRequest request, string token = "") {
-        if (request == null) { request = new StarMapOauth2AdvertiserGetRequest(); }
+    public async OceanEngineResult<StarMapOauth2AdvertiserGetResponseData> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return StarMapOauth2AdvertiserGetResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapOauth2AdvertiserGetResponseData>.Wrap(raw, StarMapOauth2AdvertiserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +47,17 @@ public class OceanEngineStarMapOauth2Api {
     }
 
     // 获取APP Access Token (POST /open_api/oauth2/app_access_token/, doc=1713655428885516)
-    public async StarMapOauth2AppAccessTokenResponse AppAccessTokenAsync(StarMapOauth2AppAccessTokenRequest request, string token = "") {
-        if (request == null) { request = new StarMapOauth2AppAccessTokenRequest(); }
+    public async OceanEngineResult<StarMapOauth2AppAccessTokenResponseData> AppAccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Open, "/open_api/oauth2/app_access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return StarMapOauth2AppAccessTokenResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapOauth2AppAccessTokenResponseData>.Wrap(raw, StarMapOauth2AppAccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapOauth2AppAccessTokenResponseData> AppAccessTokenAsync(long appId, string secret, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("app_id", appId);
+        req.BodyString("secret", secret);
+        return await this.AppAccessTokenAsync(req, token);
     }
 
     public async OceanEngineResponse AppAccessTokenRawAsync(JsonValue? body = null, string token = "") {
@@ -50,10 +65,18 @@ public class OceanEngineStarMapOauth2Api {
     }
 
     // 刷新Refresh Token (POST /open_api/oauth2/refresh_token/, doc=1696710506097679)
-    public async StarMapOauth2RefreshTokenResponse RefreshTokenAsync(StarMapOauth2RefreshTokenRequest request, string token = "") {
-        if (request == null) { request = new StarMapOauth2RefreshTokenRequest(); }
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/refresh_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return StarMapOauth2RefreshTokenResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapOauth2RefreshTokenResponseData>.Wrap(raw, StarMapOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("app_id", appId);
+        req.BodyString("secret", secret);
+        req.BodyString("refresh_token", refreshToken);
+        return await this.RefreshTokenAsync(req, token);
     }
 
     public async OceanEngineResponse RefreshTokenRawAsync(JsonValue? body = null, string token = "") {

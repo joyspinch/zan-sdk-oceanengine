@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsPromotionRaiseVersionApi {
     }
 
     // 获取起量版本信息 (GET /open_api/v3.0/tools/promotion_raise_version/get/, doc=1761603462670403)
-    public async MarketingToolsPromotionRaiseVersionGetResponse GetAsync(MarketingToolsPromotionRaiseVersionGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsPromotionRaiseVersionGetRequest(); }
+    public async OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_version/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsPromotionRaiseVersionGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData>.Wrap(raw, MarketingToolsPromotionRaiseVersionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsPromotionRaiseVersionGetResponseData> GetAsync(long advertiserId, long promotionId, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("promotion_id", promotionId);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

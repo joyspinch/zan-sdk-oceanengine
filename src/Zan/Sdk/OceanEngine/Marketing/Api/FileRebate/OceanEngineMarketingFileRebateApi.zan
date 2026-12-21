@@ -17,10 +17,10 @@ public class OceanEngineMarketingFileRebateApi {
     }
 
     // 【代理返点】创建下载任务-返点(素材) (POST /open_api/2/file/rebate/common_download/create_task/, doc=1819289415886986)
-    public async MarketingFileRebateCommonDownloadCreateTaskResponse CommonDownloadCreateTaskAsync(MarketingFileRebateCommonDownloadCreateTaskRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileRebateCommonDownloadCreateTaskRequest(); }
+    public async OceanEngineResult<MarketingFileRebateCommonDownloadCreateTaskResponseData> CommonDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileRebateCommonDownloadCreateTaskResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, MarketingFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CommonDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingFileRebateApi {
     }
 
     // 【代理返点】下载任务结果-通用 (GET /open_api/2/file/rebate/common_download/download_file/, doc=1818838139772251)
-    public async MarketingFileRebateCommonDownloadDownloadFileResponse CommonDownloadDownloadFileAsync(MarketingFileRebateCommonDownloadDownloadFileRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileRebateCommonDownloadDownloadFileRequest(); }
+    public async OceanEngineResult<JsonValue> CommonDownloadDownloadFileAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/download_file/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileRebateCommonDownloadDownloadFileResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> CommonDownloadDownloadFileAsync(long agentId, string taskId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("agent_id", agentId);
+        req.QueryString("task_id", taskId);
+        return await this.CommonDownloadDownloadFileAsync(req, token);
     }
 
     public async OceanEngineResponse CommonDownloadDownloadFileRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +46,17 @@ public class OceanEngineMarketingFileRebateApi {
     }
 
     // 【代理返点】查询下载任务-通用 (GET /open_api/2/file/rebate/common_download/get_download_task_list/, doc=1818837922277385)
-    public async MarketingFileRebateCommonDownloadGetDownloadTaskListResponse CommonDownloadGetDownloadTaskListAsync(MarketingFileRebateCommonDownloadGetDownloadTaskListRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileRebateCommonDownloadGetDownloadTaskListRequest(); }
+    public async OceanEngineResult<MarketingFileRebateCommonDownloadGetDownloadTaskListResponseData> CommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/get_download_task_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileRebateCommonDownloadGetDownloadTaskListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileRebateCommonDownloadGetDownloadTaskListResponseData>.Wrap(raw, MarketingFileRebateCommonDownloadGetDownloadTaskListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingFileRebateCommonDownloadGetDownloadTaskListResponseData> CommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("agent_id", agentId);
+        req.QueryString("query_id", queryId);
+        return await this.CommonDownloadGetDownloadTaskListAsync(req, token);
     }
 
     public async OceanEngineResponse CommonDownloadGetDownloadTaskListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +64,10 @@ public class OceanEngineMarketingFileRebateApi {
     }
 
     // 【代理返点】创建下载任务-返点(非素材)&激励 (POST /open_api/2/file/rebate/rebate_download/create_task/, doc=1812970751420483)
-    public async MarketingFileRebateRebateDownloadCreateTaskResponse RebateDownloadCreateTaskAsync(MarketingFileRebateRebateDownloadCreateTaskRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileRebateRebateDownloadCreateTaskRequest(); }
+    public async OceanEngineResult<MarketingFileRebateRebateDownloadCreateTaskResponseData> RebateDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/rebate_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileRebateRebateDownloadCreateTaskResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileRebateRebateDownloadCreateTaskResponseData>.Wrap(raw, MarketingFileRebateRebateDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse RebateDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {

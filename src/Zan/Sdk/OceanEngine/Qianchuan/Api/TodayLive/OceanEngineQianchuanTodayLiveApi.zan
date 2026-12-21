@@ -17,10 +17,17 @@ public class OceanEngineQianchuanTodayLiveApi {
     }
 
     // 获取直播间详情 (GET /open_api/v1.0/qianchuan/today_live/room/detail/get/, doc=1763409499649031)
-    public async QianchuanTodayLiveDetailGetResponse DetailGetAsync(QianchuanTodayLiveDetailGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanTodayLiveDetailGetRequest(); }
+    public async OceanEngineResult<QianchuanTodayLiveDetailGetResponseData> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/today_live/room/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanTodayLiveDetailGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanTodayLiveDetailGetResponseData>.Wrap(raw, QianchuanTodayLiveDetailGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanTodayLiveDetailGetResponseData> DetailGetAsync(long advertiserId, long roomId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("room_id", roomId);
+        return await this.DetailGetAsync(req, token);
     }
 
     public async OceanEngineResponse DetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,18 @@ public class OceanEngineQianchuanTodayLiveApi {
     }
 
     // 获取直播间流量表现 (GET /open_api/v1.0/qianchuan/today_live/room/flow_performance/get/, doc=1763409732890699)
-    public async QianchuanTodayLiveFlowPerformanceGetResponse FlowPerformanceGetAsync(QianchuanTodayLiveFlowPerformanceGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanTodayLiveFlowPerformanceGetRequest(); }
+    public async OceanEngineResult<QianchuanTodayLiveFlowPerformanceGetResponseData> FlowPerformanceGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/today_live/room/flow_performance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanTodayLiveFlowPerformanceGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanTodayLiveFlowPerformanceGetResponseData>.Wrap(raw, QianchuanTodayLiveFlowPerformanceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanTodayLiveFlowPerformanceGetResponseData> FlowPerformanceGetAsync(long advertiserId, long roomId, string flowSource, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("room_id", roomId);
+        req.QueryString("flow_source", flowSource);
+        return await this.FlowPerformanceGetAsync(req, token);
     }
 
     public async OceanEngineResponse FlowPerformanceGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +54,10 @@ public class OceanEngineQianchuanTodayLiveApi {
     }
 
     // 获取今日直播间列表 (GET /open_api/v1.0/qianchuan/today_live/room/get/, doc=1763408973310988)
-    public async QianchuanTodayLiveGetResponse GetAsync(QianchuanTodayLiveGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanTodayLiveGetRequest(); }
+    public async OceanEngineResult<QianchuanTodayLiveGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/today_live/room/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanTodayLiveGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanTodayLiveGetResponseData>.Wrap(raw, QianchuanTodayLiveGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +65,10 @@ public class OceanEngineQianchuanTodayLiveApi {
     }
 
     // 获取直播间商品列表 (GET /open_api/v1.0/qianchuan/today_live/room/product_list/get/, doc=1763410225446924)
-    public async QianchuanTodayLiveProductListGetResponse ProductListGetAsync(QianchuanTodayLiveProductListGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanTodayLiveProductListGetRequest(); }
+    public async OceanEngineResult<QianchuanTodayLiveProductListGetResponseData> ProductListGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/today_live/room/product_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanTodayLiveProductListGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanTodayLiveProductListGetResponseData>.Wrap(raw, QianchuanTodayLiveProductListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ProductListGetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,10 +76,10 @@ public class OceanEngineQianchuanTodayLiveApi {
     }
 
     // 获取直播间用户洞察 (GET /open_api/v1.0/qianchuan/today_live/room/user/get/, doc=1763409882431488)
-    public async QianchuanTodayLiveUserGetResponse UserGetAsync(QianchuanTodayLiveUserGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanTodayLiveUserGetRequest(); }
+    public async OceanEngineResult<QianchuanTodayLiveUserGetResponseData> UserGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/today_live/room/user/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanTodayLiveUserGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanTodayLiveUserGetResponseData>.Wrap(raw, QianchuanTodayLiveUserGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UserGetRawAsync(JsonValue? query = null, string token = "") {

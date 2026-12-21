@@ -17,10 +17,10 @@ public class OceanEngineMarketingFileCarouselApi {
     }
 
     // 获取创编可用的抖音图文素材 (GET /open_api/v3.0/file/carousel/aweme/get/, doc=1812353010729227)
-    public async MarketingFileCarouselAwemeGetResponse AwemeGetAsync(MarketingFileCarouselAwemeGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingFileCarouselAwemeGetRequest(); }
+    public async OceanEngineResult<MarketingFileCarouselAwemeGetResponseData> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/carousel/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingFileCarouselAwemeGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingFileCarouselAwemeGetResponseData>.Wrap(raw, MarketingFileCarouselAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {

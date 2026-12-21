@@ -17,10 +17,19 @@ public class OceanEngineMarketingMaterialApi {
     }
 
     // 获取素材诊断-重复投放风险 (GET /open_api/v3.0/material/duplicate_risk/get/, doc=1882253520784460)
-    public async MarketingMaterialDuplicateRiskGetResponse DuplicateRiskGetAsync(MarketingMaterialDuplicateRiskGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingMaterialDuplicateRiskGetRequest(); }
+    public async OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData> DuplicateRiskGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/material/duplicate_risk/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingMaterialDuplicateRiskGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData>.Wrap(raw, MarketingMaterialDuplicateRiskGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingMaterialDuplicateRiskGetResponseData> DuplicateRiskGetAsync(long advertiserId, long projectId, JsonValue? projectInfo, List<long> materialIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("project_id", projectId);
+        req.QueryValue("project_info", projectInfo);
+        req.QueryLongs("material_ids", materialIds);
+        return await this.DuplicateRiskGetAsync(req, token);
     }
 
     public async OceanEngineResponse DuplicateRiskGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +37,18 @@ public class OceanEngineMarketingMaterialApi {
     }
 
     // 批量更新营销素材启用状态 (POST /open_api/v3.0/material/status/update/, doc=1755355780973568)
-    public async MarketingMaterialStatusUpdateResponse StatusUpdateAsync(MarketingMaterialStatusUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingMaterialStatusUpdateRequest(); }
+    public async OceanEngineResult<MarketingMaterialStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/material/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingMaterialStatusUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingMaterialStatusUpdateResponseData>.Wrap(raw, MarketingMaterialStatusUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingMaterialStatusUpdateResponseData> StatusUpdateAsync(long advertiserId, long promotionId, JsonValue? data, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("promotion_id", promotionId);
+        req.BodyValue("data", data);
+        return await this.StatusUpdateAsync(req, token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +56,17 @@ public class OceanEngineMarketingMaterialApi {
     }
 
     // 查询素材是否可用 (GET /open_api/v3.0/material/subject/canUse/get/, doc=1880989004154892)
-    public async MarketingMaterialSubjectCanUseGetResponse SubjectCanUseGetAsync(MarketingMaterialSubjectCanUseGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingMaterialSubjectCanUseGetRequest(); }
+    public async OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData> SubjectCanUseGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/material/subject/canUse/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingMaterialSubjectCanUseGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData>.Wrap(raw, MarketingMaterialSubjectCanUseGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingMaterialSubjectCanUseGetResponseData> SubjectCanUseGetAsync(long advertiserId, List<long> materialIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("material_ids", materialIds);
+        return await this.SubjectCanUseGetAsync(req, token);
     }
 
     public async OceanEngineResponse SubjectCanUseGetRawAsync(JsonValue? query = null, string token = "") {

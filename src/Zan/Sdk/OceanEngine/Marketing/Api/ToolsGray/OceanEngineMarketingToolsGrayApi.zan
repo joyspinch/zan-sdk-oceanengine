@@ -17,10 +17,19 @@ public class OceanEngineMarketingToolsGrayApi {
     }
 
     // 查询白名单能力 (GET /open_api/v3.0/tools/gray/get/, doc=1763407285579840)
-    public async MarketingToolsGrayGetResponse GetAsync(MarketingToolsGrayGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsGrayGetRequest(); }
+    public async OceanEngineResult<MarketingToolsGrayGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/gray/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsGrayGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsGrayGetResponseData>.Wrap(raw, MarketingToolsGrayGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsGrayGetResponseData> GetAsync(long advertiserId, List<string> grayKeys, string version, long bpId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryStrings("gray_keys", grayKeys);
+        req.QueryString("version", version);
+        req.QueryLong("bp_id", bpId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

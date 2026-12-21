@@ -4,7 +4,6 @@ using System;
 using Zan.Json;
 using Zan.Sdk.OceanEngine;
 using Zan.Sdk.OceanEngine.Qianchuan;
-using Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionAuth;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Api.UniPromotionAuth;
 
@@ -17,10 +16,16 @@ public class OceanEngineQianchuanUniPromotionAuthApi {
     }
 
     // 全域授权初始化 (POST /open_api/v1.0/qianchuan/uni_promotion/auth/init/, doc=1840937462771724)
-    public async QianchuanUniPromotionAuthInitResponse InitAsync(QianchuanUniPromotionAuthInitRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniPromotionAuthInitRequest(); }
+    public async OceanEngineResult<JsonValue> InitAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/auth/init/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniPromotionAuthInitResponse.FromResponse(raw);
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public async OceanEngineResult<JsonValue> InitAsync(long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        return await this.InitAsync(req, token);
     }
 
     public async OceanEngineResponse InitRawAsync(JsonValue? body = null, string token = "") {

@@ -17,10 +17,16 @@ public class OceanEngineMarketingAdvertiserPublicInfoApi {
     }
 
     // 获取客户公开信息 (GET /open_api/2/advertiser/public_info/, doc=1696710511950860)
-    public async MarketingAdvertiserPublicInfoPublicInfoResponse PublicInfoAsync(MarketingAdvertiserPublicInfoPublicInfoRequest request, string token = "") {
-        if (request == null) { request = new MarketingAdvertiserPublicInfoPublicInfoRequest(); }
+    public async OceanEngineResult<MarketingAdvertiserPublicInfoPublicInfoResponseData> PublicInfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/public_info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAdvertiserPublicInfoPublicInfoResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAdvertiserPublicInfoPublicInfoResponseData>.Wrap(raw, MarketingAdvertiserPublicInfoPublicInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAdvertiserPublicInfoPublicInfoResponseData> PublicInfoAsync(List<long> advertiserIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLongs("advertiser_ids", advertiserIds);
+        return await this.PublicInfoAsync(req, token);
     }
 
     public async OceanEngineResponse PublicInfoRawAsync(JsonValue? query = null, string token = "") {

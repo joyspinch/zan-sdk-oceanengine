@@ -17,10 +17,17 @@ public class OceanEngineMarketingClueWechatInstanceApi {
     }
 
     // 获取微信号码包详情 (GET /open_api/2/clue/wechat_instance/detail/, doc=1738854514506759)
-    public async MarketingClueWechatInstanceDetailResponse DetailAsync(MarketingClueWechatInstanceDetailRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueWechatInstanceDetailRequest(); }
+    public async OceanEngineResult<MarketingClueWechatInstanceDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/clue/wechat_instance/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueWechatInstanceDetailResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueWechatInstanceDetailResponseData>.Wrap(raw, MarketingClueWechatInstanceDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueWechatInstanceDetailResponseData> DetailAsync(long advertiserId, long instanceId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("instance_id", instanceId);
+        return await this.DetailAsync(req, token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,17 @@ public class OceanEngineMarketingClueWechatInstanceApi {
     }
 
     // 获取微信号码包列表 (GET /open_api/2/clue/wechat_instance/list/, doc=1738854779841614)
-    public async MarketingClueWechatInstanceListResponse ListAsync(MarketingClueWechatInstanceListRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueWechatInstanceListRequest(); }
+    public async OceanEngineResult<MarketingClueWechatInstanceListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/clue/wechat_instance/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueWechatInstanceListResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueWechatInstanceListResponseData>.Wrap(raw, MarketingClueWechatInstanceListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueWechatInstanceListResponseData> ListAsync(long advertiserId, JsonValue? filter, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filter", filter);
+        return await this.ListAsync(req, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +53,19 @@ public class OceanEngineMarketingClueWechatInstanceApi {
     }
 
     // 更新微信号码包 (POST /open_api/2/clue/wechat_instance/update/, doc=1738854823266311)
-    public async MarketingClueWechatInstanceUpdateResponse UpdateAsync(MarketingClueWechatInstanceUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueWechatInstanceUpdateRequest(); }
+    public async OceanEngineResult<MarketingClueWechatInstanceUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/clue/wechat_instance/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueWechatInstanceUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueWechatInstanceUpdateResponseData>.Wrap(raw, MarketingClueWechatInstanceUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueWechatInstanceUpdateResponseData> UpdateAsync(string action, List<string> wechatList, long instanceId, long advertiserId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyString("action", action);
+        req.BodyStrings("wechat_list", wechatList);
+        req.BodyLong("instance_id", instanceId);
+        req.BodyLong("advertiser_id", advertiserId);
+        return await this.UpdateAsync(req, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

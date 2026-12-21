@@ -17,10 +17,10 @@ public class OceanEngineQianchuanUniPromotionListApi {
     }
 
     // 获取千川投放计划列表 (GET /open_api/v1.0/qianchuan/uni_promotion/list/, doc=1771195810853899)
-    public async QianchuanUniPromotionListListResponse ListAsync(QianchuanUniPromotionListListRequest request, string token = "") {
-        if (request == null) { request = new QianchuanUniPromotionListListRequest(); }
+    public async OceanEngineResult<QianchuanUniPromotionListListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanUniPromotionListListResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanUniPromotionListListResponseData>.Wrap(raw, QianchuanUniPromotionListListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

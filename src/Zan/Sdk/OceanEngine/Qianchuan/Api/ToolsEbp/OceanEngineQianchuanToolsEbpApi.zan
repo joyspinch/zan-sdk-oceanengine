@@ -17,10 +17,19 @@ public class OceanEngineQianchuanToolsEbpApi {
     }
 
     // EBP组织-删除试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/delete/, doc=1870677175437386)
-    public async QianchuanToolsEbpPlayableDeleteResponse PlayableDeleteAsync(QianchuanToolsEbpPlayableDeleteRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsEbpPlayableDeleteRequest(); }
+    public async OceanEngineResult<QianchuanToolsEbpPlayableDeleteResponseData> PlayableDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsEbpPlayableDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsEbpPlayableDeleteResponseData>.Wrap(raw, QianchuanToolsEbpPlayableDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanToolsEbpPlayableDeleteResponseData> PlayableDeleteAsync(long accountId, string accountType, string materialType, List<long> materialIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("account_id", accountId);
+        req.BodyString("account_type", accountType);
+        req.BodyString("material_type", materialType);
+        req.BodyLongs("material_ids", materialIds);
+        return await this.PlayableDeleteAsync(req, token);
     }
 
     public async OceanEngineResponse PlayableDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +37,10 @@ public class OceanEngineQianchuanToolsEbpApi {
     }
 
     // 升级版工作台组织上传试玩/直玩素材 (POST /open_api/v3.0/tools/ebp/playable/upload/, doc=1870677433025546)
-    public async QianchuanToolsEbpPlayableUploadResponse PlayableUploadAsync(QianchuanToolsEbpPlayableUploadRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsEbpPlayableUploadRequest(); }
+    public async OceanEngineResult<QianchuanToolsEbpPlayableUploadResponseData> PlayableUploadAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ebp/playable/upload/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsEbpPlayableUploadResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsEbpPlayableUploadResponseData>.Wrap(raw, QianchuanToolsEbpPlayableUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse PlayableUploadRawAsync(JsonValue? body = null, string token = "") {

@@ -17,10 +17,17 @@ public class OceanEngineMarketingToolsCreativeWordApi {
     }
 
     // 删除动态创意词包 (POST /open_api/2/tools/creative_word/delete/, doc=1696710719368207)
-    public async MarketingToolsCreativeWordDeleteResponse DeleteAsync(MarketingToolsCreativeWordDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCreativeWordDeleteRequest(); }
+    public async OceanEngineResult<MarketingToolsCreativeWordDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCreativeWordDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCreativeWordDeleteResponseData>.Wrap(raw, MarketingToolsCreativeWordDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsCreativeWordDeleteResponseData> DeleteAsync(long advertiserId, long creativeWordId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("creative_word_id", creativeWordId);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +35,17 @@ public class OceanEngineMarketingToolsCreativeWordApi {
     }
 
     // 查询动态创意词包 (GET /open_api/2/tools/creative_word/select/, doc=1696710718137356)
-    public async MarketingToolsCreativeWordSelectResponse SelectAsync(MarketingToolsCreativeWordSelectRequest request, string token = "") {
-        if (request == null) { request = new MarketingToolsCreativeWordSelectRequest(); }
+    public async OceanEngineResult<MarketingToolsCreativeWordSelectResponseData> SelectAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingToolsCreativeWordSelectResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingToolsCreativeWordSelectResponseData>.Wrap(raw, MarketingToolsCreativeWordSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingToolsCreativeWordSelectResponseData> SelectAsync(long advertiserId, List<long> creativeWordIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("creative_word_ids", creativeWordIds);
+        return await this.SelectAsync(req, token);
     }
 
     public async OceanEngineResponse SelectRawAsync(JsonValue? query = null, string token = "") {

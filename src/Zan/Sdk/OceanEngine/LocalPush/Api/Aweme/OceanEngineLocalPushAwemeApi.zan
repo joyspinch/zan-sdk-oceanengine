@@ -17,10 +17,10 @@ public class OceanEngineLocalPushAwemeApi {
     }
 
     // 获取本地推创编可用抖音号 (GET /open_api/v3.0/local/aweme/authorized/get/, doc=1807990317937690)
-    public async LocalPushAwemeAuthorizedGetResponse AuthorizedGetAsync(LocalPushAwemeAuthorizedGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushAwemeAuthorizedGetRequest(); }
+    public async OceanEngineResult<LocalPushAwemeAuthorizedGetResponseData> AuthorizedGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushAwemeAuthorizedGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushAwemeAuthorizedGetResponseData>.Wrap(raw, LocalPushAwemeAuthorizedGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse AuthorizedGetRawAsync(JsonValue? query = null, string token = "") {

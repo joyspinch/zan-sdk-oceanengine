@@ -17,10 +17,17 @@ public class OceanEngineQianchuanToolsAwemeMultiLevelCategoryApi {
     }
 
     // 查询抖音类目列表 (GET /open_api/2/tools/aweme_multi_level_category/get/, doc=1697466893806595)
-    public async QianchuanToolsAwemeMultiLevelCategoryGetResponse GetAsync(QianchuanToolsAwemeMultiLevelCategoryGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsAwemeMultiLevelCategoryGetRequest(); }
+    public async OceanEngineResult<QianchuanToolsAwemeMultiLevelCategoryGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_multi_level_category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsAwemeMultiLevelCategoryGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsAwemeMultiLevelCategoryGetResponseData>.Wrap(raw, QianchuanToolsAwemeMultiLevelCategoryGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanToolsAwemeMultiLevelCategoryGetResponseData> GetAsync(long advertiserId, List<string> behaviors, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryStrings("behaviors", behaviors);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

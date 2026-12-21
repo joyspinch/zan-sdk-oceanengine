@@ -17,10 +17,17 @@ public class OceanEngineQianchuanOpenMaterialAuditApi {
     }
 
     // 投放素材预审结果查询（连山云视频点播版） (GET /open_api/v3.0/open_material_audit/pro/get/, doc=1832830677796042)
-    public async QianchuanOpenMaterialAuditGetResponse GetAsync(QianchuanOpenMaterialAuditGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOpenMaterialAuditGetRequest(); }
+    public async OceanEngineResult<QianchuanOpenMaterialAuditGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/open_material_audit/pro/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOpenMaterialAuditGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOpenMaterialAuditGetResponseData>.Wrap(raw, QianchuanOpenMaterialAuditGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanOpenMaterialAuditGetResponseData> GetAsync(long advertiserId, string runId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryString("run_id", runId);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +35,18 @@ public class OceanEngineQianchuanOpenMaterialAuditApi {
     }
 
     // 投放素材预审提交接口（连山云视频点播版） (POST /open_api/v3.0/open_material_audit/pro/submit/, doc=1832830706491401)
-    public async QianchuanOpenMaterialAuditSubmitResponse SubmitAsync(QianchuanOpenMaterialAuditSubmitRequest request, string token = "") {
-        if (request == null) { request = new QianchuanOpenMaterialAuditSubmitRequest(); }
+    public async OceanEngineResult<QianchuanOpenMaterialAuditSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/open_material_audit/pro/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanOpenMaterialAuditSubmitResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanOpenMaterialAuditSubmitResponseData>.Wrap(raw, QianchuanOpenMaterialAuditSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanOpenMaterialAuditSubmitResponseData> SubmitAsync(long advertiserId, JsonValue? input, string businessType, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("input", input);
+        req.BodyString("business_type", businessType);
+        return await this.SubmitAsync(req, token);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {

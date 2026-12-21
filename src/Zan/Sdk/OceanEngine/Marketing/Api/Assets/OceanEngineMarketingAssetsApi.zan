@@ -17,10 +17,10 @@ public class OceanEngineMarketingAssetsApi {
     }
 
     // 创建组件 (POST /open_api/2/assets/creative_component/create/, doc=1696710672391183)
-    public async MarketingAssetsCreativeComponentCreateResponse CreativeComponentCreateAsync(MarketingAssetsCreativeComponentCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingAssetsCreativeComponentCreateRequest(); }
+    public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAssetsCreativeComponentCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreativeComponentCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,19 @@ public class OceanEngineMarketingAssetsApi {
     }
 
     // 查询组件列表 (GET /open_api/2/assets/creative_component/get/, doc=1696710673645580)
-    public async MarketingAssetsCreativeComponentGetResponse CreativeComponentGetAsync(MarketingAssetsCreativeComponentGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingAssetsCreativeComponentGetRequest(); }
+    public async OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData> CreativeComponentGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAssetsCreativeComponentGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData>.Wrap(raw, MarketingAssetsCreativeComponentGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAssetsCreativeComponentGetResponseData> CreativeComponentGetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        req.QueryValue("filtering", filtering);
+        return await this.CreativeComponentGetAsync(req, token);
     }
 
     public async OceanEngineResponse CreativeComponentGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +48,10 @@ public class OceanEngineMarketingAssetsApi {
     }
 
     // 更新组件 (POST /open_api/2/assets/creative_component/update/, doc=1696710673083407)
-    public async MarketingAssetsCreativeComponentUpdateResponse CreativeComponentUpdateAsync(MarketingAssetsCreativeComponentUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingAssetsCreativeComponentUpdateRequest(); }
+    public async OceanEngineResult<MarketingAssetsCreativeComponentUpdateResponseData> CreativeComponentUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAssetsCreativeComponentUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAssetsCreativeComponentUpdateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreativeComponentUpdateRawAsync(JsonValue? body = null, string token = "") {

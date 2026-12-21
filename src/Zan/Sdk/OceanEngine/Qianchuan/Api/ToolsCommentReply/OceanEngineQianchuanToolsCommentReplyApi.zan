@@ -17,10 +17,19 @@ public class OceanEngineQianchuanToolsCommentReplyApi {
     }
 
     // 获取评论回复 (GET /open_api/v3.0/tools/comment_reply/get/, doc=1783172901160971)
-    public async QianchuanToolsCommentReplyGetResponse GetAsync(QianchuanToolsCommentReplyGetRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsCommentReplyGetRequest(); }
+    public async OceanEngineResult<QianchuanToolsCommentReplyGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment_reply/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsCommentReplyGetResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsCommentReplyGetResponseData>.Wrap(raw, QianchuanToolsCommentReplyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<QianchuanToolsCommentReplyGetResponseData> GetAsync(long advertiserId, long commentId, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("comment_id", commentId);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

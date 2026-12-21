@@ -17,10 +17,10 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 核销券码 (POST /open_api/2/clue/coupon/code/consume/, doc=1696710641144847)
-    public async MarketingClueCouponCodeConsumeResponse CodeConsumeAsync(MarketingClueCouponCodeConsumeRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponCodeConsumeRequest(); }
+    public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> CodeConsumeAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/code/consume/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponCodeConsumeResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponCodeConsumeResponseData>.Wrap(raw, MarketingClueCouponCodeConsumeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CodeConsumeRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,10 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 查询券码记录 (GET /open_api/2/clue/coupon/code/get/, doc=1696710640575488)
-    public async MarketingClueCouponCodeGetResponse CodeGetAsync(MarketingClueCouponCodeGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponCodeGetRequest(); }
+    public async OceanEngineResult<MarketingClueCouponCodeGetResponseData> CodeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/code/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponCodeGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponCodeGetResponseData>.Wrap(raw, MarketingClueCouponCodeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CodeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -39,10 +39,10 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 上传券码 (POST /open_api/2/clue/coupon/code/upload/, doc=1696710638086159)
-    public async MarketingClueCouponCodeUploadResponse CodeUploadAsync(MarketingClueCouponCodeUploadRequest request, string token = "") {
+    public async OceanEngineResult<MarketingClueCouponCodeUploadResponseData> CodeUploadAsync(MarketingClueCouponCodeUploadRequest request, string token = "") {
         if (request == null) { request = new MarketingClueCouponCodeUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/code/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponCodeUploadResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponCodeUploadResponseData>.Wrap(raw, MarketingClueCouponCodeUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CodeUploadRawAsync(OceanEngineMultipart form, string token = "") {
@@ -50,10 +50,19 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 创建卡券 (POST /open_api/2/clue/coupon/create/, doc=1696710637538316)
-    public async MarketingClueCouponCreateResponse CreateAsync(MarketingClueCouponCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponCreateRequest(); }
+    public async OceanEngineResult<MarketingClueCouponCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponCreateResponseData>.Wrap(raw, MarketingClueCouponCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueCouponCreateResponseData> CreateAsync(long advertiserId, string activityType, JsonValue? coupon, long bindFormId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyString("activity_type", activityType);
+        req.BodyValue("coupon", coupon);
+        req.BodyLong("bind_form_id", bindFormId);
+        return await this.CreateAsync(req, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -61,10 +70,17 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 获取卡券详情 (GET /open_api/2/clue/coupon/detail/, doc=1696710638772239)
-    public async MarketingClueCouponDetailResponse DetailAsync(MarketingClueCouponDetailRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponDetailRequest(); }
+    public async OceanEngineResult<MarketingClueCouponDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponDetailResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponDetailResponseData>.Wrap(raw, MarketingClueCouponDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueCouponDetailResponseData> DetailAsync(long advertiserId, long activityId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("activity_id", activityId);
+        return await this.DetailAsync(req, token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -72,10 +88,17 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 添加核销员 (POST /open_api/2/clue/coupon/employee/create/, doc=1696710642258944)
-    public async MarketingClueCouponEmployeeCreateResponse EmployeeCreateAsync(MarketingClueCouponEmployeeCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponEmployeeCreateRequest(); }
+    public async OceanEngineResult<MarketingClueCouponEmployeeCreateResponseData> EmployeeCreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/employee/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponEmployeeCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponEmployeeCreateResponseData>.Wrap(raw, MarketingClueCouponEmployeeCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueCouponEmployeeCreateResponseData> EmployeeCreateAsync(long advertiserId, JsonValue? list, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("list", list);
+        return await this.EmployeeCreateAsync(req, token);
     }
 
     public async OceanEngineResponse EmployeeCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -83,10 +106,17 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 删除核销员 (POST /open_api/2/clue/coupon/employee/delete/, doc=1696710642825228)
-    public async MarketingClueCouponEmployeeDeleteResponse EmployeeDeleteAsync(MarketingClueCouponEmployeeDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponEmployeeDeleteRequest(); }
+    public async OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData> EmployeeDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/employee/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponEmployeeDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData>.Wrap(raw, MarketingClueCouponEmployeeDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueCouponEmployeeDeleteResponseData> EmployeeDeleteAsync(long advertiserId, JsonValue? list, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyValue("list", list);
+        return await this.EmployeeDeleteAsync(req, token);
     }
 
     public async OceanEngineResponse EmployeeDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -94,10 +124,18 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 查询核销员 (GET /open_api/2/clue/coupon/employee/get/, doc=1696710641718284)
-    public async MarketingClueCouponEmployeeGetResponse EmployeeGetAsync(MarketingClueCouponEmployeeGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponEmployeeGetRequest(); }
+    public async OceanEngineResult<MarketingClueCouponEmployeeGetResponseData> EmployeeGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/employee/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponEmployeeGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponEmployeeGetResponseData>.Wrap(raw, MarketingClueCouponEmployeeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingClueCouponEmployeeGetResponseData> EmployeeGetAsync(long advertiserId, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.EmployeeGetAsync(req, token);
     }
 
     public async OceanEngineResponse EmployeeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -105,10 +143,10 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 获取卡券列表 (GET /open_api/2/clue/coupon/get/, doc=1696710639364108)
-    public async MarketingClueCouponGetResponse GetAsync(MarketingClueCouponGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponGetRequest(); }
+    public async OceanEngineResult<MarketingClueCouponGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponGetResponseData>.Wrap(raw, MarketingClueCouponGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -116,10 +154,10 @@ public class OceanEngineMarketingClueCouponApi {
     }
 
     // 编辑卡券 (POST /open_api/2/clue/coupon/update/, doc=1696710639943692)
-    public async MarketingClueCouponUpdateResponse UpdateAsync(MarketingClueCouponUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingClueCouponUpdateRequest(); }
+    public async OceanEngineResult<MarketingClueCouponUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/coupon/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingClueCouponUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingClueCouponUpdateResponseData>.Wrap(raw, MarketingClueCouponUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

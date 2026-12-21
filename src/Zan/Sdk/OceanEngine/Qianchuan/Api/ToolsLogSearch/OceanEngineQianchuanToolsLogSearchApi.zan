@@ -17,10 +17,10 @@ public class OceanEngineQianchuanToolsLogSearchApi {
     }
 
     // 获取千川操作日志 (GET /open_api/v1.0/qianchuan/tools/log_search/, doc=1832813828161028)
-    public async QianchuanToolsLogSearchLogSearchResponse LogSearchAsync(QianchuanToolsLogSearchLogSearchRequest request, string token = "") {
-        if (request == null) { request = new QianchuanToolsLogSearchLogSearchRequest(); }
+    public async OceanEngineResult<QianchuanToolsLogSearchLogSearchResponseData> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return QianchuanToolsLogSearchLogSearchResponse.FromResponse(raw);
+        return OceanEngineResult<QianchuanToolsLogSearchLogSearchResponseData>.Wrap(raw, QianchuanToolsLogSearchLogSearchResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

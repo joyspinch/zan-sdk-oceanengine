@@ -17,10 +17,18 @@ public class OceanEngineMarketingOcProjectToolsApi {
     }
 
     // 获取项目/调控任务保障历史列表 (GET /open_api/v3.0/oc_project/tools/compensate_history_list/get/, doc=1872131888860160)
-    public async MarketingOcProjectToolsCompensateHistoryListGetResponse CompensateHistoryListGetAsync(MarketingOcProjectToolsCompensateHistoryListGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingOcProjectToolsCompensateHistoryListGetRequest(); }
+    public async OceanEngineResult<MarketingOcProjectToolsCompensateHistoryListGetResponseData> CompensateHistoryListGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools/compensate_history_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingOcProjectToolsCompensateHistoryListGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingOcProjectToolsCompensateHistoryListGetResponseData>.Wrap(raw, MarketingOcProjectToolsCompensateHistoryListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingOcProjectToolsCompensateHistoryListGetResponseData> CompensateHistoryListGetAsync(long advertiserId, long projectId, long scheduleId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLong("project_id", projectId);
+        req.QueryLong("schedule_id", scheduleId);
+        return await this.CompensateHistoryListGetAsync(req, token);
     }
 
     public async OceanEngineResponse CompensateHistoryListGetRawAsync(JsonValue? query = null, string token = "") {
@@ -28,10 +36,17 @@ public class OceanEngineMarketingOcProjectToolsApi {
     }
 
     // 获取任务成本保障状态 (GET /open_api/v3.0/oc_project/tools/cost_protect_status/get/, doc=1872133236794380)
-    public async MarketingOcProjectToolsCostProtectStatusGetResponse CostProtectStatusGetAsync(MarketingOcProjectToolsCostProtectStatusGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingOcProjectToolsCostProtectStatusGetRequest(); }
+    public async OceanEngineResult<MarketingOcProjectToolsCostProtectStatusGetResponseData> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingOcProjectToolsCostProtectStatusGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingOcProjectToolsCostProtectStatusGetResponseData>.Wrap(raw, MarketingOcProjectToolsCostProtectStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingOcProjectToolsCostProtectStatusGetResponseData> CostProtectStatusGetAsync(long advertiserId, List<long> scheduleIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryLongs("schedule_ids", scheduleIds);
+        return await this.CostProtectStatusGetAsync(req, token);
     }
 
     public async OceanEngineResponse CostProtectStatusGetRawAsync(JsonValue? query = null, string token = "") {

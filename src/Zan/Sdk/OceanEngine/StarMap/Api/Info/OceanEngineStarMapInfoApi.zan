@@ -17,10 +17,16 @@ public class OceanEngineStarMapInfoApi {
     }
 
     // 获取星图账户信息 (GET /open_api/2/star/info/, doc=1795928648995961)
-    public async StarMapInfoInfoResponse InfoAsync(StarMapInfoInfoRequest request, string token = "") {
-        if (request == null) { request = new StarMapInfoInfoRequest(); }
+    public async OceanEngineResult<StarMapInfoInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return StarMapInfoInfoResponse.FromResponse(raw);
+        return OceanEngineResult<StarMapInfoInfoResponseData>.Wrap(raw, StarMapInfoInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<StarMapInfoInfoResponseData> InfoAsync(List<long> starIds, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLongs("star_ids", starIds);
+        return await this.InfoAsync(req, token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

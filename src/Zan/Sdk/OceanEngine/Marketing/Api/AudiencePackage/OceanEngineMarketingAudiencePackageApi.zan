@@ -17,10 +17,10 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 创建定向包 (POST /open_api/2/audience_package/create/, doc=1696710735901711)
-    public async MarketingAudiencePackageCreateResponse CreateAsync(MarketingAudiencePackageCreateRequest request, string token = "") {
-        if (request == null) { request = new MarketingAudiencePackageCreateRequest(); }
+    public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAudiencePackageCreateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -28,10 +28,17 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 删除定向包 (POST /open_api/2/audience_package/delete/, doc=1696710732991488)
-    public async MarketingAudiencePackageDeleteResponse DeleteAsync(MarketingAudiencePackageDeleteRequest request, string token = "") {
-        if (request == null) { request = new MarketingAudiencePackageDeleteRequest(); }
+    public async OceanEngineResult<MarketingAudiencePackageDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAudiencePackageDeleteResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAudiencePackageDeleteResponseData>.Wrap(raw, MarketingAudiencePackageDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAudiencePackageDeleteResponseData> DeleteAsync(long advertiserId, long audiencePackageId, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.BodyLong("advertiser_id", advertiserId);
+        req.BodyLong("audience_package_id", audiencePackageId);
+        return await this.DeleteAsync(req, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -39,10 +46,19 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 获取定向包 (GET /open_api/v3.0/audience_package/get/, doc=1815573577937932)
-    public async MarketingAudiencePackageGetResponse GetAsync(MarketingAudiencePackageGetRequest request, string token = "") {
-        if (request == null) { request = new MarketingAudiencePackageGetRequest(); }
+    public async OceanEngineResult<MarketingAudiencePackageGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAudiencePackageGetResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAudiencePackageGetResponseData>.Wrap(raw, MarketingAudiencePackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<MarketingAudiencePackageGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("advertiser_id", advertiserId);
+        req.QueryValue("filtering", filtering);
+        req.QueryLong("page", page);
+        req.QueryLong("page_size", pageSize);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,10 +66,10 @@ public class OceanEngineMarketingAudiencePackageApi {
     }
 
     // 更新定向包 (POST /open_api/2/audience_package/update/, doc=1696710732349455)
-    public async MarketingAudiencePackageUpdateResponse UpdateAsync(MarketingAudiencePackageUpdateRequest request, string token = "") {
-        if (request == null) { request = new MarketingAudiencePackageUpdateRequest(); }
+    public async OceanEngineResult<MarketingAudiencePackageUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return MarketingAudiencePackageUpdateResponse.FromResponse(raw);
+        return OceanEngineResult<MarketingAudiencePackageUpdateResponseData>.Wrap(raw, MarketingAudiencePackageUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

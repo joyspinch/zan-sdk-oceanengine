@@ -17,10 +17,18 @@ public class OceanEngineLocalPushMultiPoiIdApi {
     }
 
     // 根据多门店ID拉取门店ID (GET /open_api/v3.0/local/multi_poi_id/poi_ids/get/, doc=1809719485612043)
-    public async LocalPushMultiPoiIdGetResponse GetAsync(LocalPushMultiPoiIdGetRequest request, string token = "") {
-        if (request == null) { request = new LocalPushMultiPoiIdGetRequest(); }
+    public async OceanEngineResult<LocalPushMultiPoiIdGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
+        if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/multi_poi_id/poi_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return LocalPushMultiPoiIdGetResponse.FromResponse(raw);
+        return OceanEngineResult<LocalPushMultiPoiIdGetResponseData>.Wrap(raw, LocalPushMultiPoiIdGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+    }
+
+    public async OceanEngineResult<LocalPushMultiPoiIdGetResponseData> GetAsync(long localAccountId, List<long> multiPoiIds, bool needEnable, string token = "") {
+        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
+        req.QueryLong("local_account_id", localAccountId);
+        req.QueryLongs("multi_poi_ids", multiPoiIds);
+        req.QueryBool("need_enable", needEnable);
+        return await this.GetAsync(req, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
