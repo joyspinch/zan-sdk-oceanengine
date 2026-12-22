@@ -20,7 +20,7 @@ public class OceanEngineMarketingFileUploadTaskApi {
     public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/upload_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileUploadTaskCreateResponseData>.Wrap(raw, LocalPushFileUploadTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileUploadTaskCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {

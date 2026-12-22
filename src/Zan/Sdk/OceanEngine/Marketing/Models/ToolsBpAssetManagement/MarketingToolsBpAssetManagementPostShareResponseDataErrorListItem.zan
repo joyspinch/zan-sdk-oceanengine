@@ -1,50 +1,22 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsBpAssetManagement;
 
 // 共享失败列表，列表为空则代表全部共享成功
 public class MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 共享类型 允许值： PART 指定账户共享、 BP_ALL_ACCOUNTS 旧版巨量引擎工作台内所有账户共享、 COMPANY_ALL_ACCOUNTS...
-    public string ShareMode;
+    public string ShareMode = "";
     // 共享失败原因
-    public string ErrorMessage;
+    public string ErrorMessage = "";
     // 共享账号信息
-    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount? AccountInfo;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount AccountInfo = null;
     // 旧版巨量引擎工作台组织内业务线 可选值: AD 营销
-    public string AllAccountsByBp;
+    public string AllAccountsByBp = "";
     // 主体信息
-    public MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany? AllAccountsByCompany;
-
-    public static MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem model = new MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem();
-        model.RawJson = obj;
-        model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        model.AccountInfo = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
-        model.AllAccountsByBp = OceanEngineJson.GetString(obj, "all_accounts_by_bp", "");
-        model.AllAccountsByCompany = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany.FromJson(OceanEngineJson.GetValue(obj, "all_accounts_by_company"));
-        return model;
-    }
-
-    public static List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem> list = new List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem? item = MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem)item); }
-            }
-        }
-        return list;
-    }
+    public MarketingToolsBpAssetManagementPostShareResponseDataErrorListItemAllAccountsByCompany AllAccountsByCompany = null;
 }

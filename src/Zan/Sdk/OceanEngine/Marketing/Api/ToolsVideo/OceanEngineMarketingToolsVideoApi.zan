@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsVideoApi {
     public async OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>> CheckAvailableAnchorAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/video/check_available_anchor/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>>.Wrap(raw, MarketingToolsVideoCheckAvailableAnchorResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>> CheckAvailableAnchorAsync(long advertiserId, List<long> itemIds, string landingType, string externalAction, string token = "") {

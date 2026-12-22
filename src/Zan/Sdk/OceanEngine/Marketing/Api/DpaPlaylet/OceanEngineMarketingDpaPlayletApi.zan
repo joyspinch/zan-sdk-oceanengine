@@ -20,7 +20,7 @@ public class OceanEngineMarketingDpaPlayletApi {
     public async OceanEngineResult<MarketingDpaPlayletAuthGetResponseData> AuthGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/playlet/auth/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaPlayletAuthGetResponseData>.Wrap(raw, MarketingDpaPlayletAuthGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaPlayletAuthGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaPlayletAuthGetResponseData> AuthGetAsync(long advertiserId, long platformId, long productId, string token = "") {

@@ -2,12 +2,13 @@ using System;
 using Zan.Json;
 using Zan.Net.External;
 using Zan.Net.Tls;
+using Zan.Sdk.Core.Http;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.ServeMarket;
 
 // 群峰服务市场开放平台客户端。
-public class OceanEngineServeMarketClient {
+public class OceanEngineServeMarketClient : IDisposable {
     private OceanEngineTransport transport;
 
     public OceanEngineServeMarketClient() {
@@ -18,6 +19,11 @@ public class OceanEngineServeMarketClient {
         this.transport = transport;
     }
 
+    public void Dispose() {
+        this.transport.Dispose();
+    }
+
+    public SdkHttpPool ConnectionPool { get { return this.transport.ConnectionPool; } }
     public string AccessToken { get { return this.transport.AccessToken; } }
     public string AppAccessToken { get { return this.transport.AppAccessToken; } }
 
@@ -71,6 +77,16 @@ public class OceanEngineServeMarketClient {
 
     public OceanEngineServeMarketClient SetClientCertificate(string certFile, string keyFile) {
         this.transport.SetClientCertificate(certFile, keyFile);
+        return this;
+    }
+
+    public OceanEngineServeMarketClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.WithTokenRefresher(refresher);
+        return this;
+    }
+
+    public OceanEngineServeMarketClient WithTrace(SdkRequestTraceFn fn) {
+        this.transport.WithTrace(fn);
         return this;
     }
 

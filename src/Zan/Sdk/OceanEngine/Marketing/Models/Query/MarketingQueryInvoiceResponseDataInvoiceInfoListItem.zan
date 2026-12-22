@@ -1,120 +1,68 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Query;
 
 public class MarketingQueryInvoiceResponseDataInvoiceInfoListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 开票单ID
-    public long InvoiceId;
+    public long InvoiceId = 0L;
     // 开票单编号
-    public string InvoiceSerial;
+    public string InvoiceSerial = "";
     // 开票状态 0：已作废，1：未开票，2：部分开票，3：已开票，4：无需开票
-    public long InvoiceStatus;
+    public long InvoiceStatus = 0L;
     // 开票状态名称
-    public string InvoiceStatusName;
+    public string InvoiceStatusName = "";
     // 开票金额
-    public double InvoiceAmount;
+    public double InvoiceAmount = 0.0;
     // 作废金额
-    public double AbandonedAmount;
+    public double AbandonedAmount = 0.0;
     // 实际开票金额
-    public double ActualInvoiceAmount;
+    public double ActualInvoiceAmount = 0.0;
     // 申请金额
-    public double ApplyAmount;
+    public double ApplyAmount = 0.0;
     // 发票开具时间
-    public string IssueTime;
+    public string IssueTime = "";
     // 红冲状态 1：未红冲，2：全额红冲，3：红票，4：部分红冲
-    public long RevertStatus;
+    public long RevertStatus = 0L;
     // 红冲状态名称
-    public string RevertStatusName;
+    public string RevertStatusName = "";
     // 发票号码
-    public List<string> InvoiceNos;
+    public List<string> InvoiceNos = new List<string>();
     // 发票代码
-    public List<string> InvoiceCodes;
+    public List<string> InvoiceCodes = new List<string>();
     // 红冲冻结金额
-    public double RevertFrozenAmount;
+    public double RevertFrozenAmount = 0.0;
     // 红冲金额
-    public double RevertAmount;
+    public double RevertAmount = 0.0;
     // 发票类型ID
-    public long InvoiceType;
+    public long InvoiceType = 0L;
     // 发票类型名称
-    public string InvoiceTypeName;
+    public string InvoiceTypeName = "";
     // 合同编号
-    public string ContractSerial;
+    public string ContractSerial = "";
     // 合同名称
-    public string ContractName;
+    public string ContractName = "";
     // 媒体主体名称
-    public string ContractSubjectName;
+    public string ContractSubjectName = "";
     // 客户ID
-    public long CustomerId;
+    public long CustomerId = 0L;
     // 代理主体名称
-    public string CustomerName;
+    public string CustomerName = "";
     // 业务线名称
-    public string PlatformName;
+    public string PlatformName = "";
     // 开票类型名称
-    public string InvoiceObjectName;
+    public string InvoiceObjectName = "";
     // 开票客户名称
-    public string CustomerSubjectName;
+    public string CustomerSubjectName = "";
     // 开票项目名称
-    public List<string> InvoiceProjectList;
+    public List<string> InvoiceProjectList = new List<string>();
     // 提交人名称
-    public string SubmitterName;
+    public string SubmitterName = "";
     // 提交时间 yyyy-MM-dd HH:mm:ss
-    public string SubmitTime;
+    public string SubmitTime = "";
     // 是否差额开票
-    public string DifferenceInvoiceName;
-
-    public static MarketingQueryInvoiceResponseDataInvoiceInfoListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingQueryInvoiceResponseDataInvoiceInfoListItem model = new MarketingQueryInvoiceResponseDataInvoiceInfoListItem();
-        model.RawJson = obj;
-        model.InvoiceId = OceanEngineJson.GetLong(obj, "invoice_id", 0L);
-        model.InvoiceSerial = OceanEngineJson.GetString(obj, "invoice_serial", "");
-        model.InvoiceStatus = OceanEngineJson.GetLong(obj, "invoice_status", 0L);
-        model.InvoiceStatusName = OceanEngineJson.GetString(obj, "invoice_status_name", "");
-        model.InvoiceAmount = OceanEngineJson.GetDouble(obj, "invoice_amount", 0.0);
-        model.AbandonedAmount = OceanEngineJson.GetDouble(obj, "abandoned_amount", 0.0);
-        model.ActualInvoiceAmount = OceanEngineJson.GetDouble(obj, "actual_invoice_amount", 0.0);
-        model.ApplyAmount = OceanEngineJson.GetDouble(obj, "apply_amount", 0.0);
-        model.IssueTime = OceanEngineJson.GetString(obj, "issue_time", "");
-        model.RevertStatus = OceanEngineJson.GetLong(obj, "revert_status", 0L);
-        model.RevertStatusName = OceanEngineJson.GetString(obj, "revert_status_name", "");
-        model.InvoiceNos = OceanEngineJson.GetStringList(obj, "invoice_nos");
-        model.InvoiceCodes = OceanEngineJson.GetStringList(obj, "invoice_codes");
-        model.RevertFrozenAmount = OceanEngineJson.GetDouble(obj, "revert_frozen_amount", 0.0);
-        model.RevertAmount = OceanEngineJson.GetDouble(obj, "revert_amount", 0.0);
-        model.InvoiceType = OceanEngineJson.GetLong(obj, "invoice_type", 0L);
-        model.InvoiceTypeName = OceanEngineJson.GetString(obj, "invoice_type_name", "");
-        model.ContractSerial = OceanEngineJson.GetString(obj, "contract_serial", "");
-        model.ContractName = OceanEngineJson.GetString(obj, "contract_name", "");
-        model.ContractSubjectName = OceanEngineJson.GetString(obj, "contract_subject_name", "");
-        model.CustomerId = OceanEngineJson.GetLong(obj, "customer_id", 0L);
-        model.CustomerName = OceanEngineJson.GetString(obj, "customer_name", "");
-        model.PlatformName = OceanEngineJson.GetString(obj, "platform_name", "");
-        model.InvoiceObjectName = OceanEngineJson.GetString(obj, "invoice_object_name", "");
-        model.CustomerSubjectName = OceanEngineJson.GetString(obj, "customer_subject_name", "");
-        model.InvoiceProjectList = OceanEngineJson.GetStringList(obj, "invoice_project_list");
-        model.SubmitterName = OceanEngineJson.GetString(obj, "submitter_name", "");
-        model.SubmitTime = OceanEngineJson.GetString(obj, "submit_time", "");
-        model.DifferenceInvoiceName = OceanEngineJson.GetString(obj, "difference_invoice_name", "");
-        return model;
-    }
-
-    public static List<MarketingQueryInvoiceResponseDataInvoiceInfoListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingQueryInvoiceResponseDataInvoiceInfoListItem> list = new List<MarketingQueryInvoiceResponseDataInvoiceInfoListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingQueryInvoiceResponseDataInvoiceInfoListItem? item = MarketingQueryInvoiceResponseDataInvoiceInfoListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingQueryInvoiceResponseDataInvoiceInfoListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string DifferenceInvoiceName = "";
 }

@@ -20,7 +20,7 @@ public class OceanEngineMarketingSuggWordsApi {
     public async OceanEngineResult<MarketingSuggWordsSuggWordsResponseData> SuggWordsAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/sugg_words/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingSuggWordsSuggWordsResponseData>.Wrap(raw, MarketingSuggWordsSuggWordsResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingSuggWordsSuggWordsResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingSuggWordsSuggWordsResponseData> SuggWordsAsync(long advertiserId, long projectId, List<string> queryList, JsonValue? promotionMaterials, string token = "") {

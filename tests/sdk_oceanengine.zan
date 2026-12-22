@@ -333,7 +333,7 @@ class Program {
         Program.Check(OceanEngineSpi.ExtractServiceLabel(spiPayload) == "settings.project.realtime", "SPI 标签解析");
         Program.Check(OceanEngineSpi.TryBuildChallengeResponse("{\"challenge\":12345}") == "{\"challenge\":12345}", "SPI challenge");
         OceanEngineSpiMarketingEvent1835682865797211? spiEvt =
-        OceanEngineSpiMarketingEvent1835682865797211.FromJson(JsonValue.Parse(spiPayload));
+        OceanEngineSpi.BindEvent<OceanEngineSpiMarketingEvent1835682865797211>(spiPayload);
         Program.Check(spiEvt != null && spiEvt.SubscribeTaskId == Program.Id
         && spiEvt.AccountRelation != null && spiEvt.AccountRelation.CoreUserIds[0] == Program.Id
         && spiEvt.Data != null && spiEvt.Data.Content != null

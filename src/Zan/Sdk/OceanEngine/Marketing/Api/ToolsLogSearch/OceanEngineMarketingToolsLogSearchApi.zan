@@ -22,7 +22,7 @@ public class OceanEngineMarketingToolsLogSearchApi {
     public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog>.Wrap(raw, MarketingToolsLogSearchDetailGetResponseDataLog.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "log")));
+        return OceanEngineResponse.BindSubData<MarketingToolsLogSearchDetailGetResponseDataLog>(raw, "log");
     }
 
     public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(long advertiserId, long secondLogId, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineMarketingToolsLogSearchApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>>.Wrap(raw, OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolsLogSearchResponseDataLogsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "logs"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushToolsLogSearchResponseDataLogsItem>(raw, "logs", "page_info");
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

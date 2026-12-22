@@ -21,7 +21,7 @@ public class OceanEngineMarketingDpaAssetV2Api {
     public async OceanEngineResult<OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/asset_v2/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaAssetV2ListResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDpaAssetV2ListResponseDataAssetListItem>(raw, "asset_list", "page_info");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? body = null, string token = "") {

@@ -1,261 +1,172 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Report;
 
 public class LocalPushReportProjectGetResponseDataProjectListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 项目名称
-    public string ProjectName;
+    public string ProjectName = "";
     // 时间-天
-    public string StatTimeDay;
+    public string StatTimeDay = "";
     // 时间-小时
-    public string StatTimeHour;
+    public string StatTimeHour = "";
     // 消耗(元)
-    public double StatCost;
+    public double StatCost = 0.0;
     // 展示次数
-    public long ShowCnt;
+    public long ShowCnt = 0L;
     // 点击次数
-    public long ClickCnt;
+    public long ClickCnt = 0L;
     // 点击率
-    public double Ctr;
+    public double Ctr = 0.0;
     // 点击均价(元)
-    public double CpcPlatform;
+    public double CpcPlatform = 0.0;
     // 平均千次展示费用(元)
-    public double CpmPlatform;
+    public double CpmPlatform = 0.0;
     // 转化数(建议参考对应的事件指标)
-    public long ConvertCnt;
+    public long ConvertCnt = 0L;
     // 转化率(建议参考对应的事件指标)
-    public double ConversionRate;
+    public double ConversionRate = 0.0;
     // 转化成本(元)(建议参考对应的事件指标)
-    public double ConversionCost;
+    public double ConversionCost = 0.0;
     // 转化数(计费时间)(建议参考对应的事件指标)
-    public long AttributionConvertCnt;
+    public long AttributionConvertCnt = 0L;
     // 转化率(计费时间)(建议参考对应的事件指标)
-    public double AttributionConversionRate;
+    public double AttributionConversionRate = 0.0;
     // 转化成本(元)(计费时间)(建议参考对应的事件指标)
-    public double AttributionConvertCost;
+    public double AttributionConvertCost = 0.0;
     // 表单提交数
-    public long FormCnt;
+    public long FormCnt = 0L;
     // 团购线索数
-    public long CluePayOrderCnt;
+    public long CluePayOrderCnt = 0L;
     // 私信留资数
-    public long ClueMessageCount;
+    public long ClueMessageCount = 0L;
     // 电话拨打数
-    public long PhoneConfirmCnt;
+    public long PhoneConfirmCnt = 0L;
     // 电话接通数
-    public long PhoneConnectCnt;
+    public long PhoneConnectCnt = 0L;
     // 私信咨询数
-    public long MessageActionCnt;
+    public long MessageActionCnt = 0L;
     // 意向表单数
-    public long IntentionFormCnt;
+    public long IntentionFormCnt = 0L;
     // 意向话单数
-    public long IntentionPhoneCnt;
+    public long IntentionPhoneCnt = 0L;
     // 意向咨询数
-    public long IntentionMessageClueCnt;
+    public long IntentionMessageClueCnt = 0L;
     // 表单提交数(计费时间)
-    public long AttributionFormCnt;
+    public long AttributionFormCnt = 0L;
     // 团购线索数(计费时间)
-    public long AttributionCluePayOrderCnt;
+    public long AttributionCluePayOrderCnt = 0L;
     // 私信留资数(计费时间)
-    public long AttributionClueMessageCnt;
+    public long AttributionClueMessageCnt = 0L;
     // 电话拨打数(计费时间)
-    public long AttributionPhoneConfirmCnt;
+    public long AttributionPhoneConfirmCnt = 0L;
     // 电话接通数(计费时间)
-    public long AttributionPhoneConnectCnt;
+    public long AttributionPhoneConnectCnt = 0L;
     // 私信咨询数(计费时间)
-    public long AttributionMessageActionCnt;
+    public long AttributionMessageActionCnt = 0L;
     // 意向表单数(计费时间)
-    public long AttributionIntentionFormCnt;
+    public long AttributionIntentionFormCnt = 0L;
     // 意向话单数(计费时间)
-    public long AttributionIntentionPhoneCnt;
+    public long AttributionIntentionPhoneCnt = 0L;
     // 意向咨询数(计费时间)
-    public long AttributionIntentionMessageClueCnt;
+    public long AttributionIntentionMessageClueCnt = 0L;
     // 视频点赞次数
-    public long DyLike;
+    public long DyLike = 0L;
     // 视频评论次数
-    public long DyComment;
+    public long DyComment = 0L;
     // 视频分享次数
-    public long DyShare;
+    public long DyShare = 0L;
     // 视频收藏次数
-    public long DyCollect;
+    public long DyCollect = 0L;
     // 视频播放次数
-    public long TotalPlay;
+    public long TotalPlay = 0L;
     // 视频3s播放次数
-    public long PlayDuration3s;
+    [JsonProperty("play_duration_3s")]
+    public long PlayDuration3s = 0L;
     // 视频5s播放次数
-    public long PlayDuration5s;
+    [JsonProperty("play_duration_5s")]
+    public long PlayDuration5s = 0L;
     // 视频25%进度播放次数
-    public long Play25FeedBreak;
+    [JsonProperty("play_25_feed_break")]
+    public long Play25FeedBreak = 0L;
     // 视频50%进度播放次数
-    public long Play50FeedBreak;
+    [JsonProperty("play_50_feed_break")]
+    public long Play50FeedBreak = 0L;
     // 视频75%进度播放次数
-    public long Play75FeedBreak;
+    [JsonProperty("play_75_feed_break")]
+    public long Play75FeedBreak = 0L;
     // 视频播放完成次数
-    public long PlayOver;
+    public long PlayOver = 0L;
     // 视频5s播放率
-    public double PlayDuration5sShowCntRate;
+    [JsonProperty("play_duration_5s_show_cnt_rate")]
+    public double PlayDuration5sShowCntRate = 0.0;
     // 视频完播率
-    public double PlayOverRate;
+    public double PlayOverRate = 0.0;
     // 视频点赞率
-    public double DyLikeRate;
+    public double DyLikeRate = 0.0;
     // 直播间观看次数
-    public long LubanLiveEnterCnt;
+    public long LubanLiveEnterCnt = 0L;
     // 直播间超1分钟停留次数
-    public long LiveWatchOneMinuteCount;
+    public long LiveWatchOneMinuteCount = 0L;
     // 直播间评论次数
-    public long LubanLiveCommentCnt;
+    public long LubanLiveCommentCnt = 0L;
     // 直播间分享次数
-    public long LubanLiveShareCnt;
+    public long LubanLiveShareCnt = 0L;
     // 新增粉丝数
-    public long DyFollow;
+    public long DyFollow = 0L;
     // 总成交订单数
-    public long OtoPayOrderCount;
+    public long OtoPayOrderCount = 0L;
     // 总成交金额(元)
-    public double OtoPayOrderAmount;
+    public double OtoPayOrderAmount = 0.0;
     // 总支付ROI
-    public double OtoPayOrderRoi;
+    public double OtoPayOrderRoi = 0.0;
     // 短视频成交订单数
-    public long VideoOtoPayOrderCount;
+    public long VideoOtoPayOrderCount = 0L;
     // 短视频成交金额(元)
-    public double VideoOtoPayOrderStatAmount;
+    public double VideoOtoPayOrderStatAmount = 0.0;
     // 短视频支付ROI
-    public double VideoOtoPayOrderRoi;
+    public double VideoOtoPayOrderRoi = 0.0;
     // 直播间成交订单数
-    public long LiveOtoPayOrderCount;
+    public long LiveOtoPayOrderCount = 0L;
     // 直播间成交金额(元)
-    public double LiveOtoPayOrderStatAmount;
+    public double LiveOtoPayOrderStatAmount = 0.0;
     // 直播间支付ROI
-    public double LiveOtoPayOrderRoi;
+    public double LiveOtoPayOrderRoi = 0.0;
     // 长效支付订单数
-    public long VideoOtoPayOrderCount7d;
+    [JsonProperty("video_oto_pay_order_count_7d")]
+    public long VideoOtoPayOrderCount7d = 0L;
     // 长效支付订单金额(元)
-    public double VideoOtoPayOrderStatAmount7d;
+    [JsonProperty("video_oto_pay_order_stat_amount_7d")]
+    public double VideoOtoPayOrderStatAmount7d = 0.0;
     // 长效支付订单成本
-    public double CostPerVideoOtoPayOrder7d;
+    [JsonProperty("cost_per_video_oto_pay_order_7d")]
+    public double CostPerVideoOtoPayOrder7d = 0.0;
     // 长效支付ROI
-    public double VideoOtoPayOrderRoi7d;
+    [JsonProperty("video_oto_pay_order_roi_7d")]
+    public double VideoOtoPayOrderRoi7d = 0.0;
     // 直播间商品点击次数
-    public long LiveGrouponProductClickCount;
+    public long LiveGrouponProductClickCount = 0L;
     // 浏览商户人数
-    public long PoiRecommendCount;
+    public long PoiRecommendCount = 0L;
     // 主页访问量
-    public long DyHomeVisited;
+    public long DyHomeVisited = 0L;
     // 私信意向成本(计费时间)
-    public double AttributionIntentionMessageClueCost;
+    public double AttributionIntentionMessageClueCost = 0.0;
     // 确认意向数(计费时间)
-    public long AttributionClueConfirm;
+    public long AttributionClueConfirm = 0L;
     // 确认意向成本(计费时间)
-    public double AttributionClueConfirmCost;
+    public double AttributionClueConfirmCost = 0.0;
     // 预付定金数(计费时间)
-    public long AttributionClueHighIntention;
+    public long AttributionClueHighIntention = 0L;
     // 预付定金成本(计费时间)
-    public double AttributionClueHighIntentionCost;
+    public double AttributionClueHighIntentionCost = 0.0;
     // 正价课购买数(计费时间)
-    public long AttributionConversionClassCount;
+    public long AttributionConversionClassCount = 0L;
     // 正价课购买成本(计费时间)
-    public double AttributionConversionClassCost;
-
-    public static LocalPushReportProjectGetResponseDataProjectListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushReportProjectGetResponseDataProjectListItem model = new LocalPushReportProjectGetResponseDataProjectListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.ProjectName = OceanEngineJson.GetString(obj, "project_name", "");
-        model.StatTimeDay = OceanEngineJson.GetString(obj, "stat_time_day", "");
-        model.StatTimeHour = OceanEngineJson.GetString(obj, "stat_time_hour", "");
-        model.StatCost = OceanEngineJson.GetDouble(obj, "stat_cost", 0.0);
-        model.ShowCnt = OceanEngineJson.GetLong(obj, "show_cnt", 0L);
-        model.ClickCnt = OceanEngineJson.GetLong(obj, "click_cnt", 0L);
-        model.Ctr = OceanEngineJson.GetDouble(obj, "ctr", 0.0);
-        model.CpcPlatform = OceanEngineJson.GetDouble(obj, "cpc_platform", 0.0);
-        model.CpmPlatform = OceanEngineJson.GetDouble(obj, "cpm_platform", 0.0);
-        model.ConvertCnt = OceanEngineJson.GetLong(obj, "convert_cnt", 0L);
-        model.ConversionRate = OceanEngineJson.GetDouble(obj, "conversion_rate", 0.0);
-        model.ConversionCost = OceanEngineJson.GetDouble(obj, "conversion_cost", 0.0);
-        model.AttributionConvertCnt = OceanEngineJson.GetLong(obj, "attribution_convert_cnt", 0L);
-        model.AttributionConversionRate = OceanEngineJson.GetDouble(obj, "attribution_conversion_rate", 0.0);
-        model.AttributionConvertCost = OceanEngineJson.GetDouble(obj, "attribution_convert_cost", 0.0);
-        model.FormCnt = OceanEngineJson.GetLong(obj, "form_cnt", 0L);
-        model.CluePayOrderCnt = OceanEngineJson.GetLong(obj, "clue_pay_order_cnt", 0L);
-        model.ClueMessageCount = OceanEngineJson.GetLong(obj, "clue_message_count", 0L);
-        model.PhoneConfirmCnt = OceanEngineJson.GetLong(obj, "phone_confirm_cnt", 0L);
-        model.PhoneConnectCnt = OceanEngineJson.GetLong(obj, "phone_connect_cnt", 0L);
-        model.MessageActionCnt = OceanEngineJson.GetLong(obj, "message_action_cnt", 0L);
-        model.IntentionFormCnt = OceanEngineJson.GetLong(obj, "intention_form_cnt", 0L);
-        model.IntentionPhoneCnt = OceanEngineJson.GetLong(obj, "intention_phone_cnt", 0L);
-        model.IntentionMessageClueCnt = OceanEngineJson.GetLong(obj, "intention_message_clue_cnt", 0L);
-        model.AttributionFormCnt = OceanEngineJson.GetLong(obj, "attribution_form_cnt", 0L);
-        model.AttributionCluePayOrderCnt = OceanEngineJson.GetLong(obj, "attribution_clue_pay_order_cnt", 0L);
-        model.AttributionClueMessageCnt = OceanEngineJson.GetLong(obj, "attribution_clue_message_cnt", 0L);
-        model.AttributionPhoneConfirmCnt = OceanEngineJson.GetLong(obj, "attribution_phone_confirm_cnt", 0L);
-        model.AttributionPhoneConnectCnt = OceanEngineJson.GetLong(obj, "attribution_phone_connect_cnt", 0L);
-        model.AttributionMessageActionCnt = OceanEngineJson.GetLong(obj, "attribution_message_action_cnt", 0L);
-        model.AttributionIntentionFormCnt = OceanEngineJson.GetLong(obj, "attribution_intention_form_cnt", 0L);
-        model.AttributionIntentionPhoneCnt = OceanEngineJson.GetLong(obj, "attribution_intention_phone_cnt", 0L);
-        model.AttributionIntentionMessageClueCnt = OceanEngineJson.GetLong(obj, "attribution_intention_message_clue_cnt", 0L);
-        model.DyLike = OceanEngineJson.GetLong(obj, "dy_like", 0L);
-        model.DyComment = OceanEngineJson.GetLong(obj, "dy_comment", 0L);
-        model.DyShare = OceanEngineJson.GetLong(obj, "dy_share", 0L);
-        model.DyCollect = OceanEngineJson.GetLong(obj, "dy_collect", 0L);
-        model.TotalPlay = OceanEngineJson.GetLong(obj, "total_play", 0L);
-        model.PlayDuration3s = OceanEngineJson.GetLong(obj, "play_duration_3s", 0L);
-        model.PlayDuration5s = OceanEngineJson.GetLong(obj, "play_duration_5s", 0L);
-        model.Play25FeedBreak = OceanEngineJson.GetLong(obj, "play_25_feed_break", 0L);
-        model.Play50FeedBreak = OceanEngineJson.GetLong(obj, "play_50_feed_break", 0L);
-        model.Play75FeedBreak = OceanEngineJson.GetLong(obj, "play_75_feed_break", 0L);
-        model.PlayOver = OceanEngineJson.GetLong(obj, "play_over", 0L);
-        model.PlayDuration5sShowCntRate = OceanEngineJson.GetDouble(obj, "play_duration_5s_show_cnt_rate", 0.0);
-        model.PlayOverRate = OceanEngineJson.GetDouble(obj, "play_over_rate", 0.0);
-        model.DyLikeRate = OceanEngineJson.GetDouble(obj, "dy_like_rate", 0.0);
-        model.LubanLiveEnterCnt = OceanEngineJson.GetLong(obj, "luban_live_enter_cnt", 0L);
-        model.LiveWatchOneMinuteCount = OceanEngineJson.GetLong(obj, "live_watch_one_minute_count", 0L);
-        model.LubanLiveCommentCnt = OceanEngineJson.GetLong(obj, "luban_live_comment_cnt", 0L);
-        model.LubanLiveShareCnt = OceanEngineJson.GetLong(obj, "luban_live_share_cnt", 0L);
-        model.DyFollow = OceanEngineJson.GetLong(obj, "dy_follow", 0L);
-        model.OtoPayOrderCount = OceanEngineJson.GetLong(obj, "oto_pay_order_count", 0L);
-        model.OtoPayOrderAmount = OceanEngineJson.GetDouble(obj, "oto_pay_order_amount", 0.0);
-        model.OtoPayOrderRoi = OceanEngineJson.GetDouble(obj, "oto_pay_order_roi", 0.0);
-        model.VideoOtoPayOrderCount = OceanEngineJson.GetLong(obj, "video_oto_pay_order_count", 0L);
-        model.VideoOtoPayOrderStatAmount = OceanEngineJson.GetDouble(obj, "video_oto_pay_order_stat_amount", 0.0);
-        model.VideoOtoPayOrderRoi = OceanEngineJson.GetDouble(obj, "video_oto_pay_order_roi", 0.0);
-        model.LiveOtoPayOrderCount = OceanEngineJson.GetLong(obj, "live_oto_pay_order_count", 0L);
-        model.LiveOtoPayOrderStatAmount = OceanEngineJson.GetDouble(obj, "live_oto_pay_order_stat_amount", 0.0);
-        model.LiveOtoPayOrderRoi = OceanEngineJson.GetDouble(obj, "live_oto_pay_order_roi", 0.0);
-        model.VideoOtoPayOrderCount7d = OceanEngineJson.GetLong(obj, "video_oto_pay_order_count_7d", 0L);
-        model.VideoOtoPayOrderStatAmount7d = OceanEngineJson.GetDouble(obj, "video_oto_pay_order_stat_amount_7d", 0.0);
-        model.CostPerVideoOtoPayOrder7d = OceanEngineJson.GetDouble(obj, "cost_per_video_oto_pay_order_7d", 0.0);
-        model.VideoOtoPayOrderRoi7d = OceanEngineJson.GetDouble(obj, "video_oto_pay_order_roi_7d", 0.0);
-        model.LiveGrouponProductClickCount = OceanEngineJson.GetLong(obj, "live_groupon_product_click_count", 0L);
-        model.PoiRecommendCount = OceanEngineJson.GetLong(obj, "poi_recommend_count", 0L);
-        model.DyHomeVisited = OceanEngineJson.GetLong(obj, "dy_home_visited", 0L);
-        model.AttributionIntentionMessageClueCost = OceanEngineJson.GetDouble(obj, "attribution_intention_message_clue_cost", 0.0);
-        model.AttributionClueConfirm = OceanEngineJson.GetLong(obj, "attribution_clue_confirm", 0L);
-        model.AttributionClueConfirmCost = OceanEngineJson.GetDouble(obj, "attribution_clue_confirm_cost", 0.0);
-        model.AttributionClueHighIntention = OceanEngineJson.GetLong(obj, "attribution_clue_high_intention", 0L);
-        model.AttributionClueHighIntentionCost = OceanEngineJson.GetDouble(obj, "attribution_clue_high_intention_cost", 0.0);
-        model.AttributionConversionClassCount = OceanEngineJson.GetLong(obj, "attribution_conversion_class_count", 0L);
-        model.AttributionConversionClassCost = OceanEngineJson.GetDouble(obj, "attribution_conversion_class_cost", 0.0);
-        return model;
-    }
-
-    public static List<LocalPushReportProjectGetResponseDataProjectListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushReportProjectGetResponseDataProjectListItem> list = new List<LocalPushReportProjectGetResponseDataProjectListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushReportProjectGetResponseDataProjectListItem? item = LocalPushReportProjectGetResponseDataProjectListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushReportProjectGetResponseDataProjectListItem)item); }
-            }
-        }
-        return list;
-    }
+    public double AttributionConversionClassCost = 0.0;
 }

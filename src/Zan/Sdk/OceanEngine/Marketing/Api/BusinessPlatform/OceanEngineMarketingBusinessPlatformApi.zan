@@ -22,7 +22,7 @@ public class OceanEngineMarketingBusinessPlatformApi {
     public async OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>>.Wrap(raw, OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "company_info"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>(raw, "company_info", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>> GetGetAsync(long organizationId, int page, int pageSize, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineMarketingBusinessPlatformApi {
     public async OceanEngineResult<OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>> GetGetDoc1741479196149775Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/business_platform/company_account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>>.Wrap(raw, OceanEnginePage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "account_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>(raw, "account_list", "page_info");
     }
 
     public async OceanEngineResponse GetGetDoc1741479196149775RawAsync(JsonValue? query = null, string token = "") {

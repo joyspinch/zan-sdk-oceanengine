@@ -1,54 +1,29 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.AdvertiserDeliveryPkg;
 
 // 营销产品资质信息
 public class MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 营销产品组id
-    public long PkgId;
+    public long PkgId = 0L;
     // 来自【营销产品资质规则配置查询接口】，行业的资质规则中的config_id
-    public long ConfigId;
+    public long ConfigId = 0L;
     // 用户提交的营销产品名称
-    public string ProductName;
+    public string ProductName = "";
     // 营销产品整组的审核状态，标识该营销产品是否审核通过 可选值: STATUS_CONFIRM 审核通过 STATUS_CONFIRM_FAIL 审核不通过 ...
-    public string Status;
+    public string Status = "";
     // 一级到三级行业id
-    public List<long> IndustryId;
+    public List<long> IndustryId = new List<long>();
     // 一级到三级行业名称
-    public List<string> IndustryName;
+    public List<string> IndustryName = new List<string>();
     // 必填资质模块
-    public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine? NecessaryCombine;
+    public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine NecessaryCombine = null;
     // 选填资质模块
-    public List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine> UnnecessaryCombines;
+    public List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine> UnnecessaryCombines = new List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine>();
     // 权限信息
-    public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgPermission? Permission;
-
-    public static MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg model = new MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkg();
-        model.RawJson = obj;
-        model.PkgId = OceanEngineJson.GetLong(obj, "pkg_id", 0L);
-        model.ConfigId = OceanEngineJson.GetLong(obj, "config_id", 0L);
-        model.ProductName = OceanEngineJson.GetString(obj, "product_name", "");
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.IndustryId = OceanEngineJson.GetLongList(obj, "industry_id");
-        model.IndustryName = OceanEngineJson.GetStringList(obj, "industry_name");
-        model.NecessaryCombine = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine.FromJson(OceanEngineJson.GetValue(obj, "necessary_combine"));
-        model.UnnecessaryCombines = new List<MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine>();
-        JsonValue? arrUnnecessaryCombines = OceanEngineJson.GetValue(obj, "unnecessary_combines");
-        if (arrUnnecessaryCombines != null && arrUnnecessaryCombines.IsArray()) {
-            for (int i = 0; i < arrUnnecessaryCombines.Count(); i = i + 1) {
-                MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine? item = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine.FromJson(arrUnnecessaryCombines.At(i));
-                if (item != null) { model.UnnecessaryCombines.Add((MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgNecessaryCombine)item); }
-            }
-        }
-        model.Permission = MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgPermission.FromJson(OceanEngineJson.GetValue(obj, "permission"));
-        return model;
-    }
+    public MarketingAdvertiserDeliveryPkgGetResponseDataDeliveryPkgPermission Permission = null;
 }

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsAwemeAuthorInfoApi {
     public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_author_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData>.Wrap(raw, MarketingToolsAwemeAuthorInfoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAwemeAuthorInfoGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(long advertiserId, List<long> labelIds, List<string> behaviors, string token = "") {

@@ -1,60 +1,33 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
 
 // json返回值
 public class QianchuanAwemeUniPromotionOrderDetailResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 订单ID
-    public long OrderId;
+    public long OrderId = 0L;
     // 计划ID
-    public long AdId;
+    public long AdId = 0L;
     // 营销目标，枚举值： VIDEO_PROM_GOODS 商品全域
-    public string MarketingGoal;
+    public string MarketingGoal = "";
     // 订单投放状态，枚举值： AUDIT 审核中 BOOK 未开播 CREATING 已支付，计划创建中 DELIVERY_OK 投放中 FAILED 计划创建...
-    public string Status;
+    public string Status = "";
     // 订单创建时间
-    public string OrderCreateTime;
+    public string OrderCreateTime = "";
     // 订单中关联的抖音号信息
-    public QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo? AwemeInfo;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo AwemeInfo = null;
     // 商品列表
-    public QianchuanAwemeUniPromotionOrderDetailResponseDataProductInfo? ProductInfo;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataProductInfo ProductInfo = null;
     // 投放设置
-    public QianchuanAwemeUniPromotionOrderDetailResponseDataDeliverySetting? DeliverySetting;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataDeliverySetting DeliverySetting = null;
     // 订单优惠券信息
-    public List<QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem> CouponInfos;
+    public List<QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem> CouponInfos = new List<QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem>();
     // 建议详情内容
-    public QianchuanAwemeUniPromotionOrderDetailResponseDataAuditRecord? AuditRecord;
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataAuditRecord AuditRecord = null;
     // 投中续费信息
-    public QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo? AddAmountInfo;
-
-    public static QianchuanAwemeUniPromotionOrderDetailResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAwemeUniPromotionOrderDetailResponseData model = new QianchuanAwemeUniPromotionOrderDetailResponseData();
-        model.RawJson = obj;
-        model.OrderId = OceanEngineJson.GetLong(obj, "order_id", 0L);
-        model.AdId = OceanEngineJson.GetLong(obj, "ad_id", 0L);
-        model.MarketingGoal = OceanEngineJson.GetString(obj, "marketing_goal", "");
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.OrderCreateTime = OceanEngineJson.GetString(obj, "order_create_time", "");
-        model.AwemeInfo = QianchuanAwemeUniPromotionOrderDetailResponseDataAwemeInfo.FromJson(OceanEngineJson.GetValue(obj, "aweme_info"));
-        model.ProductInfo = QianchuanAwemeUniPromotionOrderDetailResponseDataProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
-        model.DeliverySetting = QianchuanAwemeUniPromotionOrderDetailResponseDataDeliverySetting.FromJson(OceanEngineJson.GetValue(obj, "delivery_setting"));
-        model.CouponInfos = new List<QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem>();
-        JsonValue? arrCouponInfos = OceanEngineJson.GetValue(obj, "coupon_infos");
-        if (arrCouponInfos != null && arrCouponInfos.IsArray()) {
-            for (int i = 0; i < arrCouponInfos.Count(); i = i + 1) {
-                QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem? item = QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem.FromJson(arrCouponInfos.At(i));
-                if (item != null) { model.CouponInfos.Add((QianchuanAwemeUniPromotionOrderDetailResponseDataCouponInfosItem)item); }
-            }
-        }
-        model.AuditRecord = QianchuanAwemeUniPromotionOrderDetailResponseDataAuditRecord.FromJson(OceanEngineJson.GetValue(obj, "audit_record"));
-        model.AddAmountInfo = QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo.FromJson(OceanEngineJson.GetValue(obj, "add_amount_info"));
-        return model;
-    }
+    public QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo AddAmountInfo = null;
 }

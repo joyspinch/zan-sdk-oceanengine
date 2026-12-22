@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsEventApi {
     public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>>.Wrap(raw, MarketingToolsEventAllAssetsDetailResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"));
+        return OceanEngineResponse.BindList<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>(raw, "asset_list");
     }
 
     public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(long advertiserId, List<long> assetIds, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingToolsEventApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsEventAllAssetsListResponseDataAssetListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "asset_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>(raw, "asset_list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

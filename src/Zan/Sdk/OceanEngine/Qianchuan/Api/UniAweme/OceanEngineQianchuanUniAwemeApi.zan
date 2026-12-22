@@ -21,7 +21,7 @@ public class OceanEngineQianchuanUniAwemeApi {
     public async OceanEngineResult<QianchuanUniAwemeBudgetResponseData> BudgetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/budget/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniAwemeBudgetResponseData>.Wrap(raw, QianchuanUniAwemeBudgetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniAwemeBudgetResponseData>(raw);
     }
 
     public async OceanEngineResponse BudgetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineQianchuanUniAwemeApi {
     public async OceanEngineResult<QianchuanUniAwemeCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniAwemeCreateResponseData>.Wrap(raw, QianchuanUniAwemeCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniAwemeCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineQianchuanUniAwemeApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>>.Wrap(raw, OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanUniAwemeGetResponseDataAwemeIdListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "aweme_id_list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>(raw, "aweme_id_list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -63,7 +63,7 @@ public class OceanEngineQianchuanUniAwemeApi {
     public async OceanEngineResult<QianchuanUniAwemeRoiResponseData> RoiAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/roi/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniAwemeRoiResponseData>.Wrap(raw, QianchuanUniAwemeRoiResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniAwemeRoiResponseData>(raw);
     }
 
     public async OceanEngineResponse RoiRawAsync(JsonValue? query = null, string token = "") {
@@ -74,7 +74,7 @@ public class OceanEngineQianchuanUniAwemeApi {
     public async OceanEngineResult<QianchuanUniAwemeUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniAwemeUpdateResponseData>.Wrap(raw, QianchuanUniAwemeUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniAwemeUpdateResponseData>(raw);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -1,56 +1,21 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.File;
 
 // 账户下图文id列表
 public class LocalPushFileCarouselListResponseDataCarouselListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 图文素材id
-    public long CarouselId;
+    public long CarouselId = 0L;
     // 图文标题
-    public string Title;
+    public string Title = "";
     // 图文图片信息
-    public List<LocalPushFileCarouselListResponseDataCarouselListItemImageListItem> ImageList;
+    public List<LocalPushFileCarouselListResponseDataCarouselListItemImageListItem> ImageList = new List<LocalPushFileCarouselListResponseDataCarouselListItemImageListItem>();
     // 图文内音频信息列表
-    public LocalPushFileCarouselListResponseDataCarouselListItemMusic? Music;
+    public LocalPushFileCarouselListResponseDataCarouselListItemMusic Music = null;
     // 图文 素材创建时间
-    public string CreateTime;
-
-    public static LocalPushFileCarouselListResponseDataCarouselListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushFileCarouselListResponseDataCarouselListItem model = new LocalPushFileCarouselListResponseDataCarouselListItem();
-        model.RawJson = obj;
-        model.CarouselId = OceanEngineJson.GetLong(obj, "carousel_id", 0L);
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.ImageList = new List<LocalPushFileCarouselListResponseDataCarouselListItemImageListItem>();
-        JsonValue? arrImageList = OceanEngineJson.GetValue(obj, "image_list");
-        if (arrImageList != null && arrImageList.IsArray()) {
-            for (int i = 0; i < arrImageList.Count(); i = i + 1) {
-                LocalPushFileCarouselListResponseDataCarouselListItemImageListItem? item = LocalPushFileCarouselListResponseDataCarouselListItemImageListItem.FromJson(arrImageList.At(i));
-                if (item != null) { model.ImageList.Add((LocalPushFileCarouselListResponseDataCarouselListItemImageListItem)item); }
-            }
-        }
-        model.Music = LocalPushFileCarouselListResponseDataCarouselListItemMusic.FromJson(OceanEngineJson.GetValue(obj, "music"));
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        return model;
-    }
-
-    public static List<LocalPushFileCarouselListResponseDataCarouselListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushFileCarouselListResponseDataCarouselListItem> list = new List<LocalPushFileCarouselListResponseDataCarouselListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushFileCarouselListResponseDataCarouselListItem? item = LocalPushFileCarouselListResponseDataCarouselListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushFileCarouselListResponseDataCarouselListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string CreateTime = "";
 }

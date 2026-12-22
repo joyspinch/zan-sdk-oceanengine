@@ -20,7 +20,7 @@ public class OceanEngineQianchuanToolsAwemeMultiLevelCategoryApi {
     public async OceanEngineResult<MarketingToolsAwemeMultiLevelCategoryGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_multi_level_category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeMultiLevelCategoryGetResponseData>.Wrap(raw, MarketingToolsAwemeMultiLevelCategoryGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAwemeMultiLevelCategoryGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsAwemeMultiLevelCategoryGetResponseData> GetAsync(long advertiserId, List<string> behaviors, string token = "") {

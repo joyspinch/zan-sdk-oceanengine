@@ -1,126 +1,73 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Query;
 
 public class MarketingQueryRebateAccountingInfoResponseDataInfoListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 返点核算信息ID
-    public long RebateAccountingInfoId;
+    public long RebateAccountingInfoId = 0L;
     // 返点核算信息编号（与平台披露编号一致，建议使用）
-    public string RebateAccountingInfoSerial;
+    public string RebateAccountingInfoSerial = "";
     // 审批状态code
-    public int Status;
+    public int Status = 0;
     // 审批状态name
-    public string StatusName;
+    public string StatusName = "";
     // 是否已创建返点 1:是 2:否
-    public int IsCreateRebate;
+    public int IsCreateRebate = 0;
     // 是否已创建返点name ("是"、"否")
-    public string IsCreateRebateName;
+    public string IsCreateRebateName = "";
     // 返点流水ID
-    public long RebateBalanceId;
+    public long RebateBalanceId = 0L;
     // 返点流水编号（与平台披露编号一致，建议使用）
-    public string RebateBalanceSerial;
+    public string RebateBalanceSerial = "";
     // 使用类型list
-    public List<int> UseTypes;
+    public List<int> UseTypes = new List<int>();
     // 使用类型name
-    public List<string> UseTypeNames;
+    public List<string> UseTypeNames = new List<string>();
     // 业务线/平台
-    public long Platform;
+    public long Platform = 0L;
     // 业务线/平台name
-    public string PlatformName;
+    public string PlatformName = "";
     // 代理商ID
-    public long AgentId;
+    public long AgentId = 0L;
     // 代理商name
-    public string AgentName;
+    public string AgentName = "";
     // 结算年份 例：2024
-    public int Year;
+    public int Year = 0;
     // 结算季度/月 （1:1月，2:2月，3:3月，4:4月，5:5月，6:6月，7:7月，8:8月，9:9月，10:10月，11:11月，12:12月，13:...
-    public int MonthQuarter;
+    public int MonthQuarter = 0;
     // 结算季度/月name
-    public string MonthQuarterName;
+    public string MonthQuarterName = "";
     // 返点金额 单位 元 保留2位小数
-    public double Amount;
+    public double Amount = 0.0;
     // 业绩基数 单位 元 保留2位小数
-    public double PerformanceAmount;
+    public double PerformanceAmount = 0.0;
     // 返点结算类型
-    public int TypeField;
+    [JsonProperty("type")]
+    public int TypeField = 0;
     // 返点结算类型name
-    public string TypeName;
+    public string TypeName = "";
     // 合同编号
-    public string ContractSerial;
+    public string ContractSerial = "";
     // 媒体签约主体
-    public string ContractSubjectName;
+    public string ContractSubjectName = "";
     // 创建时间 2000-01-01 00:00:00
-    public string CreateTime;
+    public string CreateTime = "";
     // 当前审批节点名称 （待代理商审批/待平台复核终审/审批完成）
-    public string CurrentApprovalStatusName;
+    public string CurrentApprovalStatusName = "";
     // 是否复算
-    public int Recheck;
+    public int Recheck = 0;
     // 是否复算name
-    public string RecheckName;
+    public string RecheckName = "";
     // 复算关联返点核算流水
-    public string RecheckRelatedNo;
+    public string RecheckRelatedNo = "";
     // 激励名称
-    public string InspireName;
+    public string InspireName = "";
     // 计费类型
-    public long BillingType;
+    public long BillingType = 0L;
     // 计费类型名称
-    public string BillingTypeName;
-
-    public static MarketingQueryRebateAccountingInfoResponseDataInfoListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingQueryRebateAccountingInfoResponseDataInfoListItem model = new MarketingQueryRebateAccountingInfoResponseDataInfoListItem();
-        model.RawJson = obj;
-        model.RebateAccountingInfoId = OceanEngineJson.GetLong(obj, "rebate_accounting_info_id", 0L);
-        model.RebateAccountingInfoSerial = OceanEngineJson.GetString(obj, "rebate_accounting_info_serial", "");
-        model.Status = OceanEngineJson.GetInt(obj, "status", 0);
-        model.StatusName = OceanEngineJson.GetString(obj, "status_name", "");
-        model.IsCreateRebate = OceanEngineJson.GetInt(obj, "is_create_rebate", 0);
-        model.IsCreateRebateName = OceanEngineJson.GetString(obj, "is_create_rebate_name", "");
-        model.RebateBalanceId = OceanEngineJson.GetLong(obj, "rebate_balance_id", 0L);
-        model.RebateBalanceSerial = OceanEngineJson.GetString(obj, "rebate_balance_serial", "");
-        model.UseTypes = OceanEngineJson.GetIntList(obj, "use_types");
-        model.UseTypeNames = OceanEngineJson.GetStringList(obj, "use_type_names");
-        model.Platform = OceanEngineJson.GetLong(obj, "platform", 0L);
-        model.PlatformName = OceanEngineJson.GetString(obj, "platform_name", "");
-        model.AgentId = OceanEngineJson.GetLong(obj, "agent_id", 0L);
-        model.AgentName = OceanEngineJson.GetString(obj, "agent_name", "");
-        model.Year = OceanEngineJson.GetInt(obj, "year", 0);
-        model.MonthQuarter = OceanEngineJson.GetInt(obj, "month_quarter", 0);
-        model.MonthQuarterName = OceanEngineJson.GetString(obj, "month_quarter_name", "");
-        model.Amount = OceanEngineJson.GetDouble(obj, "amount", 0.0);
-        model.PerformanceAmount = OceanEngineJson.GetDouble(obj, "performance_amount", 0.0);
-        model.TypeField = OceanEngineJson.GetInt(obj, "type", 0);
-        model.TypeName = OceanEngineJson.GetString(obj, "type_name", "");
-        model.ContractSerial = OceanEngineJson.GetString(obj, "contract_serial", "");
-        model.ContractSubjectName = OceanEngineJson.GetString(obj, "contract_subject_name", "");
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        model.CurrentApprovalStatusName = OceanEngineJson.GetString(obj, "current_approval_status_name", "");
-        model.Recheck = OceanEngineJson.GetInt(obj, "recheck", 0);
-        model.RecheckName = OceanEngineJson.GetString(obj, "recheck_name", "");
-        model.RecheckRelatedNo = OceanEngineJson.GetString(obj, "recheck_related_no", "");
-        model.InspireName = OceanEngineJson.GetString(obj, "inspire_name", "");
-        model.BillingType = OceanEngineJson.GetLong(obj, "billing_type", 0L);
-        model.BillingTypeName = OceanEngineJson.GetString(obj, "billing_type_name", "");
-        return model;
-    }
-
-    public static List<MarketingQueryRebateAccountingInfoResponseDataInfoListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingQueryRebateAccountingInfoResponseDataInfoListItem> list = new List<MarketingQueryRebateAccountingInfoResponseDataInfoListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingQueryRebateAccountingInfoResponseDataInfoListItem? item = MarketingQueryRebateAccountingInfoResponseDataInfoListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingQueryRebateAccountingInfoResponseDataInfoListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string BillingTypeName = "";
 }

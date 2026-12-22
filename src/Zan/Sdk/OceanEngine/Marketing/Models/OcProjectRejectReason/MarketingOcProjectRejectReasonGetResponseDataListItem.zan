@@ -1,57 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectRejectReason;
 
 // 审核建议列表
 public class MarketingOcProjectRejectReasonGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 项目维度审核建议列表
-    public List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem> ProjectReject;
+    public List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem> ProjectReject = new List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem>();
     // 素材维度审核建议列表
-    public List<MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem> MaterialReject;
-
-    public static MarketingOcProjectRejectReasonGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectRejectReasonGetResponseDataListItem model = new MarketingOcProjectRejectReasonGetResponseDataListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.ProjectReject = new List<MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem>();
-        JsonValue? arrProjectReject = OceanEngineJson.GetValue(obj, "project_reject");
-        if (arrProjectReject != null && arrProjectReject.IsArray()) {
-            for (int i = 0; i < arrProjectReject.Count(); i = i + 1) {
-                MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem? item = MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem.FromJson(arrProjectReject.At(i));
-                if (item != null) { model.ProjectReject.Add((MarketingOcProjectRejectReasonGetResponseDataListItemProjectRejectItem)item); }
-            }
-        }
-        model.MaterialReject = new List<MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem>();
-        JsonValue? arrMaterialReject = OceanEngineJson.GetValue(obj, "material_reject");
-        if (arrMaterialReject != null && arrMaterialReject.IsArray()) {
-            for (int i = 0; i < arrMaterialReject.Count(); i = i + 1) {
-                MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem? item = MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem.FromJson(arrMaterialReject.At(i));
-                if (item != null) { model.MaterialReject.Add((MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<MarketingOcProjectRejectReasonGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingOcProjectRejectReasonGetResponseDataListItem> list = new List<MarketingOcProjectRejectReasonGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingOcProjectRejectReasonGetResponseDataListItem? item = MarketingOcProjectRejectReasonGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingOcProjectRejectReasonGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem> MaterialReject = new List<MarketingOcProjectRejectReasonGetResponseDataListItemMaterialRejectItem>();
 }

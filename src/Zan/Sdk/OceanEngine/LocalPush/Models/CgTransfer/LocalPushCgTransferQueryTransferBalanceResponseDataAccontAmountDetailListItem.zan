@@ -1,53 +1,19 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.CgTransfer;
 
 // 账户金额列表
 public class LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 账户id
-    public long AccountId;
+    public long AccountId = 0L;
     // 可转资金列表
-    public List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem> CapitalDetailList;
+    public List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem> CapitalDetailList = new List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem>();
     // 竞价消耗保证金金额(单位：分)
-    public long DepositAmount;
+    public long DepositAmount = 0L;
     // 总可转金额(单位：分)
-    public long TotalTransferAmount;
-
-    public static LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem model = new LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem();
-        model.RawJson = obj;
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.CapitalDetailList = new List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem>();
-        JsonValue? arrCapitalDetailList = OceanEngineJson.GetValue(obj, "capital_detail_list");
-        if (arrCapitalDetailList != null && arrCapitalDetailList.IsArray()) {
-            for (int i = 0; i < arrCapitalDetailList.Count(); i = i + 1) {
-                LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem? item = LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem.FromJson(arrCapitalDetailList.At(i));
-                if (item != null) { model.CapitalDetailList.Add((LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItemCapitalDetailListItem)item); }
-            }
-        }
-        model.DepositAmount = OceanEngineJson.GetLong(obj, "deposit_amount", 0L);
-        model.TotalTransferAmount = OceanEngineJson.GetLong(obj, "total_transfer_amount", 0L);
-        return model;
-    }
-
-    public static List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem> list = new List<LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem? item = LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushCgTransferQueryTransferBalanceResponseDataAccontAmountDetailListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long TotalTransferAmount = 0L;
 }

@@ -1,62 +1,25 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.AdvertiserQualification;
 
 // 资质列表
 public class MarketingAdvertiserQualificationSelectV2ResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 资质id
-    public long QualificationId;
+    public long QualificationId = 0L;
     // 投放资质类型 1：肖像、商标或其他授权 2: 专利证明 3: 商标证 4: 营销内容中的数据证明 5: 质检报告
-    public long QualificationType;
+    public long QualificationType = 0L;
     // 投放资质预览url
-    public string PicturePreviewUrl;
+    public string PicturePreviewUrl = "";
     // 状态 0: 待提交 1: 待审核 2: 审核中 3: 审核通过 4: 审核拒绝
-    public long Status;
+    public long Status = 0L;
     // 审核原因
-    public string RejectReason;
+    public string RejectReason = "";
     // 审核时间，形如 yyyy-MM-dd HH:mm:ss
-    public string AuditTime;
+    public string AuditTime = "";
     // 资质图片列表
-    public List<MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem> ImageList;
-
-    public static MarketingAdvertiserQualificationSelectV2ResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingAdvertiserQualificationSelectV2ResponseDataListItem model = new MarketingAdvertiserQualificationSelectV2ResponseDataListItem();
-        model.RawJson = obj;
-        model.QualificationId = OceanEngineJson.GetLong(obj, "qualification_id", 0L);
-        model.QualificationType = OceanEngineJson.GetLong(obj, "qualification_type", 0L);
-        model.PicturePreviewUrl = OceanEngineJson.GetString(obj, "picture_preview_url", "");
-        model.Status = OceanEngineJson.GetLong(obj, "status", 0L);
-        model.RejectReason = OceanEngineJson.GetString(obj, "reject_reason", "");
-        model.AuditTime = OceanEngineJson.GetString(obj, "audit_time", "");
-        model.ImageList = new List<MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem>();
-        JsonValue? arrImageList = OceanEngineJson.GetValue(obj, "image_list");
-        if (arrImageList != null && arrImageList.IsArray()) {
-            for (int i = 0; i < arrImageList.Count(); i = i + 1) {
-                MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem? item = MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem.FromJson(arrImageList.At(i));
-                if (item != null) { model.ImageList.Add((MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem> list = new List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingAdvertiserQualificationSelectV2ResponseDataListItem? item = MarketingAdvertiserQualificationSelectV2ResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingAdvertiserQualificationSelectV2ResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem> ImageList = new List<MarketingAdvertiserQualificationSelectV2ResponseDataListItemImageListItem>();
 }

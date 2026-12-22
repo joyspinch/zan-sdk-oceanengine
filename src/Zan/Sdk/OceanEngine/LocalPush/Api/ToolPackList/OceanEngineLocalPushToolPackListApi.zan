@@ -21,7 +21,7 @@ public class OceanEngineLocalPushToolPackListApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack_list/get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>>.Wrap(raw, OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolPackDetailResponseDataToolPackInfo.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "tool_pack_list"), "pagination"));
+        return OceanEngineResponse.BindPage<LocalPushToolPackDetailResponseDataToolPackInfo>(raw, "tool_pack_list", "pagination");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? body = null, string token = "") {

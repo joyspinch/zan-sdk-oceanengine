@@ -1,41 +1,24 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 // 数据维度
 public class MarketingDouplusOrderReportResponseDataOrderMetricsItemDimensionData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 订单ID
-    public long OrderId;
+    public long OrderId = 0L;
     // 订单ID（PC端能看到的订单号）
-    public long TaskId;
+    public long TaskId = 0L;
     // 账户ID
-    public long AdvertiserId;
+    public long AdvertiserId = 0L;
     // 计划ID
-    public long AdId;
+    public long AdId = 0L;
     // 是否粉丝必见计划
-    public bool IsFans;
+    public bool IsFans = false;
     // 视频ID
-    public long ItemId;
+    public long ItemId = 0L;
     // 直播间ID
-    public long RoomId;
-
-    public static MarketingDouplusOrderReportResponseDataOrderMetricsItemDimensionData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDouplusOrderReportResponseDataOrderMetricsItemDimensionData model = new MarketingDouplusOrderReportResponseDataOrderMetricsItemDimensionData();
-        model.RawJson = obj;
-        model.OrderId = OceanEngineJson.GetLong(obj, "order_id", 0L);
-        model.TaskId = OceanEngineJson.GetLong(obj, "task_id", 0L);
-        model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
-        model.AdId = OceanEngineJson.GetLong(obj, "ad_id", 0L);
-        model.IsFans = OceanEngineJson.GetBool(obj, "is_fans", false);
-        model.ItemId = OceanEngineJson.GetLong(obj, "item_id", 0L);
-        model.RoomId = OceanEngineJson.GetLong(obj, "room_id", 0L);
-        return model;
-    }
+    public long RoomId = 0L;
 }

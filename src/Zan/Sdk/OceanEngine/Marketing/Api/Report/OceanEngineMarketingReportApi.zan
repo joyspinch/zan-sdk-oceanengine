@@ -21,7 +21,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<MarketingReportCustomAsyncTaskCreateResponseData> CustomAsyncTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/async_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportCustomAsyncTaskCreateResponseData>.Wrap(raw, MarketingReportCustomAsyncTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingReportCustomAsyncTaskCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CustomAsyncTaskCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<JsonValue> CustomAsyncTaskDownloadAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/async_task/download/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> CustomAsyncTaskDownloadAsync(long advertiserId, long taskId, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<MarketingReportCustomAsyncTaskGetResponseData> CustomAsyncTaskGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/async_task/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportCustomAsyncTaskGetResponseData>.Wrap(raw, MarketingReportCustomAsyncTaskGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingReportCustomAsyncTaskGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingReportCustomAsyncTaskGetResponseData> CustomAsyncTaskGetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -70,7 +70,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>> CustomConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>>.Wrap(raw, MarketingReportCustomConfigGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingReportCustomConfigGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingReportCustomConfigGetResponseDataListItem>> CustomConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
@@ -88,7 +88,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<MarketingReportCustomGetResponseData> CustomGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/custom/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportCustomGetResponseData>.Wrap(raw, MarketingReportCustomGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingReportCustomGetResponseData>(raw);
     }
 
     public async OceanEngineResponse CustomGetRawAsync(JsonValue? query = null, string token = "") {
@@ -99,7 +99,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>> LiveRoomAnalysisGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/live_room/analysis/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportLiveRoomAnalysisGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingReportLiveRoomAnalysisGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse LiveRoomAnalysisGetRawAsync(JsonValue? query = null, string token = "") {
@@ -110,7 +110,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>> ReportLiveRoomAudiencePortraitGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/report/live_room/audience/portrait/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ReportLiveRoomAudiencePortraitGetRawAsync(JsonValue? query = null, string token = "") {
@@ -121,7 +121,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<List<MarketingReportRtaCusExpGetResponseDataListItem>> RtaCusExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/report/rta_cus_exp/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingReportRtaCusExpGetResponseDataListItem>>.Wrap(raw, MarketingReportRtaCusExpGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingReportRtaCusExpGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResponse RtaCusExpGetRawAsync(JsonValue? query = null, string token = "") {
@@ -132,7 +132,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<List<MarketingReportRtaExpGetResponseDataDataArrayItem>> RtaExpGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/report/rta_exp/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingReportRtaExpGetResponseDataDataArrayItem>>.Wrap(raw, MarketingReportRtaExpGetResponseDataDataArrayItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data_array"));
+        return OceanEngineResponse.BindList<MarketingReportRtaExpGetResponseDataDataArrayItem>(raw, "data_array");
     }
 
     public async OceanEngineResponse RtaExpGetRawAsync(JsonValue? query = null, string token = "") {
@@ -143,7 +143,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<List<MarketingReportRtaExpLocalDailyGetResponseDataDataItem>> RtaExpLocalDailyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/rta_exp_local_daily/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingReportRtaExpLocalDailyGetResponseDataDataItem>>.Wrap(raw, MarketingReportRtaExpLocalDailyGetResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
+        return OceanEngineResponse.BindList<MarketingReportRtaExpLocalDailyGetResponseDataDataItem>(raw, "data");
     }
 
     public async OceanEngineResponse RtaExpLocalDailyGetRawAsync(JsonValue? query = null, string token = "") {
@@ -154,7 +154,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<List<MarketingReportRtaExpLocalHourlyGetResponseDataDataItem>> RtaExpLocalHourlyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/report/rta_exp_local_hourly/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingReportRtaExpLocalHourlyGetResponseDataDataItem>>.Wrap(raw, MarketingReportRtaExpLocalHourlyGetResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
+        return OceanEngineResponse.BindList<MarketingReportRtaExpLocalHourlyGetResponseDataDataItem>(raw, "data");
     }
 
     public async OceanEngineResponse RtaExpLocalHourlyGetRawAsync(JsonValue? query = null, string token = "") {
@@ -165,7 +165,7 @@ public class OceanEngineMarketingReportApi {
     public async OceanEngineResult<MarketingReportSitePageResponseData> SitePageAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/report/site/page/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingReportSitePageResponseData>.Wrap(raw, MarketingReportSitePageResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingReportSitePageResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingReportSitePageResponseData> SitePageAsync(long advertiserId, string siteId, string timeDuration, string inventoryType, string token = "") {

@@ -1,32 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.SharedWallet;
 
 // 钱包待分配余额(单位元)
 public class LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 巨量营销业务线待分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance? AdOnlyUnallocatedBalance;
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance AdOnlyUnallocatedBalance = null;
     // 巨量千川业务线待分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance? EcpOnlyUnallocatedBalance;
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance EcpOnlyUnallocatedBalance = null;
     // 巨量本地推业务线待分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceLocalOnlyAllocatedBalance? LocalOnlyUnallocatedBalance;
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceLocalOnlyAllocatedBalance LocalOnlyUnallocatedBalance = null;
     // 巨量营销/千川/本地推业务线待分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdSharedAllocatedBalance? AdSharedUnallocatedBalance;
-
-    public static LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance model = new LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance();
-        model.RawJson = obj;
-        model.AdOnlyUnallocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "ad_only_unallocated_balance"));
-        model.EcpOnlyUnallocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "ecp_only_unallocated_balance"));
-        model.LocalOnlyUnallocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceLocalOnlyAllocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "local_only_unallocated_balance"));
-        model.AdSharedUnallocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdSharedAllocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "ad_shared_unallocated_balance"));
-        return model;
-    }
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdSharedAllocatedBalance AdSharedUnallocatedBalance = null;
 }

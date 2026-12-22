@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<JsonValue> CallbackAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/callback/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse CallbackRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<MarketingToolsClueFormDetailResponseData> FormDetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/clue/form/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsClueFormDetailResponseData>.Wrap(raw, MarketingToolsClueFormDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsClueFormDetailResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsClueFormDetailResponseData> FormDetailAsync(long advertiserId, long instanceId, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsClueFormGetResponseDataListItem>> FormGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/clue/form/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsClueFormGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsClueFormGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsClueFormGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsClueFormGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse FormGetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,7 +61,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsClueGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/clue/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsClueGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsClueGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsClueGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsClueGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -72,7 +72,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<MarketingToolsCluePrivateMessageCallbackResponseData> PrivateMessageCallbackAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/private_message/callback/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsCluePrivateMessageCallbackResponseData>.Wrap(raw, MarketingToolsCluePrivateMessageCallbackResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsCluePrivateMessageCallbackResponseData>(raw);
     }
 
     public async OceanEngineResponse PrivateMessageCallbackRawAsync(JsonValue? body = null, string token = "") {
@@ -83,7 +83,7 @@ public class OceanEngineMarketingToolsClueApi {
     public async OceanEngineResult<MarketingToolsClueSmartPhoneGetResponseData> SmartPhoneGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/clue/smart_phone/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsClueSmartPhoneGetResponseData>.Wrap(raw, MarketingToolsClueSmartPhoneGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsClueSmartPhoneGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsClueSmartPhoneGetResponseData> SmartPhoneGetAsync(long advertiserId, int page, int pageSize, string token = "") {

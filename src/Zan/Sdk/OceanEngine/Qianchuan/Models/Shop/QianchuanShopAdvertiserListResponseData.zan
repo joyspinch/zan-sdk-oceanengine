@@ -1,37 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using System.Collections.Generic;
+using Zan.Json;
 using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
-using Zan.Json;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Shop;
 
 // json返回值
 public class QianchuanShopAdvertiserListResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 店铺下千川业务账户列表
-    public List<long> List;
+    public List<long> List = new List<long>();
     // 千川业务账户对应额外权限信息
-    public List<QianchuanShopAdvertiserListResponseDataAdvIdListItem> AdvIdList;
+    public List<QianchuanShopAdvertiserListResponseDataAdvIdListItem> AdvIdList = new List<QianchuanShopAdvertiserListResponseDataAdvIdListItem>();
     // 分页信息
-    public OceanEnginePageInfo? PageInfo;
-
-    public static QianchuanShopAdvertiserListResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanShopAdvertiserListResponseData model = new QianchuanShopAdvertiserListResponseData();
-        model.RawJson = obj;
-        model.List = OceanEngineJson.GetLongList(obj, "list");
-        model.AdvIdList = new List<QianchuanShopAdvertiserListResponseDataAdvIdListItem>();
-        JsonValue? arrAdvIdList = OceanEngineJson.GetValue(obj, "adv_id_list");
-        if (arrAdvIdList != null && arrAdvIdList.IsArray()) {
-            for (int i = 0; i < arrAdvIdList.Count(); i = i + 1) {
-                QianchuanShopAdvertiserListResponseDataAdvIdListItem? item = QianchuanShopAdvertiserListResponseDataAdvIdListItem.FromJson(arrAdvIdList.At(i));
-                if (item != null) { model.AdvIdList.Add((QianchuanShopAdvertiserListResponseDataAdvIdListItem)item); }
-            }
-        }
-        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        return model;
-    }
+    public OceanEnginePageInfo PageInfo = null;
 }

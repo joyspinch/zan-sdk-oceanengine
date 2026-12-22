@@ -1,42 +1,21 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 更新结果
 public class MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 素材ID
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 是否更新成功
-    public bool Success;
+    public bool Success = false;
     // 失败code
-    public long ErrorCode;
+    public long ErrorCode = 0L;
     // 失败原因
-    public string ErrorMessage;
+    public string ErrorMessage = "";
     // 标签列表
-    public List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem> Tags;
-
-    public static MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem model = new MarketingToolsEbpVideoTagsUpdateResponseDataDataResultsItem();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.Success = OceanEngineJson.GetBool(obj, "success", false);
-        model.ErrorCode = OceanEngineJson.GetLong(obj, "error_code", 0L);
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        model.Tags = new List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem>();
-        JsonValue? arrTags = OceanEngineJson.GetValue(obj, "tags");
-        if (arrTags != null && arrTags.IsArray()) {
-            for (int i = 0; i < arrTags.Count(); i = i + 1) {
-                MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem? item = MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem.FromJson(arrTags.At(i));
-                if (item != null) { model.Tags.Add((MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem> Tags = new List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem>();
 }

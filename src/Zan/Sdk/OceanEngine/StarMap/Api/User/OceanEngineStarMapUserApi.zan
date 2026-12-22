@@ -20,7 +20,7 @@ public class OceanEngineStarMapUserApi {
     public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapUserInfoResponseData>.Wrap(raw, StarMapUserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapUserInfoResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(string token = "") {

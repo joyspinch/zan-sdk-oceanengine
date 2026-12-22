@@ -21,7 +21,7 @@ public class OceanEngineQianchuanUniPromotionAuthorizationApi {
     public async OceanEngineResult<List<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>> ApplyAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorization/apply/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>>.Wrap(raw, QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "apply_result"));
+        return OceanEngineResponse.BindList<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>(raw, "apply_result");
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>> ApplyAsync(long advertiserId, List<long> awemeIds, string marketingGoal, long shopId, string token = "") {

@@ -1,51 +1,27 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.NativeAnchor;
 
 // 购物车锚点，当anchor_type= SHOPPING_CART ：购物锚点时返回的详情
 public class MarketingNativeAnchorDetailResponseDataListItemShoppingCartAnchor {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 必填，购物车小标题，不超过10个字
-    public string Title;
+    public string Title = "";
     // 必填，商品图片，比例1:1，至少1张
-    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem> ProductImages;
+    public List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem> ProductImages = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem>();
     // 必填，商品价格，最多两位小数，单位为元
-    public double ProductPrice;
+    public double ProductPrice = 0.0;
     // 必填，商品标题，不超过35个字
-    public string ProductTitle;
+    public string ProductTitle = "";
     // 必填，商品来源，只支持填写淘宝/天猫/京东/拼多多/唯品会/得物
-    public string ProductSource;
+    public string ProductSource = "";
     // 必填，落地页链接
-    public string ExternalUrl;
+    public string ExternalUrl = "";
     // 直达链接，选填
-    public string OpenUrl;
+    public string OpenUrl = "";
     // 可选值: ONE_JUMP 一跳 TWO_JUMP 二跳
-    public string LinkType;
-
-    public static MarketingNativeAnchorDetailResponseDataListItemShoppingCartAnchor? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingNativeAnchorDetailResponseDataListItemShoppingCartAnchor model = new MarketingNativeAnchorDetailResponseDataListItemShoppingCartAnchor();
-        model.RawJson = obj;
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.ProductImages = new List<MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem>();
-        JsonValue? arrProductImages = OceanEngineJson.GetValue(obj, "product_images");
-        if (arrProductImages != null && arrProductImages.IsArray()) {
-            for (int i = 0; i < arrProductImages.Count(); i = i + 1) {
-                MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem? item = MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem.FromJson(arrProductImages.At(i));
-                if (item != null) { model.ProductImages.Add((MarketingNativeAnchorDetailResponseDataListItemGameAnchorAppImagesItem)item); }
-            }
-        }
-        model.ProductPrice = OceanEngineJson.GetDouble(obj, "product_price", 0.0);
-        model.ProductTitle = OceanEngineJson.GetString(obj, "product_title", "");
-        model.ProductSource = OceanEngineJson.GetString(obj, "product_source", "");
-        model.ExternalUrl = OceanEngineJson.GetString(obj, "external_url", "");
-        model.OpenUrl = OceanEngineJson.GetString(obj, "open_url", "");
-        model.LinkType = OceanEngineJson.GetString(obj, "link_type", "");
-        return model;
-    }
+    public string LinkType = "";
 }

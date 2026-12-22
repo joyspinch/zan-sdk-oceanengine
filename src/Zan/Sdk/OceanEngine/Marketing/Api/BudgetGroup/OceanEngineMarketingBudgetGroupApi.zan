@@ -21,7 +21,7 @@ public class OceanEngineMarketingBudgetGroupApi {
     public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBudgetGroupCreateResponseData>.Wrap(raw, MarketingBudgetGroupCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingBudgetGroupCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingBudgetGroupApi {
     public async OceanEngineResult<MarketingBudgetGroupDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBudgetGroupDeleteResponseData>.Wrap(raw, MarketingBudgetGroupDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingBudgetGroupDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingBudgetGroupDeleteResponseData> DeleteAsync(long advertiserId, List<long> budgetGroupIds, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingBudgetGroupApi {
     public async OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>>.Wrap(raw, OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingBudgetGroupListResponseDataBudgetGroupsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "budget_groups"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>(raw, "budget_groups", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingBudgetGroupListResponseDataBudgetGroupsItem>> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -70,7 +70,7 @@ public class OceanEngineMarketingBudgetGroupApi {
     public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/budget_group/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingBudgetGroupCreateResponseData>.Wrap(raw, MarketingBudgetGroupCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingBudgetGroupCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingBudgetGroupCreateResponseData> UpdateAsync(long advertiserId, long budgetGroupId, string budgetGroupName, double budgetGroupBudget, string token = "") {

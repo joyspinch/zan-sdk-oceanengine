@@ -1,40 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsPromotionDiagnosis;
 
 // 工具参数值
 public class MarketingToolsPromotionDiagnosisSuggestionGetResponseDataSuggestionListItemSceneListItemSuggestionsItemToolsItemParamsItemParamValue {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 字符类型参数
-    public string StringParam;
+    public string StringParam = "";
     // 布尔类型参数
-    public bool BooleanParam;
+    public bool BooleanParam = false;
     // 列表类型参数
-    public List<string> ListParam;
+    public List<string> ListParam = new List<string>();
     // 对象列表类型参数，详细信息见下方【工具参数名称&工具参数值 对应说明】
-    public List<MarketingDouplusOrderCloseResponseDataFailList> ObjectListParam;
-
-    public static MarketingToolsPromotionDiagnosisSuggestionGetResponseDataSuggestionListItemSceneListItemSuggestionsItemToolsItemParamsItemParamValue? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsPromotionDiagnosisSuggestionGetResponseDataSuggestionListItemSceneListItemSuggestionsItemToolsItemParamsItemParamValue model = new MarketingToolsPromotionDiagnosisSuggestionGetResponseDataSuggestionListItemSceneListItemSuggestionsItemToolsItemParamsItemParamValue();
-        model.RawJson = obj;
-        model.StringParam = OceanEngineJson.GetString(obj, "string_param", "");
-        model.BooleanParam = OceanEngineJson.GetBool(obj, "boolean_param", false);
-        model.ListParam = OceanEngineJson.GetStringList(obj, "list_param");
-        model.ObjectListParam = new List<MarketingDouplusOrderCloseResponseDataFailList>();
-        JsonValue? arrObjectListParam = OceanEngineJson.GetValue(obj, "object_list_param");
-        if (arrObjectListParam != null && arrObjectListParam.IsArray()) {
-            for (int i = 0; i < arrObjectListParam.Count(); i = i + 1) {
-                MarketingDouplusOrderCloseResponseDataFailList? item = MarketingDouplusOrderCloseResponseDataFailList.FromJson(arrObjectListParam.At(i));
-                if (item != null) { model.ObjectListParam.Add((MarketingDouplusOrderCloseResponseDataFailList)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingDouplusOrderCloseResponseDataFailList> ObjectListParam = new List<MarketingDouplusOrderCloseResponseDataFailList>();
 }

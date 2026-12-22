@@ -21,7 +21,7 @@ public class OceanEngineLocalPushCustomAudienceApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushCustomAudienceGetResponseDataCustomAudienceListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/custom_audience/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushCustomAudienceGetResponseDataCustomAudienceListItem>>.Wrap(raw, OceanEnginePage<LocalPushCustomAudienceGetResponseDataCustomAudienceListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushCustomAudienceGetResponseDataCustomAudienceListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "custom_audience_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushCustomAudienceGetResponseDataCustomAudienceListItem>(raw, "custom_audience_list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<LocalPushCustomAudienceGetResponseDataCustomAudienceListItem>> GetAsync(long localAccountId, string tagsType, long page, long pageSize, string token = "") {

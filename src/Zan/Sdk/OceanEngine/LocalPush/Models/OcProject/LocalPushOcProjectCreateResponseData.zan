@@ -1,32 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.OcProject;
 
 // json返回值
 public class LocalPushOcProjectCreateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 是否创建成功
-    public bool Success;
+    public bool Success = false;
     // 失败原因
-    public string ErrorMessage;
+    public string ErrorMessage = "";
     // 项目 ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 单元 ID
-    public long PromotionId;
-
-    public static LocalPushOcProjectCreateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushOcProjectCreateResponseData model = new LocalPushOcProjectCreateResponseData();
-        model.RawJson = obj;
-        model.Success = OceanEngineJson.GetBool(obj, "success", false);
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        return model;
-    }
+    public long PromotionId = 0L;
 }

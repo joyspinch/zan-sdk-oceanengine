@@ -1,26 +1,14 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectToolsMaterialRaise;
 
 // json返回值
 public class MarketingOcProjectToolsMaterialRaiseCreateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 调控任务id
-    public long ScheduleId;
+    public long ScheduleId = 0L;
     // 起量失败原因
-    public MarketingOcProjectToolsMaterialRaiseCreateResponseDataError? Error;
-
-    public static MarketingOcProjectToolsMaterialRaiseCreateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectToolsMaterialRaiseCreateResponseData model = new MarketingOcProjectToolsMaterialRaiseCreateResponseData();
-        model.RawJson = obj;
-        model.ScheduleId = OceanEngineJson.GetLong(obj, "schedule_id", 0L);
-        model.Error = MarketingOcProjectToolsMaterialRaiseCreateResponseDataError.FromJson(OceanEngineJson.GetValue(obj, "error"));
-        return model;
-    }
+    public MarketingOcProjectToolsMaterialRaiseCreateResponseDataError Error = null;
 }

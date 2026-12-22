@@ -21,7 +21,7 @@ public class OceanEngineLocalPushPoiApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/poi/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>>.Wrap(raw, OceanEnginePage<LocalPushPoiGetResponseDataPoiListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushPoiGetResponseDataPoiListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "poi_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushPoiGetResponseDataPoiListItem>(raw, "poi_list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

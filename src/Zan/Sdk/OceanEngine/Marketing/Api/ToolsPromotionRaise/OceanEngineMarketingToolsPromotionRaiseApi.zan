@@ -19,7 +19,7 @@ public class OceanEngineMarketingToolsPromotionRaiseApi {
     public async OceanEngineResult<JsonValue> SetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/set/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> SetAsync(long advertiserId, long promotionId, JsonValue? raiseInfo, string token = "") {
@@ -38,7 +38,7 @@ public class OceanEngineMarketingToolsPromotionRaiseApi {
     public async OceanEngineResult<JsonValue> StopAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/stop/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> StopAsync(long advertiserId, List<long> promotionIds, string token = "") {

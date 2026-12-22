@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsOrangeSiteApi {
     public async OceanEngineResult<MarketingToolsOrangeSiteGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/orange_site/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsOrangeSiteGetResponseData>.Wrap(raw, MarketingToolsOrangeSiteGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsOrangeSiteGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

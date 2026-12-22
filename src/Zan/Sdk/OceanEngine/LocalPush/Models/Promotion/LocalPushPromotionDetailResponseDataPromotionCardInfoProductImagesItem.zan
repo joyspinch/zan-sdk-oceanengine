@@ -1,32 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Promotion;
 
 // 卡片配图
 public class LocalPushPromotionDetailResponseDataPromotionCardInfoProductImagesItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 图片uri
-    public string ImageUri;
+    public string ImageUri = "";
     // 图片预览url
-    public string ImageUrl;
+    public string ImageUrl = "";
     // 图片高度
-    public long Height;
+    public long Height = 0L;
     // 图片宽度
-    public long Width;
-
-    public static LocalPushPromotionDetailResponseDataPromotionCardInfoProductImagesItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushPromotionDetailResponseDataPromotionCardInfoProductImagesItem model = new LocalPushPromotionDetailResponseDataPromotionCardInfoProductImagesItem();
-        model.RawJson = obj;
-        model.ImageUri = OceanEngineJson.GetString(obj, "image_uri", "");
-        model.ImageUrl = OceanEngineJson.GetString(obj, "image_url", "");
-        model.Height = OceanEngineJson.GetLong(obj, "height", 0L);
-        model.Width = OceanEngineJson.GetLong(obj, "width", 0L);
-        return model;
-    }
+    public long Width = 0L;
 }

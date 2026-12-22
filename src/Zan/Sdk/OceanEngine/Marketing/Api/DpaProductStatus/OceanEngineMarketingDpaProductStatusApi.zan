@@ -20,7 +20,7 @@ public class OceanEngineMarketingDpaProductStatusApi {
     public async OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData> BatchUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/product_status/batch_update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData>.Wrap(raw, MarketingDpaProductStatusBatchUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaProductStatusBatchUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData> BatchUpdateAsync(long advertiserId, long platformId, List<long> productIds, string optStatus, string token = "") {

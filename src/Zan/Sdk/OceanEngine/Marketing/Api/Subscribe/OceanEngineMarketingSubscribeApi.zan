@@ -20,7 +20,7 @@ public class OceanEngineMarketingSubscribeApi {
     public async OceanEngineResult<LocalPushSubscribeAccountsAddResponseData> AccountsAddAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/add/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<LocalPushSubscribeAccountsAddResponseData>.Wrap(raw, LocalPushSubscribeAccountsAddResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsAddResponseData>(raw);
     }
 
     public async OceanEngineResponse AccountsAddRawAsync(JsonValue? body = null, string token = "") {
@@ -31,7 +31,7 @@ public class OceanEngineMarketingSubscribeApi {
     public async OceanEngineResult<LocalPushSubscribeAccountsListResponseData> AccountsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/list/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<LocalPushSubscribeAccountsListResponseData>.Wrap(raw, LocalPushSubscribeAccountsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsListResponseData>(raw);
     }
 
     public async OceanEngineResponse AccountsListRawAsync(JsonValue? query = null, string token = "") {
@@ -42,7 +42,7 @@ public class OceanEngineMarketingSubscribeApi {
     public async OceanEngineResult<LocalPushSubscribeAccountsRemoveResponseData> AccountsRemoveAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/remove/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<LocalPushSubscribeAccountsRemoveResponseData>.Wrap(raw, LocalPushSubscribeAccountsRemoveResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsRemoveResponseData>(raw);
     }
 
     public async OceanEngineResponse AccountsRemoveRawAsync(JsonValue? body = null, string token = "") {

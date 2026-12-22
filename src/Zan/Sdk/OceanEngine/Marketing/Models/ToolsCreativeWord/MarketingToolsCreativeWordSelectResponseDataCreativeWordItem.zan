@@ -1,61 +1,29 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsCreativeWord;
 
 // 创意词包列表
 public class MarketingToolsCreativeWordSelectResponseDataCreativeWordItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 创意词包ID
-    public long CreativeWordId;
+    public long CreativeWordId = 0L;
     // 创意词包名称
-    public string Name;
+    public string Name = "";
     // 默认词
-    public string DefaultWord;
+    public string DefaultWord = "";
     // 替换词
-    public List<string> Words;
+    public List<string> Words = new List<string>();
     // 创意词包类型，详见 【附件-创意词包类型】
-    public string ContentType;
+    public string ContentType = "";
     // 替换词最大长度
-    public int MaxWordLen;
+    public int MaxWordLen = 0;
     // 替换词最小长度
-    public int MinWordLen;
+    public int MinWordLen = 0;
     // 创意词包状态，详见 【附件-创意词包状态】
-    public string Status;
+    public string Status = "";
     // 创意词包人群覆盖率 取值范围: 0-1
-    public double UserRate;
-
-    public static MarketingToolsCreativeWordSelectResponseDataCreativeWordItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsCreativeWordSelectResponseDataCreativeWordItem model = new MarketingToolsCreativeWordSelectResponseDataCreativeWordItem();
-        model.RawJson = obj;
-        model.CreativeWordId = OceanEngineJson.GetLong(obj, "creative_word_id", 0L);
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.DefaultWord = OceanEngineJson.GetString(obj, "default_word", "");
-        model.Words = OceanEngineJson.GetStringList(obj, "words");
-        model.ContentType = OceanEngineJson.GetString(obj, "content_type", "");
-        model.MaxWordLen = OceanEngineJson.GetInt(obj, "max_word_len", 0);
-        model.MinWordLen = OceanEngineJson.GetInt(obj, "min_word_len", 0);
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.UserRate = OceanEngineJson.GetDouble(obj, "user_rate", 0.0);
-        return model;
-    }
-
-    public static List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem> list = new List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsCreativeWordSelectResponseDataCreativeWordItem? item = MarketingToolsCreativeWordSelectResponseDataCreativeWordItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsCreativeWordSelectResponseDataCreativeWordItem)item); }
-            }
-        }
-        return list;
-    }
+    public double UserRate = 0.0;
 }

@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsPromotionRaiseVersionApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_version/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "raise_version_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>(raw, "raise_version_list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsPromotionRaiseVersionGetResponseDataRaiseVersionListItem>> GetAsync(long advertiserId, long promotionId, long page, long pageSize, string token = "") {

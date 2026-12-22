@@ -1,71 +1,45 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 // 指标值
 public class MarketingDouplusOrderReportResponseDataOrderMetricsItemMetricsData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 消耗
-    public long StatCost;
+    public long StatCost = 0L;
     // 播放次数
-    public long TotalPlay;
+    public long TotalPlay = 0L;
     // 新增粉丝数
-    public long DyFollow;
+    public long DyFollow = 0L;
     // 分享次数
-    public long DyShare;
+    public long DyShare = 0L;
     // 评论次数
-    public long DyComment;
+    public long DyComment = 0L;
     // 点赞次数
-    public long CustomLike;
+    public long CustomLike = 0L;
     // 主页访问次数
-    public long DyHomeVisited;
+    public long DyHomeVisited = 0L;
     // 5s完播率
-    public double PlayDuration5sRank;
+    [JsonProperty("play_duration_5s_rank")]
+    public double PlayDuration5sRank = 0.0;
     // 转化数
-    public long DpTargetConvertCnt;
+    public long DpTargetConvertCnt = 0L;
     // 转化成本
-    public long CustomConvertCost;
+    public long CustomConvertCost = 0L;
     // 直播间展示数
-    public long ShowCnt;
+    public long ShowCnt = 0L;
     // 直播间新增观众数
-    public long LiveClickSourceCnt;
+    public long LiveClickSourceCnt = 0L;
     // 直播间打赏观众人数
-    public long LiveGiftUv;
+    public long LiveGiftUv = 0L;
     // 直播间音浪收入
-    public long LiveGiftAmount;
+    public long LiveGiftAmount = 0L;
     // 直播间评论次数
-    public long LiveCommentCnt;
+    public long LiveCommentCnt = 0L;
     // 直播间新增粉丝量
-    public long DouplusLiveFollowCount;
+    public long DouplusLiveFollowCount = 0L;
     // 直播间打赏次数
-    public long LiveGiftCnt;
-
-    public static MarketingDouplusOrderReportResponseDataOrderMetricsItemMetricsData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDouplusOrderReportResponseDataOrderMetricsItemMetricsData model = new MarketingDouplusOrderReportResponseDataOrderMetricsItemMetricsData();
-        model.RawJson = obj;
-        model.StatCost = OceanEngineJson.GetLong(obj, "stat_cost", 0L);
-        model.TotalPlay = OceanEngineJson.GetLong(obj, "total_play", 0L);
-        model.DyFollow = OceanEngineJson.GetLong(obj, "dy_follow", 0L);
-        model.DyShare = OceanEngineJson.GetLong(obj, "dy_share", 0L);
-        model.DyComment = OceanEngineJson.GetLong(obj, "dy_comment", 0L);
-        model.CustomLike = OceanEngineJson.GetLong(obj, "custom_like", 0L);
-        model.DyHomeVisited = OceanEngineJson.GetLong(obj, "dy_home_visited", 0L);
-        model.PlayDuration5sRank = OceanEngineJson.GetDouble(obj, "play_duration_5s_rank", 0.0);
-        model.DpTargetConvertCnt = OceanEngineJson.GetLong(obj, "dp_target_convert_cnt", 0L);
-        model.CustomConvertCost = OceanEngineJson.GetLong(obj, "custom_convert_cost", 0L);
-        model.ShowCnt = OceanEngineJson.GetLong(obj, "show_cnt", 0L);
-        model.LiveClickSourceCnt = OceanEngineJson.GetLong(obj, "live_click_source_cnt", 0L);
-        model.LiveGiftUv = OceanEngineJson.GetLong(obj, "live_gift_uv", 0L);
-        model.LiveGiftAmount = OceanEngineJson.GetLong(obj, "live_gift_amount", 0L);
-        model.LiveCommentCnt = OceanEngineJson.GetLong(obj, "live_comment_cnt", 0L);
-        model.DouplusLiveFollowCount = OceanEngineJson.GetLong(obj, "douplus_live_follow_count", 0L);
-        model.LiveGiftCnt = OceanEngineJson.GetLong(obj, "live_gift_cnt", 0L);
-        return model;
-    }
+    public long LiveGiftCnt = 0L;
 }

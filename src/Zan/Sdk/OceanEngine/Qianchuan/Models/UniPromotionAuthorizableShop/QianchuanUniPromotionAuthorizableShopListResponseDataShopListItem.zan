@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionAuthorizableShop;
 
 // 店铺列表
 public class QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 店铺id
-    public long ShopId;
+    public long ShopId = 0L;
     // 店铺名称
-    public string ShopName;
+    public string ShopName = "";
     // 店铺头像
-    public string ShopAvatar;
-
-    public static QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem model = new QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem();
-        model.RawJson = obj;
-        model.ShopId = OceanEngineJson.GetLong(obj, "shop_id", 0L);
-        model.ShopName = OceanEngineJson.GetString(obj, "shop_name", "");
-        model.ShopAvatar = OceanEngineJson.GetString(obj, "shop_avatar", "");
-        return model;
-    }
-
-    public static List<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem> list = new List<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem? item = QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string ShopAvatar = "";
 }

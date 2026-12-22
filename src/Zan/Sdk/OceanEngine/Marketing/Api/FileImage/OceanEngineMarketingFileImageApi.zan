@@ -22,7 +22,7 @@ public class OceanEngineMarketingFileImageApi {
     public async OceanEngineResult<LocalPushImageUploadResponseData> AdAsync(MarketingFileImageAdRequest request, string token = "") {
         if (request == null) { request = new MarketingFileImageAdRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/image/ad/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushImageUploadResponseData>.Wrap(raw, LocalPushImageUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushImageUploadResponseData>(raw);
     }
 
     public async OceanEngineResponse AdRawAsync(OceanEngineMultipart form, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingFileImageApi {
     public async OceanEngineResult<List<LocalPushImageUploadResponseData>> AdGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/file/image/ad/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushImageUploadResponseData>>.Wrap(raw, LocalPushImageUploadResponseData.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<LocalPushImageUploadResponseData>(raw, "list");
     }
 
     public async OceanEngineResult<List<LocalPushImageUploadResponseData>> AdGetAsync(long advertiserId, List<string> imageIds, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineMarketingFileImageApi {
     public async OceanEngineResult<MarketingFileImageAdvertiserResponseData> AdvertiserAsync(MarketingFileImageAdvertiserRequest request, string token = "") {
         if (request == null) { request = new MarketingFileImageAdvertiserRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Ad, "/open_api/2/file/image/advertiser/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileImageAdvertiserResponseData>.Wrap(raw, MarketingFileImageAdvertiserResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingFileImageAdvertiserResponseData>(raw);
     }
 
     public async OceanEngineResponse AdvertiserRawAsync(OceanEngineMultipart form, string token = "") {
@@ -62,7 +62,7 @@ public class OceanEngineMarketingFileImageApi {
     public async OceanEngineResult<List<string>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/image/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<string>>.Wrap(raw, OceanEngineJson.GetStringList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "fail_image_ids"));
+        return OceanEngineResponse.BindList<string>(raw, "fail_image_ids");
     }
 
     public async OceanEngineResult<List<string>> DeleteAsync(long advertiserId, List<string> imageIds, string token = "") {
@@ -80,7 +80,7 @@ public class OceanEngineMarketingFileImageApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileImageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileImageGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileImageGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileImageGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingFileImageGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingFileImageGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {

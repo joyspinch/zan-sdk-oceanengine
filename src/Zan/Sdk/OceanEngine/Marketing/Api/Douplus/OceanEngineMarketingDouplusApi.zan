@@ -21,7 +21,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<MarketingDouplusOptionalItemsListResponseData> OptionalItemsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/optional_items/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOptionalItemsListResponseData>.Wrap(raw, MarketingDouplusOptionalItemsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDouplusOptionalItemsListResponseData>(raw);
     }
 
     public async OceanEngineResponse OptionalItemsListRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<MarketingDouplusOptionalTargetsListResponseData> OptionalTargetsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/optional_targets/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOptionalTargetsListResponseData>.Wrap(raw, MarketingDouplusOptionalTargetsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDouplusOptionalTargetsListResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDouplusOptionalTargetsListResponseData> OptionalTargetsListAsync(string awemeSecUid, long itemId, string liveAwemeId, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<MarketingDouplusOrderCloseResponseData> OrderCloseAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/close/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOrderCloseResponseData>.Wrap(raw, MarketingDouplusOrderCloseResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDouplusOrderCloseResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDouplusOrderCloseResponseData> OrderCloseAsync(string awemeSecUid, List<long> orderIds, List<long> taskIds, string token = "") {
@@ -70,7 +70,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<MarketingDouplusOrderCreateResponseData> OrderCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOrderCreateResponseData>.Wrap(raw, MarketingDouplusOrderCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDouplusOrderCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse OrderCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -81,7 +81,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>> OrderListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>>.Wrap(raw, OceanEnginePage<MarketingDouplusOrderListResponseDataOrderListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDouplusOrderListResponseDataOrderListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDouplusOrderListResponseDataOrderListItem>(raw, "order_list", "page_info");
     }
 
     public async OceanEngineResponse OrderListRawAsync(JsonValue? query = null, string token = "") {
@@ -92,7 +92,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<JsonValue> OrderRenewAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/renew/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> OrderRenewAsync(string awemeSecUid, long taskId, long renewalBudget, double renewalDeliveryHour, string token = "") {
@@ -112,7 +112,7 @@ public class OceanEngineMarketingDouplusApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>> OrderReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/douplus/order/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>>.Wrap(raw, OceanEnginePage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDouplusOrderReportResponseDataOrderMetricsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_metrics"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDouplusOrderReportResponseDataOrderMetricsItem>(raw, "order_metrics", "page_info");
     }
 
     public async OceanEngineResponse OrderReportRawAsync(JsonValue? query = null, string token = "") {

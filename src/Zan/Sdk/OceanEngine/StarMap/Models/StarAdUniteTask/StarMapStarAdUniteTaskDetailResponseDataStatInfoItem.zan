@@ -1,47 +1,28 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.StarMap.Models.StarAdUniteTask;
 
 // 分日数据列表
 public class StarMapStarAdUniteTaskDetailResponseDataStatInfoItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 数据日期，只和安卓/iOS消耗、转化数、深度转化数相关
-    public string StatDate;
+    public string StatDate = "";
     // 安卓最新出价，单位：元*1000，建议获取后除以1000展示为元单位
-    public long AndroidConvertUnitAmount;
+    public long AndroidConvertUnitAmount = 0L;
     // iOS最新出价，单位：元*1000，建议获取后除以1000展示为元单位
-    public long IosConvertUnitAmount;
+    public long IosConvertUnitAmount = 0L;
     // 安卓消耗，单位：元*100000，建议获取后除以100000展示为元单位
-    public long AndroidCost;
+    public long AndroidCost = 0L;
     // iOS消耗，单位：元*100000，建议获取后除以100000展示为元单位
-    public long IosCost;
+    public long IosCost = 0L;
     // 安卓转化数
-    public long AndroidConvert;
+    public long AndroidConvert = 0L;
     // iOS转化数
-    public long IosConvert;
+    public long IosConvert = 0L;
     // 安卓深度转化数
-    public long AndroidDeepConvert;
+    public long AndroidDeepConvert = 0L;
     // iOS深度转化数
-    public long IosDeepConvert;
-
-    public static StarMapStarAdUniteTaskDetailResponseDataStatInfoItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        StarMapStarAdUniteTaskDetailResponseDataStatInfoItem model = new StarMapStarAdUniteTaskDetailResponseDataStatInfoItem();
-        model.RawJson = obj;
-        model.StatDate = OceanEngineJson.GetString(obj, "stat_date", "");
-        model.AndroidConvertUnitAmount = OceanEngineJson.GetLong(obj, "android_convert_unit_amount", 0L);
-        model.IosConvertUnitAmount = OceanEngineJson.GetLong(obj, "ios_convert_unit_amount", 0L);
-        model.AndroidCost = OceanEngineJson.GetLong(obj, "android_cost", 0L);
-        model.IosCost = OceanEngineJson.GetLong(obj, "ios_cost", 0L);
-        model.AndroidConvert = OceanEngineJson.GetLong(obj, "android_convert", 0L);
-        model.IosConvert = OceanEngineJson.GetLong(obj, "ios_convert", 0L);
-        model.AndroidDeepConvert = OceanEngineJson.GetLong(obj, "android_deep_convert", 0L);
-        model.IosDeepConvert = OceanEngineJson.GetLong(obj, "ios_deep_convert", 0L);
-        return model;
-    }
+    public long IosDeepConvert = 0L;
 }

@@ -20,7 +20,7 @@ public class OceanEngineQianchuanRemittanceCodeApi {
     public async OceanEngineResult<LocalPushRemittanceCodeListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/remittance_code/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushRemittanceCodeListResponseData>.Wrap(raw, LocalPushRemittanceCodeListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushRemittanceCodeListResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushRemittanceCodeListResponseData> ListAsync(long agentId, long page, long pageSize, List<string> remittanceCodeList, string token = "") {

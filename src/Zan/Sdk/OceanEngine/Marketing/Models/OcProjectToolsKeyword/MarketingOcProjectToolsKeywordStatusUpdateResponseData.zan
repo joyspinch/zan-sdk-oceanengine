@@ -1,33 +1,15 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectToolsKeyword;
 
 // json返回值
 public class MarketingOcProjectToolsKeywordStatusUpdateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 调控任务ID
-    public List<long> ScheduleIds;
+    public List<long> ScheduleIds = new List<long>();
     // 更新失败的调控任务ID列表
-    public List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem> ErrorList;
-
-    public static MarketingOcProjectToolsKeywordStatusUpdateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectToolsKeywordStatusUpdateResponseData model = new MarketingOcProjectToolsKeywordStatusUpdateResponseData();
-        model.RawJson = obj;
-        model.ScheduleIds = OceanEngineJson.GetLongList(obj, "schedule_ids");
-        model.ErrorList = new List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>();
-        JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
-        if (arrErrorList != null && arrErrorList.IsArray()) {
-            for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem? item = MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem> ErrorList = new List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>();
 }

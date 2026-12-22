@@ -1,80 +1,45 @@
 using System;
+using System.Collections.Generic;
 using Zan.Json;
 using Zan.Net.External;
 using Zan.Net.Http;
 using Zan.Net.Http.Client;
 using Zan.Net.Tls;
-using System.Text;
+using Zan.Sdk.Core;
 using Zan.Sdk.Core.Http;
 
 namespace Zan.Sdk.OceanEngine;
 
-// 巨量引擎各平台共享的 HTTP/HTTPS 连接池传输、令牌与限流退避层。
+// 巨量引擎各平台共享的 HTTP/HTTPS 连接池传输、令牌与限流退避层（基于 zan-sdk-core SdkTransport 统一管道）。
 public class OceanEngineTransport : IDisposable {
-    private string serverHost;
-    private int serverPort;
-    private bool useTls;
-    private int timeoutMs;
-    private bool timeoutCustomized;
-    private int maxRetries;
+    private SdkTransport transport;
     private string accessToken;
     private string appAccessToken;
-    private ExternalCallPolicy callPolicy;
-    private List<string>? tlsPins;
-    private CertPolicyFn certPolicy;
-    private string clientCertificateFile;
-    private string clientPrivateKeyFile;
-    private SdkHttpPool httpPool;
 
     public OceanEngineTransport() {
-        this.serverHost = "";
-        this.serverPort = 443;
-        this.useTls = true;
-        this.timeoutMs = 30000;
-        this.timeoutCustomized = false;
-        this.maxRetries = 0;
+        this.transport = new SdkTransport("", 443, true, 30000, 0, 100);
+        this.transport.SetCallPolicy(ExternalCallPolicy.Default());
         this.accessToken = "";
         this.appAccessToken = "";
-        this.callPolicy = ExternalCallPolicy.Default();
-        this.tlsPins = null;
-        this.certPolicy = null;
-        this.clientCertificateFile = "";
-        this.clientPrivateKeyFile = "";
-        this.httpPool = new SdkHttpPool();
+    }
+
+    private OceanEngineTransport(SdkTransport forked, string newAccessToken, string newAppAccessToken) {
+        this.transport = forked;
+        this.accessToken = newAccessToken == null ? "" : newAccessToken;
+        this.appAccessToken = newAppAccessToken == null ? "" : newAppAccessToken;
     }
 
     public void Dispose() {
-        this.httpPool.Dispose();
+        this.transport.Dispose();
     }
 
     public string AccessToken { get { return this.accessToken; } }
     public string AppAccessToken { get { return this.appAccessToken; } }
+    public SdkHttpPool ConnectionPool { get { return this.transport.Pool; } }
 
+    // 多租户轻量派生：默认共享父级热连接池，后续配置变更时自动写时分离独立连接池。
     public OceanEngineTransport CloneWithTokens(string newAccessToken, string newAppAccessToken) {
-        OceanEngineTransport copy = new OceanEngineTransport();
-        copy.serverHost = this.serverHost;
-        copy.serverPort = this.serverPort;
-        copy.useTls = this.useTls;
-        copy.timeoutMs = this.timeoutMs;
-        copy.timeoutCustomized = this.timeoutCustomized;
-        copy.maxRetries = this.maxRetries;
-        copy.accessToken = newAccessToken == null ? "" : newAccessToken;
-        copy.appAccessToken = newAppAccessToken == null ? "" : newAppAccessToken;
-        copy.callPolicy = this.callPolicy;
-        List<string>? srcPins = this.tlsPins;
-        if (srcPins != null) {
-            List<string> clonedPins = new List<string>();
-            for (int i = 0; i < srcPins.Count; i = i + 1) {
-                clonedPins.Add(srcPins[i]);
-            }
-            copy.tlsPins = clonedPins;
-        } else {
-            copy.tlsPins = null;
-        }
-        copy.certPolicy = this.certPolicy;
-        copy.clientCertificateFile = this.clientCertificateFile;
-        copy.clientPrivateKeyFile = this.clientPrivateKeyFile;
-        return copy;
+        return new OceanEngineTransport(this.transport.ForkSession(), newAccessToken, newAppAccessToken);
     }
 
     public void SetAccessToken(string token) {
@@ -89,60 +54,48 @@ public class OceanEngineTransport : IDisposable {
         if (host == null || host.Length == 0 || port < 1 || port > 65535) {
             throw new ArgumentException("网关必须有有效的 host 和 port");
         }
-        this.serverHost = host;
-        this.serverPort = port;
-        this.useTls = useTls;
-        this.httpPool.Invalidate();
+        this.transport.SetEndpoint(host, port, useTls);
     }
 
     public void Timeout(int ms) {
         if (ms > 0) {
-            this.timeoutMs = ms;
-            this.timeoutCustomized = true;
-            this.httpPool.Invalidate();
+            this.transport.SetTimeout(ms);
         }
     }
 
     public void MaxRetries(int n) {
-        this.maxRetries = n < 0 ? 0 : n;
+        this.transport.SetMaxRetries(n);
     }
 
     public void WithCallPolicy(ExternalCallPolicy policy) {
         if (policy == null) {
-            this.callPolicy = ExternalCallPolicy.Default();
-            this.httpPool.Invalidate();
+            this.transport.SetCallPolicy(ExternalCallPolicy.Default());
             return;
         }
-        if (policy.MaxRedirects() > 0 || policy.RetryAttempts() != 0) {
+        if (!SdkTransport.IsSignedCallPolicyValid(policy)) {
             throw new ArgumentException("巨量引擎请求不允许重定向或传输层自动重试");
         }
-        this.callPolicy = policy;
-        this.httpPool.Invalidate();
+        this.transport.SetCallPolicy(policy);
     }
 
     public void PinPublicKey(string spkiSha256Base64) {
-        if (spkiSha256Base64 != null && spkiSha256Base64.Length > 0) {
-            List<string>? existingPins = this.tlsPins;
-            if (existingPins == null) {
-                List<string> createdPins = new List<string>();
-                createdPins.Add(spkiSha256Base64);
-                this.tlsPins = createdPins;
-            } else {
-                existingPins.Add(spkiSha256Base64);
-            }
-            this.httpPool.Invalidate();
-        }
+        this.transport.PinPublicKey(spkiSha256Base64);
     }
 
     public void SetCertPolicy(CertPolicyFn fn) {
-        this.certPolicy = fn;
-        this.httpPool.Invalidate();
+        this.transport.SetCertPolicy(fn);
     }
 
     public void SetClientCertificate(string certFile, string keyFile) {
-        this.clientCertificateFile = certFile == null ? "" : certFile;
-        this.clientPrivateKeyFile = keyFile == null ? "" : keyFile;
-        this.httpPool.Invalidate();
+        this.transport.SetClientCertificate(certFile, keyFile);
+    }
+
+    public void WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.SetTokenRefresher(refresher);
+    }
+
+    public void WithTrace(SdkRequestTraceFn fn) {
+        this.transport.SetTrace(fn);
     }
 
     public async OceanEngineResponse GetAsync(OceanEngineGateway gateway, string path, JsonValue? query,
@@ -167,7 +120,10 @@ public class OceanEngineTransport : IDisposable {
         string directArray = "") {
         OceanEngineTransport.ValidatePath(path);
         if (form == null) { throw new ArgumentException("multipart 表单不能为空"); }
-        byte[] payload = form.Body(this.callPolicy.MaxRequestBytes());
+        ExternalCallPolicy pol = this.transport.CallPolicy != null
+            ? this.transport.CallPolicy
+            : ExternalCallPolicy.Default();
+        byte[] payload = form.Body(pol.MaxRequestBytes());
         return await this.SendWithRetryAsync(gateway, "POST", path, form.ContentType(), "",
             credential, tokenOverride, directArray, payload);
     }
@@ -218,19 +174,11 @@ public class OceanEngineTransport : IDisposable {
     private static string EncodeQuery(string path, JsonValue? query) {
         if (query == null) { return path; }
         if (!query.IsObject()) { throw new ArgumentException("查询参数必须是 JSON 对象"); }
-        StringBuilder target = new StringBuilder();
-        target.Append(path);
-        string separator = "?";
-        for (int i = 0; i < query.Count(); i = i + 1) {
-            JsonValue? value = query.ValAt(i);
-            if (value == null || value.IsNull()) { continue; }
-            target.Append(separator);
-            target.Append(Encoding.UrlEncode(query.KeyAt(i)));
-            target.Append("=");
-            target.Append(Encoding.UrlEncode(value.IsString() ? value.AsString("") : value.ToJson()));
-            separator = "&";
-        }
-        return target.ToString();
+        return SdkFormUrlCodec.EncodeJsonQuery(path, (JsonValue)query);
+    }
+
+    private static bool IsTokenExpiredCode(string code) {
+        return code == "40102" || code == "40105" || code == "40110";
     }
 
     private async OceanEngineResponse SendWithRetryAsync(OceanEngineGateway gateway, string method, string target,
@@ -239,38 +187,51 @@ public class OceanEngineTransport : IDisposable {
         string token = this.ResolveToken(credential, tokenOverride);
         string authHeader = OceanEngineTransport.CredentialHeader(credential, token);
         int attempt = 0;
+        bool refreshed = false;
         while (true) {
             try {
                 return await this.SendOnceAsync(gateway, method, target, contentType, body,
-                    authHeader, token, directArray, binaryBody);
+                    authHeader, token, directArray, binaryBody, attempt);
             } catch (OceanEngineException e) {
+                if (!refreshed && credential != OceanEngineCredential.None
+                    && OceanEngineTransport.IsTokenExpiredCode(e.Code)) {
+                    refreshed = true;
+                    string nextToken = await this.transport.TryRefreshTokenOnceAsync(token);
+                    if (nextToken.Length > 0) {
+                        token = nextToken;
+                        if (tokenOverride == null || tokenOverride.Length == 0) {
+                            if (credential == OceanEngineCredential.AccessToken) {
+                                this.accessToken = nextToken;
+                            } else if (credential == OceanEngineCredential.AppAccessToken) {
+                                this.appAccessToken = nextToken;
+                            }
+                        }
+                        authHeader = OceanEngineTransport.CredentialHeader(credential, token);
+                        continue;
+                    }
+                }
                 bool retryable = e.StatusCode == 429 || e.StatusCode == 503;
-                if (!retryable || attempt >= this.maxRetries) { throw e; }
+                if (!retryable || attempt >= this.transport.MaxRetries) { throw e; }
                 attempt = attempt + 1;
-                int backoffMs = 100 * attempt;
-                await Task.Delay(backoffMs);
+                await this.transport.DelayBackoffAsync(attempt);
             }
         }
     }
 
     private async OceanEngineResponse SendOnceAsync(OceanEngineGateway gateway, string method, string target,
         string contentType, string body, string authHeader, string token,
-        string directArray, byte[]? binaryBody) {
-        string host = OceanEngineTransport.Host(gateway);
-        if (this.serverHost.Length > 0) { host = this.serverHost; }
+        string directArray, byte[]? binaryBody, int attempt) {
+        string host = this.transport.Host.Length > 0 ? this.transport.Host : OceanEngineTransport.Host(gateway);
         int status = 0;
         string responseBody = "";
         string requestId = "";
+        long startMs = Stopwatch.GetMilliseconds();
         try {
-            ExternalCallPolicy effectivePolicy = this.timeoutCustomized
-                ? SdkHttpPolicy.CloneWithTimeout(this.callPolicy, this.timeoutMs)
-                : this.callPolicy;
+            ExternalCallPolicy effectivePolicy = this.transport.BuildEffectivePolicy(host, this.transport.UseTls);
             if (effectivePolicy.MaxRedirects() > 0) {
                 throw new ArgumentException("巨量引擎请求不允许重定向");
             }
-            using (SdkHttpLease lease = this.httpPool.Acquire(host, this.serverPort, this.useTls,
-                this.timeoutMs, effectivePolicy, this.tlsPins, this.certPolicy,
-                this.clientCertificateFile, this.clientPrivateKeyFile)) {
+            using (SdkHttpLease lease = this.transport.AcquireLease(host, this.transport.Port, this.transport.UseTls)) {
                 HttpClient http = lease.Client;
                 if (contentType.Length > 0) { http.SetHeader("Content-Type", contentType); }
                 if (authHeader.Length > 0) { http.SetHeader(authHeader, token); }
@@ -293,9 +254,20 @@ public class OceanEngineTransport : IDisposable {
         } catch (ArgumentException e) {
             throw e;
         } catch (Exception e) {
+            long failMs = Stopwatch.GetMilliseconds() - startMs;
+            this.transport.EmitTrace(method, target, 0, failMs, attempt, "client.networkError");
             // 某些接口的 URL 包含令牌，传输错误不回显请求细节。
             throw new OceanEngineException("client.networkError", "巨量引擎请求未完成", 0, "");
         }
-        return OceanEngineResponse.Parse(status, responseBody, requestId, directArray);
+        long elapsedMs = Stopwatch.GetMilliseconds() - startMs;
+        OceanEngineResponse parsed;
+        try {
+            parsed = OceanEngineResponse.Parse(status, responseBody, requestId, directArray);
+        } catch (OceanEngineException bizEx) {
+            this.transport.EmitTrace(method, target, status, elapsedMs, attempt, bizEx.Code);
+            throw bizEx;
+        }
+        this.transport.EmitTrace(method, target, status, elapsedMs, attempt, "");
+        return parsed;
     }
 }

@@ -21,7 +21,7 @@ public class OceanEngineQianchuanToolsCreativeWordApi {
     public async OceanEngineResult<List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>> SelectAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>>.Wrap(raw, MarketingToolsCreativeWordSelectResponseDataCreativeWordItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "creative_word"));
+        return OceanEngineResponse.BindList<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>(raw, "creative_word");
     }
 
     public async OceanEngineResult<List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>> SelectAsync(long advertiserId, List<long> creativeWordIds, string token = "") {

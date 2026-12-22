@@ -1,79 +1,41 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.File;
 
 // 视频列表
 public class LocalPushFileVideoAwemeGetResponseDataVideoListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 抖音视频ID
-    public string ItemId;
+    public string ItemId = "";
     // 视频标题
-    public string Title;
+    public string Title = "";
     // 视频ID
-    public string VideoId;
+    public string VideoId = "";
     // 抖音号id
-    public string AwemeId;
+    public string AwemeId = "";
     // 抖音号名称
-    public string AwemeName;
+    public string AwemeName = "";
     // 视频格式 可选值: IMAGE_MODE_LOCAL_ADGRAPHIC 团购卡 IMAGE_MODE_VIDEO 横版视频 IMAGE_MODE_VID...
-    public string ImageMode;
+    public string ImageMode = "";
     // 时长
-    public string Duration;
+    public string Duration = "";
     // 视频封面图片地址
-    public string CoverImageUrl;
+    public string CoverImageUrl = "";
     // 视频播放地址
-    public string AwemeVideoUrl;
+    public string AwemeVideoUrl = "";
     // 不可投放原因
-    public List<string> NotDeliveryReason;
+    public List<string> NotDeliveryReason = new List<string>();
     // 视频是否可投放 true 可投放 false 不可投放
-    public bool CanDelivery;
+    public bool CanDelivery = false;
     // 素材id
-    public long LegoMaterialId;
+    public long LegoMaterialId = 0L;
     // 视频宽度
-    public long VideoWidth;
+    public long VideoWidth = 0L;
     // 视频高度
-    public long VideoHeigh;
+    public long VideoHeigh = 0L;
     // 视频标签 FIRST_PUBLISH 首发素材 FIRST_PUBLISH_AND_HIGH_QUALITY 首发且优质 HIGH_QUALITY 优质素...
-    public string QualityMark;
-
-    public static LocalPushFileVideoAwemeGetResponseDataVideoListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushFileVideoAwemeGetResponseDataVideoListItem model = new LocalPushFileVideoAwemeGetResponseDataVideoListItem();
-        model.RawJson = obj;
-        model.ItemId = OceanEngineJson.GetString(obj, "item_id", "");
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.VideoId = OceanEngineJson.GetString(obj, "video_id", "");
-        model.AwemeId = OceanEngineJson.GetString(obj, "aweme_id", "");
-        model.AwemeName = OceanEngineJson.GetString(obj, "aweme_name", "");
-        model.ImageMode = OceanEngineJson.GetString(obj, "image_mode", "");
-        model.Duration = OceanEngineJson.GetString(obj, "duration", "");
-        model.CoverImageUrl = OceanEngineJson.GetString(obj, "cover_image_url", "");
-        model.AwemeVideoUrl = OceanEngineJson.GetString(obj, "aweme_video_url", "");
-        model.NotDeliveryReason = OceanEngineJson.GetStringList(obj, "not_delivery_reason");
-        model.CanDelivery = OceanEngineJson.GetBool(obj, "can_delivery", false);
-        model.LegoMaterialId = OceanEngineJson.GetLong(obj, "lego_material_id", 0L);
-        model.VideoWidth = OceanEngineJson.GetLong(obj, "video_width", 0L);
-        model.VideoHeigh = OceanEngineJson.GetLong(obj, "video_heigh", 0L);
-        model.QualityMark = OceanEngineJson.GetString(obj, "quality_mark", "");
-        return model;
-    }
-
-    public static List<LocalPushFileVideoAwemeGetResponseDataVideoListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushFileVideoAwemeGetResponseDataVideoListItem> list = new List<LocalPushFileVideoAwemeGetResponseDataVideoListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushFileVideoAwemeGetResponseDataVideoListItem? item = LocalPushFileVideoAwemeGetResponseDataVideoListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushFileVideoAwemeGetResponseDataVideoListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string QualityMark = "";
 }

@@ -21,7 +21,7 @@ public class OceanEngineMarketingDpaBrandApi {
     public async OceanEngineResult<MarketingDpaBrandAdvAuthFuzzyGetResponseData> AdvAuthFuzzyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/brand/adv_auth/fuzzy/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaBrandAdvAuthFuzzyGetResponseData>.Wrap(raw, MarketingDpaBrandAdvAuthFuzzyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaBrandAdvAuthFuzzyGetResponseData>(raw);
     }
 
     public async OceanEngineResponse AdvAuthFuzzyGetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingDpaBrandApi {
     public async OceanEngineResult<List<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItem>> AdvAuthIndustryGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/brand/adv_auth/industry/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItem>>.Wrap(raw, MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "industry_info"));
+        return OceanEngineResponse.BindList<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItem>(raw, "industry_info");
     }
 
     public async OceanEngineResult<List<MarketingDpaBrandAdvAuthIndustryGetResponseDataIndustryInfoItem>> AdvAuthIndustryGetAsync(long accountId, JsonValue? originReq, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingDpaBrandApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDpaBrandFuzzyGetResponseDataBrandDetailListItem>> FuzzyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/brand/fuzzy/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDpaBrandFuzzyGetResponseDataBrandDetailListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaBrandFuzzyGetResponseDataBrandDetailListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaBrandFuzzyGetResponseDataBrandDetailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "brand_detail_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDpaBrandFuzzyGetResponseDataBrandDetailListItem>(raw, "brand_detail_list", "page_info");
     }
 
     public async OceanEngineResponse FuzzyGetRawAsync(JsonValue? query = null, string token = "") {

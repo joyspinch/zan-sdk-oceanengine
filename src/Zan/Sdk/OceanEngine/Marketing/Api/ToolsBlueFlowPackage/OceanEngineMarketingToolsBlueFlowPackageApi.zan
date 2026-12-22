@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsBlueFlowPackageApi {
     public async OceanEngineResult<List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/blue_flow_package/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem>>.Wrap(raw, MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "blue_flow_packages"));
+        return OceanEngineResponse.BindList<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem>(raw, "blue_flow_packages");
     }
 
     public async OceanEngineResult<List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem>> ListAsync(long advertiserId, JsonValue? filtering, string token = "") {

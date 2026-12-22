@@ -21,7 +21,7 @@ public class OceanEngineMarketingRejectMaterialApi {
     public async OceanEngineResult<MarketingRejectMaterialCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/reject_material/ai_repair_accept_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingRejectMaterialCreateResponseData>.Wrap(raw, MarketingRejectMaterialCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingRejectMaterialCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingRejectMaterialCreateResponseData> CreateAsync(long advertiserId, List<long> aiRepairIds, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingRejectMaterialApi {
     public async OceanEngineResult<MarketingRejectMaterialCrossAccountGetResponseData> CrossAccountGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/reject_material/ai_repair/cross_account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingRejectMaterialCrossAccountGetResponseData>.Wrap(raw, MarketingRejectMaterialCrossAccountGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingRejectMaterialCrossAccountGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingRejectMaterialCrossAccountGetResponseData> CrossAccountGetAsync(long advertiserId, long materialId, string token = "") {
@@ -57,7 +57,7 @@ public class OceanEngineMarketingRejectMaterialApi {
     public async OceanEngineResult<OceanEnginePage<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/reject_material/ai_repair/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>>.Wrap(raw, OceanEnginePage<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "repair_material_info"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>(raw, "repair_material_info", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingRejectMaterialGetResponseDataRepairMaterialInfoItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingRejectMaterialApi {
     public async OceanEngineResult<List<MarketingRejectMaterialListResponseDataResultListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/reject_material/ai_repair_accept_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingRejectMaterialListResponseDataResultListItem>>.Wrap(raw, MarketingRejectMaterialListResponseDataResultListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "result_list"));
+        return OceanEngineResponse.BindList<MarketingRejectMaterialListResponseDataResultListItem>(raw, "result_list");
     }
 
     public async OceanEngineResult<List<MarketingRejectMaterialListResponseDataResultListItem>> ListAsync(long advertiserId, List<long> aiRepairIds, string token = "") {

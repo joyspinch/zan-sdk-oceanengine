@@ -21,7 +21,7 @@ public class OceanEngineQianchuanVideoApi {
     public async OceanEngineResult<QianchuanVideoByAwemeGetResponseData> ByAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/video/by_aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanVideoByAwemeGetResponseData>.Wrap(raw, QianchuanVideoByAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanVideoByAwemeGetResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanVideoByAwemeGetResponseData> ByAwemeGetAsync(long advertiserId, long awemeId, string awemeItemUrl, long awemeItemId, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineQianchuanVideoApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanVideoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanVideoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanVideoGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanVideoGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

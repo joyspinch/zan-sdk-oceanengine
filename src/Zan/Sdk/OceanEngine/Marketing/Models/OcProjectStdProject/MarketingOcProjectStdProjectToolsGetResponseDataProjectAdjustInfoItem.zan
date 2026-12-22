@@ -1,53 +1,19 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectStdProject;
 
 // 项目调控信息
 public class MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目id
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 项目下可建定向调控任务
-    public MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemAudienceAdjustInfo? AudienceAdjustInfo;
+    public MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemAudienceAdjustInfo AudienceAdjustInfo = null;
     // 项目下可建关键词调控任务
-    public MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemKeywordsAdjustInfo? KeywordsAdjustInfo;
+    public MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemKeywordsAdjustInfo KeywordsAdjustInfo = null;
     // 项目下可建素材起量调控任务
-    public List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem> MaterialAdjustInfo;
-
-    public static MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem model = new MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.AudienceAdjustInfo = MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemAudienceAdjustInfo.FromJson(OceanEngineJson.GetValue(obj, "audience_adjust_info"));
-        model.KeywordsAdjustInfo = MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemKeywordsAdjustInfo.FromJson(OceanEngineJson.GetValue(obj, "keywords_adjust_info"));
-        model.MaterialAdjustInfo = new List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem>();
-        JsonValue? arrMaterialAdjustInfo = OceanEngineJson.GetValue(obj, "material_adjust_info");
-        if (arrMaterialAdjustInfo != null && arrMaterialAdjustInfo.IsArray()) {
-            for (int i = 0; i < arrMaterialAdjustInfo.Count(); i = i + 1) {
-                MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem? item = MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem.FromJson(arrMaterialAdjustInfo.At(i));
-                if (item != null) { model.MaterialAdjustInfo.Add((MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem> list = new List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem? item = MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem> MaterialAdjustInfo = new List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItemMaterialAdjustInfoItem>();
 }

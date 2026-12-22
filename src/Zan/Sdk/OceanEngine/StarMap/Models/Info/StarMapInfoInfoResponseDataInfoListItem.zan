@@ -1,61 +1,29 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.StarMap.Models.Info;
 
 // 信息列表
 public class StarMapInfoInfoResponseDataInfoListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 星图id
-    public long StartId;
+    public long StartId = 0L;
     // 星图名称
-    public string StartName;
+    public string StartName = "";
     // 账户状态： DELETED 已删除 ENABLE 有效 FROZEN 禁用 NEW_PROTOCOL 待同意新协议 PUNISH 惩罚 QUALIFICA...
-    public string Status;
+    public string Status = "";
     // 公司名称
-    public string CompanyName;
+    public string CompanyName = "";
     // 行业分类id
-    public long CategoryId;
+    public long CategoryId = 0L;
     // 公司id
-    public long CompanyId;
+    public long CompanyId = 0L;
     // 一级行业
-    public StarMapInfoInfoResponseDataInfoListItemFirstInfo? FirstInfo;
+    public StarMapInfoInfoResponseDataInfoListItemFirstInfo FirstInfo = null;
     // 二级行业
-    public StarMapInfoInfoResponseDataInfoListItemFirstInfo? SecondInfo;
+    public StarMapInfoInfoResponseDataInfoListItemFirstInfo SecondInfo = null;
     // 创建时间
-    public long CreateTime;
-
-    public static StarMapInfoInfoResponseDataInfoListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        StarMapInfoInfoResponseDataInfoListItem model = new StarMapInfoInfoResponseDataInfoListItem();
-        model.RawJson = obj;
-        model.StartId = OceanEngineJson.GetLong(obj, "start_id", 0L);
-        model.StartName = OceanEngineJson.GetString(obj, "start_name", "");
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.CompanyName = OceanEngineJson.GetString(obj, "company_name", "");
-        model.CategoryId = OceanEngineJson.GetLong(obj, "category_id", 0L);
-        model.CompanyId = OceanEngineJson.GetLong(obj, "company_id", 0L);
-        model.FirstInfo = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(OceanEngineJson.GetValue(obj, "first_info"));
-        model.SecondInfo = StarMapInfoInfoResponseDataInfoListItemFirstInfo.FromJson(OceanEngineJson.GetValue(obj, "second_info"));
-        model.CreateTime = OceanEngineJson.GetLong(obj, "create_time", 0L);
-        return model;
-    }
-
-    public static List<StarMapInfoInfoResponseDataInfoListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<StarMapInfoInfoResponseDataInfoListItem> list = new List<StarMapInfoInfoResponseDataInfoListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                StarMapInfoInfoResponseDataInfoListItem? item = StarMapInfoInfoResponseDataInfoListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((StarMapInfoInfoResponseDataInfoListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long CreateTime = 0L;
 }

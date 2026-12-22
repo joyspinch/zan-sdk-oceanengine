@@ -21,7 +21,7 @@ public class OceanEngineLocalPushMultiPoiIdApi {
     public async OceanEngineResult<List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/multi_poi_id/poi_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem>>.Wrap(raw, LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "multi_poi_info"));
+        return OceanEngineResponse.BindList<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem>(raw, "multi_poi_info");
     }
 
     public async OceanEngineResult<List<LocalPushMultiPoiIdGetResponseDataMultiPoiInfoItem>> GetAsync(long localAccountId, List<long> multiPoiIds, bool needEnable, string token = "") {

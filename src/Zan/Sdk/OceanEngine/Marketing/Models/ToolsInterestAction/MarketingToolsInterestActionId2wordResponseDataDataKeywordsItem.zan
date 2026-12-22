@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsInterestAction;
 
 // 关键词列表
 public class MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 关键词ID
-    public string Id;
+    public string Id = "";
     // 关键词名称
-    public string Name;
+    public string Name = "";
     // 覆盖人数
-    public string Num;
-
-    public static MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem model = new MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem();
-        model.RawJson = obj;
-        model.Id = OceanEngineJson.GetString(obj, "id", "");
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.Num = OceanEngineJson.GetString(obj, "num", "");
-        return model;
-    }
-
-    public static List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem> list = new List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem? item = MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem)item); }
-            }
-        }
-        return list;
-    }
+    public string Num = "";
 }

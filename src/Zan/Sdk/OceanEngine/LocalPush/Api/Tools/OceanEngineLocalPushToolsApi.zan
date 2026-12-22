@@ -21,7 +21,7 @@ public class OceanEngineLocalPushToolsApi {
     public async OceanEngineResult<LocalPushToolsAdminInfoResponseData> AdminInfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushToolsAdminInfoResponseData>.Wrap(raw, LocalPushToolsAdminInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushToolsAdminInfoResponseData>(raw);
     }
 
     public async OceanEngineResponse AdminInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineLocalPushToolsApi {
     public async OceanEngineResult<JsonValue> ClueLifeCallbackAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/callback/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> ClueLifeCallbackAsync(List<string> localAccountIds, string clueConvertState, JsonValue? eventData, string clueId, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineLocalPushToolsApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsClueLifeGetResponseDataListItem>> ClueLifeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushToolsClueLifeGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushToolsClueLifeGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolsClueLifeGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushToolsClueLifeGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ClueLifeGetRawAsync(JsonValue? body = null, string token = "") {
@@ -63,7 +63,7 @@ public class OceanEngineLocalPushToolsApi {
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> CountryInfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>>.Wrap(raw, LocalPushToolsCountryInfoResponseDataDistrictsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "districts"));
+        return OceanEngineResponse.BindList<LocalPushToolsCountryInfoResponseDataDistrictsItem>(raw, "districts");
     }
 
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> CountryInfoAsync(long advertiserId, string language, string token = "") {
@@ -81,7 +81,7 @@ public class OceanEngineLocalPushToolsApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>>.Wrap(raw, OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushToolsLogSearchResponseDataLogsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "logs"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushToolsLogSearchResponseDataLogsItem>(raw, "logs", "page_info");
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

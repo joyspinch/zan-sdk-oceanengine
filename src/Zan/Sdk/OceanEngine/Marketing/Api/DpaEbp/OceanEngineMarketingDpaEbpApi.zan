@@ -26,7 +26,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> CategoryGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>>.Wrap(raw, MarketingDpaCategoryGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingDpaCategoryGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> CategoryGetAsync(long accountId, string accountType, long platformId, string token = "") {
@@ -45,7 +45,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> ClueProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData>.Wrap(raw, MarketingDpaClueProductDeleteResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
+        return OceanEngineResponse.BindSubData<MarketingDpaClueProductDeleteResponseDataData>(raw, "data");
     }
 
     public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> ClueProductDeleteAsync(long accountId, string accountType, JsonValue? storeIdAndOuterId, List<long> productIds, string token = "") {
@@ -65,7 +65,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>> ClueProductGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>>.Wrap(raw, MarketingDpaEbpClueProductGetResponseDataProductsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "products"));
+        return OceanEngineResponse.BindList<MarketingDpaEbpClueProductGetResponseDataProductsItem>(raw, "products");
     }
 
     public async OceanEngineResult<List<MarketingDpaEbpClueProductGetResponseDataProductsItem>> ClueProductGetAsync(long accountId, string accountType, List<long> productIds, string token = "") {
@@ -84,7 +84,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaEbpClueProductListResponseData> ClueProductListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpClueProductListResponseData>.Wrap(raw, MarketingDpaEbpClueProductListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaEbpClueProductListResponseData>(raw);
     }
 
     public async OceanEngineResponse ClueProductListRawAsync(JsonValue? query = null, string token = "") {
@@ -95,7 +95,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> ClueProductSaveAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/clue_product/save/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaClueProductSaveResponseData>.Wrap(raw, MarketingDpaClueProductSaveResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaClueProductSaveResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> ClueProductSaveAsync(long accountId, string accountType, JsonValue? product, string token = "") {
@@ -114,7 +114,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<List<JsonValue>> DictGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/dict/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
+        return OceanEngineResponse.BindList<JsonValue>(raw, "list");
     }
 
     public async OceanEngineResult<List<JsonValue>> DictGetAsync(long accountId, string accountType, long platformId, string token = "") {
@@ -133,7 +133,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>> LibraryListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/library/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpLibraryListResponseDataProductLibraryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "product_library_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDpaEbpLibraryListResponseDataProductLibraryListItem>(raw, "product_library_list", "page_info");
     }
 
     public async OceanEngineResponse LibraryListRawAsync(JsonValue? query = null, string token = "") {
@@ -144,7 +144,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaPlayletAuthGetResponseData> PlayletAuthGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/playlet/auth/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaPlayletAuthGetResponseData>.Wrap(raw, MarketingDpaPlayletAuthGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaPlayletAuthGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaPlayletAuthGetResponseData> PlayletAuthGetAsync(long accountId, string accountType, long platformId, long productId, string token = "") {
@@ -164,7 +164,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaEbpProductCreateResponseData> ProductCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductCreateResponseData>.Wrap(raw, MarketingDpaEbpProductCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaEbpProductCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaEbpProductCreateResponseData> ProductCreateAsync(long accountId, string accountType, long platformId, JsonValue? productInfo, string token = "") {
@@ -184,7 +184,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<string> ProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "status", ""));
+        return OceanEngineResponse.BindStringKey(raw, "status", "");
     }
 
     public async OceanEngineResult<string> ProductDeleteAsync(long accountId, string accountType, long platformId, long productId, string token = "") {
@@ -204,7 +204,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>> ProductDetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpProductListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDpaEbpProductListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ProductDetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -215,7 +215,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>> ProductListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingDpaEbpProductListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDpaEbpProductListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDpaEbpProductListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ProductListRawAsync(JsonValue? query = null, string token = "") {
@@ -226,7 +226,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData> ProductStatusBatchUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product_status/batch_update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData>.Wrap(raw, MarketingDpaProductStatusBatchUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaProductStatusBatchUpdateResponseData>(raw);
     }
 
     public async OceanEngineResponse ProductStatusBatchUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -237,7 +237,7 @@ public class OceanEngineMarketingDpaEbpApi {
     public async OceanEngineResult<MarketingDpaEbpProductUpdateResponseData> ProductUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/ebp/product/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaEbpProductUpdateResponseData>.Wrap(raw, MarketingDpaEbpProductUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaEbpProductUpdateResponseData>(raw);
     }
 
     public async OceanEngineResponse ProductUpdateRawAsync(JsonValue? body = null, string token = "") {

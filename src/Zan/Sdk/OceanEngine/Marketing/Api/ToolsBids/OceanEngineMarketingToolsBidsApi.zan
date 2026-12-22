@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsBidsApi {
     public async OceanEngineResult<MarketingToolsBidsSuggestResponseDataData> SuggestAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bids/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsBidsSuggestResponseDataData>.Wrap(raw, MarketingToolsBidsSuggestResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
+        return OceanEngineResponse.BindSubData<MarketingToolsBidsSuggestResponseDataData>(raw, "data");
     }
 
     public async OceanEngineResponse SuggestRawAsync(JsonValue? query = null, string token = "") {

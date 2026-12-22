@@ -22,7 +22,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
     public async OceanEngineResult<List<MarketingPromotionCreateResponseDataErrorListItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingPromotionCreateResponseDataErrorListItem>>.Wrap(raw, MarketingPromotionCreateResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
+        return OceanEngineResponse.BindList<MarketingPromotionCreateResponseDataErrorListItem>(raw, "error_list");
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
     public async OceanEngineResult<JsonValue> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> DeleteAsync(long advertiserId, long projectId, List<long> materialId, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
     public async OceanEngineResult<MarketingOcProjectMaterialGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectMaterialGetResponseData>.Wrap(raw, MarketingOcProjectMaterialGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingOcProjectMaterialGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -63,7 +63,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
     public async OceanEngineResult<MarketingOcProjectMaterialStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingOcProjectMaterialStatusUpdateResponseData>.Wrap(raw, MarketingOcProjectMaterialStatusUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingOcProjectMaterialStatusUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingOcProjectMaterialStatusUpdateResponseData> StatusUpdateAsync(long advertiserId, long projectId, JsonValue? data, string token = "") {

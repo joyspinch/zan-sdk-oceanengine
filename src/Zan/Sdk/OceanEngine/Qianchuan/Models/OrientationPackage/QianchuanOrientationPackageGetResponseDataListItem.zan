@@ -1,133 +1,73 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.OrientationPackage;
 
 // 定向包列表
 public class QianchuanOrientationPackageGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 定向包ID
-    public long OrientationId;
+    public long OrientationId = 0L;
     // 定向包名称
-    public string OrientationName;
+    public string OrientationName = "";
     // 定向包描述
-    public long AdNum;
+    public long AdNum = 0L;
     // 关联计划数
-    public string OrientationInfo;
+    public string OrientationInfo = "";
     // 地域定向类型，枚举值： CITY : 省市 COUNTY : 区县
-    public string District;
+    public string District = "";
     // 具体定向的城市列表，当 district 为COUNTY或CITY时才有返回值 注意：新版本的city值通过【 获取行政信息 】获取，历史版本city枚举...
-    public List<long> City;
+    public List<long> City = new List<long>();
     // 地域定向的用户状态类型，枚举值： CURRENT : 正在该地区的用户 HOME : 居住在该地区的用户 TRAVEL : 到该地区旅行的用户 ALL :...
-    public string LocationType;
+    public string LocationType = "";
     // 性别，枚举值： GENDER_FEMALE : 女性 GENDER_MALE : 男性
-    public string Gender;
+    public string Gender = "";
     // 年龄
-    public List<string> Age;
+    public List<string> Age = new List<string>();
     // 行为兴趣意向定向模式，枚举值： RECOMMEND : 系统推荐 CUSTOM : 自定义
-    public string SmartInterestAction;
+    public string SmartInterestAction = "";
     // 行为场景，枚举值： E_COMMERCE 电商互动行为； NEWS 资讯互动行为 APP APP投放互动行为 注意： 1、仅专业投放且通投支持，托管计划不...
-    public List<string> ActionScene;
+    public List<string> ActionScene = new List<string>();
     // 行为天数 注：仅smart_interest_action为 CUSTOM 时有效
-    public int ActionDays;
+    public int ActionDays = 0;
     // 行为类目词 注：仅smart_interest_action为 CUSTOM 时有效
-    public List<int> ActionCategories;
+    public List<int> ActionCategories = new List<int>();
     // 行为关键词 注：仅smart_interest_action为 CUSTOM 时有效
-    public List<long> ActionWords;
+    public List<long> ActionWords = new List<long>();
     // 兴趣类目词 注：仅smart_interest_action为 CUSTOM 时有效
-    public List<long> InterestCategories;
+    public List<long> InterestCategories = new List<long>();
     // 兴趣关键词 注：仅smart_interest_action为 CUSTOM 时有效
-    public List<long> InterestWords;
+    public List<long> InterestWords = new List<long>();
     // 抖音用户行为类型，详见【附录-抖音达人互动用户行为类型】 注：抖音达人为自定义时有效
-    public List<string> AwemeFanBehaviors;
+    public List<string> AwemeFanBehaviors = new List<string>();
     // 抖音达人互动用户行为天数，枚举值： DAYS_15 : 近15天 DAYS_30 : 近30天 DAYS_60 : 近60天 注：抖音达人为自定义时有效
-    public string AwemeFanBehaviorsDays;
+    public string AwemeFanBehaviorsDays = "";
     // 抖音达人分类ID列表 注：抖音达人为自定义时有效
-    public List<long> AwemeFanCategories;
+    public List<long> AwemeFanCategories = new List<long>();
     // 抖音达人ID列表 注：抖音达人为自定义时有效
-    public List<long> AwemeFanAccounts;
+    public List<long> AwemeFanAccounts = new List<long>();
     // 网络类型，枚举值： WIFI 、 2G 、 3G 、 4G 、 5G
-    public List<string> Ac;
+    public List<string> Ac = new List<string>();
     // 投放平台列表，枚举值： ANDROID 、 IOS
-    public List<string> Platform;
+    public List<string> Platform = new List<string>();
     // 定向人群包id列表，长度限制 0-200
-    public List<long> RetargetingTagsInclude;
+    public List<long> RetargetingTagsInclude = new List<long>();
     // 排除人群包id列表，长度限制 0-200
-    public List<long> RetargetingTagsExclude;
+    public List<long> RetargetingTagsExclude = new List<long>();
     // 失效人群包
-    public List<QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem> InActiveRetargetingTags;
+    [JsonProperty("InActive_retargeting_tags")]
+    public List<QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem> InActiveRetargetingTags = new List<QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem>();
     // 是否启用智能放量：0 关闭、1 开启
-    public int AutoExtendEnabled;
+    public int AutoExtendEnabled = 0;
     // 可放开定向列表，枚举值： AGE 年龄 REGION 地域 GENDER 性别 INTEREST_ACTION 行为兴趣 CUSTOM_AUDIENCE ...
-    public List<string> AutoExtendTargets;
+    public List<string> AutoExtendTargets = new List<string>();
     // 新客定向， NO_BUY 店铺未购， NONE 不限
-    public string NewCustomer;
-    public List<string> LivePlatformTags;
+    public string NewCustomer = "";
+    public List<string> LivePlatformTags = new List<string>();
     // 定向电子围栏地区 1：否 2：是
-    public long ElectricFenceRegion;
+    public long ElectricFenceRegion = 0L;
     // 行政区域版本号，可选值： 2.3.2 新版本
-    public string RegionVersion;
-
-    public static QianchuanOrientationPackageGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanOrientationPackageGetResponseDataListItem model = new QianchuanOrientationPackageGetResponseDataListItem();
-        model.RawJson = obj;
-        model.OrientationId = OceanEngineJson.GetLong(obj, "orientation_id", 0L);
-        model.OrientationName = OceanEngineJson.GetString(obj, "orientation_name", "");
-        model.AdNum = OceanEngineJson.GetLong(obj, "ad_num", 0L);
-        model.OrientationInfo = OceanEngineJson.GetString(obj, "orientation_info", "");
-        model.District = OceanEngineJson.GetString(obj, "district", "");
-        model.City = OceanEngineJson.GetLongList(obj, "city");
-        model.LocationType = OceanEngineJson.GetString(obj, "location_type", "");
-        model.Gender = OceanEngineJson.GetString(obj, "gender", "");
-        model.Age = OceanEngineJson.GetStringList(obj, "age");
-        model.SmartInterestAction = OceanEngineJson.GetString(obj, "smart_interest_action", "");
-        model.ActionScene = OceanEngineJson.GetStringList(obj, "action_scene");
-        model.ActionDays = OceanEngineJson.GetInt(obj, "action_days", 0);
-        model.ActionCategories = OceanEngineJson.GetIntList(obj, "action_categories");
-        model.ActionWords = OceanEngineJson.GetLongList(obj, "action_words");
-        model.InterestCategories = OceanEngineJson.GetLongList(obj, "interest_categories");
-        model.InterestWords = OceanEngineJson.GetLongList(obj, "interest_words");
-        model.AwemeFanBehaviors = OceanEngineJson.GetStringList(obj, "aweme_fan_behaviors");
-        model.AwemeFanBehaviorsDays = OceanEngineJson.GetString(obj, "aweme_fan_behaviors_days", "");
-        model.AwemeFanCategories = OceanEngineJson.GetLongList(obj, "aweme_fan_categories");
-        model.AwemeFanAccounts = OceanEngineJson.GetLongList(obj, "aweme_fan_accounts");
-        model.Ac = OceanEngineJson.GetStringList(obj, "ac");
-        model.Platform = OceanEngineJson.GetStringList(obj, "platform");
-        model.RetargetingTagsInclude = OceanEngineJson.GetLongList(obj, "retargeting_tags_include");
-        model.RetargetingTagsExclude = OceanEngineJson.GetLongList(obj, "retargeting_tags_exclude");
-        model.InActiveRetargetingTags = new List<QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem>();
-        JsonValue? arrInActiveRetargetingTags = OceanEngineJson.GetValue(obj, "InActive_retargeting_tags");
-        if (arrInActiveRetargetingTags != null && arrInActiveRetargetingTags.IsArray()) {
-            for (int i = 0; i < arrInActiveRetargetingTags.Count(); i = i + 1) {
-                QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem? item = QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem.FromJson(arrInActiveRetargetingTags.At(i));
-                if (item != null) { model.InActiveRetargetingTags.Add((QianchuanOrientationPackageGetResponseDataListItemInActiveRetargetingTagsItem)item); }
-            }
-        }
-        model.AutoExtendEnabled = OceanEngineJson.GetInt(obj, "auto_extend_enabled", 0);
-        model.AutoExtendTargets = OceanEngineJson.GetStringList(obj, "auto_extend_targets");
-        model.NewCustomer = OceanEngineJson.GetString(obj, "new_customer", "");
-        model.LivePlatformTags = OceanEngineJson.GetStringList(obj, "live_platform_tags");
-        model.ElectricFenceRegion = OceanEngineJson.GetLong(obj, "electric_fence_region", 0L);
-        model.RegionVersion = OceanEngineJson.GetString(obj, "region_version", "");
-        return model;
-    }
-
-    public static List<QianchuanOrientationPackageGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanOrientationPackageGetResponseDataListItem> list = new List<QianchuanOrientationPackageGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanOrientationPackageGetResponseDataListItem? item = QianchuanOrientationPackageGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanOrientationPackageGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string RegionVersion = "";
 }

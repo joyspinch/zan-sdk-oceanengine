@@ -21,7 +21,7 @@ public class OceanEngineMarketingAdvertiserBudgetApi {
     public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>>.Wrap(raw, LocalPushAdvertiserBudgetGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<LocalPushAdvertiserBudgetGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> GetAsync(List<long> advertiserIds, string token = "") {

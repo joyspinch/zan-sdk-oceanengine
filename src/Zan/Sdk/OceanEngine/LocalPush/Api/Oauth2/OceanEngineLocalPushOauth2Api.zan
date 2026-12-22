@@ -21,7 +21,7 @@ public class OceanEngineLocalPushOauth2Api {
     public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<StarMapOauth2AccessTokenResponseData>.Wrap(raw, StarMapOauth2AccessTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapOauth2AccessTokenResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineLocalPushOauth2Api {
     public async OceanEngineResult<List<StarMapOauth2AdvertiserGetResponseDataListItem>> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<List<StarMapOauth2AdvertiserGetResponseDataListItem>>.Wrap(raw, StarMapOauth2AdvertiserGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<StarMapOauth2AdvertiserGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineLocalPushOauth2Api {
     public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/oauth2/refresh_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResult<StarMapOauth2RefreshTokenResponseData>.Wrap(raw, StarMapOauth2RefreshTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapOauth2RefreshTokenResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string token = "") {

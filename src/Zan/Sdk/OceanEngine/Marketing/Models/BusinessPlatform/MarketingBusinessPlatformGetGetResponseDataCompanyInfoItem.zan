@@ -1,46 +1,20 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.BusinessPlatform;
 
 // 主体信息列表
 public class MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 公司主体ID
-    public long CompanyId;
+    public long CompanyId = 0L;
     // 公司主体名
-    public string CompanyName;
+    public string CompanyName = "";
     // 公司关系，可选值： BP_OTHER 其他主体、 BP_OWN 我的主体
-    public string TypeField;
+    [JsonProperty("type")]
+    public string TypeField = "";
     // 公司主体状态，枚举值： EXPIRED 已过期 FAILED 审核拒绝 NOT_STARTED 待提交 PROCESSING 审核中 SUCCESS 审核...
-    public string Status;
-
-    public static MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem model = new MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem();
-        model.RawJson = obj;
-        model.CompanyId = OceanEngineJson.GetLong(obj, "company_id", 0L);
-        model.CompanyName = OceanEngineJson.GetString(obj, "company_name", "");
-        model.TypeField = OceanEngineJson.GetString(obj, "type", "");
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        return model;
-    }
-
-    public static List<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem> list = new List<MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem? item = MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingBusinessPlatformGetGetResponseDataCompanyInfoItem)item); }
-            }
-        }
-        return list;
-    }
+    public string Status = "";
 }

@@ -20,7 +20,7 @@ public class OceanEngineServeMarketActiveFuncApi {
     public async ServeMarketActiveFuncGetResponse GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Open, "/open_api/v1.0/serve_market/active_func/get", request.QueryObject(), OceanEngineCredential.AppAccessToken, token, "func_list");
-        return ServeMarketActiveFuncGetResponse.FromResponse(raw);
+        return OceanEngineResponse.BindEnvelope<ServeMarketActiveFuncGetResponse>(raw);
     }
 
     public async ServeMarketActiveFuncGetResponse GetAsync(long appId, long useUid, List<string> funcKeys, string token = "") {

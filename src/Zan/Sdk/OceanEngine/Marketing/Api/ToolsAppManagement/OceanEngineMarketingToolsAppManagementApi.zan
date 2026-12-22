@@ -22,7 +22,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>> AndroidAppListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_app/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAppManagementAndroidAppListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse AndroidAppListRawAsync(JsonValue? query = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementAndroidBasicPackageGetResponseData> AndroidBasicPackageGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementAndroidBasicPackageGetResponseData>.Wrap(raw, MarketingToolsAppManagementAndroidBasicPackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementAndroidBasicPackageGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsAppManagementAndroidBasicPackageGetResponseData> AndroidBasicPackageGetAsync(long accountId, string accountType, string packageId, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<JsonValue> AndroidBasicPackagePublishAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_basic_package/publish/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> AndroidBasicPackagePublishAsync(long accountId, string accountType, string packageId, string token = "") {
@@ -71,7 +71,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<JsonValue> AndroidBasicPackageUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse AndroidBasicPackageUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -82,7 +82,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAppGetResponseDataListItem>> AppGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/app/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAppGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAppManagementAppGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAppManagementAppGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAppManagementAppGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse AppGetRawAsync(JsonValue? query = null, string token = "") {
@@ -93,7 +93,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingGetResponseDataListItem>> BookingGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAppManagementBookingGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAppManagementBookingGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAppManagementBookingGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse BookingGetRawAsync(JsonValue? query = null, string token = "") {
@@ -104,7 +104,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>> BookingRecordsGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking_records/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAppManagementBookingRecordsGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse BookingRecordsGetRawAsync(JsonValue? query = null, string token = "") {
@@ -115,7 +115,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementBpShareResponseData> BpShareAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementBpShareResponseData>.Wrap(raw, MarketingToolsAppManagementBpShareResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementBpShareResponseData>(raw);
     }
 
     public async OceanEngineResponse BpShareRawAsync(JsonValue? body = null, string token = "") {
@@ -126,7 +126,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementBpShareCancelResponseData> BpShareCancelAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementBpShareCancelResponseData>.Wrap(raw, MarketingToolsAppManagementBpShareCancelResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementBpShareCancelResponseData>(raw);
     }
 
     public async OceanEngineResponse BpShareCancelRawAsync(JsonValue? body = null, string token = "") {
@@ -137,7 +137,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueCouponCodeConsumeResponseData>.Wrap(raw, MarketingClueCouponCodeConsumeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueCouponCodeConsumeResponseData>(raw);
     }
 
     public async OceanEngineResponse ExtendPackageCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -148,7 +148,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<string> ExtendPackageCreateV2Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "package_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "package_id", "");
     }
 
     public async OceanEngineResponse ExtendPackageCreateV2RawAsync(JsonValue? body = null, string token = "") {
@@ -159,7 +159,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>> ExtendPackageListV2Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/list_v2/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ExtendPackageListV2RawAsync(JsonValue? query = null, string token = "") {
@@ -170,7 +170,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueCouponCodeConsumeResponseData>.Wrap(raw, MarketingClueCouponCodeConsumeResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueCouponCodeConsumeResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageUpdateAsync(long advertiserId, string packageId, string mode, JsonValue? channelList, string token = "") {
@@ -190,7 +190,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<JsonValue> ExtendPackageUpdateV2Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/update_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse ExtendPackageUpdateV2RawAsync(JsonValue? body = null, string token = "") {
@@ -201,7 +201,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementHarmonyAppListResponseData> HarmonyAppListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/harmony_app_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementHarmonyAppListResponseData>.Wrap(raw, MarketingToolsAppManagementHarmonyAppListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementHarmonyAppListResponseData>(raw);
     }
 
     public async OceanEngineResponse HarmonyAppListRawAsync(JsonValue? query = null, string token = "") {
@@ -212,7 +212,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementShareAccountListResponseData> ShareAccountListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/share_account/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementShareAccountListResponseData>.Wrap(raw, MarketingToolsAppManagementShareAccountListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementShareAccountListResponseData>(raw);
     }
 
     public async OceanEngineResponse ShareAccountListRawAsync(JsonValue? query = null, string token = "") {
@@ -223,7 +223,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<JsonValue> UpdateAuthorizationAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/update/authorization/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> UpdateAuthorizationAsync(long advertiserId, List<long> advertiserIds, string basicPackageId, string operationType, string token = "") {
@@ -243,7 +243,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<MarketingToolsAppManagementUploadTaskCreateResponseData> UploadTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAppManagementUploadTaskCreateResponseData>.Wrap(raw, MarketingToolsAppManagementUploadTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAppManagementUploadTaskCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse UploadTaskCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -254,7 +254,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
     public async OceanEngineResult<List<MarketingToolsAppManagementUploadTaskListResponseDataListItem>> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsAppManagementUploadTaskListResponseDataListItem>>.Wrap(raw, MarketingToolsAppManagementUploadTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsAppManagementUploadTaskListResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsAppManagementUploadTaskListResponseDataListItem>> UploadTaskListAsync(long accountId, string accountType, JsonValue? filtering, string token = "") {

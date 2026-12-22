@@ -21,7 +21,7 @@ public class OceanEngineStarMapInfoApi {
     public async OceanEngineResult<List<StarMapInfoInfoResponseDataInfoListItem>> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<StarMapInfoInfoResponseDataInfoListItem>>.Wrap(raw, StarMapInfoInfoResponseDataInfoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "info_list"));
+        return OceanEngineResponse.BindList<StarMapInfoInfoResponseDataInfoListItem>(raw, "info_list");
     }
 
     public async OceanEngineResult<List<StarMapInfoInfoResponseDataInfoListItem>> InfoAsync(List<long> starIds, string token = "") {

@@ -1,0 +1,117 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.LocalPush.Models.Image;
+using Zan.Sdk.OceanEngine.Marketing;
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
+using Zan.Sdk.OceanEngine.ServeMarket.Models.ActiveFunc;
+using Zan.Sdk.OceanEngine.Spi;
+
+class Program {
+    static int failures = 0;
+
+    static void Check(bool cond, string msg) {
+        if (!cond) {
+            Console.WriteLine("FAIL: " + msg);
+            failures = failures + 1;
+        }
+    }
+
+    static void Main() {
+        long bigId = 9007199254740993L;
+
+        // 1. 多租户 WithAccessToken / WithAppAccessToken 默认共享热连接池与配置变更写时分离验证
+        using (OceanEngineMarketingClient root = new OceanEngineMarketingClient()) {
+            using (OceanEngineMarketingClient tenantA = root.WithAccessToken("tok_a")) {
+                using (OceanEngineMarketingClient tenantB = root.WithAppAccessToken("app_tok_b")) {
+                    Check((object)root.ConnectionPool == (object)tenantA.ConnectionPool, "tenantA shares root pool");
+                    Check((object)root.ConnectionPool == (object)tenantB.ConnectionPool, "tenantB shares root pool");
+                    tenantB.Timeout(15000);
+                    Check((object)root.ConnectionPool != (object)tenantB.ConnectionPool, "tenantB detaches pool on Timeout CoW");
+                    Check((object)root.ConnectionPool == (object)tenantA.ConnectionPool, "tenantA keeps root pool");
+                }
+            }
+        }
+
+        // 2. BindPage + int64 (>2^53) 字符串/数字容错绑定 + RawJson 自动捕获验证
+        string pageBody = "{\"code\":0,\"message\":\"OK\",\"request_id\":\"proj-id\",\"data\":{"
+            + "\"list\":[{\"project_id\":\"9007199254740993\",\"advertiser_id\":9007199254740993,\"name\":\"主项目\",\"extra_tag\":\"v3\"}],"
+            + "\"page_info\":{\"page\":2,\"page_size\":20,\"total_page\":1,\"total_number\":1}}}";
+        OceanEngineResponse pageRaw = OceanEngineResponse.Parse(200, pageBody, "", "");
+        OceanEngineResult<OceanEnginePage<MarketingProjectListResponseDataListItem>> pageRes =
+            OceanEngineResponse.BindPage<MarketingProjectListResponseDataListItem>(pageRaw, "list", "page_info");
+        Check(pageRes.RequestId == "proj-id" && pageRes.Data != null, "BindPage envelope");
+        if (pageRes.Data != null) {
+            OceanEnginePage<MarketingProjectListResponseDataListItem> pg = (OceanEnginePage<MarketingProjectListResponseDataListItem>)pageRes.Data;
+            Check(pg.List.Count == 1 && pg.List[0].ProjectId == bigId && pg.List[0].Name == "主项目",
+                "BindPage int64 string coercion & fields");
+            Check(pg.List[0].RawJson != null && pg.List[0].RawJson.Str("extra_tag", "") == "v3",
+                "DTO RawJson automatically captured");
+            if (pg.PageInfo != null) {
+                OceanEnginePageInfo pi = (OceanEnginePageInfo)pg.PageInfo;
+                Check(pi.TotalNumber == 1L && pi.Page == 2L, "OceanEnginePageInfo metadata");
+            } else {
+                Check(false, "OceanEnginePageInfo metadata");
+            }
+        }
+
+        // 3. BindData + 字符串包裹嵌套 JSON 对象自动解包 + BindStringKey 验证
+        string imgBody = "{\"code\":0,\"message\":\"OK\",\"request_id\":\"img-id\",\"data\":\"{\\\"id\\\":\\\"img-1\\\",\\\"material_id\\\":9007199254740993,\\\"signature\\\":\\\"99eb3ea29447db6011d3f5eb9d1ba147\\\"}\"}";
+        OceanEngineResponse imgRaw = OceanEngineResponse.Parse(200, imgBody, "", "");
+        OceanEngineResult<LocalPushImageUploadResponseData> imgRes =
+            OceanEngineResponse.BindData<LocalPushImageUploadResponseData>(imgRaw);
+        if (imgRes.Data != null) {
+            LocalPushImageUploadResponseData imgData = (LocalPushImageUploadResponseData)imgRes.Data;
+            Check(imgData.Id == "img-1" && imgData.MaterialId == bigId, "BindData unwrapped stringified JSON data");
+        } else {
+            Check(false, "BindData unwrapped stringified JSON data");
+        }
+        OceanEngineResult<string> sigRes = OceanEngineResponse.BindStringKey(imgRaw, "signature", "");
+        Check(sigRes.Data == "99eb3ea29447db6011d3f5eb9d1ba147", "BindStringKey extracted nested string");
+
+        // 4. BindEnvelope (ServeMarket direct_array = "func_list" 与标准 code=0 双模式兼容)
+        OceanEngineResponse smWrappedRaw = OceanEngineResponse.Parse(200,
+            "{\"code\":0,\"message\":\"OK\",\"request_id\":\"sm-1\",\"data\":{\"func_list\":[{\"key\":\"reports\",\"name\":\"报表\",\"desc\":\"已购\"}]}}",
+            "", "func_list");
+        ServeMarketActiveFuncGetResponse smWrapped =
+            OceanEngineResponse.BindEnvelope<ServeMarketActiveFuncGetResponse>(smWrappedRaw);
+        Check(smWrapped.RequestId == "sm-1" && smWrapped.FuncList.Count == 1 && smWrapped.FuncList[0].Key == "reports",
+            "BindEnvelope wrapped data");
+
+        OceanEngineResponse smDirectRaw = OceanEngineResponse.Parse(200,
+            "{\"func_list\":[{\"key\":\"reports\",\"name\":\"报表\",\"desc\":\"直出\"}]}",
+            "sm-2", "func_list");
+        ServeMarketActiveFuncGetResponse smDirect =
+            OceanEngineResponse.BindEnvelope<ServeMarketActiveFuncGetResponse>(smDirectRaw);
+        Check(smDirect.RequestId == "sm-2" && smDirect.FuncList.Count == 1 && smDirect.FuncList[0].Desc == "直出",
+            "BindEnvelope direct_array root");
+
+        // 5. OceanEngineSpi 常量时间验签 + BindEvent<T> 强类型事件宽容绑定
+        byte[] rawBytes = Encoding.GetBytes("{\"name\":\"订单\"}\n");
+        string signature = "e6e20011983a5e090fbb58ae2635c49a6688ad9c5fe20f1363f240b134ba8f80";
+        Check(OceanEngineSpi.VerifySignature("spi-secret", rawBytes, signature), "SPI signature valid");
+        Check(!OceanEngineSpi.VerifySignature("spi-secret", rawBytes, "0000000000000000000000000000000000000000000000000000000000000000"),
+            "SPI signature tampered rejected");
+
+        string spiPayload = "{\"message_id\":\"m1\",\"subscribe_task_id\":9007199254740993,"
+            + "\"service_label\":\"settings.project.realtime\",\"publish_time\":1700000000,"
+            + "\"app_id\":9007199254740993,\"account_relation\":{\"core_user_ids\":[9007199254740993]},"
+            + "\"data\":{\"account_id\":9007199254740993,\"account_type\":\"ADVERTISER\","
+            + "\"content\":{\"project_id\":[9007199254740993]}}}";
+        OceanEngineSpiMarketingEvent1835682865797211? evt =
+            OceanEngineSpi.BindEvent<OceanEngineSpiMarketingEvent1835682865797211>(spiPayload);
+        Check(evt != null && evt.SubscribeTaskId == bigId
+            && evt.AccountRelation != null && evt.AccountRelation.CoreUserIds.Count == 1
+            && evt.AccountRelation.CoreUserIds[0] == bigId
+            && evt.Data != null && evt.Data.Content != null && evt.Data.Content.ProjectId[0] == bigId
+            && evt.RawJson != null && evt.RawJson.Str("message_id", "") == "m1",
+            "OceanEngineSpi.BindEvent bound nested event + RawJson");
+
+        if (failures > 0) {
+            Environment.Exit(1);
+        }
+        Console.WriteLine("sdk_oceanengine_pipeline_ok");
+    }
+}

@@ -21,7 +21,7 @@ public class OceanEngineQianchuanAwemeAuthListApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme_auth_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>>.Wrap(raw, OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "authorization_infos"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>(raw, "authorization_infos", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, int pageSize, string token = "") {

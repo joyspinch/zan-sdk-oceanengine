@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileCarouselApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileCarouselAwemeGetResponseDataAwemeCarouselListItem>> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/carousel/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileCarouselAwemeGetResponseDataAwemeCarouselListItem>>.Wrap(raw, OceanEnginePage<MarketingFileCarouselAwemeGetResponseDataAwemeCarouselListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileCarouselAwemeGetResponseDataAwemeCarouselListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "aweme_carousel_list"), "cursor_info"));
+        return OceanEngineResponse.BindPage<MarketingFileCarouselAwemeGetResponseDataAwemeCarouselListItem>(raw, "aweme_carousel_list", "cursor_info");
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineQianchuanToolsAwemeAuthApi {
     public async OceanEngineResult<QianchuanToolsAwemeAuthAwemeAuthResponseData> AwemeAuthAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/aweme_auth/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsAwemeAuthAwemeAuthResponseData>.Wrap(raw, QianchuanToolsAwemeAuthAwemeAuthResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanToolsAwemeAuthAwemeAuthResponseData>(raw);
     }
 
     public async OceanEngineResponse AwemeAuthRawAsync(JsonValue? body = null, string token = "") {

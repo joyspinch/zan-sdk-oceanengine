@@ -20,7 +20,7 @@ public class OceanEngineQianchuanToolsAwemeCategoryTopAuthorApi {
     public async OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_category_top_author/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData>.Wrap(raw, MarketingToolsAwemeCategoryTopAuthorGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAwemeCategoryTopAuthorGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsAwemeCategoryTopAuthorGetResponseData> GetAsync(long advertiserId, long categoryId, List<string> behaviors, string token = "") {

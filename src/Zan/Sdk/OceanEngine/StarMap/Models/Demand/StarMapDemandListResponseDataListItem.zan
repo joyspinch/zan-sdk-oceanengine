@@ -1,52 +1,23 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.StarMap.Models.Demand;
 
 // 任务列表
 public class StarMapDemandListResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 任务id
-    public long DemandId;
+    public long DemandId = 0L;
     // 任务名称
-    public string DemandName;
+    public string DemandName = "";
     // 所创建的星图任务类型。枚举值详见 【附录-枚举值-星图任务类型】
-    public string TaskCategory;
+    public string TaskCategory = "";
     // 结算方式 枚举值详见 【附录-枚举值-星图任务结算方式】
-    public string UniversalSettlementType;
+    public string UniversalSettlementType = "";
     // 组件类型 枚举值详见 【附录-枚举值-星图任务组件类型】
-    public string ComponentType;
+    public string ComponentType = "";
     // 任务创建时间，格式：%Y-%m-%d %H:%M:%S
-    public string CreateTime;
-
-    public static StarMapDemandListResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        StarMapDemandListResponseDataListItem model = new StarMapDemandListResponseDataListItem();
-        model.RawJson = obj;
-        model.DemandId = OceanEngineJson.GetLong(obj, "demand_id", 0L);
-        model.DemandName = OceanEngineJson.GetString(obj, "demand_name", "");
-        model.TaskCategory = OceanEngineJson.GetString(obj, "task_category", "");
-        model.UniversalSettlementType = OceanEngineJson.GetString(obj, "universal_settlement_type", "");
-        model.ComponentType = OceanEngineJson.GetString(obj, "component_type", "");
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        return model;
-    }
-
-    public static List<StarMapDemandListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<StarMapDemandListResponseDataListItem> list = new List<StarMapDemandListResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                StarMapDemandListResponseDataListItem? item = StarMapDemandListResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((StarMapDemandListResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string CreateTime = "";
 }

@@ -1,42 +1,16 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.FileMaterial;
 
 // 低效素材id列表
 public class MarketingFileMaterialListResponseDataMaterialsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 请求的素材 id
-    public long MaterialId;
-    public long MatetrialId;
+    public long MaterialId = 0L;
+    public long MatetrialId = 0L;
     // 素材属性标签 INEFFICIENT_MATERIAL 低效素材 SIMILAR_MATERIAL 同质化挤压严重素材 SIMILAR_QUEUE_MAT...
-    public List<string> MaterialProperties;
-
-    public static MarketingFileMaterialListResponseDataMaterialsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingFileMaterialListResponseDataMaterialsItem model = new MarketingFileMaterialListResponseDataMaterialsItem();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.MatetrialId = OceanEngineJson.GetLong(obj, "matetrial_id", 0L);
-        model.MaterialProperties = OceanEngineJson.GetStringList(obj, "material_properties");
-        return model;
-    }
-
-    public static List<MarketingFileMaterialListResponseDataMaterialsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingFileMaterialListResponseDataMaterialsItem> list = new List<MarketingFileMaterialListResponseDataMaterialsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingFileMaterialListResponseDataMaterialsItem? item = MarketingFileMaterialListResponseDataMaterialsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingFileMaterialListResponseDataMaterialsItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<string> MaterialProperties = new List<string>();
 }

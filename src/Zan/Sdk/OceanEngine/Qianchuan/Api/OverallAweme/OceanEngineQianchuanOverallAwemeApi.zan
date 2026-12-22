@@ -21,7 +21,7 @@ public class OceanEngineQianchuanOverallAwemeApi {
     public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_aweme/aweme/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>>.Wrap(raw, QianchuanOverallAwemeDeleteResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
+        return OceanEngineResponse.BindList<QianchuanOverallAwemeDeleteResponseDataResultsItem>(raw, "results");
     }
 
     public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> DeleteAsync(long advertiserId, long adId, long awemeUid, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineQianchuanOverallAwemeApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_aweme/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>>.Wrap(raw, OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "bind_aweme_user_infos"), "pagination"));
+        return OceanEngineResponse.BindPage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>(raw, "bind_aweme_user_infos", "pagination");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanOverallAwemeListResponseDataBindAwemeUserInfosItem>> ListAsync(long advertiserId, JsonValue? filter, JsonValue? pageParams, string token = "") {

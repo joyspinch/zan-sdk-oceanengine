@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsAwemeAuthListApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>> AwemeAuthListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/aweme_auth_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAwemeAuthListAwemeAuthListResponseDataListItem>> AwemeAuthListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {

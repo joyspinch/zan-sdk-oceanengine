@@ -20,7 +20,7 @@ public class OceanEngineLocalPushCarouselApi {
     public async OceanEngineResult<LocalPushCarouselUpdateResponseDataCarousel> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/carousel/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushCarouselUpdateResponseDataCarousel>.Wrap(raw, LocalPushCarouselUpdateResponseDataCarousel.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "carousel")));
+        return OceanEngineResponse.BindSubData<LocalPushCarouselUpdateResponseDataCarousel>(raw, "carousel");
     }
 
     public async OceanEngineResult<LocalPushCarouselUpdateResponseDataCarousel> UpdateAsync(long localAccountId, JsonValue? images, string audioUri, string fileName, string token = "") {

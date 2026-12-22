@@ -21,7 +21,7 @@ public class OceanEngineStarMapAgentApi {
     public async OceanEngineResult<StarMapAgentAdvertiserSelectResponseData> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAgentAdvertiserSelectResponseData>.Wrap(raw, StarMapAgentAdvertiserSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapAgentAdvertiserSelectResponseData>(raw);
     }
 
     public async OceanEngineResponse AdvertiserSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineStarMapAgentApi {
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/child_agent/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAgentChildAgentSelectResponseData>.Wrap(raw, StarMapAgentChildAgentSelectResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapAgentChildAgentSelectResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(long advertiserId, int page, int pageSize, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineStarMapAgentApi {
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapAgentInfoResponseData>.Wrap(raw, StarMapAgentInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapAgentInfoResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, string token = "") {
@@ -69,7 +69,7 @@ public class OceanEngineStarMapAgentApi {
     public async OceanEngineResult<OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>> TransferTransactionRecordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/transfer/transaction_record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>>.Wrap(raw, OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAgentTransferTransactionRecordResponseDataRecordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "records"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>(raw, "records", "page_info");
     }
 
     public async OceanEngineResponse TransferTransactionRecordRawAsync(JsonValue? query = null, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineStarMapDemandApi {
     public async OceanEngineResult<OceanEnginePage<StarMapDemandListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/demand/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapDemandListResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapDemandListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapDemandListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapDemandListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<StarMapDemandListResponseDataListItem>> ListAsync(long starId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineStarMapDemandApi {
     public async OceanEngineResult<OceanEnginePage<StarMapDemandOrderListResponseDataListItem>> OrderListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/demand/order/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapDemandOrderListResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapDemandOrderListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapDemandOrderListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapDemandOrderListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse OrderListRawAsync(JsonValue? query = null, string token = "") {

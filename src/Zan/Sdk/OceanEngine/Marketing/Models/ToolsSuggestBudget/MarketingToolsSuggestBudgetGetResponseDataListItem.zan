@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsSuggestBudget;
 
 // 预算列表
 public class MarketingToolsSuggestBudgetGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 营销ID
-    public long PromotionId;
+    public long PromotionId = 0L;
     // 营销预算
-    public double PromotionBudget;
+    public double PromotionBudget = 0.0;
     // 建议起量预算
-    public double SuggestBudget;
-
-    public static MarketingToolsSuggestBudgetGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsSuggestBudgetGetResponseDataListItem model = new MarketingToolsSuggestBudgetGetResponseDataListItem();
-        model.RawJson = obj;
-        model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        model.PromotionBudget = OceanEngineJson.GetDouble(obj, "promotion_budget", 0.0);
-        model.SuggestBudget = OceanEngineJson.GetDouble(obj, "suggest_budget", 0.0);
-        return model;
-    }
-
-    public static List<MarketingToolsSuggestBudgetGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsSuggestBudgetGetResponseDataListItem> list = new List<MarketingToolsSuggestBudgetGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsSuggestBudgetGetResponseDataListItem? item = MarketingToolsSuggestBudgetGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsSuggestBudgetGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public double SuggestBudget = 0.0;
 }

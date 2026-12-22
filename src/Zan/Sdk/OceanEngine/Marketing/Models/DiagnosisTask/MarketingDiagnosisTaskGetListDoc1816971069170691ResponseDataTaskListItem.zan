@@ -1,69 +1,34 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.DiagnosisTask;
 
 // 任务列表
 public class MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 任务id
-    public long TaskId;
+    public long TaskId = 0L;
     // 可选值: FAILED PENDING SUCCESS
-    public string Status;
+    public string Status = "";
     // 视频id
-    public string VideoId;
+    public string VideoId = "";
     // 客户id
-    public long AdvertiserId;
+    public long AdvertiserId = 0L;
     // 素材id
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 是否AD画风优质，可选值: NO UNKNOWN YES
-    public string IsAdHighQualityMaterial;
+    public string IsAdHighQualityMaterial = "";
     // 是否千川画风优质，可选值: NO UNKNOWN YES
-    public string IsEcpHighQualityMaterial;
+    public string IsEcpHighQualityMaterial = "";
     // 是否首发，可选值: NO UNKNOWN YES
-    public string IsFirstPublishMaterial;
+    public string IsFirstPublishMaterial = "";
     // 是否本地推画风优质，可选值: NO UNKNOWN YES
-    public string IsLocalHighQualityMaterial;
+    public string IsLocalHighQualityMaterial = "";
     // AD画风非优质原因
-    public List<string> NotAdHighQualityReason;
+    public List<string> NotAdHighQualityReason = new List<string>();
     // 千川画风非优质原因
-    public List<string> NotEcpHighQualityReason;
-    public List<string> NotLocalHighQualityReason;
-
-    public static MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem model = new MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem();
-        model.RawJson = obj;
-        model.TaskId = OceanEngineJson.GetLong(obj, "task_id", 0L);
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.VideoId = OceanEngineJson.GetString(obj, "video_id", "");
-        model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.IsAdHighQualityMaterial = OceanEngineJson.GetString(obj, "is_ad_high_quality_material", "");
-        model.IsEcpHighQualityMaterial = OceanEngineJson.GetString(obj, "is_ecp_high_quality_material", "");
-        model.IsFirstPublishMaterial = OceanEngineJson.GetString(obj, "is_first_publish_material", "");
-        model.IsLocalHighQualityMaterial = OceanEngineJson.GetString(obj, "is_local_high_quality_material", "");
-        model.NotAdHighQualityReason = OceanEngineJson.GetStringList(obj, "not_ad_high_quality_reason");
-        model.NotEcpHighQualityReason = OceanEngineJson.GetStringList(obj, "not_ecp_high_quality_reason");
-        model.NotLocalHighQualityReason = OceanEngineJson.GetStringList(obj, "not_local_high_quality_reason");
-        return model;
-    }
-
-    public static List<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem> list = new List<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem? item = MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<string> NotEcpHighQualityReason = new List<string>();
+    public List<string> NotLocalHighQualityReason = new List<string>();
 }

@@ -1,62 +1,30 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 字节小游戏信息
 public class MarketingToolsEbpMicroGameListResponseDataAppletsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 小游戏资产id
-    public long InstanceId;
+    public long InstanceId = 0L;
     // 小游戏备注
-    public string Remark;
+    public string Remark = "";
     // 小游戏原始id（tt开头的id）
-    public string AppId;
+    public string AppId = "";
     // AUDIT_ACCEPTED ：审核通过 AUDITING ：审核中 AUDIT_REJECTED ：审核拒绝
-    public string AuditStatus;
+    public string AuditStatus = "";
     // 字节小游戏名称
-    public string Name;
+    public string Name = "";
     // 审核拒绝原因
-    public string Reason;
+    public string Reason = "";
     // 应管主成分字段
-    public MarketingDouplusOrderCloseResponseDataFailList? Data;
+    public MarketingDouplusOrderCloseResponseDataFailList Data = null;
     // 是否为升级版巨量引擎工作台资产
-    public bool IsEbpAsset;
+    public bool IsEbpAsset = false;
     // 资产版本，智擎版仅可使用升级版资产，非智擎版项目搭建两种资产版本均可使用，不传默认筛选全部，允许值: LEGACY 旧版资产 OC_USABLE 升级版资产
-    public string AssetGeneration;
-
-    public static MarketingToolsEbpMicroGameListResponseDataAppletsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpMicroGameListResponseDataAppletsItem model = new MarketingToolsEbpMicroGameListResponseDataAppletsItem();
-        model.RawJson = obj;
-        model.InstanceId = OceanEngineJson.GetLong(obj, "instance_id", 0L);
-        model.Remark = OceanEngineJson.GetString(obj, "remark", "");
-        model.AppId = OceanEngineJson.GetString(obj, "app_id", "");
-        model.AuditStatus = OceanEngineJson.GetString(obj, "audit_status", "");
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.Reason = OceanEngineJson.GetString(obj, "reason", "");
-        model.Data = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "data"));
-        model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
-        model.AssetGeneration = OceanEngineJson.GetString(obj, "asset_generation", "");
-        return model;
-    }
-
-    public static List<MarketingToolsEbpMicroGameListResponseDataAppletsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsEbpMicroGameListResponseDataAppletsItem> list = new List<MarketingToolsEbpMicroGameListResponseDataAppletsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsEbpMicroGameListResponseDataAppletsItem? item = MarketingToolsEbpMicroGameListResponseDataAppletsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsEbpMicroGameListResponseDataAppletsItem)item); }
-            }
-        }
-        return list;
-    }
+    public string AssetGeneration = "";
 }

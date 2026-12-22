@@ -21,7 +21,7 @@ public class OceanEngineStarMapReportApi {
     public async OceanEngineResult<List<StarMapReportCustomDataTopicDailyReportResponseDataStatsItem>> CustomDataTopicDailyReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/custom_data_topic_daily_report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<StarMapReportCustomDataTopicDailyReportResponseDataStatsItem>>.Wrap(raw, StarMapReportCustomDataTopicDailyReportResponseDataStatsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stats"));
+        return OceanEngineResponse.BindList<StarMapReportCustomDataTopicDailyReportResponseDataStatsItem>(raw, "stats");
     }
 
     public async OceanEngineResponse CustomDataTopicDailyReportRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineStarMapReportApi {
     public async OceanEngineResult<StarMapReportCustomDataTopicReportResponseData> CustomDataTopicReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/custom_data_topic_report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapReportCustomDataTopicReportResponseData>.Wrap(raw, StarMapReportCustomDataTopicReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapReportCustomDataTopicReportResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapReportCustomDataTopicReportResponseData> CustomDataTopicReportAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineStarMapReportApi {
     public async OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>> DataTopicConfigAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/report/data_topic_config/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>>.Wrap(raw, StarMapReportDataTopicConfigResponseDataStatItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stat"));
+        return OceanEngineResponse.BindList<StarMapReportDataTopicConfigResponseDataStatItem>(raw, "stat");
     }
 
     public async OceanEngineResult<List<StarMapReportDataTopicConfigResponseDataStatItem>> DataTopicConfigAsync(long starId, long workId, long demandId, List<string> topics, string token = "") {
@@ -72,7 +72,7 @@ public class OceanEngineStarMapReportApi {
     public async OceanEngineResult<StarMapReportOrderOverviewGetResponseData> OrderOverviewGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/report/order_overview/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapReportOrderOverviewGetResponseData>.Wrap(raw, StarMapReportOrderOverviewGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapReportOrderOverviewGetResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapReportOrderOverviewGetResponseData> OrderOverviewGetAsync(long orderId, long starId, string token = "") {
@@ -90,7 +90,7 @@ public class OceanEngineStarMapReportApi {
     public async OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData> OrderUserDistributionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/report/order_user_distribution/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData>.Wrap(raw, StarMapReportOrderUserDistributionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapReportOrderUserDistributionGetResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapReportOrderUserDistributionGetResponseData> OrderUserDistributionGetAsync(long starId, long orderId, string token = "") {

@@ -1,40 +1,15 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Report;
 
 public class MarketingReportCustomGetResponseDataRowsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 指标数据
-    public MarketingDouplusOrderCloseResponseDataFailList? Metrics;
+    public MarketingDouplusOrderCloseResponseDataFailList Metrics = null;
     // 维度数据
-    public MarketingDouplusOrderCloseResponseDataFailList? Dimensions;
-
-    public static MarketingReportCustomGetResponseDataRowsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingReportCustomGetResponseDataRowsItem model = new MarketingReportCustomGetResponseDataRowsItem();
-        model.RawJson = obj;
-        model.Metrics = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
-        model.Dimensions = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "dimensions"));
-        return model;
-    }
-
-    public static List<MarketingReportCustomGetResponseDataRowsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingReportCustomGetResponseDataRowsItem> list = new List<MarketingReportCustomGetResponseDataRowsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingReportCustomGetResponseDataRowsItem? item = MarketingReportCustomGetResponseDataRowsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingReportCustomGetResponseDataRowsItem)item); }
-            }
-        }
-        return list;
-    }
+    public MarketingDouplusOrderCloseResponseDataFailList Dimensions = null;
 }

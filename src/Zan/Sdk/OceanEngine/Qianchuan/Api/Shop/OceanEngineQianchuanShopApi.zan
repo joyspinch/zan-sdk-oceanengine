@@ -21,7 +21,7 @@ public class OceanEngineQianchuanShopApi {
     public async OceanEngineResult<QianchuanShopAdvertiserListResponseData> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/shop/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanShopAdvertiserListResponseData>.Wrap(raw, QianchuanShopAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanShopAdvertiserListResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanShopAdvertiserListResponseData> AdvertiserListAsync(long shopId, List<string> permission, long page, long pageSize, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineQianchuanShopApi {
     public async OceanEngineResult<List<JsonValue>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/shop/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
+        return OceanEngineResponse.BindList<JsonValue>(raw, "list");
     }
 
     public async OceanEngineResult<List<JsonValue>> GetAsync(List<long> shopIds, string token = "") {

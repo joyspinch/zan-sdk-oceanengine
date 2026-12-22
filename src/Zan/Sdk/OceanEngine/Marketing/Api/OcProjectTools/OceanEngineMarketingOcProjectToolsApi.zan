@@ -21,7 +21,7 @@ public class OceanEngineMarketingOcProjectToolsApi {
     public async OceanEngineResult<List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem>> CompensateHistoryListGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools/compensate_history_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem>>.Wrap(raw, MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "compensate_history_list"));
+        return OceanEngineResponse.BindList<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem>(raw, "compensate_history_list");
     }
 
     public async OceanEngineResult<List<MarketingOcProjectToolsCompensateHistoryListGetResponseDataCompensateHistoryListItem>> CompensateHistoryListGetAsync(long advertiserId, long projectId, long scheduleId, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineMarketingOcProjectToolsApi {
     public async OceanEngineResult<List<MarketingOcProjectToolsCostProtectStatusGetResponseDataListItem>> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingOcProjectToolsCostProtectStatusGetResponseDataListItem>>.Wrap(raw, MarketingOcProjectToolsCostProtectStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingOcProjectToolsCostProtectStatusGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingOcProjectToolsCostProtectStatusGetResponseDataListItem>> CostProtectStatusGetAsync(long advertiserId, List<long> scheduleIds, string token = "") {

@@ -23,7 +23,7 @@ public class OceanEngineMarketingAdvertiserFundApi {
     public async OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>> DailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAdvertiserFundDailyStatResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapAdvertiserFundDailyStatResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse DailyStatRawAsync(JsonValue? query = null, string token = "") {
@@ -34,7 +34,7 @@ public class OceanEngineMarketingAdvertiserFundApi {
     public async OceanEngineResult<MarketingAdvertiserFundGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserFundGetResponseData>.Wrap(raw, MarketingAdvertiserFundGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAdvertiserFundGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingAdvertiserFundGetResponseData> GetAsync(long advertiserId, string grantTypeSplit, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineMarketingAdvertiserFundApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>> TransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/transaction/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAdvertiserFundTransactionGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse TransactionGetRawAsync(JsonValue? query = null, string token = "") {

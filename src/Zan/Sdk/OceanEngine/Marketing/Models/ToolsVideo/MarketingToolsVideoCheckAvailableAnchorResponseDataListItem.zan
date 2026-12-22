@@ -1,39 +1,14 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsVideo;
 
 public class MarketingToolsVideoCheckAvailableAnchorResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 抖音视频ID
-    public long ItemId;
+    public long ItemId = 0L;
     // 是否支持双库存
-    public bool Valid;
-
-    public static MarketingToolsVideoCheckAvailableAnchorResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsVideoCheckAvailableAnchorResponseDataListItem model = new MarketingToolsVideoCheckAvailableAnchorResponseDataListItem();
-        model.RawJson = obj;
-        model.ItemId = OceanEngineJson.GetLong(obj, "item_id", 0L);
-        model.Valid = OceanEngineJson.GetBool(obj, "valid", false);
-        return model;
-    }
-
-    public static List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem> list = new List<MarketingToolsVideoCheckAvailableAnchorResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsVideoCheckAvailableAnchorResponseDataListItem? item = MarketingToolsVideoCheckAvailableAnchorResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsVideoCheckAvailableAnchorResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public bool Valid = false;
 }

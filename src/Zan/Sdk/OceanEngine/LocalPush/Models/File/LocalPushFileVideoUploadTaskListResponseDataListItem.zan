@@ -1,49 +1,21 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.File;
 
 // 任务列表
 public class LocalPushFileVideoUploadTaskListResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 任务处理状态 可选值: PROCESS 处理中 SUCCESS 成功 FAILED 失败
-    public string Status;
+    public string Status = "";
     // 当任务失败后，会返回失败信息
-    public string ErrorMsg;
+    public string ErrorMsg = "";
     // 任务创建时间
-    public string CreateTime;
+    public string CreateTime = "";
     // 任务id
-    public long TaskId;
+    public long TaskId = 0L;
     // 视频信息
-    public LocalPushFileVideoUploadResponseData? VideoInfo;
-
-    public static LocalPushFileVideoUploadTaskListResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushFileVideoUploadTaskListResponseDataListItem model = new LocalPushFileVideoUploadTaskListResponseDataListItem();
-        model.RawJson = obj;
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.ErrorMsg = OceanEngineJson.GetString(obj, "error_msg", "");
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        model.TaskId = OceanEngineJson.GetLong(obj, "task_id", 0L);
-        model.VideoInfo = LocalPushFileVideoUploadResponseData.FromJson(OceanEngineJson.GetValue(obj, "video_info"));
-        return model;
-    }
-
-    public static List<LocalPushFileVideoUploadTaskListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushFileVideoUploadTaskListResponseDataListItem> list = new List<LocalPushFileVideoUploadTaskListResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushFileVideoUploadTaskListResponseDataListItem? item = LocalPushFileVideoUploadTaskListResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushFileVideoUploadTaskListResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public LocalPushFileVideoUploadResponseData VideoInfo = null;
 }

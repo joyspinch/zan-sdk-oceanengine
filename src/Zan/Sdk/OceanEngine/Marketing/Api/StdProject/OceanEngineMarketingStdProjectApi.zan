@@ -21,7 +21,7 @@ public class OceanEngineMarketingStdProjectApi {
     public async OceanEngineResult<MarketingStdProjectCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingStdProjectCreateResponseData>.Wrap(raw, MarketingStdProjectCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingStdProjectCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingStdProjectApi {
     public async OceanEngineResult<OceanEnginePage<MarketingStdProjectListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingStdProjectListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingStdProjectListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingStdProjectListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingStdProjectListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingStdProjectListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineMarketingStdProjectApi {
     public async OceanEngineResult<MarketingStdProjectUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingStdProjectUpdateResponseData>.Wrap(raw, MarketingStdProjectUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingStdProjectUpdateResponseData>(raw);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsMaterialRaiseStatusApi {
     public async OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>>.Wrap(raw, MarketingToolsMaterialRaiseStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>> GetAsync(long advertiserId, List<long> projectIds, string token = "") {

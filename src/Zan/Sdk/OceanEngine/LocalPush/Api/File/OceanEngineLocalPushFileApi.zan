@@ -21,7 +21,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>> CarouselListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/carousel/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileCarouselListResponseDataCarouselListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileCarouselListResponseDataCarouselListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "carousel_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushFileCarouselListResponseDataCarouselListItem>(raw, "carousel_list", "page_info");
     }
 
     public async OceanEngineResponse CarouselListRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData> RebateCommonDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileRebateCommonDownloadCreateTaskResponseData>(raw);
     }
 
     public async OceanEngineResponse RebateCommonDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<JsonValue> RebateCommonDownloadDownloadFileAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/download_file/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> RebateCommonDownloadDownloadFileAsync(long agentId, string taskId, string token = "") {
@@ -61,7 +61,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> RebateCommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/get_download_task_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "query_list"));
+        return OceanEngineResponse.BindList<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>(raw, "query_list");
     }
 
     public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> RebateCommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
@@ -79,7 +79,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData> RebateRebateDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/rebate_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileRebateCommonDownloadCreateTaskResponseData>(raw);
     }
 
     public async OceanEngineResponse RebateRebateDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {
@@ -90,7 +90,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> UploadTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/upload_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileUploadTaskCreateResponseData>.Wrap(raw, LocalPushFileUploadTaskCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileUploadTaskCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> UploadTaskCreateAsync(long localAccountId, string filename, string videoUrl, string token = "") {
@@ -109,7 +109,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>> VideoAwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileVideoAwemeGetResponseDataVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "video_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushFileVideoAwemeGetResponseDataVideoListItem>(raw, "video_list", "page_info");
     }
 
     public async OceanEngineResponse VideoAwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -120,7 +120,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>> VideoGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>>.Wrap(raw, OceanEnginePage<LocalPushFileVideoGetResponseDataVideoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushFileVideoGetResponseDataVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "video_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushFileVideoGetResponseDataVideoListItem>(raw, "video_list", "page_info");
     }
 
     public async OceanEngineResponse VideoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -131,7 +131,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<LocalPushFileVideoUploadResponseData> VideoUploadAsync(LocalPushFileVideoUploadRequest request, string token = "") {
         if (request == null) { request = new LocalPushFileVideoUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileVideoUploadResponseData>.Wrap(raw, LocalPushFileVideoUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileVideoUploadResponseData>(raw);
     }
 
     public async OceanEngineResponse VideoUploadRawAsync(OceanEngineMultipart form, string token = "") {
@@ -142,7 +142,7 @@ public class OceanEngineLocalPushFileApi {
     public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/file/video/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>>.Wrap(raw, LocalPushFileVideoUploadTaskListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<LocalPushFileVideoUploadTaskListResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<LocalPushFileVideoUploadTaskListResponseDataListItem>> VideoUploadTaskListAsync(long localAccountId, List<long> taskIds, string token = "") {

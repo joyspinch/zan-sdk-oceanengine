@@ -1,46 +1,19 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.DpaCategory;
 
 // json返回值
 public class MarketingDpaCategoryGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 分类id
-    public string Id;
+    public string Id = "";
     // 分类名称
-    public string Name;
+    public string Name = "";
     // 父级分类id，没有父级则为-1
-    public string Parent;
+    public string Parent = "";
     // 子级分类，嵌套递归
-    public List<JsonValue> Subs;
-
-    public static MarketingDpaCategoryGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDpaCategoryGetResponseDataListItem model = new MarketingDpaCategoryGetResponseDataListItem();
-        model.RawJson = obj;
-        model.Id = OceanEngineJson.GetString(obj, "id", "");
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.Parent = OceanEngineJson.GetString(obj, "parent", "");
-        model.Subs = OceanEngineJson.GetJsonList(obj, "subs");
-        return model;
-    }
-
-    public static List<MarketingDpaCategoryGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingDpaCategoryGetResponseDataListItem> list = new List<MarketingDpaCategoryGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingDpaCategoryGetResponseDataListItem? item = MarketingDpaCategoryGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingDpaCategoryGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<JsonValue> Subs = new List<JsonValue>();
 }

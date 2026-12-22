@@ -1,55 +1,35 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using Zan.Json;
 using Zan.Sdk.OceanEngine.Marketing.Models.ClueCoupon;
 using Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
-using System;
-using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsSiteTemplate;
 
 // 组件列表
 public class MarketingToolsSiteTemplateCreateResponseDataBricksItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 组件类型，枚举值： BUTTON 按钮组件、 COUPON 卡券组件、 FORM 表单组件、 PICTURE 图片组件、 PICTURE_GROUP 组图...
-    public string TypeField;
+    [JsonProperty("type")]
+    public string TypeField = "";
     // 组件在模板中的位置描述
-    public string Index;
+    public string Index = "";
     // 视频组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemVideo? Video;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemVideo Video = null;
     // 图片组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture? Picture;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture Picture = null;
     // 组图组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureGroup? PictureGroup;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureGroup PictureGroup = null;
     // 文本组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemText? Text;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemText Text = null;
     // 按钮组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemButton? Button;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemButton Button = null;
     // 表单组件描述
-    public MarketingClueFormCreateResponseDataData? Form;
+    public MarketingClueFormCreateResponseDataData Form = null;
     // 发券组件描述
-    public MarketingClueCouponCreateResponseDataData? Coupon;
+    public MarketingClueCouponCreateResponseDataData Coupon = null;
     // 微信小游戏组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatGame? WechatGame;
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatGame WechatGame = null;
     // 微信小程序组件描述
-    public MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatApplet? WechatApplet;
-
-    public static MarketingToolsSiteTemplateCreateResponseDataBricksItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsSiteTemplateCreateResponseDataBricksItem model = new MarketingToolsSiteTemplateCreateResponseDataBricksItem();
-        model.RawJson = obj;
-        model.TypeField = OceanEngineJson.GetString(obj, "type", "");
-        model.Index = OceanEngineJson.GetString(obj, "index", "");
-        model.Video = MarketingToolsSiteTemplateCreateResponseDataBricksItemVideo.FromJson(OceanEngineJson.GetValue(obj, "video"));
-        model.Picture = MarketingToolsSiteTemplateCreateResponseDataBricksItemPicture.FromJson(OceanEngineJson.GetValue(obj, "picture"));
-        model.PictureGroup = MarketingToolsSiteTemplateCreateResponseDataBricksItemPictureGroup.FromJson(OceanEngineJson.GetValue(obj, "picture_group"));
-        model.Text = MarketingToolsSiteTemplateCreateResponseDataBricksItemText.FromJson(OceanEngineJson.GetValue(obj, "text"));
-        model.Button = MarketingToolsSiteTemplateCreateResponseDataBricksItemButton.FromJson(OceanEngineJson.GetValue(obj, "button"));
-        model.Form = MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "form"));
-        model.Coupon = MarketingClueCouponCreateResponseDataData.FromJson(OceanEngineJson.GetValue(obj, "coupon"));
-        model.WechatGame = MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatGame.FromJson(OceanEngineJson.GetValue(obj, "wechat_game"));
-        model.WechatApplet = MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatApplet.FromJson(OceanEngineJson.GetValue(obj, "wechat_applet"));
-        return model;
-    }
+    public MarketingToolsSiteTemplateCreateResponseDataBricksItemWechatApplet WechatApplet = null;
 }

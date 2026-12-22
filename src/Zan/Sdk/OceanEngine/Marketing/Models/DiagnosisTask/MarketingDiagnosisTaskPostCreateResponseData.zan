@@ -1,33 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.DiagnosisTask;
 
 // json返回值
 public class MarketingDiagnosisTaskPostCreateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 成功创建的前测任务id
-    public List<long> TaskIds;
+    public List<long> TaskIds = new List<long>();
     // 创建失败的视频id
-    public MarketingDouplusOrderCloseResponseDataFailList? FailVideoIds;
+    public MarketingDouplusOrderCloseResponseDataFailList FailVideoIds = null;
     // 创建失败的code
-    public string ErrCode;
+    public string ErrCode = "";
     // 创建失败的原因
-    public string ErrMessage;
-
-    public static MarketingDiagnosisTaskPostCreateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDiagnosisTaskPostCreateResponseData model = new MarketingDiagnosisTaskPostCreateResponseData();
-        model.RawJson = obj;
-        model.TaskIds = OceanEngineJson.GetLongList(obj, "task_ids");
-        model.FailVideoIds = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "fail_video_ids"));
-        model.ErrCode = OceanEngineJson.GetString(obj, "err_code", "");
-        model.ErrMessage = OceanEngineJson.GetString(obj, "err_message", "");
-        return model;
-    }
+    public string ErrMessage = "";
 }

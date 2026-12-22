@@ -20,7 +20,7 @@ public class OceanEngineMarketingDpaAssetsApi {
     public async OceanEngineResult<MarketingDpaAssetsDetailReadResponseData> DetailReadAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/assets/detail/read/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaAssetsDetailReadResponseData>.Wrap(raw, MarketingDpaAssetsDetailReadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaAssetsDetailReadResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaAssetsDetailReadResponseData> DetailReadAsync(long advertiserId, List<long> assetIds, string token = "") {
@@ -38,7 +38,7 @@ public class OceanEngineMarketingDpaAssetsApi {
     public async OceanEngineResult<MarketingDpaAssetsListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/assets/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaAssetsListResponseData>.Wrap(raw, MarketingDpaAssetsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaAssetsListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

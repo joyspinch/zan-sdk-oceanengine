@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsMaterialRaiseStatus;
 
 // 素材起量状态列表
 public class MarketingToolsMaterialRaiseStatusGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 当前项目是否支持设置素材一键起量 支持则返回为true，不支持返回为false
-    public bool CanRaise;
+    public bool CanRaise = false;
     // 当前项目设置的素材一键起量状态（若can_raise = false 不返回），枚举值： - true 起量中 - false 不在起量中
-    public bool IsRaising;
-
-    public static MarketingToolsMaterialRaiseStatusGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsMaterialRaiseStatusGetResponseDataListItem model = new MarketingToolsMaterialRaiseStatusGetResponseDataListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.CanRaise = OceanEngineJson.GetBool(obj, "can_raise", false);
-        model.IsRaising = OceanEngineJson.GetBool(obj, "is_raising", false);
-        return model;
-    }
-
-    public static List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem> list = new List<MarketingToolsMaterialRaiseStatusGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsMaterialRaiseStatusGetResponseDataListItem? item = MarketingToolsMaterialRaiseStatusGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsMaterialRaiseStatusGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public bool IsRaising = false;
 }

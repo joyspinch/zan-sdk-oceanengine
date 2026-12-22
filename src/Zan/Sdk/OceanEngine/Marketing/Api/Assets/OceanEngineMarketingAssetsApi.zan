@@ -21,7 +21,7 @@ public class OceanEngineMarketingAssetsApi {
     public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAssetsCreativeComponentCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreativeComponentCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingAssetsApi {
     public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAssetsCreativeComponentGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingAssetsCreativeComponentGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
@@ -52,7 +52,7 @@ public class OceanEngineMarketingAssetsApi {
     public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData>.Wrap(raw, MarketingAssetsCreativeComponentCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAssetsCreativeComponentCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreativeComponentUpdateRawAsync(JsonValue? body = null, string token = "") {

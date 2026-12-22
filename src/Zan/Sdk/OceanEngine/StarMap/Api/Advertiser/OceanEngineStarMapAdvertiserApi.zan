@@ -21,7 +21,7 @@ public class OceanEngineStarMapAdvertiserApi {
     public async OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>> FundDailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapAdvertiserFundDailyStatResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapAdvertiserFundDailyStatResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse FundDailyStatRawAsync(JsonValue? query = null, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineStarMapStarAdUniteTaskItemApi {
     public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task_item/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>>.Wrap(raw, OceanEnginePage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapStarAdUniteTaskItemListResponseDataStatInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "stat_info"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapStarAdUniteTaskItemListResponseDataStatInfoItem>(raw, "stat_info", "page_info");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

@@ -1,61 +1,29 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsCommentReply;
 
 // 回复列表
 public class MarketingToolsCommentReplyGetResponseDataReplyListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 评论id
-    public long CommentId;
+    public long CommentId = 0L;
     // 评论内容
-    public string Text;
+    public string Text = "";
     // 评论创建时间
-    public string CreateTime;
+    public string CreateTime = "";
     // 点赞数
-    public long LikeCount;
+    public long LikeCount = 0L;
     // 评论隐藏状态，允许值： ALL 全部 HIDE 已隐藏 NOT_HIDE 未隐藏
-    public string HideStatus;
+    public string HideStatus = "";
     // 该评论是否置顶，允许值： 0 ：表示不置顶 1 ：表示置顶
-    public long IsStick;
+    public long IsStick = 0L;
     // 评论用户抖音号
-    public string AwemeId;
+    public string AwemeId = "";
     // 评论用户昵称
-    public string AwemeName;
+    public string AwemeName = "";
     // 抖音视频id
-    public long ItemId;
-
-    public static MarketingToolsCommentReplyGetResponseDataReplyListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsCommentReplyGetResponseDataReplyListItem model = new MarketingToolsCommentReplyGetResponseDataReplyListItem();
-        model.RawJson = obj;
-        model.CommentId = OceanEngineJson.GetLong(obj, "comment_id", 0L);
-        model.Text = OceanEngineJson.GetString(obj, "text", "");
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        model.LikeCount = OceanEngineJson.GetLong(obj, "like_count", 0L);
-        model.HideStatus = OceanEngineJson.GetString(obj, "hide_status", "");
-        model.IsStick = OceanEngineJson.GetLong(obj, "is_stick", 0L);
-        model.AwemeId = OceanEngineJson.GetString(obj, "aweme_id", "");
-        model.AwemeName = OceanEngineJson.GetString(obj, "aweme_name", "");
-        model.ItemId = OceanEngineJson.GetLong(obj, "item_id", 0L);
-        return model;
-    }
-
-    public static List<MarketingToolsCommentReplyGetResponseDataReplyListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsCommentReplyGetResponseDataReplyListItem> list = new List<MarketingToolsCommentReplyGetResponseDataReplyListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsCommentReplyGetResponseDataReplyListItem? item = MarketingToolsCommentReplyGetResponseDataReplyListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsCommentReplyGetResponseDataReplyListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long ItemId = 0L;
 }

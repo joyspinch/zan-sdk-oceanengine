@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsLiveAuthorizeApi {
     public async OceanEngineResult<MarketingToolsLiveAuthorizeListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/live_authorize/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLiveAuthorizeListResponseData>.Wrap(raw, MarketingToolsLiveAuthorizeListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsLiveAuthorizeListResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsLiveAuthorizeListResponseData> ListAsync(long advertiserId, List<string> status, long page, long pageSize, string token = "") {

@@ -1,76 +1,43 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
 
 // 消耗指标
 public class QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 计划id
-    public long AdId;
+    public long AdId = 0L;
     // 数据起始时间，当time_granularity有入參时返回
-    public string StartDateTime;
+    public string StartDateTime = "";
     // 用户实际支付金额，单位元
-    public double TotalPayOrderGmvForRoi2;
+    public double TotalPayOrderGmvForRoi2 = 0.0;
     // 整体消耗，单位元
-    public double StatCostForRoi2;
+    public double StatCostForRoi2 = 0.0;
     // 整体支付ROI
-    public double TotalPrepayAndPayOrderRoi2;
+    public double TotalPrepayAndPayOrderRoi2 = 0.0;
     // 整体成交订单数
-    public long TotalPayOrderCountForRoi2;
+    public long TotalPayOrderCountForRoi2 = 0L;
     // 整体成交智能优惠券金额，单位元
-    public double TotalPayOrderCouponAmountForRoi2;
+    public double TotalPayOrderCouponAmountForRoi2 = 0.0;
     // 整体未完结预售订单预估金额，单位元
-    public double TotalUnfinishedEstimateOrderGmvForRoi2;
+    public double TotalUnfinishedEstimateOrderGmvForRoi2 = 0.0;
     // 平台补贴金额，单位元
-    public double TotalEcomPlatformSubsidyAmountForRoi2;
+    public double TotalEcomPlatformSubsidyAmountForRoi2 = 0.0;
     // 整体成交金额，单位元
-    public double TotalPayOrderGmvIncludeCouponForRoi2;
+    public double TotalPayOrderGmvIncludeCouponForRoi2 = 0.0;
     // 净成交ROI
-    public double TotalPrepayAndPaySettleRoi21h;
+    [JsonProperty("total_prepay_and_pay_settle_roi2_1h")]
+    public double TotalPrepayAndPaySettleRoi21h = 0.0;
     // 净成交金额
-    public double TotalOrderSettleAmountForRoi21h;
+    [JsonProperty("total_order_settle_amount_for_roi2_1h")]
+    public double TotalOrderSettleAmountForRoi21h = 0.0;
     // 净成交订单数
-    public long TotalOrderSettleCountForRoi21h;
+    [JsonProperty("total_order_settle_count_for_roi2_1h")]
+    public long TotalOrderSettleCountForRoi21h = 0L;
     // 净成交订单成本
-    public double TotalCostPerPayOrderSettleForRoi21h;
-
-    public static QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem model = new QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem();
-        model.RawJson = obj;
-        model.AdId = OceanEngineJson.GetLong(obj, "ad_id", 0L);
-        model.StartDateTime = OceanEngineJson.GetString(obj, "start_date_time", "");
-        model.TotalPayOrderGmvForRoi2 = OceanEngineJson.GetDouble(obj, "total_pay_order_gmv_for_roi2", 0.0);
-        model.StatCostForRoi2 = OceanEngineJson.GetDouble(obj, "stat_cost_for_roi2", 0.0);
-        model.TotalPrepayAndPayOrderRoi2 = OceanEngineJson.GetDouble(obj, "total_prepay_and_pay_order_roi2", 0.0);
-        model.TotalPayOrderCountForRoi2 = OceanEngineJson.GetLong(obj, "total_pay_order_count_for_roi2", 0L);
-        model.TotalPayOrderCouponAmountForRoi2 = OceanEngineJson.GetDouble(obj, "total_pay_order_coupon_amount_for_roi2", 0.0);
-        model.TotalUnfinishedEstimateOrderGmvForRoi2 = OceanEngineJson.GetDouble(obj, "total_unfinished_estimate_order_gmv_for_roi2", 0.0);
-        model.TotalEcomPlatformSubsidyAmountForRoi2 = OceanEngineJson.GetDouble(obj, "total_ecom_platform_subsidy_amount_for_roi2", 0.0);
-        model.TotalPayOrderGmvIncludeCouponForRoi2 = OceanEngineJson.GetDouble(obj, "total_pay_order_gmv_include_coupon_for_roi2", 0.0);
-        model.TotalPrepayAndPaySettleRoi21h = OceanEngineJson.GetDouble(obj, "total_prepay_and_pay_settle_roi2_1h", 0.0);
-        model.TotalOrderSettleAmountForRoi21h = OceanEngineJson.GetDouble(obj, "total_order_settle_amount_for_roi2_1h", 0.0);
-        model.TotalOrderSettleCountForRoi21h = OceanEngineJson.GetLong(obj, "total_order_settle_count_for_roi2_1h", 0L);
-        model.TotalCostPerPayOrderSettleForRoi21h = OceanEngineJson.GetDouble(obj, "total_cost_per_pay_order_settle_for_roi2_1h", 0.0);
-        return model;
-    }
-
-    public static List<QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem> list = new List<QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem? item = QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanAwemeUniPromotionOrderReportGetResponseDataAdListItem)item); }
-            }
-        }
-        return list;
-    }
+    [JsonProperty("total_cost_per_pay_order_settle_for_roi2_1h")]
+    public double TotalCostPerPayOrderSettleForRoi21h = 0.0;
 }

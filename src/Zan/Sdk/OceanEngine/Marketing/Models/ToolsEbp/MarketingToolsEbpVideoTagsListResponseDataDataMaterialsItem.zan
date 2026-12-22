@@ -1,33 +1,15 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 素材信息
 public class MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 素材ID
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 标签信息
-    public List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem> Tags;
-
-    public static MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItem model = new MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItem();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.Tags = new List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem>();
-        JsonValue? arrTags = OceanEngineJson.GetValue(obj, "tags");
-        if (arrTags != null && arrTags.IsArray()) {
-            for (int i = 0; i < arrTags.Count(); i = i + 1) {
-                MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem? item = MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem.FromJson(arrTags.At(i));
-                if (item != null) { model.Tags.Add((MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem> Tags = new List<MarketingToolsEbpVideoTagsListResponseDataDataMaterialsItemTagsItem>();
 }

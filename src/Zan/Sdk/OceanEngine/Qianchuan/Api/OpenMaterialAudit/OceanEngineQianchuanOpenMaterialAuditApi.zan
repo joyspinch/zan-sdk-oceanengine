@@ -20,7 +20,7 @@ public class OceanEngineQianchuanOpenMaterialAuditApi {
     public async OceanEngineResult<LocalPushOpenMaterialAuditGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/open_material_audit/pro/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushOpenMaterialAuditGetResponseData>.Wrap(raw, LocalPushOpenMaterialAuditGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushOpenMaterialAuditGetResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushOpenMaterialAuditGetResponseData> GetAsync(long advertiserId, string runId, string token = "") {
@@ -38,7 +38,7 @@ public class OceanEngineQianchuanOpenMaterialAuditApi {
     public async OceanEngineResult<string> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/open_material_audit/pro/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "run_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "run_id", "");
     }
 
     public async OceanEngineResult<string> SubmitAsync(long advertiserId, JsonValue? input, string businessType, string token = "") {

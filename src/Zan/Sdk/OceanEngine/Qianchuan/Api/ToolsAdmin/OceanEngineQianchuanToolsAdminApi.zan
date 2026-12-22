@@ -20,7 +20,7 @@ public class OceanEngineQianchuanToolsAdminApi {
     public async OceanEngineResult<LocalPushToolsAdminInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushToolsAdminInfoResponseData>.Wrap(raw, LocalPushToolsAdminInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushToolsAdminInfoResponseData>(raw);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

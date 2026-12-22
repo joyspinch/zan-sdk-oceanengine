@@ -21,7 +21,7 @@ public class OceanEngineStarMapClueApi {
     public async OceanEngineResult<OceanEnginePage<StarMapClueGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/star/clue/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapClueGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<StarMapClueGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapClueGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapClueGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

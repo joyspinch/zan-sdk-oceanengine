@@ -1,37 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
-using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 
+using System.Collections.Generic;
+using Zan.Json;
+using Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 using Zan.Sdk.OceanEngine.Marketing.Models.FileAudio;
 using System;
-using Zan.Json;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsAssetLink;
 
 // json返回值
 public class MarketingToolsAssetLinkListResponseData {
-    public JsonValue? RawJson;
-    public OceanEnginePageInfo? PageInfo;
+    public JsonValue RawJson = null;
+    public OceanEnginePageInfo PageInfo = null;
     // 字节小游戏/小程序列表
-    public List<MarketingToolsAssetLinkListResponseDataListItem> List;
+    public List<MarketingToolsAssetLinkListResponseDataListItem> List = new List<MarketingToolsAssetLinkListResponseDataListItem>();
     // 游标分页信息
-    public MarketingPromotionListResponseDataCursorInfo? CursorInfo;
-
-    public static MarketingToolsAssetLinkListResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsAssetLinkListResponseData model = new MarketingToolsAssetLinkListResponseData();
-        model.RawJson = obj;
-        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        model.List = new List<MarketingToolsAssetLinkListResponseDataListItem>();
-        JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
-        if (arrList != null && arrList.IsArray()) {
-            for (int i = 0; i < arrList.Count(); i = i + 1) {
-                MarketingToolsAssetLinkListResponseDataListItem? item = MarketingToolsAssetLinkListResponseDataListItem.FromJson(arrList.At(i));
-                if (item != null) { model.List.Add((MarketingToolsAssetLinkListResponseDataListItem)item); }
-            }
-        }
-        model.CursorInfo = MarketingPromotionListResponseDataCursorInfo.FromJson(OceanEngineJson.GetValue(obj, "cursor_info"));
-        return model;
-    }
+    public MarketingPromotionListResponseDataCursorInfo CursorInfo = null;
 }

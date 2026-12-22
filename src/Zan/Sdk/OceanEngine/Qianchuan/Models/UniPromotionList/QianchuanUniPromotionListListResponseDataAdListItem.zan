@@ -1,60 +1,19 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionList;
 
 // 全域投放列表
 public class QianchuanUniPromotionListListResponseDataAdListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 营销信息
-    public QianchuanUniPromotionListListResponseDataAdListItemAdInfo? AdInfo;
+    public QianchuanUniPromotionListListResponseDataAdListItemAdInfo AdInfo = null;
     // 主播信息
-    public List<QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem> RoomInfo;
+    public List<QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem> RoomInfo = new List<QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem>();
     // 消耗指标
-    public QianchuanUniPromotionListListResponseDataAdListItemStatsInfo? StatsInfo;
+    public QianchuanUniPromotionListListResponseDataAdListItemStatsInfo StatsInfo = null;
     // 商品信息
-    public List<QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem> ProductInfo;
-
-    public static QianchuanUniPromotionListListResponseDataAdListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanUniPromotionListListResponseDataAdListItem model = new QianchuanUniPromotionListListResponseDataAdListItem();
-        model.RawJson = obj;
-        model.AdInfo = QianchuanUniPromotionListListResponseDataAdListItemAdInfo.FromJson(OceanEngineJson.GetValue(obj, "ad_info"));
-        model.RoomInfo = new List<QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem>();
-        JsonValue? arrRoomInfo = OceanEngineJson.GetValue(obj, "room_info");
-        if (arrRoomInfo != null && arrRoomInfo.IsArray()) {
-            for (int i = 0; i < arrRoomInfo.Count(); i = i + 1) {
-                QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem? item = QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem.FromJson(arrRoomInfo.At(i));
-                if (item != null) { model.RoomInfo.Add((QianchuanUniPromotionListListResponseDataAdListItemRoomInfoItem)item); }
-            }
-        }
-        model.StatsInfo = QianchuanUniPromotionListListResponseDataAdListItemStatsInfo.FromJson(OceanEngineJson.GetValue(obj, "stats_info"));
-        model.ProductInfo = new List<QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem>();
-        JsonValue? arrProductInfo = OceanEngineJson.GetValue(obj, "product_info");
-        if (arrProductInfo != null && arrProductInfo.IsArray()) {
-            for (int i = 0; i < arrProductInfo.Count(); i = i + 1) {
-                QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem? item = QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem.FromJson(arrProductInfo.At(i));
-                if (item != null) { model.ProductInfo.Add((QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<QianchuanUniPromotionListListResponseDataAdListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanUniPromotionListListResponseDataAdListItem> list = new List<QianchuanUniPromotionListListResponseDataAdListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanUniPromotionListListResponseDataAdListItem? item = QianchuanUniPromotionListListResponseDataAdListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanUniPromotionListListResponseDataAdListItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem> ProductInfo = new List<QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem>();
 }

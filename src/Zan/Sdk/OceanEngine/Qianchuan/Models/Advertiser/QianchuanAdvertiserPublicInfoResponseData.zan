@@ -1,40 +1,21 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.LocalPush.Models.Advertiser;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.LocalPush.Models.Advertiser;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Advertiser;
 
 // json返回值
 public class QianchuanAdvertiserPublicInfoResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 返回码,详见【附录-返回码】
-    public long Code;
+    public long Code = 0L;
     // 返回信息,详见【附录-返回码】
-    public string Message;
+    public string Message = "";
     // 客户列表
-    public List<LocalPushAdvertiserPublicInfoResponseDataDataItem> Date;
+    public List<LocalPushAdvertiserPublicInfoResponseDataDataItem> Date = new List<LocalPushAdvertiserPublicInfoResponseDataDataItem>();
     // 请求日志ID
-    public string RequestIdField;
-
-    public static QianchuanAdvertiserPublicInfoResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAdvertiserPublicInfoResponseData model = new QianchuanAdvertiserPublicInfoResponseData();
-        model.RawJson = obj;
-        model.Code = OceanEngineJson.GetLong(obj, "code", 0L);
-        model.Message = OceanEngineJson.GetString(obj, "message", "");
-        model.Date = new List<LocalPushAdvertiserPublicInfoResponseDataDataItem>();
-        JsonValue? arrDate = OceanEngineJson.GetValue(obj, "date");
-        if (arrDate != null && arrDate.IsArray()) {
-            for (int i = 0; i < arrDate.Count(); i = i + 1) {
-                LocalPushAdvertiserPublicInfoResponseDataDataItem? item = LocalPushAdvertiserPublicInfoResponseDataDataItem.FromJson(arrDate.At(i));
-                if (item != null) { model.Date.Add((LocalPushAdvertiserPublicInfoResponseDataDataItem)item); }
-            }
-        }
-        model.RequestIdField = OceanEngineJson.GetString(obj, "request_id", "");
-        return model;
-    }
+    [JsonProperty("request_id")]
+    public string RequestIdField = "";
 }

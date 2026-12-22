@@ -20,7 +20,7 @@ public class OceanEngineMarketingDecorationApi {
     public async OceanEngineResult<MarketingDecorationCouponGetResponseDataData> CouponGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/decoration/coupon/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDecorationCouponGetResponseDataData>.Wrap(raw, MarketingDecorationCouponGetResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
+        return OceanEngineResponse.BindSubData<MarketingDecorationCouponGetResponseDataData>(raw, "data");
     }
 
     public async OceanEngineResult<MarketingDecorationCouponGetResponseDataData> CouponGetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

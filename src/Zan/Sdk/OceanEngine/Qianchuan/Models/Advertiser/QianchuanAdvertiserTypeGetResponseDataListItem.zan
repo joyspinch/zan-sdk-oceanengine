@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Advertiser;
 
 // 客户数据列表
 public class QianchuanAdvertiserTypeGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 账户类型，可选值: SHOP 商家 SHOP_STAR 商家达人 COMMON_STAR 普通达人 AGENT 机构
-    public string EcpType;
+    public string EcpType = "";
     // 客户id
-    public long AdvertiserId;
+    public long AdvertiserId = 0L;
     // 商家类型，可选值: UNKOWN 普通商家 SHOP_RETAIL 即时零售商家
-    public string ShopBusinessType;
-
-    public static QianchuanAdvertiserTypeGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAdvertiserTypeGetResponseDataListItem model = new QianchuanAdvertiserTypeGetResponseDataListItem();
-        model.RawJson = obj;
-        model.EcpType = OceanEngineJson.GetString(obj, "ecp_type", "");
-        model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
-        model.ShopBusinessType = OceanEngineJson.GetString(obj, "shop_business_type", "");
-        return model;
-    }
-
-    public static List<QianchuanAdvertiserTypeGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanAdvertiserTypeGetResponseDataListItem> list = new List<QianchuanAdvertiserTypeGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanAdvertiserTypeGetResponseDataListItem? item = QianchuanAdvertiserTypeGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanAdvertiserTypeGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string ShopBusinessType = "";
 }

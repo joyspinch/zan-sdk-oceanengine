@@ -21,7 +21,7 @@ public class OceanEngineMarketingFilePlayableApi {
     public async OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/playable/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>>.Wrap(raw, MarketingFilePlayableCreateResponseDataDataItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data"));
+        return OceanEngineResponse.BindList<MarketingFilePlayableCreateResponseDataDataItem>(raw, "data");
     }
 
     public async OceanEngineResult<List<MarketingFilePlayableCreateResponseDataDataItem>> CreateAsync(long advertiserId, long appMaterialId, string appId, string materialType, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineMarketingFilePlayableApi {
     public async OceanEngineResult<MarketingFilePlayableListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/playable/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFilePlayableListResponseData>.Wrap(raw, MarketingFilePlayableListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingFilePlayableListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

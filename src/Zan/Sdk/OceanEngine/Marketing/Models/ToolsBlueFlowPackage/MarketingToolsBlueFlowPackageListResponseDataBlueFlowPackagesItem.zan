@@ -1,62 +1,25 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsBlueFlowPackage;
 
 // 蓝海流量包信息列表
 public class MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 蓝海流量包ID
-    public long BlueFlowPackageId;
+    public long BlueFlowPackageId = 0L;
     // 蓝海流量包名称
-    public string BlueFlowPackageName;
+    public string BlueFlowPackageName = "";
     // 流量覆盖比例，返回整数（百分比），范围是0% ～ 100%（周维度更新）
-    public string FlowCoverageRatio;
+    public string FlowCoverageRatio = "";
     // 预计触达流量区间（周维度更新）
-    public List<long> EstimatedReachTrafficRange;
+    public List<long> EstimatedReachTrafficRange = new List<long>();
     // 预估消耗区间（周维度更新）
-    public List<long> EstimatedCostRange;
+    public List<long> EstimatedCostRange = new List<long>();
     // 建议出价区间（周维度更新）
-    public List<long> SuggestedBidRange;
+    public List<long> SuggestedBidRange = new List<long>();
     // 流量包蓝海关键词信息
-    public List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem> BlueFlowKeyword;
-
-    public static MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem model = new MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem();
-        model.RawJson = obj;
-        model.BlueFlowPackageId = OceanEngineJson.GetLong(obj, "blue_flow_package_id", 0L);
-        model.BlueFlowPackageName = OceanEngineJson.GetString(obj, "blue_flow_package_name", "");
-        model.FlowCoverageRatio = OceanEngineJson.GetString(obj, "flow_coverage_ratio", "");
-        model.EstimatedReachTrafficRange = OceanEngineJson.GetLongList(obj, "estimated_reach_traffic_range");
-        model.EstimatedCostRange = OceanEngineJson.GetLongList(obj, "estimated_cost_range");
-        model.SuggestedBidRange = OceanEngineJson.GetLongList(obj, "suggested_bid_range");
-        model.BlueFlowKeyword = new List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem>();
-        JsonValue? arrBlueFlowKeyword = OceanEngineJson.GetValue(obj, "blue_flow_keyword");
-        if (arrBlueFlowKeyword != null && arrBlueFlowKeyword.IsArray()) {
-            for (int i = 0; i < arrBlueFlowKeyword.Count(); i = i + 1) {
-                MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem? item = MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem.FromJson(arrBlueFlowKeyword.At(i));
-                if (item != null) { model.BlueFlowKeyword.Add((MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem> list = new List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem? item = MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem> BlueFlowKeyword = new List<MarketingToolsBlueFlowPackageListResponseDataBlueFlowPackagesItemBlueFlowKeywordItem>();
 }

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsLandingGroupApi {
     public async OceanEngineResult<MarketingToolsLandingGroupCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/landing_group/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLandingGroupCreateResponseData>.Wrap(raw, MarketingToolsLandingGroupCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsLandingGroupCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -31,7 +31,7 @@ public class OceanEngineMarketingToolsLandingGroupApi {
     public async OceanEngineResult<MarketingToolsLandingGroupGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/landing_group/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLandingGroupGetResponseData>.Wrap(raw, MarketingToolsLandingGroupGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsLandingGroupGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsLandingGroupGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineMarketingToolsLandingGroupApi {
     public async OceanEngineResult<JsonValue> SiteOptStatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/landing_group/site_opt_status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data"));
+        return OceanEngineResponse.BindRawSubKey(raw, "data");
     }
 
     public async OceanEngineResult<JsonValue> SiteOptStatusUpdateAsync(long advertiserId, long groupId, JsonValue? data, string token = "") {
@@ -70,7 +70,7 @@ public class OceanEngineMarketingToolsLandingGroupApi {
     public async OceanEngineResult<MarketingToolsLandingGroupUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/landing_group/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsLandingGroupUpdateResponseData>.Wrap(raw, MarketingToolsLandingGroupUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsLandingGroupUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsLandingGroupUpdateResponseData> UpdateAsync(long advertiserId, string groupId, string groupTitle, List<string> appendSites, string token = "") {

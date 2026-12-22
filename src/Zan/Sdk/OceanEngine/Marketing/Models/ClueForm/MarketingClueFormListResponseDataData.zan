@@ -1,34 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using System.Collections.Generic;
+using Zan.Json;
 using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
-using Zan.Json;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ClueForm;
 
 // json返回值
 public class MarketingClueFormListResponseDataData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 分页信息
-    public OceanEnginePageInfo? PageInfo;
+    public OceanEnginePageInfo PageInfo = null;
     // 表单列表
-    public List<MarketingClueFormListResponseDataDataListItem> List;
-
-    public static MarketingClueFormListResponseDataData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingClueFormListResponseDataData model = new MarketingClueFormListResponseDataData();
-        model.RawJson = obj;
-        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        model.List = new List<MarketingClueFormListResponseDataDataListItem>();
-        JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
-        if (arrList != null && arrList.IsArray()) {
-            for (int i = 0; i < arrList.Count(); i = i + 1) {
-                MarketingClueFormListResponseDataDataListItem? item = MarketingClueFormListResponseDataDataListItem.FromJson(arrList.At(i));
-                if (item != null) { model.List.Add((MarketingClueFormListResponseDataDataListItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingClueFormListResponseDataDataListItem> List = new List<MarketingClueFormListResponseDataDataListItem>();
 }

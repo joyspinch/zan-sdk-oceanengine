@@ -1,34 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using System.Collections.Generic;
+using Zan.Json;
 using Zan.Sdk.OceanEngine.ServeMarket.Models.Order;
 using System;
-using Zan.Json;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsThirdSite;
 
 // 返回数据
 public class MarketingToolsThirdSiteGetResponseDataData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 站点列表
-    public List<MarketingToolsThirdSiteGetResponseDataDataListItem> List;
+    public List<MarketingToolsThirdSiteGetResponseDataDataListItem> List = new List<MarketingToolsThirdSiteGetResponseDataDataListItem>();
     // 分页信息
-    public OceanEnginePageInfo? PageInfo;
-
-    public static MarketingToolsThirdSiteGetResponseDataData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsThirdSiteGetResponseDataData model = new MarketingToolsThirdSiteGetResponseDataData();
-        model.RawJson = obj;
-        model.List = new List<MarketingToolsThirdSiteGetResponseDataDataListItem>();
-        JsonValue? arrList = OceanEngineJson.GetValue(obj, "list");
-        if (arrList != null && arrList.IsArray()) {
-            for (int i = 0; i < arrList.Count(); i = i + 1) {
-                MarketingToolsThirdSiteGetResponseDataDataListItem? item = MarketingToolsThirdSiteGetResponseDataDataListItem.FromJson(arrList.At(i));
-                if (item != null) { model.List.Add((MarketingToolsThirdSiteGetResponseDataDataListItem)item); }
-            }
-        }
-        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        return model;
-    }
+    public OceanEnginePageInfo PageInfo = null;
 }

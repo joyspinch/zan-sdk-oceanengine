@@ -1,70 +1,35 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.FileMaterial;
 
 // 素材列表
 public class MarketingFileMaterialDetailResponseDataMaterialsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 素材 id
-    public string MaterialId;
+    public string MaterialId = "";
     // 是否低效素材
-    public bool IsInefficientMaterial;
+    public bool IsInefficientMaterial = false;
     // 是否同质化素材风险-排队投放素材
-    public bool IsSimilarQueueMaterial;
+    public bool IsSimilarQueueMaterial = false;
     // 是否同质化素材风险-未投放预计排队素材
-    public bool IsSimilarExpectedQueueMaterial;
+    public bool IsSimilarExpectedQueueMaterial = false;
     // 是否新同质化素材
-    public bool IsSimilarMaterial;
+    public bool IsSimilarMaterial = false;
     // 是否千川优质素材
-    public bool IsEcpHighQuality;
+    public bool IsEcpHighQuality = false;
     // 是否AD优质素材
-    public bool IsAdHighQuality;
+    public bool IsAdHighQuality = false;
     // 是否是首发素材
-    public bool IsFirstPublishMaterial;
+    public bool IsFirstPublishMaterial = false;
     // 是否AD低质素材
-    public bool IsAdLowQualityMaterial;
+    public bool IsAdLowQualityMaterial = false;
     // 是否千川低质素材
-    public bool IsEcpLowQualityMaterial;
+    public bool IsEcpLowQualityMaterial = false;
     // 当该素材为AD低质素材时，返回低质原因
-    public List<string> MessageAdLowQualityMaterial;
+    public List<string> MessageAdLowQualityMaterial = new List<string>();
     // 当该素材为千川低质素材时，返回低质原因
-    public List<string> MessageEcpLowQualityMaterial;
-
-    public static MarketingFileMaterialDetailResponseDataMaterialsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingFileMaterialDetailResponseDataMaterialsItem model = new MarketingFileMaterialDetailResponseDataMaterialsItem();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetString(obj, "material_id", "");
-        model.IsInefficientMaterial = OceanEngineJson.GetBool(obj, "is_inefficient_material", false);
-        model.IsSimilarQueueMaterial = OceanEngineJson.GetBool(obj, "is_similar_queue_material", false);
-        model.IsSimilarExpectedQueueMaterial = OceanEngineJson.GetBool(obj, "is_similar_expected_queue_material", false);
-        model.IsSimilarMaterial = OceanEngineJson.GetBool(obj, "is_similar_material", false);
-        model.IsEcpHighQuality = OceanEngineJson.GetBool(obj, "is_ecp_high_quality", false);
-        model.IsAdHighQuality = OceanEngineJson.GetBool(obj, "is_ad_high_quality", false);
-        model.IsFirstPublishMaterial = OceanEngineJson.GetBool(obj, "is_first_publish_material", false);
-        model.IsAdLowQualityMaterial = OceanEngineJson.GetBool(obj, "is_ad_low_quality_material", false);
-        model.IsEcpLowQualityMaterial = OceanEngineJson.GetBool(obj, "is_ecp_low_quality_material", false);
-        model.MessageAdLowQualityMaterial = OceanEngineJson.GetStringList(obj, "message_ad_low_quality_material");
-        model.MessageEcpLowQualityMaterial = OceanEngineJson.GetStringList(obj, "message_ecp_low_quality_material");
-        return model;
-    }
-
-    public static List<MarketingFileMaterialDetailResponseDataMaterialsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingFileMaterialDetailResponseDataMaterialsItem> list = new List<MarketingFileMaterialDetailResponseDataMaterialsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingFileMaterialDetailResponseDataMaterialsItem? item = MarketingFileMaterialDetailResponseDataMaterialsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingFileMaterialDetailResponseDataMaterialsItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<string> MessageEcpLowQualityMaterial = new List<string>();
 }

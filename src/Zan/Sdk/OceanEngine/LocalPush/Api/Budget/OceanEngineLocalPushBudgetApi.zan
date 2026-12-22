@@ -21,7 +21,7 @@ public class OceanEngineLocalPushBudgetApi {
     public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>>.Wrap(raw, LocalPushBudgetUpdateResponseDataErrorItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error"));
+        return OceanEngineResponse.BindList<LocalPushBudgetUpdateResponseDataErrorItem>(raw, "error");
     }
 
     public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(long localAccountId, string effectiveMode, string budgetMode, double budget, string token = "") {

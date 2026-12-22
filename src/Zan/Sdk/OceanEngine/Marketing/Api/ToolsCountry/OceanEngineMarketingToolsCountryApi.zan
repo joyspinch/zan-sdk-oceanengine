@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsCountryApi {
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>>.Wrap(raw, LocalPushToolsCountryInfoResponseDataDistrictsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "districts"));
+        return OceanEngineResponse.BindList<LocalPushToolsCountryInfoResponseDataDistrictsItem>(raw, "districts");
     }
 
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(long advertiserId, string language, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsPromotionDiagnosisApi {
     public async OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionAcceptResponseData> SuggestionAcceptAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_diagnosis/suggestion/accept/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionAcceptResponseData>.Wrap(raw, MarketingToolsPromotionDiagnosisSuggestionAcceptResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsPromotionDiagnosisSuggestionAcceptResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionAcceptResponseData> SuggestionAcceptAsync(long promotionId, string diagnosisId, JsonValue? tools, long advertiserId, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineMarketingToolsPromotionDiagnosisApi {
     public async OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionGetResponseData> SuggestionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_diagnosis/suggestion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionGetResponseData>.Wrap(raw, MarketingToolsPromotionDiagnosisSuggestionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsPromotionDiagnosisSuggestionGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsPromotionDiagnosisSuggestionGetResponseData> SuggestionGetAsync(long advertiserId, List<long> promotionIds, List<string> scenes, string token = "") {

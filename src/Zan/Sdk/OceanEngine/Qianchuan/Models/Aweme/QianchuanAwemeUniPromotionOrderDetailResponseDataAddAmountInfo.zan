@@ -1,29 +1,16 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
 
 // 投中续费信息
 public class QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 续费订单金额之和，单位元
-    public long AddAmount;
+    public long AddAmount = 0L;
     // 续费次数
-    public long AddAmountCnt;
+    public long AddAmountCnt = 0L;
     // 续费订单时长之和，单位小时
-    public double AddDeliveryTime;
-
-    public static QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo model = new QianchuanAwemeUniPromotionOrderDetailResponseDataAddAmountInfo();
-        model.RawJson = obj;
-        model.AddAmount = OceanEngineJson.GetLong(obj, "add_amount", 0L);
-        model.AddAmountCnt = OceanEngineJson.GetLong(obj, "add_amount_cnt", 0L);
-        model.AddDeliveryTime = OceanEngineJson.GetDouble(obj, "add_delivery_time", 0.0);
-        return model;
-    }
+    public double AddDeliveryTime = 0.0;
 }

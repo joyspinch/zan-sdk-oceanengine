@@ -20,7 +20,7 @@ public class OceanEngineQianchuanOverallStarProductApi {
     public async OceanEngineResult<QianchuanOverallStarProductGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_star_product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanOverallStarProductGetResponseData>.Wrap(raw, QianchuanOverallStarProductGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanOverallStarProductGetResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanOverallStarProductGetResponseData> GetAsync(long advertiserId, long shopId, long awemeId, JsonValue? pageParams, string token = "") {

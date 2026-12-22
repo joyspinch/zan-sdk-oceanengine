@@ -1,40 +1,15 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Project;
 
 // 删除失败的项目list
 public class LocalPushProjectDeleteResponseDataErrorsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目id
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 错误原因
-    public string ErrorMessage;
-
-    public static LocalPushProjectDeleteResponseDataErrorsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushProjectDeleteResponseDataErrorsItem model = new LocalPushProjectDeleteResponseDataErrorsItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        return model;
-    }
-
-    public static List<LocalPushProjectDeleteResponseDataErrorsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushProjectDeleteResponseDataErrorsItem> list = new List<LocalPushProjectDeleteResponseDataErrorsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushProjectDeleteResponseDataErrorsItem? item = LocalPushProjectDeleteResponseDataErrorsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushProjectDeleteResponseDataErrorsItem)item); }
-            }
-        }
-        return list;
-    }
+    public string ErrorMessage = "";
 }

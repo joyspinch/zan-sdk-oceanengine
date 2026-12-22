@@ -21,7 +21,7 @@ public class OceanEngineQianchuanImageApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanImageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanImageGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanImageGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanImageGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanImageGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanImageGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

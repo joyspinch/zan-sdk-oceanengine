@@ -2,12 +2,13 @@ using System;
 using Zan.Json;
 using Zan.Net.External;
 using Zan.Net.Tls;
+using Zan.Sdk.Core.Http;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.StarMap;
 
 // 巨量星图开放平台客户端。
-public class OceanEngineStarMapClient {
+public class OceanEngineStarMapClient : IDisposable {
     private OceanEngineTransport transport;
 
     public OceanEngineStarMapClient() {
@@ -18,6 +19,11 @@ public class OceanEngineStarMapClient {
         this.transport = transport;
     }
 
+    public void Dispose() {
+        this.transport.Dispose();
+    }
+
+    public SdkHttpPool ConnectionPool { get { return this.transport.ConnectionPool; } }
     public string AccessToken { get { return this.transport.AccessToken; } }
     public string AppAccessToken { get { return this.transport.AppAccessToken; } }
 
@@ -71,6 +77,16 @@ public class OceanEngineStarMapClient {
 
     public OceanEngineStarMapClient SetClientCertificate(string certFile, string keyFile) {
         this.transport.SetClientCertificate(certFile, keyFile);
+        return this;
+    }
+
+    public OceanEngineStarMapClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.WithTokenRefresher(refresher);
+        return this;
+    }
+
+    public OceanEngineStarMapClient WithTrace(SdkRequestTraceFn fn) {
+        this.transport.WithTrace(fn);
         return this;
     }
 

@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileMaterialApi {
     public async OceanEngineResult<List<MarketingFileMaterialBindResponseDataFailListItem>> BindAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/material/bind/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingFileMaterialBindResponseDataFailListItem>>.Wrap(raw, MarketingFileMaterialBindResponseDataFailListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "fail_list"));
+        return OceanEngineResponse.BindList<MarketingFileMaterialBindResponseDataFailListItem>(raw, "fail_list");
     }
 
     public async OceanEngineResponse BindRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingFileMaterialApi {
     public async OceanEngineResult<List<MarketingFileMaterialDetailResponseDataMaterialsItem>> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingFileMaterialDetailResponseDataMaterialsItem>>.Wrap(raw, MarketingFileMaterialDetailResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"));
+        return OceanEngineResponse.BindList<MarketingFileMaterialDetailResponseDataMaterialsItem>(raw, "materials");
     }
 
     public async OceanEngineResult<List<MarketingFileMaterialDetailResponseDataMaterialsItem>> DetailAsync(long advertiserId, List<long> materialIds, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingFileMaterialApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileMaterialListResponseDataMaterialsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileMaterialListResponseDataMaterialsItem>>.Wrap(raw, OceanEnginePage<MarketingFileMaterialListResponseDataMaterialsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileMaterialListResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingFileMaterialListResponseDataMaterialsItem>(raw, "materials", "page_info");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

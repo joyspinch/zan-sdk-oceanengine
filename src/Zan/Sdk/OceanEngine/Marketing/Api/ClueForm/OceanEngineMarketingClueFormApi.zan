@@ -20,7 +20,7 @@ public class OceanEngineMarketingClueFormApi {
     public async OceanEngineResult<MarketingClueFormCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormCreateResponseData>.Wrap(raw, MarketingClueFormCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -31,7 +31,7 @@ public class OceanEngineMarketingClueFormApi {
     public async OceanEngineResult<MarketingClueFormDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormDeleteResponseData>.Wrap(raw, MarketingClueFormDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingClueFormDeleteResponseData> DeleteAsync(long advertiserId, long instanceId, string token = "") {
@@ -49,7 +49,7 @@ public class OceanEngineMarketingClueFormApi {
     public async OceanEngineResult<MarketingClueFormDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormDetailResponseData>.Wrap(raw, MarketingClueFormDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormDetailResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingClueFormDetailResponseData> DetailAsync(long advertiserId, long instanceId, string token = "") {
@@ -67,7 +67,7 @@ public class OceanEngineMarketingClueFormApi {
     public async OceanEngineResult<MarketingClueFormListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormListResponseData>.Wrap(raw, MarketingClueFormListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -78,7 +78,7 @@ public class OceanEngineMarketingClueFormApi {
     public async OceanEngineResult<MarketingClueFormCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormCreateResponseData>.Wrap(raw, MarketingClueFormCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

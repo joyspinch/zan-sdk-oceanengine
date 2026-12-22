@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileEbpVideoApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileEbpVideoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/ebp_video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileEbpVideoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileEbpVideoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileEbpVideoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingFileEbpVideoGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingFileEbpVideoGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {

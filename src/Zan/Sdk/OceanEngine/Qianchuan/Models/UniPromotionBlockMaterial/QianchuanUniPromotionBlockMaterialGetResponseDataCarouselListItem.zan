@@ -1,61 +1,34 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Qianchuan.Models.Carousel;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionBlockMaterial;
 
 // 图文素材
 public class QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 抖音图文id
-    public long CarouselId;
+    public long CarouselId = 0L;
     // 作品标题
-    public string Title;
+    public string Title = "";
     // 作品描述
-    public string Description;
+    public string Description = "";
     // 图片信息
-    public List<QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem> Images;
+    public List<QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem> Images = new List<QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem>();
     // 音频id
-    public string MusicId;
+    public string MusicId = "";
     // 音频地址
-    public string MusicUrl;
+    public string MusicUrl = "";
     // 图文素材库id
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 互动指标
-    public QianchuanCarouselAwemeGetResponseDataImageAggregateListItemMetrics? Metrics;
+    public QianchuanCarouselAwemeGetResponseDataImageAggregateListItemMetrics Metrics = null;
     // 低质量图文
-    public bool IsPoorQuality;
+    public bool IsPoorQuality = false;
     // 图文创建时间
-    public string CreateTime;
+    public string CreateTime = "";
     // 图文挂车的商品id
-    public long ProductId;
-
-    public static QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem model = new QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItem();
-        model.RawJson = obj;
-        model.CarouselId = OceanEngineJson.GetLong(obj, "carousel_id", 0L);
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.Description = OceanEngineJson.GetString(obj, "description", "");
-        model.Images = new List<QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem>();
-        JsonValue? arrImages = OceanEngineJson.GetValue(obj, "images");
-        if (arrImages != null && arrImages.IsArray()) {
-            for (int i = 0; i < arrImages.Count(); i = i + 1) {
-                QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem? item = QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem.FromJson(arrImages.At(i));
-                if (item != null) { model.Images.Add((QianchuanUniPromotionBlockMaterialGetResponseDataCarouselListItemImagesItem)item); }
-            }
-        }
-        model.MusicId = OceanEngineJson.GetString(obj, "music_id", "");
-        model.MusicUrl = OceanEngineJson.GetString(obj, "music_url", "");
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.Metrics = QianchuanCarouselAwemeGetResponseDataImageAggregateListItemMetrics.FromJson(OceanEngineJson.GetValue(obj, "metrics"));
-        model.IsPoorQuality = OceanEngineJson.GetBool(obj, "is_poor_quality", false);
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        model.ProductId = OceanEngineJson.GetLong(obj, "product_id", 0L);
-        return model;
-    }
+    public long ProductId = 0L;
 }

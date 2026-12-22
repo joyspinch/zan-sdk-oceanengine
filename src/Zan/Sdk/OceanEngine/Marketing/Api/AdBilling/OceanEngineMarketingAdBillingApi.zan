@@ -20,7 +20,7 @@ public class OceanEngineMarketingAdBillingApi {
     public async OceanEngineResult<List<long>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/ad_billing/unique_id/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "unique_id_list"));
+        return OceanEngineResponse.BindList<long>(raw, "unique_id_list");
     }
 
     public async OceanEngineResult<List<long>> GetAsync(long advertiserId, long count, string uniqueIdType, string token = "") {

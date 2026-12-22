@@ -1,41 +1,25 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.SharedWallet;
 
 // 资金共享大钱包信息
 public class LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfo {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 大钱包ID
-    public long MainWalletId;
+    public long MainWalletId = 0L;
     // 钱包名称
-    public string WalletName;
+    public string WalletName = "";
     // 钱包描述
-    public string WalletDescription;
+    public string WalletDescription = "";
     // 钱包标签
-    public List<string> WalletLabel;
+    public List<string> WalletLabel = new List<string>();
     // 钱包总余额(单位元)
-    public double TotalBalance;
+    public double TotalBalance = 0.0;
     // 钱包待分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance? UnallocatedBalance;
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance UnallocatedBalance = null;
     // 钱包已分配余额(单位元)
-    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalance? AllocatedBalance;
-
-    public static LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfo? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfo model = new LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfo();
-        model.RawJson = obj;
-        model.MainWalletId = OceanEngineJson.GetLong(obj, "main_wallet_id", 0L);
-        model.WalletName = OceanEngineJson.GetString(obj, "wallet_name", "");
-        model.WalletDescription = OceanEngineJson.GetString(obj, "wallet_description", "");
-        model.WalletLabel = OceanEngineJson.GetStringList(obj, "wallet_label");
-        model.TotalBalance = OceanEngineJson.GetDouble(obj, "total_balance", 0.0);
-        model.UnallocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoUnallocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "unallocated_balance"));
-        model.AllocatedBalance = LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalance.FromJson(OceanEngineJson.GetValue(obj, "allocated_balance"));
-        return model;
-    }
+    public LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalance AllocatedBalance = null;
 }

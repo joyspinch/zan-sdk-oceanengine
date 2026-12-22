@@ -22,7 +22,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/action/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData>.Wrap(raw, MarketingToolsInterestActionActionCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsInterestActionActionCategoryResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsInterestActionActionCategoryResponseData> ActionCategoryAsync(long advertiserId, List<string> actionScene, long actionDays, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>> ActionKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/action/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>>.Wrap(raw, MarketingToolsInterestActionActionKeywordResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsInterestActionActionKeywordResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>> ActionKeywordAsync(long advertiserId, string queryWords, int actionDays, string token = "") {
@@ -60,7 +60,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<QianchuanToolsInterestActionId2wordResponseData> Id2wordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/id2word/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsInterestActionId2wordResponseData>.Wrap(raw, QianchuanToolsInterestActionId2wordResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanToolsInterestActionId2wordResponseData>(raw);
     }
 
     public async OceanEngineResponse Id2wordRawAsync(JsonValue? query = null, string token = "") {
@@ -71,7 +71,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/interest/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData>.Wrap(raw, MarketingToolsInterestActionInterestCategoryResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsInterestActionInterestCategoryResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsInterestActionInterestCategoryResponseData> InterestCategoryAsync(long advertiserId, string token = "") {
@@ -88,7 +88,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>> InterestKeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/interest/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>>.Wrap(raw, MarketingToolsInterestActionActionKeywordResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsInterestActionActionKeywordResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsInterestActionActionKeywordResponseDataListItem>> InterestKeywordAsync(long advertiserId, string queryWords, string token = "") {
@@ -106,7 +106,7 @@ public class OceanEngineQianchuanToolsInterestActionApi {
     public async OceanEngineResult<List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem>> KeywordSuggestAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/interest_action/keyword/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem>>.Wrap(raw, MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "keywords"));
+        return OceanEngineResponse.BindList<MarketingToolsInterestActionId2wordResponseDataDataKeywordsItem>(raw, "keywords");
     }
 
     public async OceanEngineResponse KeywordSuggestRawAsync(JsonValue? query = null, string token = "") {

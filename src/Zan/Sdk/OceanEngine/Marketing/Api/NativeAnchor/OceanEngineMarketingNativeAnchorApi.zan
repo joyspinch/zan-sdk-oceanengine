@@ -21,7 +21,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<MarketingNativeAnchorCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingNativeAnchorCreateResponseData>.Wrap(raw, MarketingNativeAnchorCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingNativeAnchorCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingNativeAnchorCreateResponseData> CreateAsync(long advertiserId, JsonValue? anchorInfo, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<JsonValue> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> DeleteAsync(long advertiserId, string anchorId, string anchorType, string token = "") {
@@ -58,7 +58,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<MarketingNativeAnchorDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/get/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingNativeAnchorDetailResponseData>.Wrap(raw, MarketingNativeAnchorDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingNativeAnchorDetailResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingNativeAnchorDetailResponseData> DetailAsync(List<string> anchorIds, long advertiserId, string anchorType, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingNativeAnchorGetGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingNativeAnchorGetGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingNativeAnchorGetGetResponseDataListItem>> GetGetAsync(long advertiserId, int page, int pageSize, JsonValue? filtering, string token = "") {
@@ -97,7 +97,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<MarketingNativeAnchorGetGetDoc1786414975773770ResponseData> GetGetDoc1786414975773770Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/qrcode_preview/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingNativeAnchorGetGetDoc1786414975773770ResponseData>.Wrap(raw, MarketingNativeAnchorGetGetDoc1786414975773770ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingNativeAnchorGetGetDoc1786414975773770ResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingNativeAnchorGetGetDoc1786414975773770ResponseData> GetGetDoc1786414975773770Async(long advertiserId, List<string> anchorIds, string anchorType, string token = "") {
@@ -116,7 +116,7 @@ public class OceanEngineMarketingNativeAnchorApi {
     public async OceanEngineResult<string> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/native_anchor/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "anchor_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "anchor_id", "");
     }
 
     public async OceanEngineResult<string> UpdateAsync(long advertiserId, JsonValue? anchorInfo, string token = "") {

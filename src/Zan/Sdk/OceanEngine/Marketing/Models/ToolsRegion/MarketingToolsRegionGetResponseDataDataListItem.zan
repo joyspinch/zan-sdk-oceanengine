@@ -1,32 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsRegion;
 
 // 行业列表
 public class MarketingToolsRegionGetResponseDataDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // ID
-    public long Id;
+    public long Id = 0L;
     // 名称
-    public string Name;
+    public string Name = "";
     // 父级id
-    public long ParentId;
+    public long ParentId = 0L;
     // 地域所在层级
-    public string RegionLevel;
-
-    public static MarketingToolsRegionGetResponseDataDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsRegionGetResponseDataDataListItem model = new MarketingToolsRegionGetResponseDataDataListItem();
-        model.RawJson = obj;
-        model.Id = OceanEngineJson.GetLong(obj, "id", 0L);
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.ParentId = OceanEngineJson.GetLong(obj, "parent_id", 0L);
-        model.RegionLevel = OceanEngineJson.GetString(obj, "region_level", "");
-        return model;
-    }
+    public string RegionLevel = "";
 }

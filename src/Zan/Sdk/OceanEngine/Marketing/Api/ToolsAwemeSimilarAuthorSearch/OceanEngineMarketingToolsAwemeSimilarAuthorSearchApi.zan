@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsAwemeSimilarAuthorSearchApi {
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>> AwemeSimilarAuthorSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_similar_author_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>>.Wrap(raw, MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>> AwemeSimilarAuthorSearchAsync(long advertiserId, string awemeId, List<string> behaviors, string token = "") {

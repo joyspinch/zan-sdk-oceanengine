@@ -20,7 +20,7 @@ public class OceanEngineStarMapVasApi {
     public async OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData> GetBoostGroupOptionsAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/vas/get_boost_group_options/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData>.Wrap(raw, StarMapVasGetBoostGroupOptionsResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapVasGetBoostGroupOptionsResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapVasGetBoostGroupOptionsResponseData> GetBoostGroupOptionsAsync(long starId, string token = "") {

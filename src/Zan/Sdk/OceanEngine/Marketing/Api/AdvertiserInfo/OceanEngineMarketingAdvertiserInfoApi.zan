@@ -20,7 +20,7 @@ public class OceanEngineMarketingAdvertiserInfoApi {
     public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushAdvertiserInfoResponseData>.Wrap(raw, LocalPushAdvertiserInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushAdvertiserInfoResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, bool isSearchAgent, string token = "") {

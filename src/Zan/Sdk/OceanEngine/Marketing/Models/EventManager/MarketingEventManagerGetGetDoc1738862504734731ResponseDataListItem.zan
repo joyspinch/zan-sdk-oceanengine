@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.EventManager;
 
 // 共享账户ID（adv+bpid+枚举值）集合
 public class MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 共享类型
-    public string ShareMode;
+    public string ShareMode = "";
     // 共享账号信息
-    public MarketingEventManagerShareResponseDataErrorListItemAccountInfo? AccountInfo;
+    public MarketingEventManagerShareResponseDataErrorListItemAccountInfo AccountInfo = null;
     // 业务线
-    public string AllAccountType;
-
-    public static MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem model = new MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem();
-        model.RawJson = obj;
-        model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
-        model.AccountInfo = MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
-        model.AllAccountType = OceanEngineJson.GetString(obj, "all_account_type", "");
-        return model;
-    }
-
-    public static List<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem> list = new List<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem? item = MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string AllAccountType = "";
 }

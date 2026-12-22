@@ -21,7 +21,7 @@ public class OceanEngineLocalPushImageApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushImageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushImageGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushImageGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushImageGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushImageGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<LocalPushImageGetResponseDataListItem>> GetAsync(long localAccountId, JsonValue? filtering, long pageSize, long page, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineLocalPushImageApi {
     public async OceanEngineResult<LocalPushImageUploadResponseData> UploadAsync(LocalPushImageUploadRequest request, string token = "") {
         if (request == null) { request = new LocalPushImageUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/image/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushImageUploadResponseData>.Wrap(raw, LocalPushImageUploadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushImageUploadResponseData>(raw);
     }
 
     public async OceanEngineResponse UploadRawAsync(OceanEngineMultipart form, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteCopyResponseData> CopyAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/copy/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteCopyResponseData>.Wrap(raw, MarketingToolsSiteCopyResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteCopyResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteCopyResponseData> CopyAsync(long advertiserId, List<string> siteIds, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<string> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "site_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "site_id", "");
     }
 
     public async OceanEngineResult<string> CreateAsync(long advertiserId, string name, JsonValue? bricks, string siteType, string token = "") {
@@ -59,7 +59,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteFormsListResponseData> FormsListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/forms/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteFormsListResponseData>.Wrap(raw, MarketingToolsSiteFormsListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteFormsListResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteFormsListResponseData> FormsListAsync(long advertiserId, long siteId, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsSiteGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsSiteGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsSiteGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsSiteGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -88,7 +88,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteHandselResponseData> HandselAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/handsel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteHandselResponseData>.Wrap(raw, MarketingToolsSiteHandselResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteHandselResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteHandselResponseData> HandselAsync(long advertiserId, List<string> siteIds, List<string> targetAdvertiserIds, string token = "") {
@@ -107,7 +107,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSitePreviewResponseData> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/preview/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSitePreviewResponseData>.Wrap(raw, MarketingToolsSitePreviewResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSitePreviewResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSitePreviewResponseData> PreviewAsync(long advertiserId, string siteId, string token = "") {
@@ -125,7 +125,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteReadResponseData> ReadAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/read/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteReadResponseData>.Wrap(raw, MarketingToolsSiteReadResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteReadResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteReadResponseData> ReadAsync(string advertiserId, string siteId, string token = "") {
@@ -143,7 +143,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteUpdateResponseData>.Wrap(raw, MarketingToolsSiteUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteUpdateResponseData> UpdateAsync(long advertiserId, string siteId, string name, JsonValue? bricks, string token = "") {
@@ -163,7 +163,7 @@ public class OceanEngineMarketingToolsSiteApi {
     public async OceanEngineResult<MarketingToolsSiteUpdateStatusResponseData> UpdateStatusAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/update_status/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteUpdateStatusResponseData>.Wrap(raw, MarketingToolsSiteUpdateStatusResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteUpdateStatusResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteUpdateStatusResponseData> UpdateStatusAsync(long advertiserId, List<string> siteIds, string status, string token = "") {

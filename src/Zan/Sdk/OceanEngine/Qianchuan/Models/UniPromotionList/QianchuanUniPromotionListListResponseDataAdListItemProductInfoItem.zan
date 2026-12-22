@@ -1,32 +1,19 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionList;
 
 // 商品信息
 public class QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 商品ID
-    public long ProductId;
+    public long ProductId = 0L;
     // 商品名称
-    public string ProductName;
+    public string ProductName = "";
     // 商品预览图
-    public string ProductImage;
+    public string ProductImage = "";
     // 推荐理由
-    public List<string> RecommendReasons;
-
-    public static QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem model = new QianchuanUniPromotionListListResponseDataAdListItemProductInfoItem();
-        model.RawJson = obj;
-        model.ProductId = OceanEngineJson.GetLong(obj, "product_id", 0L);
-        model.ProductName = OceanEngineJson.GetString(obj, "product_name", "");
-        model.ProductImage = OceanEngineJson.GetString(obj, "product_image", "");
-        model.RecommendReasons = OceanEngineJson.GetStringList(obj, "recommend_reasons");
-        return model;
-    }
+    public List<string> RecommendReasons = new List<string>();
 }

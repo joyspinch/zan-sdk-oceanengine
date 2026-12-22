@@ -21,7 +21,7 @@ public class OceanEngineMarketingGameAddictionIdApi {
     public async OceanEngineResult<List<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/game_addiction_id/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>>.Wrap(raw, MarketingGameAddictionIdGetResponseDataGameAddictionListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "game_addiction_list"));
+        return OceanEngineResponse.BindList<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>(raw, "game_addiction_list");
     }
 
     public async OceanEngineResult<List<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>> GetAsync(long advertiserId, long assetId, string userName, string token = "") {

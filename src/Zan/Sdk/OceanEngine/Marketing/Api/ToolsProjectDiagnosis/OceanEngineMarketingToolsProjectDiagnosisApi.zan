@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsProjectDiagnosisApi {
     public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_diagnosis/suggestion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>>.Wrap(raw, MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "results"));
+        return OceanEngineResponse.BindList<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>(raw, "results");
     }
 
     public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(List<long> projectIds, long advertiserId, string token = "") {

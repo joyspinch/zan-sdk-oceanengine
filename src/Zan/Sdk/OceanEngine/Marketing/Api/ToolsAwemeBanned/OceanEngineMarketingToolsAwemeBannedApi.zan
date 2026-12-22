@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsAwemeBannedApi {
     public async OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData>.Wrap(raw, MarketingToolsAwemeBannedCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAwemeBannedCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingToolsAwemeBannedApi {
     public async OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAwemeBannedCreateResponseData>.Wrap(raw, MarketingToolsAwemeBannedCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsAwemeBannedCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineMarketingToolsAwemeBannedApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAwemeBannedListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/aweme_banned/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsAwemeBannedListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsAwemeBannedListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsAwemeBannedListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsAwemeBannedListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

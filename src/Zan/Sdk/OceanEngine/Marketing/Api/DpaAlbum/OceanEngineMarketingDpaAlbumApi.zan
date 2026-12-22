@@ -19,7 +19,7 @@ public class OceanEngineMarketingDpaAlbumApi {
     public async OceanEngineResult<string> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/album/create/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "album_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "album_id", "");
     }
 
     public async OceanEngineResult<string> CreateAsync(string albumTitle, long seqNum, JsonValue? videoMetaMico, long appId, string token = "") {

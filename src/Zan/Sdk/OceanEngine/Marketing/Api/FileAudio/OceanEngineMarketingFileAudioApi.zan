@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileAudioApi {
     public async OceanEngineResult<MarketingFileAudioAdResponseDataAudioInfo> AdAsync(MarketingFileAudioAdRequest request, string token = "") {
         if (request == null) { request = new MarketingFileAudioAdRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/file/audio/ad/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFileAudioAdResponseDataAudioInfo>.Wrap(raw, MarketingFileAudioAdResponseDataAudioInfo.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "audio_info")));
+        return OceanEngineResponse.BindSubData<MarketingFileAudioAdResponseDataAudioInfo>(raw, "audio_info");
     }
 
     public async OceanEngineResponse AdRawAsync(OceanEngineMultipart form, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingFileAudioApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileAudioGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/audio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileAudioGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingFileAudioGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileAudioGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingFileAudioGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingFileAudioGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

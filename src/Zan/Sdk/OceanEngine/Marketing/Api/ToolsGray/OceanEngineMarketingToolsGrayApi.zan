@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsGrayApi {
     public async OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/gray/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>>.Wrap(raw, MarketingToolsGrayGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsGrayGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsGrayGetResponseDataListItem>> GetAsync(long advertiserId, List<string> grayKeys, string version, long bpId, string token = "") {

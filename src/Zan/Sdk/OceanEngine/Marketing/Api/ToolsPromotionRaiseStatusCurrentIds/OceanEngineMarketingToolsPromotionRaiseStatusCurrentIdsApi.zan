@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsPromotionRaiseStatusCurrentIdsApi {
     public async OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise_status_current_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData>.Wrap(raw, MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsPromotionRaiseStatusCurrentIdsGetResponseData> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {

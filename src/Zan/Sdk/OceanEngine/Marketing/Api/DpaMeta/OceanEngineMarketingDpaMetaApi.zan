@@ -21,7 +21,7 @@ public class OceanEngineMarketingDpaMetaApi {
     public async OceanEngineResult<List<JsonValue>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/meta/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
+        return OceanEngineResponse.BindList<JsonValue>(raw, "list");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

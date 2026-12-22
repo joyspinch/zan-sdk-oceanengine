@@ -21,7 +21,7 @@ public class OceanEngineMarketingKeywordApi {
     public async OceanEngineResult<MarketingKeywordCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingKeywordCreateResponseData>.Wrap(raw, MarketingKeywordCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingKeywordCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingKeywordCreateResponseData> CreateAsync(long advertiserId, long promotionId, long projectId, JsonValue? keywords, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineMarketingKeywordApi {
     public async OceanEngineResult<MarketingKeywordDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingKeywordDeleteResponseData>.Wrap(raw, MarketingKeywordDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingKeywordDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingKeywordDeleteResponseData> DeleteAsync(long advertiserId, List<long> keywordIds, string token = "") {
@@ -59,7 +59,7 @@ public class OceanEngineMarketingKeywordApi {
     public async OceanEngineResult<List<MarketingKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingKeywordListResponseDataListItem>>.Wrap(raw, MarketingKeywordListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingKeywordListResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingKeywordListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingKeywordApi {
     public async OceanEngineResult<MarketingKeywordUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/keyword/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingKeywordUpdateResponseData>.Wrap(raw, MarketingKeywordUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingKeywordUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingKeywordUpdateResponseData> UpdateAsync(long advertiserId, long promotionId, long projectId, JsonValue? keywords, string token = "") {

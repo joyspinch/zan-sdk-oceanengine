@@ -21,7 +21,7 @@ public class OceanEngineQianchuanOrientationPackageApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanOrientationPackageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/orientation_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanOrientationPackageGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanOrientationPackageGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanOrientationPackageGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanOrientationPackageGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanOrientationPackageGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsQuotaApi {
     public async OceanEngineResult<MarketingToolsQuotaGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/quota/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsQuotaGetResponseData>.Wrap(raw, MarketingToolsQuotaGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsQuotaGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsQuotaGetResponseData> GetAsync(long advertiserId, string campaignType, string deliveryRange, string token = "") {

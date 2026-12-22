@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsSuggestBudgetApi {
     public async OceanEngineResult<List<MarketingToolsSuggestBudgetGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/suggest_budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsSuggestBudgetGetResponseDataListItem>>.Wrap(raw, MarketingToolsSuggestBudgetGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsSuggestBudgetGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsSuggestBudgetGetResponseDataListItem>> GetAsync(long advertiserId, List<long> promotionIds, string token = "") {

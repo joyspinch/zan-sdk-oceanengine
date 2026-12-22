@@ -1,48 +1,20 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.DpaProduct;
 
 public class MarketingDpaProductAvailablesResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 商品库ID
-    public long PlatformId;
+    public long PlatformId = 0L;
     // 商品库名称
-    public string Name;
+    public string Name = "";
     // 商品库行业类型，枚举值 AUTO_NEW 新汽车库 AUTO_OLD 汽车 BASE_HOUSE 基础房产 BEAUTYSALON 美容院 COMMUNI...
-    public string ProductIndustry;
+    public string ProductIndustry = "";
     // 所属账户ID
-    public long AccountId;
+    public long AccountId = 0L;
     // 所属账户类型，枚举值： AD 广告 EBP 升级版巨量引擎工作台 STAR 星图
-    public string AccountType;
-
-    public static MarketingDpaProductAvailablesResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDpaProductAvailablesResponseDataListItem model = new MarketingDpaProductAvailablesResponseDataListItem();
-        model.RawJson = obj;
-        model.PlatformId = OceanEngineJson.GetLong(obj, "platform_id", 0L);
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.ProductIndustry = OceanEngineJson.GetString(obj, "product_industry", "");
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.AccountType = OceanEngineJson.GetString(obj, "account_type", "");
-        return model;
-    }
-
-    public static List<MarketingDpaProductAvailablesResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingDpaProductAvailablesResponseDataListItem> list = new List<MarketingDpaProductAvailablesResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingDpaProductAvailablesResponseDataListItem? item = MarketingDpaProductAvailablesResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingDpaProductAvailablesResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string AccountType = "";
 }

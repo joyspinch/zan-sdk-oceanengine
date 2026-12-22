@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsThirdSiteApi {
     public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/third_site/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData>.Wrap(raw, MarketingToolsThirdSiteDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsThirdSiteDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> DeleteAsync(long advertiserId, long siteId, string token = "") {
@@ -38,7 +38,7 @@ public class OceanEngineMarketingToolsThirdSiteApi {
     public async OceanEngineResult<MarketingToolsThirdSiteGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/third_site/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSiteGetResponseData>.Wrap(raw, MarketingToolsThirdSiteGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsThirdSiteGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsThirdSiteGetResponseData> GetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
@@ -58,7 +58,7 @@ public class OceanEngineMarketingToolsThirdSiteApi {
     public async OceanEngineResult<MarketingToolsThirdSitePreviewResponseData> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/third_site/preview/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSitePreviewResponseData>.Wrap(raw, MarketingToolsThirdSitePreviewResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsThirdSitePreviewResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsThirdSitePreviewResponseData> PreviewAsync(long advertiserId, long siteId, string token = "") {
@@ -76,7 +76,7 @@ public class OceanEngineMarketingToolsThirdSiteApi {
     public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/third_site/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData>.Wrap(raw, MarketingToolsThirdSiteDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsThirdSiteDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseData> UpdateAsync(long advertiserId, string name, long siteId, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingDpaVideoApi {
     public async OceanEngineResult<MarketingDpaVideoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/video/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDpaVideoGetResponseData>.Wrap(raw, MarketingDpaVideoGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaVideoGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaVideoGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {

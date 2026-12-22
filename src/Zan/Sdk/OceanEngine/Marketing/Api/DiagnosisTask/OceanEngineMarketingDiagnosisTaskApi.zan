@@ -21,7 +21,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData> PostCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/agent/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData>.Wrap(raw, MarketingDiagnosisTaskPostCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDiagnosisTaskPostCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse PostCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData> PostCreateDoc1816971004339210Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/adv/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDiagnosisTaskPostCreateResponseData>.Wrap(raw, MarketingDiagnosisTaskPostCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDiagnosisTaskPostCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse PostCreateDoc1816971004339210RawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/agent/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>>.Wrap(raw, MarketingDiagnosisTaskGetGetResponseDataTaskListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "task_list"));
+        return OceanEngineResponse.BindList<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>(raw, "task_list");
     }
 
     public async OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>> GetGetAsync(long agentId, List<long> taskIds, string token = "") {
@@ -61,7 +61,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>> GetGetDoc1816971088404715Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/adv/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>>.Wrap(raw, MarketingDiagnosisTaskGetGetResponseDataTaskListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "task_list"));
+        return OceanEngineResponse.BindList<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>(raw, "task_list");
     }
 
     public async OceanEngineResult<List<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>> GetGetDoc1816971088404715Async(long advertiserId, List<long> taskIds, string token = "") {
@@ -79,7 +79,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>> GetListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/agent/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>>.Wrap(raw, OceanEnginePage<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDiagnosisTaskGetGetResponseDataTaskListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "task_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDiagnosisTaskGetGetResponseDataTaskListItem>(raw, "task_list", "page_info");
     }
 
     public async OceanEngineResponse GetListRawAsync(JsonValue? query = null, string token = "") {
@@ -90,7 +90,7 @@ public class OceanEngineMarketingDiagnosisTaskApi {
     public async OceanEngineResult<OceanEnginePage<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem>> GetListDoc1816971069170691Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/diagnosis_task/adv/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem>>.Wrap(raw, OceanEnginePage<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "task_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingDiagnosisTaskGetListDoc1816971069170691ResponseDataTaskListItem>(raw, "task_list", "page_info");
     }
 
     public async OceanEngineResponse GetListDoc1816971069170691RawAsync(JsonValue? query = null, string token = "") {

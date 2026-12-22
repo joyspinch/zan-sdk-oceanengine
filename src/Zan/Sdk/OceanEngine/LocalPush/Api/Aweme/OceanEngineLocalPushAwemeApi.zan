@@ -21,7 +21,7 @@ public class OceanEngineLocalPushAwemeApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>> AuthorizedGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>>.Wrap(raw, OceanEnginePage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "aweme_id_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushAwemeAuthorizedGetResponseDataAwemeIdListItem>(raw, "aweme_id_list", "page_info");
     }
 
     public async OceanEngineResponse AuthorizedGetRawAsync(JsonValue? query = null, string token = "") {

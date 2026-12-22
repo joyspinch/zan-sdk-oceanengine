@@ -1,37 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
+using System.Collections.Generic;
+using Zan.Json;
 using Zan.Sdk.OceanEngine.StarMap.Models.Clue;
 using System;
-using Zan.Json;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.SharedWallet;
 
 // json返回值
 public class LocalPushSharedWalletGetGetDoc1798465996741772ResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 共享钱包关系
-    public List<LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem> Results;
+    public List<LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem> Results = new List<LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem>();
     // 共享钱包ID
-    public long SharedWalletId;
+    public long SharedWalletId = 0L;
     // 分页信息
-    public OceanEnginePageInfo? PageInfo;
-
-    public static LocalPushSharedWalletGetGetDoc1798465996741772ResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushSharedWalletGetGetDoc1798465996741772ResponseData model = new LocalPushSharedWalletGetGetDoc1798465996741772ResponseData();
-        model.RawJson = obj;
-        model.Results = new List<LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem>();
-        JsonValue? arrResults = OceanEngineJson.GetValue(obj, "results");
-        if (arrResults != null && arrResults.IsArray()) {
-            for (int i = 0; i < arrResults.Count(); i = i + 1) {
-                LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem? item = LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem.FromJson(arrResults.At(i));
-                if (item != null) { model.Results.Add((LocalPushSharedWalletGetGetDoc1798465996741772ResponseDataResultsItem)item); }
-            }
-        }
-        model.SharedWalletId = OceanEngineJson.GetLong(obj, "shared_wallet_id", 0L);
-        model.PageInfo = OceanEnginePageInfo.FromJson(OceanEngineJson.GetValue(obj, "page_info"));
-        return model;
-    }
+    public OceanEnginePageInfo PageInfo = null;
 }

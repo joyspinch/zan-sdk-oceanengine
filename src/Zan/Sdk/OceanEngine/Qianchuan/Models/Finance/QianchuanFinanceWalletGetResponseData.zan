@@ -1,132 +1,81 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Finance;
 
 // json返回值
 public class QianchuanFinanceWalletGetResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 账户总余额
-    public long TotalBalanceAbs;
+    public long TotalBalanceAbs = 0L;
     // 赠款余额
-    public long GrantBalance;
+    public long GrantBalance = 0L;
     // 赠款余额-穿山甲-可用
-    public long UnionValidGrantBalance;
+    public long UnionValidGrantBalance = 0L;
     // 赠款余额-穿山甲-可用
-    public long SearchValidGrantBalance;
+    public long SearchValidGrantBalance = 0L;
     // 赠款余额-巨量信息流-可用
-    public long CommonValidGrantBalance;
+    public long CommonValidGrantBalance = 0L;
     // 赠款余额-通用-可用
-    public long DefaultValidGrantBalance;
+    public long DefaultValidGrantBalance = 0L;
     // 通用余额
-    public long GeneralTotalBalance;
+    public long GeneralTotalBalance = 0L;
     // 通用余额-可用余额
-    public long GeneralBalanceValid;
+    public long GeneralBalanceValid = 0L;
     // 通用余额-可用余额-非赠款
-    public long GeneralBalanceValidNonGrant;
+    public long GeneralBalanceValidNonGrant = 0L;
     // 通用余额-可用余额-赠款-穿山甲
-    public long GeneralBalanceValidGrantUnion;
+    public long GeneralBalanceValidGrantUnion = 0L;
     // 通用余额-可用余额-赠款-巨量搜索
-    public long GeneralBalanceValidGrantSearch;
+    public long GeneralBalanceValidGrantSearch = 0L;
     // 通用余额-可用余额-赠款-巨量信息流
-    public long GeneralBalanceValidGrantCommon;
+    public long GeneralBalanceValidGrantCommon = 0L;
     // 通用余额-可用余额-赠款-通用
-    public long GeneralBalanceValidGrantDefault;
+    public long GeneralBalanceValidGrantDefault = 0L;
     // 通用余额-不可用余额
-    public long GeneralBalanceInvalid;
+    public long GeneralBalanceInvalid = 0L;
     // 通用余额-不可用余额-随心推已下单
-    public long GeneralBalanceInvalidOrder;
+    public long GeneralBalanceInvalidOrder = 0L;
     // 通用余额-不可用余额-冻结
-    public long GeneralBalanceInvalidFrozen;
+    public long GeneralBalanceInvalidFrozen = 0L;
     // 品牌余额
-    public long BrandBalance;
+    public long BrandBalance = 0L;
     // 品牌余额-可用余额
-    public long BrandBalanceValid;
+    public long BrandBalanceValid = 0L;
     // 品牌余额-可用余额-非赠款
-    public long BrandBalanceValidNonGrant;
+    public long BrandBalanceValidNonGrant = 0L;
     // 品牌余额-可用余额-赠款
-    public long BrandBalanceValidGrant;
+    public long BrandBalanceValidGrant = 0L;
     // 品牌余额-不可用余额
-    public long BrandBalanceInvalid;
+    public long BrandBalanceInvalid = 0L;
     // 品牌余额-不可用余额-冻结
-    public long BrandBalanceInvalidFrozen;
+    public long BrandBalanceInvalidFrozen = 0L;
     // 消返红包余额
-    public long DeductionCouponBalance;
+    public long DeductionCouponBalance = 0L;
     // 消返红包余额（通用）
-    public long DeductionCouponBalanceAll;
+    public long DeductionCouponBalanceAll = 0L;
     // 消返红包余额（代投）
-    public long DeductionCouponBalanceOther;
+    public long DeductionCouponBalanceOther = 0L;
     // 消返红包余额（自投）
-    public long DeductionCouponBalanceSelf;
+    public long DeductionCouponBalanceSelf = 0L;
     // 15天内赠款到期金额
-    public long GrantExpiring;
+    public long GrantExpiring = 0L;
     // 共享赠款余额
-    public long ShareBalance;
+    public long ShareBalance = 0L;
     // 共享赠款余额-可用余额
-    public long ShareBalanceValid;
+    public long ShareBalanceValid = 0L;
     // 共享赠款余额-30天内到期余额
-    public long ShareBalanceExpiring;
+    public long ShareBalanceExpiring = 0L;
     // 共享赠款余额-可用余额-赠款-穿山甲
-    public long ShareBalanceValidGrantUnion;
+    public long ShareBalanceValidGrantUnion = 0L;
     // 共享赠款余额-可用余额-赠款-巨量搜索
-    public long ShareBalanceValidGrantSearch;
+    public long ShareBalanceValidGrantSearch = 0L;
     // 共享赠款余额-可用余额-赠款-巨量信息流
-    public long ShareBalanceValidGrantCommon;
+    public long ShareBalanceValidGrantCommon = 0L;
     // 共享赠款余额-可用余额-赠款-通用
-    public long ShareBalanceValidGrantDefault;
+    public long ShareBalanceValidGrantDefault = 0L;
     // 共享赠款余额到期详情
-    public List<QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem> ShareExpiringDetailList;
-
-    public static QianchuanFinanceWalletGetResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanFinanceWalletGetResponseData model = new QianchuanFinanceWalletGetResponseData();
-        model.RawJson = obj;
-        model.TotalBalanceAbs = OceanEngineJson.GetLong(obj, "total_balance_abs", 0L);
-        model.GrantBalance = OceanEngineJson.GetLong(obj, "grant_balance", 0L);
-        model.UnionValidGrantBalance = OceanEngineJson.GetLong(obj, "union_valid_grant_balance", 0L);
-        model.SearchValidGrantBalance = OceanEngineJson.GetLong(obj, "search_valid_grant_balance", 0L);
-        model.CommonValidGrantBalance = OceanEngineJson.GetLong(obj, "common_valid_grant_balance", 0L);
-        model.DefaultValidGrantBalance = OceanEngineJson.GetLong(obj, "default_valid_grant_balance", 0L);
-        model.GeneralTotalBalance = OceanEngineJson.GetLong(obj, "general_total_balance", 0L);
-        model.GeneralBalanceValid = OceanEngineJson.GetLong(obj, "general_balance_valid", 0L);
-        model.GeneralBalanceValidNonGrant = OceanEngineJson.GetLong(obj, "general_balance_valid_non_grant", 0L);
-        model.GeneralBalanceValidGrantUnion = OceanEngineJson.GetLong(obj, "general_balance_valid_grant_union", 0L);
-        model.GeneralBalanceValidGrantSearch = OceanEngineJson.GetLong(obj, "general_balance_valid_grant_search", 0L);
-        model.GeneralBalanceValidGrantCommon = OceanEngineJson.GetLong(obj, "general_balance_valid_grant_common", 0L);
-        model.GeneralBalanceValidGrantDefault = OceanEngineJson.GetLong(obj, "general_balance_valid_grant_default", 0L);
-        model.GeneralBalanceInvalid = OceanEngineJson.GetLong(obj, "general_balance_invalid", 0L);
-        model.GeneralBalanceInvalidOrder = OceanEngineJson.GetLong(obj, "general_balance_invalid_order", 0L);
-        model.GeneralBalanceInvalidFrozen = OceanEngineJson.GetLong(obj, "general_balance_invalid_frozen", 0L);
-        model.BrandBalance = OceanEngineJson.GetLong(obj, "brand_balance", 0L);
-        model.BrandBalanceValid = OceanEngineJson.GetLong(obj, "brand_balance_valid", 0L);
-        model.BrandBalanceValidNonGrant = OceanEngineJson.GetLong(obj, "brand_balance_valid_non_grant", 0L);
-        model.BrandBalanceValidGrant = OceanEngineJson.GetLong(obj, "brand_balance_valid_grant", 0L);
-        model.BrandBalanceInvalid = OceanEngineJson.GetLong(obj, "brand_balance_invalid", 0L);
-        model.BrandBalanceInvalidFrozen = OceanEngineJson.GetLong(obj, "brand_balance_invalid_frozen", 0L);
-        model.DeductionCouponBalance = OceanEngineJson.GetLong(obj, "deduction_coupon_balance", 0L);
-        model.DeductionCouponBalanceAll = OceanEngineJson.GetLong(obj, "deduction_coupon_balance_all", 0L);
-        model.DeductionCouponBalanceOther = OceanEngineJson.GetLong(obj, "deduction_coupon_balance_other", 0L);
-        model.DeductionCouponBalanceSelf = OceanEngineJson.GetLong(obj, "deduction_coupon_balance_self", 0L);
-        model.GrantExpiring = OceanEngineJson.GetLong(obj, "grant_expiring", 0L);
-        model.ShareBalance = OceanEngineJson.GetLong(obj, "share_balance", 0L);
-        model.ShareBalanceValid = OceanEngineJson.GetLong(obj, "share_balance_valid", 0L);
-        model.ShareBalanceExpiring = OceanEngineJson.GetLong(obj, "share_balance_expiring", 0L);
-        model.ShareBalanceValidGrantUnion = OceanEngineJson.GetLong(obj, "share_balance_valid_grant_union", 0L);
-        model.ShareBalanceValidGrantSearch = OceanEngineJson.GetLong(obj, "share_balance_valid_grant_search", 0L);
-        model.ShareBalanceValidGrantCommon = OceanEngineJson.GetLong(obj, "share_balance_valid_grant_common", 0L);
-        model.ShareBalanceValidGrantDefault = OceanEngineJson.GetLong(obj, "share_balance_valid_grant_default", 0L);
-        model.ShareExpiringDetailList = new List<QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem>();
-        JsonValue? arrShareExpiringDetailList = OceanEngineJson.GetValue(obj, "share_expiring_detail_list");
-        if (arrShareExpiringDetailList != null && arrShareExpiringDetailList.IsArray()) {
-            for (int i = 0; i < arrShareExpiringDetailList.Count(); i = i + 1) {
-                QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem? item = QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem.FromJson(arrShareExpiringDetailList.At(i));
-                if (item != null) { model.ShareExpiringDetailList.Add((QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem> ShareExpiringDetailList = new List<QianchuanFinanceWalletGetResponseDataShareExpiringDetailListItem>();
 }

@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsExtremeMaterialLimitApi {
     public async OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/extreme_material_limit/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>>.Wrap(raw, MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "records"));
+        return OceanEngineResponse.BindList<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>(raw, "records");
     }
 
     public async OceanEngineResult<List<MarketingToolsExtremeMaterialLimitGetResponseDataRecordsItem>> GetAsync(long advertiserId, string startDate, string endDate, string notificationType, string token = "") {

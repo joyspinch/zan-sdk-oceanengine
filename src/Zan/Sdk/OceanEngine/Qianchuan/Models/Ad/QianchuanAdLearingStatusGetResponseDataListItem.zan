@@ -1,40 +1,15 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Ad;
 
 // 计划列表
 public class QianchuanAdLearingStatusGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 学习期状态，允许值： LEARNING （学习期） LEARNED （学习期结束） LEARN_FAILED （学习期失败) DEFAULT ：无学习期状...
-    public string Status;
+    public string Status = "";
     // 计划id
-    public long AdId;
-
-    public static QianchuanAdLearingStatusGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAdLearingStatusGetResponseDataListItem model = new QianchuanAdLearingStatusGetResponseDataListItem();
-        model.RawJson = obj;
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.AdId = OceanEngineJson.GetLong(obj, "ad_id", 0L);
-        return model;
-    }
-
-    public static List<QianchuanAdLearingStatusGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanAdLearingStatusGetResponseDataListItem> list = new List<QianchuanAdLearingStatusGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanAdLearingStatusGetResponseDataListItem? item = QianchuanAdLearingStatusGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanAdLearingStatusGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long AdId = 0L;
 }

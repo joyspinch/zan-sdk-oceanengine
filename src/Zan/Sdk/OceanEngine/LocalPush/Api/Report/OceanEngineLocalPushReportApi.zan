@@ -21,7 +21,7 @@ public class OceanEngineLocalPushReportApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushReportAccountGetResponseDataDataListItem>> AccountGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/account/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushReportAccountGetResponseDataDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushReportAccountGetResponseDataDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushReportAccountGetResponseDataDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "data_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushReportAccountGetResponseDataDataListItem>(raw, "data_list", "page_info");
     }
 
     public async OceanEngineResponse AccountGetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineLocalPushReportApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushReportAudienceGetResponseDataListItem>> AudienceGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/audience/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushReportAudienceGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<LocalPushReportAudienceGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushReportAudienceGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushReportAudienceGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse AudienceGetRawAsync(JsonValue? query = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineLocalPushReportApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushReportMaterialGetResponseDataMaterialListItem>> MaterialGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushReportMaterialGetResponseDataMaterialListItem>>.Wrap(raw, OceanEnginePage<LocalPushReportMaterialGetResponseDataMaterialListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushReportMaterialGetResponseDataMaterialListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "material_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushReportMaterialGetResponseDataMaterialListItem>(raw, "material_list", "page_info");
     }
 
     public async OceanEngineResponse MaterialGetRawAsync(JsonValue? query = null, string token = "") {
@@ -54,7 +54,7 @@ public class OceanEngineLocalPushReportApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushReportProjectGetResponseDataProjectListItem>> ProjectGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/project/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushReportProjectGetResponseDataProjectListItem>>.Wrap(raw, OceanEnginePage<LocalPushReportProjectGetResponseDataProjectListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushReportProjectGetResponseDataProjectListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "project_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushReportProjectGetResponseDataProjectListItem>(raw, "project_list", "page_info");
     }
 
     public async OceanEngineResponse ProjectGetRawAsync(JsonValue? query = null, string token = "") {
@@ -65,7 +65,7 @@ public class OceanEngineLocalPushReportApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushReportPromotionGetResponseDataPromotionListItem>> PromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/report/promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushReportPromotionGetResponseDataPromotionListItem>>.Wrap(raw, OceanEnginePage<LocalPushReportPromotionGetResponseDataPromotionListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushReportPromotionGetResponseDataPromotionListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "promotion_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushReportPromotionGetResponseDataPromotionListItem>(raw, "promotion_list", "page_info");
     }
 
     public async OceanEngineResponse PromotionGetRawAsync(JsonValue? query = null, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsVideoCoverApi {
     public async OceanEngineResult<MarketingToolsVideoCoverSuggestResponseData> SuggestAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/video_cover/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsVideoCoverSuggestResponseData>.Wrap(raw, MarketingToolsVideoCoverSuggestResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsVideoCoverSuggestResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsVideoCoverSuggestResponseData> SuggestAsync(long advertiserId, string videoId, string token = "") {

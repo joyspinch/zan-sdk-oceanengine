@@ -21,7 +21,7 @@ public class OceanEngineQianchuanToolsLogSearchApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanToolsLogSearchLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanToolsLogSearchLogSearchResponseDataLogsItem>>.Wrap(raw, OceanEnginePage<QianchuanToolsLogSearchLogSearchResponseDataLogsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanToolsLogSearchLogSearchResponseDataLogsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "logs"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanToolsLogSearchLogSearchResponseDataLogsItem>(raw, "logs", "page_info");
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

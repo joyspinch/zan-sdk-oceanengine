@@ -20,7 +20,7 @@ public class OceanEngineMarketingPrepayChargeApi {
     public async OceanEngineResult<MarketingPrepayChargeCreateResponseDataRemittanceInfo> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/prepay_charge/generate_fix_remiattance_code/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingPrepayChargeCreateResponseDataRemittanceInfo>.Wrap(raw, MarketingPrepayChargeCreateResponseDataRemittanceInfo.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "remittance_info")));
+        return OceanEngineResponse.BindSubData<MarketingPrepayChargeCreateResponseDataRemittanceInfo>(raw, "remittance_info");
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {

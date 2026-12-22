@@ -1,42 +1,21 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Promotion;
 
 // 标题素材
 public class MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 素材ID
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 创意标题
-    public string Title;
+    public string Title = "";
     // 动态词包ID
-    public List<long> WordList;
+    public List<long> WordList = new List<long>();
     // 搜索关键词列表
-    public List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem> BidwordList;
+    public List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem> BidwordList = new List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem>();
     // DPA词包ID列表
-    public List<long> DpaWordList;
-
-    public static MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItem model = new MarketingPromotionListResponseDataListItemPromotionMaterialsTitleMaterialListItem();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.WordList = OceanEngineJson.GetLongList(obj, "word_list");
-        model.BidwordList = new List<MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem>();
-        JsonValue? arrBidwordList = OceanEngineJson.GetValue(obj, "bidword_list");
-        if (arrBidwordList != null && arrBidwordList.IsArray()) {
-            for (int i = 0; i < arrBidwordList.Count(); i = i + 1) {
-                MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem? item = MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem.FromJson(arrBidwordList.At(i));
-                if (item != null) { model.BidwordList.Add((MarketingPromotionListResponseDataListItemPromotionMaterialsTextAbstractListItemBidwordListItem)item); }
-            }
-        }
-        model.DpaWordList = OceanEngineJson.GetLongList(obj, "dpa_word_list");
-        return model;
-    }
+    public List<long> DpaWordList = new List<long>();
 }

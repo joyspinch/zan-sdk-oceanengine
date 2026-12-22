@@ -22,7 +22,7 @@ public class OceanEngineQianchuanCarouselApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>>.Wrap(raw, OceanEnginePage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanCarouselAwemeGetResponseDataImageAggregateListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "image_aggregate_list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>(raw, "image_aggregate_list", "page_info");
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineQianchuanCarouselApi {
     public async OceanEngineResult<MarketingCarouselCreateResponseDataCarousel> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/carousel/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingCarouselCreateResponseDataCarousel>.Wrap(raw, MarketingCarouselCreateResponseDataCarousel.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "carousel")));
+        return OceanEngineResponse.BindSubData<MarketingCarouselCreateResponseDataCarousel>(raw, "carousel");
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -44,7 +44,7 @@ public class OceanEngineQianchuanCarouselApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanCarouselGetResponseDataCarouselsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanCarouselGetResponseDataCarouselsItem>>.Wrap(raw, OceanEnginePage<QianchuanCarouselGetResponseDataCarouselsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanCarouselGetResponseDataCarouselsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "carousels"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanCarouselGetResponseDataCarouselsItem>(raw, "carousels", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

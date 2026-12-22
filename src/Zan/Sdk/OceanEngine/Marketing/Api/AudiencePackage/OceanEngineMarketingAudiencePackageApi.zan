@@ -21,7 +21,7 @@ public class OceanEngineMarketingAudiencePackageApi {
     public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAudiencePackageCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingAudiencePackageApi {
     public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAudiencePackageCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> DeleteAsync(long advertiserId, long audiencePackageId, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingAudiencePackageApi {
     public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>>.Wrap(raw, OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAudiencePackageGetResponseDataAudiencePackagesItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "audience_packages"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>(raw, "audience_packages", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -70,7 +70,7 @@ public class OceanEngineMarketingAudiencePackageApi {
     public async OceanEngineResult<MarketingAudiencePackageCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/audience_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAudiencePackageCreateResponseData>.Wrap(raw, MarketingAudiencePackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAudiencePackageCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

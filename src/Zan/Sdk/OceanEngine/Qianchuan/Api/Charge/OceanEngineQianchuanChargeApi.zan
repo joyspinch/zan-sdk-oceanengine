@@ -20,7 +20,7 @@ public class OceanEngineQianchuanChargeApi {
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/result/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushChargeResultResponseData>.Wrap(raw, LocalPushChargeResultResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushChargeResultResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(long advertiserId, long chargeOrderId, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineLocalPushAccountApi {
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>>.Wrap(raw, StarMapAccountFundGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<StarMapAccountFundGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(List<long> accountIds, string accountType, string grantTypeSplit, string token = "") {

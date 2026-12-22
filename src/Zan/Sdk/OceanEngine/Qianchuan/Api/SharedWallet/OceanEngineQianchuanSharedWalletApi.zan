@@ -21,7 +21,7 @@ public class OceanEngineQianchuanSharedWalletApi {
     public async OceanEngineResult<MarketingSharedWalletPostCreateResponseData> PostCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/shared_relation/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingSharedWalletPostCreateResponseData>.Wrap(raw, MarketingSharedWalletPostCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingSharedWalletPostCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse PostCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineQianchuanSharedWalletApi {
     public async OceanEngineResult<JsonValue> PostCreateDoc1859153664497792Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/sub_wallet/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse PostCreateDoc1859153664497792RawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineQianchuanSharedWalletApi {
     public async OceanEngineResult<QianchuanSharedWalletGetGetResponseData> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_operation_log/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanSharedWalletGetGetResponseData>.Wrap(raw, QianchuanSharedWalletGetGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanSharedWalletGetGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetGetRawAsync(JsonValue? query = null, string token = "") {
@@ -54,7 +54,7 @@ public class OceanEngineQianchuanSharedWalletApi {
     public async OceanEngineResult<MarketingSharedWalletGetGetDoc1848384541742468ResponseData> GetGetDoc1848384544714243Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_adv_operation_log/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingSharedWalletGetGetDoc1848384541742468ResponseData>.Wrap(raw, MarketingSharedWalletGetGetDoc1848384541742468ResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingSharedWalletGetGetDoc1848384541742468ResponseData>(raw);
     }
 
     public async OceanEngineResponse GetGetDoc1848384544714243RawAsync(JsonValue? query = null, string token = "") {
@@ -65,7 +65,7 @@ public class OceanEngineQianchuanSharedWalletApi {
     public async OceanEngineResult<QianchuanSharedWalletSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/budget/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanSharedWalletSubmitResponseData>.Wrap(raw, QianchuanSharedWalletSubmitResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanSharedWalletSubmitResponseData>(raw);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {

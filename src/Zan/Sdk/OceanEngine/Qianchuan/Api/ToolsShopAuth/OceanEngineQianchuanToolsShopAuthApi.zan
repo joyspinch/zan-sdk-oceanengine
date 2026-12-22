@@ -19,7 +19,7 @@ public class OceanEngineQianchuanToolsShopAuthApi {
     public async OceanEngineResult<JsonValue> ShopAuthAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/shop_auth/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> ShopAuthAsync(long advertiserId, long shopId, string shopAuthTimeType, string endTime, string token = "") {

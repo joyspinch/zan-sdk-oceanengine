@@ -1,23 +1,12 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsTaskRaise;
 
 // 返回数据
 public class MarketingToolsTaskRaiseCreateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 任务id
-    public long ReportId;
-
-    public static MarketingToolsTaskRaiseCreateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsTaskRaiseCreateResponseData model = new MarketingToolsTaskRaiseCreateResponseData();
-        model.RawJson = obj;
-        model.ReportId = OceanEngineJson.GetLong(obj, "report_id", 0L);
-        return model;
-    }
+    public long ReportId = 0L;
 }

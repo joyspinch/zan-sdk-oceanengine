@@ -21,7 +21,7 @@ public class OceanEngineLocalPushProductApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushProductGetResponseDataProductsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushProductGetResponseDataProductsItem>>.Wrap(raw, OceanEnginePage<LocalPushProductGetResponseDataProductsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushProductGetResponseDataProductsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "products"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushProductGetResponseDataProductsItem>(raw, "products", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineLocalPushProductApi {
     public async OceanEngineResult<List<long>> GetByPoiidsAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/product/get_by_poiids/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<long>>.Wrap(raw, OceanEngineJson.GetLongList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "product_ids"));
+        return OceanEngineResponse.BindList<long>(raw, "product_ids");
     }
 
     public async OceanEngineResult<List<long>> GetByPoiidsAsync(long localAccountId, List<long> poiIds, string localDeliveryScene, string token = "") {

@@ -1,50 +1,18 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Interest;
 
 // 兴趣类目
 public class LocalPushInterestCategoryResponseDataCategoryItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 兴趣类目id
-    public long Id;
+    public long Id = 0L;
     // 兴趣类目名称
-    public string ValueField;
+    [JsonProperty("value")]
+    public string ValueField = "";
     // 兴趣子类目
-    public List<LocalPushInterestCategoryResponseDataCategoryItemChildrenItem> Children;
-
-    public static LocalPushInterestCategoryResponseDataCategoryItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushInterestCategoryResponseDataCategoryItem model = new LocalPushInterestCategoryResponseDataCategoryItem();
-        model.RawJson = obj;
-        model.Id = OceanEngineJson.GetLong(obj, "id", 0L);
-        model.ValueField = OceanEngineJson.GetString(obj, "value", "");
-        model.Children = new List<LocalPushInterestCategoryResponseDataCategoryItemChildrenItem>();
-        JsonValue? arrChildren = OceanEngineJson.GetValue(obj, "children");
-        if (arrChildren != null && arrChildren.IsArray()) {
-            for (int i = 0; i < arrChildren.Count(); i = i + 1) {
-                LocalPushInterestCategoryResponseDataCategoryItemChildrenItem? item = LocalPushInterestCategoryResponseDataCategoryItemChildrenItem.FromJson(arrChildren.At(i));
-                if (item != null) { model.Children.Add((LocalPushInterestCategoryResponseDataCategoryItemChildrenItem)item); }
-            }
-        }
-        return model;
-    }
-
-    public static List<LocalPushInterestCategoryResponseDataCategoryItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushInterestCategoryResponseDataCategoryItem> list = new List<LocalPushInterestCategoryResponseDataCategoryItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushInterestCategoryResponseDataCategoryItem? item = LocalPushInterestCategoryResponseDataCategoryItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushInterestCategoryResponseDataCategoryItem)item); }
-            }
-        }
-        return list;
-    }
+    public List<LocalPushInterestCategoryResponseDataCategoryItemChildrenItem> Children = new List<LocalPushInterestCategoryResponseDataCategoryItemChildrenItem>();
 }

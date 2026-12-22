@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Tools;
 
 // 行政区域信息
 public class LocalPushToolsCountryInfoResponseDataDistrictsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 行政区域code
-    public string Code;
+    public string Code = "";
     // 行政区域名称
-    public string Name;
+    public string Name = "";
     // 行政区域类型 COUNTRY 表示国家 STATE 表示国家 REGION 表示区域
-    public string Description;
-
-    public static LocalPushToolsCountryInfoResponseDataDistrictsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushToolsCountryInfoResponseDataDistrictsItem model = new LocalPushToolsCountryInfoResponseDataDistrictsItem();
-        model.RawJson = obj;
-        model.Code = OceanEngineJson.GetString(obj, "code", "");
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.Description = OceanEngineJson.GetString(obj, "description", "");
-        return model;
-    }
-
-    public static List<LocalPushToolsCountryInfoResponseDataDistrictsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushToolsCountryInfoResponseDataDistrictsItem> list = new List<LocalPushToolsCountryInfoResponseDataDistrictsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushToolsCountryInfoResponseDataDistrictsItem? item = LocalPushToolsCountryInfoResponseDataDistrictsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushToolsCountryInfoResponseDataDistrictsItem)item); }
-            }
-        }
-        return list;
-    }
+    public string Description = "";
 }

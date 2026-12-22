@@ -21,7 +21,7 @@ public class OceanEngineLocalPushMarketPageListApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/market_page_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>>.Wrap(raw, OceanEnginePage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushMarketPageGetResponseDataMarkPageInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "mark_page_id_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>(raw, "mark_page_id_list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

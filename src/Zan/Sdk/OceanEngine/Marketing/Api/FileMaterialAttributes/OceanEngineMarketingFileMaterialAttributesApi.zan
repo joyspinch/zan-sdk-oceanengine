@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileMaterialAttributesApi {
     public async OceanEngineResult<OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material_attributes/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>>.Wrap(raw, OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingFileMaterialAttributesListResponseDataMaterialsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "materials"), "page"));
+        return OceanEngineResponse.BindPage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>(raw, "materials", "page");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

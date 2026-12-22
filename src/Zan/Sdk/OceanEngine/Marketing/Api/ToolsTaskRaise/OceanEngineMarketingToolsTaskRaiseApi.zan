@@ -22,7 +22,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     public async OceanEngineResult<MarketingToolsTaskRaiseCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsTaskRaiseCreateResponseData>.Wrap(raw, MarketingToolsTaskRaiseCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsTaskRaiseCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     public async OceanEngineResult<MarketingToolsTaskRaiseDataGetResponseData> DataGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsTaskRaiseDataGetResponseData>.Wrap(raw, MarketingToolsTaskRaiseDataGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsTaskRaiseDataGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsTaskRaiseDataGetResponseData> DataGetAsync(long advertiserId, long reportId, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsTaskRaiseGetResponseDataReportsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "reports"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsTaskRaiseGetResponseDataReportsItem>(raw, "reports", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(long advertiserId, long page, long pageSize, string platformVersion, string token = "") {
@@ -71,7 +71,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     public async OceanEngineResult<string> OptimizationIdsGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/optimization_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "status", ""));
+        return OceanEngineResponse.BindStringKey(raw, "status", "");
     }
 
     public async OceanEngineResult<string> OptimizationIdsGetAsync(long advertiserId, string platformVersion, string token = "") {
@@ -89,7 +89,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
     public async OceanEngineResult<JsonValue> StatusStopAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/status/stop/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> StatusStopAsync(long advertiserId, long reportId, string token = "") {

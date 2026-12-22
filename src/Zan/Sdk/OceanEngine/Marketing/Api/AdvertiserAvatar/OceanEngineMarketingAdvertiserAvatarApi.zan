@@ -20,7 +20,7 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     public async OceanEngineResult<MarketingAdvertiserAvatarGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/avatar/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserAvatarGetResponseData>.Wrap(raw, MarketingAdvertiserAvatarGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingAdvertiserAvatarGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingAdvertiserAvatarGetResponseData> GetAsync(long advertiserId, string token = "") {
@@ -37,7 +37,7 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     public async OceanEngineResult<string> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/avatar/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "advertiser_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "advertiser_id", "");
     }
 
     public async OceanEngineResult<string> SubmitAsync(long advertiserId, string imageId, string sourceInfo, string token = "") {
@@ -56,7 +56,7 @@ public class OceanEngineMarketingAdvertiserAvatarApi {
     public async OceanEngineResult<string> UploadAsync(MarketingAdvertiserAvatarUploadRequest request, string token = "") {
         if (request == null) { request = new MarketingAdvertiserAvatarUploadRequest(); }
         OceanEngineResponse raw = await this.client.PostMultipartAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/avatar/upload/", request.BuildMultipart(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "image_id", ""));
+        return OceanEngineResponse.BindStringKey(raw, "image_id", "");
     }
 
     public async OceanEngineResponse UploadRawAsync(OceanEngineMultipart form, string token = "") {

@@ -22,7 +22,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<QianchuanReportAllPromotionGetResponseData> AllPromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/all_promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanReportAllPromotionGetResponseData>.Wrap(raw, QianchuanReportAllPromotionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanReportAllPromotionGetResponseData>(raw);
     }
 
     public async OceanEngineResponse AllPromotionGetRawAsync(JsonValue? query = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<QianchuanReportLiveGetResponseData> LiveGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/live/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanReportLiveGetResponseData>.Wrap(raw, QianchuanReportLiveGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanReportLiveGetResponseData>(raw);
     }
 
     public async OceanEngineResponse LiveGetRawAsync(JsonValue? query = null, string token = "") {
@@ -44,7 +44,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<List<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>> LongTransferOrderConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>>.Wrap(raw, QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "custom_config_datas"));
+        return OceanEngineResponse.BindList<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>(raw, "custom_config_datas");
     }
 
     public async OceanEngineResult<List<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>> LongTransferOrderConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
@@ -62,7 +62,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> LongTransferOrderDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>>.Wrap(raw, OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportCustomGetResponseDataRowsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "rows"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
     }
 
     public async OceanEngineResponse LongTransferOrderDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -73,7 +73,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> TodayLiveRoomDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/today_live/room/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>>.Wrap(raw, OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportCustomGetResponseDataRowsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "rows"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
     }
 
     public async OceanEngineResponse TodayLiveRoomDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -84,7 +84,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>> UniPromotionConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>>.Wrap(raw, QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "custom_config_datas"));
+        return OceanEngineResponse.BindList<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>(raw, "custom_config_datas");
     }
 
     public async OceanEngineResult<List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>> UniPromotionConfigGetAsync(long advertiserId, List<string> dataTopics, string dataPeriod, string token = "") {
@@ -103,7 +103,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> UniPromotionDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>>.Wrap(raw, OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingReportCustomGetResponseDataRowsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "rows"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
     }
 
     public async OceanEngineResponse UniPromotionDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -114,7 +114,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>> UniPromotionDimensionDataAuthorGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/author/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse UniPromotionDimensionDataAuthorGetRawAsync(JsonValue? query = null, string token = "") {
@@ -125,7 +125,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>> UniPromotionDimensionDataRoomGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/room/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse UniPromotionDimensionDataRoomGetRawAsync(JsonValue? query = null, string token = "") {
@@ -136,7 +136,7 @@ public class OceanEngineQianchuanReportApi {
     public async OceanEngineResult<QianchuanReportUniPromotionGetResponseData> UniPromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanReportUniPromotionGetResponseData>.Wrap(raw, QianchuanReportUniPromotionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanReportUniPromotionGetResponseData>(raw);
     }
 
     public async OceanEngineResponse UniPromotionGetRawAsync(JsonValue? query = null, string token = "") {

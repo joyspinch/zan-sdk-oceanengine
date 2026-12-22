@@ -204,7 +204,7 @@ def scalar_zan_type(field: dict) -> str:
         return "long"
     if ftype in ("string", "url", "json string", "date", "datetime"):
         return "string"
-    return "JsonValue?"
+    return "JsonValue"
 
 
 def array_elem_zan_type(field: dict) -> tuple[str, dict | None]:
@@ -252,6 +252,23 @@ class ModelCollector:
         self.used_types.add(name)
         return name
 
+    @staticmethod
+    def _to_snake_json(s: str) -> str:
+        out = []
+        for i, ch in enumerate(s):
+            if "A" <= ch <= "Z":
+                if i > 0:
+                    prev = s[i - 1]
+                    if prev != "_":
+                        prev_lower_or_digit = ("a" <= prev <= "z") or ("0" <= prev <= "9")
+                        next_lower = ("A" <= prev <= "Z") and (i + 1 < len(s)) and ("a" <= s[i + 1] <= "z")
+                        if prev_lower_or_digit or next_lower:
+                            out.append("_")
+                out.append(ch.lower())
+            else:
+                out.append(ch)
+        return "".join(out)
+
     def emit_model(self, class_name: str, fields: list[dict], is_response: bool = False,
                    direct_array: str = "", comment: str = "") -> str:
         lines: list[str] = []
@@ -261,17 +278,16 @@ class ModelCollector:
 
         used_members = set()
         if is_response:
-            lines.append("    public int StatusCode;")
-            lines.append("    public string RequestId;")
-            lines.append("    public string Raw;")
-            lines.append("    public JsonValue? RawJson;")
-            lines.append("    public JsonValue? DataJson;")
+            lines.append("    public int StatusCode = 0;")
+            lines.append('    public string RequestId = "";')
+            lines.append('    public string Raw = "";')
+            lines.append("    public JsonValue RawJson = null;")
+            lines.append("    public JsonValue DataJson = null;")
             used_members.update({"StatusCode", "RequestId", "Raw", "RawJson", "DataJson"})
         else:
-            lines.append("    public JsonValue? RawJson;")
+            lines.append("    public JsonValue RawJson = null;")
             used_members.add("RawJson")
 
-        parsed_fields = []
         for f in fields:
             raw_name = (f.get("name") or "").strip()
             if not raw_name:
@@ -286,107 +302,37 @@ class ModelCollector:
                 sub_name = self.alloc_type(class_name + pascal(raw_name))
                 self.emit_model(sub_name, children, is_response=False,
                                 comment=f.get("description") or "")
-                zan_type = f"{sub_name}?"
-                kind = ("submodel", sub_name)
+                zan_type, init_val = sub_name, "null"
             elif ftype == "array":
                 elem_type, elem_schema = array_elem_zan_type(f)
                 if elem_type == "SUBMODEL" and elem_schema is not None:
                     sub_name = self.alloc_type(class_name + pascal(raw_name) + "Item")
                     self.emit_model(sub_name, elem_schema.get("children") or [],
                                     is_response=False, comment=f.get("description") or "")
-                    zan_type = f"List<{sub_name}>"
-                    kind = ("submodel_list", sub_name)
+                    zan_type, init_val = f"List<{sub_name}>", f"new List<{sub_name}>()"
                 elif elem_type in ("string", "int", "long", "double", "bool", "JsonValue"):
-                    zan_type = f"List<{elem_type}>"
-                    kind = (f"list_{elem_type}", "")
+                    zan_type, init_val = f"List<{elem_type}>", f"new List<{elem_type}>()"
                 else:
-                    zan_type = "JsonValue?"
-                    kind = ("json", "")
+                    zan_type, init_val = "JsonValue", "null"
             elif ftype in ("number[]",):
-                zan_type = "List<long>"
-                kind = ("list_long", "")
+                zan_type, init_val = "List<long>", "new List<long>()"
             elif ftype in ("object[]",):
-                zan_type = "List<JsonValue>"
-                kind = ("list_JsonValue", "")
+                zan_type, init_val = "List<JsonValue>", "new List<JsonValue>()"
             else:
                 zan_type = scalar_zan_type(f)
-                kind = ("scalar", zan_type)
+                init_map = {"string": '""', "int": "0", "long": "0L", "double": "0.0", "bool": "false"}
+                init_val = init_map.get(zan_type, "null")
 
             desc = strip_comment(f.get("description") or "", 80)
             if desc:
                 lines.append(f"    // {desc}")
-            lines.append(f"    public {zan_type} {prop_name};")
-            parsed_fields.append((raw_name, prop_name, zan_type, kind))
+            if prop_name != raw_name and self._to_snake_json(prop_name) != raw_name:
+                lines.append(f"    [JsonProperty({json.dumps(raw_name, ensure_ascii=False)})]")
+            lines.append(f"    public {zan_type} {prop_name} = {init_val};")
 
-        lines.append("")
-        if is_response:
-            lines.append(f"    public static {class_name} FromResponse(OceanEngineResponse resp) {{")
-            lines.append(f"        {class_name} model = new {class_name}();")
-            lines.append("        model.StatusCode = resp.StatusCode;")
-            lines.append("        model.RequestId = resp.RequestId;")
-            lines.append("        model.Raw = resp.Raw;")
-            lines.append("        model.RawJson = resp.Value;")
-            lines.append("        model.DataJson = resp.Data;")
-            lines.append("        JsonValue? root = resp.Value;")
-            source_var = "root"
-        else:
-            lines.append(f"    public static {class_name}? FromJson(JsonValue? obj) {{")
-            lines.append("        obj = OceanEngineJson.UnwrapObject(obj);")
-            lines.append("        if (obj == null) { return null; }")
-            lines.append(f"        {class_name} model = new {class_name}();")
-            lines.append("        model.RawJson = obj;")
-            source_var = "obj"
-
-        for raw_name, prop_name, zan_type, (kind, sub_name) in parsed_fields:
-            key_lit = json.dumps(raw_name, ensure_ascii=False)
-            src = source_var
-            if is_response and raw_name == direct_array and direct_array:
-                src = "(resp.Data != null ? resp.Data : root)"
-            if kind == "submodel":
-                lines.append(f"        model.{prop_name} = {sub_name}.FromJson(OceanEngineJson.GetValue({src}, {key_lit}));")
-            elif kind == "submodel_list":
-                lines.append(f"        model.{prop_name} = new List<{sub_name}>();")
-                lines.append(f"        JsonValue? arr{prop_name} = OceanEngineJson.GetValue({src}, {key_lit});")
-                lines.append(f"        if (arr{prop_name} != null && arr{prop_name}.IsArray()) {{")
-                lines.append(f"            for (int i = 0; i < arr{prop_name}.Count(); i = i + 1) {{")
-                lines.append(f"                {sub_name}? item = {sub_name}.FromJson(arr{prop_name}.At(i));")
-                lines.append(f"                if (item != null) {{ model.{prop_name}.Add(({sub_name})item); }}")
-                lines.append("            }")
-                lines.append("        }")
-            elif kind == "list_string":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetStringList({src}, {key_lit});")
-            elif kind == "list_int":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetIntList({src}, {key_lit});")
-            elif kind == "list_long":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetLongList({src}, {key_lit});")
-            elif kind == "list_double":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetDoubleList({src}, {key_lit});")
-            elif kind == "list_bool":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetBoolList({src}, {key_lit});")
-            elif kind == "list_JsonValue":
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetJsonList({src}, {key_lit});")
-            elif kind == "scalar":
-                if sub_name == "string":
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetString({src}, {key_lit}, \"\");")
-                elif sub_name == "int":
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetInt({src}, {key_lit}, 0);")
-                elif sub_name == "long":
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetLong({src}, {key_lit}, 0L);")
-                elif sub_name == "double":
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetDouble({src}, {key_lit}, 0.0);")
-                elif sub_name == "bool":
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetBool({src}, {key_lit}, false);")
-                else:
-                    lines.append(f"        model.{prop_name} = OceanEngineJson.GetValue({src}, {key_lit});")
-            else:
-                lines.append(f"        model.{prop_name} = OceanEngineJson.GetValue({src}, {key_lit});")
-
-        lines.append("        return model;")
-        lines.append("    }")
         lines.append("}")
         self.classes.append(lines)
         return class_name
-
 
 def build_request_class(req_class: str, fields: list[dict], http_method: str,
                         is_multipart: bool, comment: str) -> list[str]:
@@ -564,7 +510,9 @@ def chunk_and_write_models(out_dir: pathlib.Path, ns: str, class_blocks: list[li
             continue
         body_text = "\n".join(block)
         usings: list[str] = []
-        if re.search(r"\b(List|Dictionary|Exception|Convert|DateTime)\b", body_text):
+        if re.search(r"\b(List|Dictionary)\b", body_text):
+            usings.append("using System.Collections.Generic;")
+        if re.search(r"\b(Exception|Convert|DateTime)\b", body_text):
             usings.append("using System;")
         if re.search(r"\b(JsonValue|Json|JsonProperty)\b", body_text):
             usings.append("using Zan.Json;")
@@ -663,24 +611,33 @@ def generate_spi(spi_contracts: list[tuple[dict, list[str]]]) -> list[pathlib.Pa
         "// 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。",
         "",
         "using System;",
-        "using Zan.Json;",
-        "using Zan.Security.Cryptography;",
         "using System.Text;",
+        "using Zan.Json;",
+        "using Zan.Sdk.Core;",
+        "using Zan.Security.Cryptography;",
         "",
         "namespace Zan.Sdk.OceanEngine.Spi;",
         "",
-        "// 巨量引擎 SPI 消息回调验签与 Webhook Challenge 解析。",
+        "// 巨量引擎 SPI 消息回调验签、Webhook Challenge 解析与强类型事件宽容绑定。",
         "public class OceanEngineSpi {",
-        "    // 使用 X-Open-Signature 的小写十六进制值与未经解析的原始 HTTP 请求体字节验签。",
+        "    // 使用 X-Open-Signature 的小写十六进制值与未经解析的原始 HTTP 请求体字节常量时间验签。",
         "    public static bool VerifySignature(string secretKey, byte[] rawBody, string signature) {",
         "        if (secretKey == null || rawBody == null || signature == null) { return false; }",
         "        if (secretKey.Length == 0 || signature.Length != 64) { return false; }",
-        "        string expected = Hex.Encode(Hmac.Sha256(Encoding.GetBytes(secretKey), rawBody)).ToLower();",
-        "        int diff = 0;",
-        "        for (int i = 0; i < 64; i = i + 1) {",
-        "            diff = diff | (expected[i] ^ signature[i]);",
-        "        }",
-        "        return diff == 0;",
+        "        string expected = SdkSign.ToHex(Hmac.Sha256(Encoding.GetBytes(secretKey), rawBody), false);",
+        "        return SdkSign.FixedTimeEquals(expected, signature);",
+        "    }",
+        "",
+        "    // 零二次序列化宽容绑定 SPI 回调强类型事件载荷。",
+        "    public static T? BindEvent<T>(string rawBodyJson) where T : class {",
+        "        if (rawBodyJson == null || rawBodyJson.Length == 0) { return null; }",
+        "        return Json.Bind<T>(rawBodyJson);",
+        "    }",
+        "",
+        "    public static T? BindEvent<T>(JsonValue? payload) where T : class {",
+        "        JsonValue? obj = SdkJsonCoerce.UnwrapObject(payload);",
+        "        if (obj == null) { return null; }",
+        "        return Json.Bind<T>((JsonValue)obj);",
         "    }",
         "",
         "    // 解析 SPI 推送 JSON 中的 service_label（若缺失则返回空串）。",
@@ -689,7 +646,7 @@ def generate_spi(spi_contracts: list[tuple[dict, list[str]]]) -> list[pathlib.Pa
         "        try {",
         "            JsonValue? root = JsonValue.Parse(rawBodyJson);",
         "            if (root != null && root.IsObject()) { return root.Str(\"service_label\", \"\"); }",
-        "        } catch (Exception e) { }",
+        "        } catch (Exception e) { /* best-effort: fall back on malformed optional input */ }",
         "        return \"\";",
         "    }",
         "",
@@ -706,7 +663,7 @@ def generate_spi(spi_contracts: list[tuple[dict, list[str]]]) -> list[pathlib.Pa
         "                    return resp.ToJson();",
         "                }",
         "            }",
-        "        } catch (Exception e) { }",
+        "        } catch (Exception e) { /* best-effort: fall back on malformed optional input */ }",
         "        return \"\";",
         "    }",
         "}",
@@ -870,7 +827,7 @@ def main() -> None:
                         f"        OceanEngineResponse raw = await this.client.PostJsonAsync({gw}, {path_lit}, "
                         f"request.BodyObject(), {cred}, token{da_arg});"
                     )
-                api_methods.append(f"        return {resp_cls}.FromResponse(raw);")
+                api_methods.append(f"        return OceanEngineResponse.BindEnvelope<{resp_cls}>(raw);")
                 api_methods.append("    }")
                 api_methods.append("")
 

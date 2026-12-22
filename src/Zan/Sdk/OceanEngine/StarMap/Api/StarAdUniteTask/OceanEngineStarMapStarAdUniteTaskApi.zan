@@ -21,7 +21,7 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
     public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData>.Wrap(raw, StarMapStarAdUniteTaskDetailResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<StarMapStarAdUniteTaskDetailResponseData>(raw);
     }
 
     public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(long starId, long demandId, string statStartDate, string statEndDate, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
     public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>>.Wrap(raw, OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), StarMapStarAdUniteTaskListResponseDataDemandsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "demands"), "page_info"));
+        return OceanEngineResponse.BindPage<StarMapStarAdUniteTaskListResponseDataDemandsItem>(raw, "demands", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(long starId, int page, int pageSize, JsonValue? filtering, string token = "") {

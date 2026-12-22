@@ -1,52 +1,23 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Report;
 
 // 直播间受众分析数据
 public class MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 年龄
-    public string Age;
+    public string Age = "";
     // 性别
-    public string Gender;
+    public string Gender = "";
     // 城市
-    public string City;
+    public string City = "";
     // 平台
-    public string Platform;
+    public string Platform = "";
     // 省份
-    public string ProvinceName;
+    public string ProvinceName = "";
     // 指标字段
-    public MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItemFields? Fields;
-
-    public static MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem model = new MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem();
-        model.RawJson = obj;
-        model.Age = OceanEngineJson.GetString(obj, "age", "");
-        model.Gender = OceanEngineJson.GetString(obj, "gender", "");
-        model.City = OceanEngineJson.GetString(obj, "city", "");
-        model.Platform = OceanEngineJson.GetString(obj, "platform", "");
-        model.ProvinceName = OceanEngineJson.GetString(obj, "province_name", "");
-        model.Fields = MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItemFields.FromJson(OceanEngineJson.GetValue(obj, "fields"));
-        return model;
-    }
-
-    public static List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem> list = new List<MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem? item = MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public MarketingReportReportLiveRoomAudiencePortraitGetResponseDataListItemFields Fields = null;
 }

@@ -1,24 +1,33 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
 using System;
-using Zan.Json;
-using Zan.Security.Cryptography;
 using System.Text;
+using Zan.Json;
+using Zan.Sdk.Core;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.OceanEngine.Spi;
 
-// 巨量引擎 SPI 消息回调验签与 Webhook Challenge 解析。
+// 巨量引擎 SPI 消息回调验签、Webhook Challenge 解析与强类型事件宽容绑定。
 public class OceanEngineSpi {
-    // 使用 X-Open-Signature 的小写十六进制值与未经解析的原始 HTTP 请求体字节验签。
+    // 使用 X-Open-Signature 的小写十六进制值与未经解析的原始 HTTP 请求体字节常量时间验签。
     public static bool VerifySignature(string secretKey, byte[] rawBody, string signature) {
         if (secretKey == null || rawBody == null || signature == null) { return false; }
         if (secretKey.Length == 0 || signature.Length != 64) { return false; }
-        string expected = Hex.Encode(Hmac.Sha256(Encoding.GetBytes(secretKey), rawBody)).ToLower();
-        int diff = 0;
-        for (int i = 0; i < 64; i = i + 1) {
-            diff = diff | (expected[i] ^ signature[i]);
-        }
-        return diff == 0;
+        string expected = SdkSign.ToHex(Hmac.Sha256(Encoding.GetBytes(secretKey), rawBody), false);
+        return SdkSign.FixedTimeEquals(expected, signature);
+    }
+
+    // 零二次序列化宽容绑定 SPI 回调强类型事件载荷。
+    public static T? BindEvent<T>(string rawBodyJson) where T : class {
+        if (rawBodyJson == null || rawBodyJson.Length == 0) { return null; }
+        return Json.Bind<T>(rawBodyJson);
+    }
+
+    public static T? BindEvent<T>(JsonValue? payload) where T : class {
+        JsonValue? obj = SdkJsonCoerce.UnwrapObject(payload);
+        if (obj == null) { return null; }
+        return Json.Bind<T>((JsonValue)obj);
     }
 
     // 解析 SPI 推送 JSON 中的 service_label（若缺失则返回空串）。

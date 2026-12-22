@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     public async OceanEngineResult<List<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem>>.Wrap(raw, MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "conflict"));
+        return OceanEngineResponse.BindList<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem>(raw, "conflict");
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     public async OceanEngineResult<JsonValue> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> DeleteAsync(long advertiserId, List<string> promotionWordIds, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     public async OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData>.Wrap(raw, MarketingToolsKeywordsBidRatioGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsKeywordsBidRatioGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsKeywordsBidRatioGetResponseData> GetAsync(long advertiserId, JsonValue? filtering, string token = "") {
@@ -68,7 +68,7 @@ public class OceanEngineMarketingToolsKeywordsBidRatioApi {
     public async OceanEngineResult<JsonValue> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_bid_ratio/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> UpdateAsync(long advertiserId, string promotionWordId, double bidRatio, List<long> projectIds, string token = "") {

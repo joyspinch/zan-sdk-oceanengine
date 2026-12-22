@@ -21,7 +21,7 @@ public class OceanEngineMarketingRecommendApi {
     public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/recommend/video/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>>.Wrap(raw, MarketingRecommendVideoListResponseDataRecommendVideoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "recommend_video_list"));
+        return OceanEngineResponse.BindList<MarketingRecommendVideoListResponseDataRecommendVideoListItem>(raw, "recommend_video_list");
     }
 
     public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(long advertiserId, List<string> awemeId, long projectId, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsActionTextApi {
     public async OceanEngineResult<MarketingToolsActionTextGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/action_text/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsActionTextGetResponseData>.Wrap(raw, MarketingToolsActionTextGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsActionTextGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsActionTextGetResponseData> GetAsync(long advertiserId, string landingType, string advancedCreativeType, long industry, string token = "") {

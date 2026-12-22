@@ -20,7 +20,7 @@ public class OceanEngineQianchuanToolsGrayApi {
     public async OceanEngineResult<QianchuanToolsGrayGrayResponseData> GrayAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/gray/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanToolsGrayGrayResponseData>.Wrap(raw, QianchuanToolsGrayGrayResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanToolsGrayGrayResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanToolsGrayGrayResponseData> GrayAsync(long advertiserId, List<string> grayKeys, List<long> awemeIds, string token = "") {

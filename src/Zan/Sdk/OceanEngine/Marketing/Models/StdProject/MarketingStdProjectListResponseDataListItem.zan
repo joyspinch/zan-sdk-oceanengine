@@ -1,262 +1,158 @@
-using Zan.Sdk.OceanEngine.Marketing.Models.Project;
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.Project;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.StdProject;
 
 // 项目列表
 public class MarketingStdProjectListResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 投放账户id
-    public long AdvertiserId;
+    public long AdvertiserId = 0L;
     // 项目id
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 项目名称
-    public string Name;
+    public string Name = "";
     // 营销类型 可选值: ALL 信息流 SEARCH 搜索
-    public string AdType;
+    public string AdType = "";
     // 营销目的 可选值: APP 应用 LINK 销售线索 MICRO_GAME 小程序 SHOP 电商
-    public string LandingType;
+    public string LandingType = "";
     // 营销场景 可选值: LIVE 直播 VIDEO_AND_IMAGE 短视频图文
-    public string MarketingGoal;
+    public string MarketingGoal = "";
     // 投放模式，可选值: PROCEDURAL 自动
-    public string DeliveryMode;
+    public string DeliveryMode = "";
     // 子目标 可选值: DOWNLOAD 应用下载 LAUNCH 应用调起 RESERVE 预约下载
-    public string AppPromotionType;
+    public string AppPromotionType = "";
     // 项目状态（一级) 可选值: PROJECT_STATUS_DELETE 已删除 PROJECT_STATUS_DISABLE 未投放 PROJECT_ST...
-    public string StatusFirst;
+    public string StatusFirst = "";
     // 项目二级状态，允许值： ADVERTISER_AVATAR_OFFLINE 账户头像不可投 APP_NOT_AVAILABLE_FOR_DELIVERY ...
-    public List<string> StatusSecond;
+    public List<string> StatusSecond = new List<string>();
     // 项目状态，可选值: DISABLE ENABLE
-    public string OptStatus;
+    public string OptStatus = "";
     // 项目创建时间
-    public string ProjectCreateTime;
+    public string ProjectCreateTime = "";
     // 项目修改时间
-    public string ProjectModifyTime;
+    public string ProjectModifyTime = "";
     // 产品ID
-    public string ProductId;
+    public string ProductId = "";
     // 商品库ID
-    public long ProductPlatformId;
+    public long ProductPlatformId = 0L;
     // 升级版商品库产品ID
-    public long UniqueProductId;
+    public long UniqueProductId = 0L;
     // 医疗广告审核资质ID
-    public string ProductQualId;
+    public string ProductQualId = "";
     // 投放载体 可选值: APP 应用 AWEME 抖音号 BYTE_APP 字节小程序 BYTE_GAME 字节小游戏 ENTERPRISE 企业号落地页 O...
-    public string DeliveryMedium;
+    public string DeliveryMedium = "";
     // 下载链接
-    public string DownloadUrl;
+    public string DownloadUrl = "";
     // 预约链接
-    public string SubscribeUrl;
+    public string SubscribeUrl = "";
     // 应用名称
-    public string AppName;
+    public string AppName = "";
     // 应用包名
-    public string PackageName;
+    public string PackageName = "";
     // 可选值: ORANGE_AND_AWEME 建站落地页和抖音主页
-    public string MultiDeliveryMedium;
+    public string MultiDeliveryMedium = "";
     // 字节小游戏/小程序、微信小游戏/小程序 资产id
-    public long InstanceId;
+    public long InstanceId = 0L;
     // 电商平台 ALIBABA 阿里巴巴 ALIMAMA 阿里妈妈 ALIPAY 支付宝 EASTBUY 东方甄选 HELIANG 二三良作 ITAORED 和...
-    public string ShopPlatform;
+    public string ShopPlatform = "";
     // 优化目标
-    public string ExternalAction;
+    public string ExternalAction = "";
     // 深度优化目标
-    public string DeepExternalAction;
+    public string DeepExternalAction = "";
     // 深度优化方式
-    public string DeepBidType;
+    public string DeepBidType = "";
     // 投放身份
-    public string NativeType;
+    public string NativeType = "";
     // 投放版位。可选值: UNIVERSAL_SMART 通投智选 MANUAL 首选媒体
-    public string InventoryCatalog;
+    public string InventoryCatalog = "";
     // 首选媒体，可选值: INVENTORY_FEED 今日头条 INVENTORY_VIDEO_FEED 西瓜视频 INVENTORY_AWEME_FEED ...
-    public List<string> InventoryType;
+    public List<string> InventoryType = new List<string>();
     // 抖音号ID
-    public string AwemeId;
+    public string AwemeId = "";
     // 可选值: NORMAL 常规投放 UBX_INTELLIGENT 智能托管
-    public string DeliveryType;
+    public string DeliveryType = "";
     // 投放形式（穿山甲投放形式） 枚举值： ORIGINAL_VIDEO 原生视频 REWARDED_VIDEO 激励视频 SPLASH_VIDEO 开屏视频
-    public string UnionVideoType;
+    public string UnionVideoType = "";
     // 投放时间类型，允许值： SCHEDULE_FROM_NOW 从今天起长期投放 SCHEDULE_START_END 设置开始和结束日期 SCHEDULE_...
-    public string ScheduleType;
+    public string ScheduleType = "";
     // 投放起始时间
-    public string StartTime;
+    public string StartTime = "";
     // 投放结束时间
-    public string EndTime;
+    public string EndTime = "";
     // 投放时段，默认全时段投放，格式是48*7位字符串，且都是0或1。也就是以半个小时为最小粒度，周一至周日每天分为48个区段，0为不投放，1为投放，不传、全传...
-    public string ScheduleTime;
+    public string ScheduleTime = "";
     // 直播每日投放时长
-    public double LiveDuration;
+    public double LiveDuration = 0.0;
     // 续投，允许值： OFF 关闭 ON 开启
-    public string SearchContinueDelivery;
+    public string SearchContinueDelivery = "";
     // 竞价策略 可选值: CUSTOM 稳定成本 NO_BID 最大转化投放
-    public string BidType;
+    public string BidType = "";
     // 预算类型 可选值: BUDGET_MODE_DAY 日预算 BUDGET_MODE_INFINITE 不限 BUDGET_MODE_TOTAL 总预算
-    public string BudgetMode;
+    public string BudgetMode = "";
     // 预算
-    public double Budget;
+    public double Budget = 0.0;
     // 付费方式 可选值: PRICING_CPC 按点击计费(CPC) PRICING_CPM 按千次展示(CPM) PRICING_OCPC 按转化优化，按点...
-    public string Pricing;
+    public string Pricing = "";
     // 出价
-    public double Bid;
+    public double Bid = 0.0;
     // 目标转化出价
-    public double CpaBid;
+    public double CpaBid = 0.0;
     // 深度转化出价
-    public double DeepCpabid;
+    public double DeepCpabid = 0.0;
     // ROI系数
-    public double RoiGoal;
+    public double RoiGoal = 0.0;
     // 首日roi系数
-    public double FirstRoiGoal;
+    public double FirstRoiGoal = 0.0;
     // 7日Roi
-    public double SevenRoiGoal;
+    public double SevenRoiGoal = 0.0;
     // ROI分层出价开关 ON OFF
-    public string LayerRoiSwitch;
+    public string LayerRoiSwitch = "";
     // ROI分层出价
-    public List<MarketingStdProjectListResponseDataListItemLayerRoiGoalItem> LayerRoiGoal;
+    public List<MarketingStdProjectListResponseDataListItemLayerRoiGoalItem> LayerRoiGoal = new List<MarketingStdProjectListResponseDataListItemLayerRoiGoalItem>();
     // 穿山甲ROI系数
-    public double UnionBidRatio;
+    public double UnionBidRatio = 0.0;
     // 下载类型，可选值: DOWNLOAD_URL 下载链接 EXTERNAL_URL 包含下载链接的落地页
-    public string DownloadType;
+    public string DownloadType = "";
     // 优先从应用商店下载（下载模式） 允许值： APP_STORE_DELIVERY 优先商店下载、 DEFAULT 默认下载
-    public string DownloadMode;
+    public string DownloadMode = "";
     // 调起方式，允许值： DIRECT_OPEN 直接调起 EXTERNAL_OPEN 落地页调起
-    public string LaunchType;
+    public string LaunchType = "";
     // 评论管理，可选值: OFF 不允许评论 ON 允许评论
-    public string IsCommentDisable;
+    public string IsCommentDisable = "";
     // 品牌id
-    public long BrandId;
+    public long BrandId = 0L;
     // 所属类别（品牌分类ID）
-    public string CategoryId;
+    public string CategoryId = "";
     // 品牌名称
-    public string BrandName;
-    public string SubBrandId;
-    public string SubBrandName;
+    public string BrandName = "";
+    public string SubBrandId = "";
+    public string SubBrandName = "";
     // 蓝海关键词
-    public List<string> BlueFlowKeywordName;
+    public List<string> BlueFlowKeywordName = new List<string>();
     // 星广联投任务ID
-    public List<long> StarTaskIdList;
+    public List<long> StarTaskIdList = new List<long>();
     // 星广联投全自动化开关 OFF 关闭 ON 开启
-    public string StarAutoDeliverySwitch;
+    public string StarAutoDeliverySwitch = "";
     // 是否开启AIGC动态创意 OFF 关闭 ON 开启
-    public string AigcDynamicCreativeSwitch;
+    public string AigcDynamicCreativeSwitch = "";
     // 监测链接
-    public MarketingProjectListResponseDataListItemTrackUrlSetting? TrackUrlSetting;
+    public MarketingProjectListResponseDataListItemTrackUrlSetting TrackUrlSetting = null;
     // 定向类型
-    public MarketingStdProjectListResponseDataListItemAudience? Audience;
+    public MarketingStdProjectListResponseDataListItemAudience Audience = null;
     // 品牌信息
-    public MarketingStdProjectListResponseDataListItemBrandInfo? BrandInfo;
+    public MarketingStdProjectListResponseDataListItemBrandInfo BrandInfo = null;
     // 关键行为ID
-    public string GameAddictionId;
+    public string GameAddictionId = "";
     // 店铺停留时长，单位为毫秒
-    public long LandingPageStayTime;
+    public long LandingPageStayTime = 0L;
     // 可选值: CREATIVE_IMAGE_MODE_LARGE 商品库横版大图 CREATIVE_IMAGE_MODE_SMALL 商品库小图 CREATI...
-    public List<string> DpaImageMode;
+    public List<string> DpaImageMode = new List<string>();
     // 事件资产id
-    public List<long> AssetId;
+    public List<long> AssetId = new List<long>();
     // 小说类书籍id
-    public string BookId;
-
-    public static MarketingStdProjectListResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingStdProjectListResponseDataListItem model = new MarketingStdProjectListResponseDataListItem();
-        model.RawJson = obj;
-        model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.AdType = OceanEngineJson.GetString(obj, "ad_type", "");
-        model.LandingType = OceanEngineJson.GetString(obj, "landing_type", "");
-        model.MarketingGoal = OceanEngineJson.GetString(obj, "marketing_goal", "");
-        model.DeliveryMode = OceanEngineJson.GetString(obj, "delivery_mode", "");
-        model.AppPromotionType = OceanEngineJson.GetString(obj, "app_promotion_type", "");
-        model.StatusFirst = OceanEngineJson.GetString(obj, "status_first", "");
-        model.StatusSecond = OceanEngineJson.GetStringList(obj, "status_second");
-        model.OptStatus = OceanEngineJson.GetString(obj, "opt_status", "");
-        model.ProjectCreateTime = OceanEngineJson.GetString(obj, "project_create_time", "");
-        model.ProjectModifyTime = OceanEngineJson.GetString(obj, "project_modify_time", "");
-        model.ProductId = OceanEngineJson.GetString(obj, "product_id", "");
-        model.ProductPlatformId = OceanEngineJson.GetLong(obj, "product_platform_id", 0L);
-        model.UniqueProductId = OceanEngineJson.GetLong(obj, "unique_product_id", 0L);
-        model.ProductQualId = OceanEngineJson.GetString(obj, "product_qual_id", "");
-        model.DeliveryMedium = OceanEngineJson.GetString(obj, "delivery_medium", "");
-        model.DownloadUrl = OceanEngineJson.GetString(obj, "download_url", "");
-        model.SubscribeUrl = OceanEngineJson.GetString(obj, "subscribe_url", "");
-        model.AppName = OceanEngineJson.GetString(obj, "app_name", "");
-        model.PackageName = OceanEngineJson.GetString(obj, "package_name", "");
-        model.MultiDeliveryMedium = OceanEngineJson.GetString(obj, "multi_delivery_medium", "");
-        model.InstanceId = OceanEngineJson.GetLong(obj, "instance_id", 0L);
-        model.ShopPlatform = OceanEngineJson.GetString(obj, "shop_platform", "");
-        model.ExternalAction = OceanEngineJson.GetString(obj, "external_action", "");
-        model.DeepExternalAction = OceanEngineJson.GetString(obj, "deep_external_action", "");
-        model.DeepBidType = OceanEngineJson.GetString(obj, "deep_bid_type", "");
-        model.NativeType = OceanEngineJson.GetString(obj, "native_type", "");
-        model.InventoryCatalog = OceanEngineJson.GetString(obj, "inventory_catalog", "");
-        model.InventoryType = OceanEngineJson.GetStringList(obj, "inventory_type");
-        model.AwemeId = OceanEngineJson.GetString(obj, "aweme_id", "");
-        model.DeliveryType = OceanEngineJson.GetString(obj, "delivery_type", "");
-        model.UnionVideoType = OceanEngineJson.GetString(obj, "union_video_type", "");
-        model.ScheduleType = OceanEngineJson.GetString(obj, "schedule_type", "");
-        model.StartTime = OceanEngineJson.GetString(obj, "start_time", "");
-        model.EndTime = OceanEngineJson.GetString(obj, "end_time", "");
-        model.ScheduleTime = OceanEngineJson.GetString(obj, "schedule_time", "");
-        model.LiveDuration = OceanEngineJson.GetDouble(obj, "live_duration", 0.0);
-        model.SearchContinueDelivery = OceanEngineJson.GetString(obj, "search_continue_delivery", "");
-        model.BidType = OceanEngineJson.GetString(obj, "bid_type", "");
-        model.BudgetMode = OceanEngineJson.GetString(obj, "budget_mode", "");
-        model.Budget = OceanEngineJson.GetDouble(obj, "budget", 0.0);
-        model.Pricing = OceanEngineJson.GetString(obj, "pricing", "");
-        model.Bid = OceanEngineJson.GetDouble(obj, "bid", 0.0);
-        model.CpaBid = OceanEngineJson.GetDouble(obj, "cpa_bid", 0.0);
-        model.DeepCpabid = OceanEngineJson.GetDouble(obj, "deep_cpabid", 0.0);
-        model.RoiGoal = OceanEngineJson.GetDouble(obj, "roi_goal", 0.0);
-        model.FirstRoiGoal = OceanEngineJson.GetDouble(obj, "first_roi_goal", 0.0);
-        model.SevenRoiGoal = OceanEngineJson.GetDouble(obj, "seven_roi_goal", 0.0);
-        model.LayerRoiSwitch = OceanEngineJson.GetString(obj, "layer_roi_switch", "");
-        model.LayerRoiGoal = new List<MarketingStdProjectListResponseDataListItemLayerRoiGoalItem>();
-        JsonValue? arrLayerRoiGoal = OceanEngineJson.GetValue(obj, "layer_roi_goal");
-        if (arrLayerRoiGoal != null && arrLayerRoiGoal.IsArray()) {
-            for (int i = 0; i < arrLayerRoiGoal.Count(); i = i + 1) {
-                MarketingStdProjectListResponseDataListItemLayerRoiGoalItem? item = MarketingStdProjectListResponseDataListItemLayerRoiGoalItem.FromJson(arrLayerRoiGoal.At(i));
-                if (item != null) { model.LayerRoiGoal.Add((MarketingStdProjectListResponseDataListItemLayerRoiGoalItem)item); }
-            }
-        }
-        model.UnionBidRatio = OceanEngineJson.GetDouble(obj, "union_bid_ratio", 0.0);
-        model.DownloadType = OceanEngineJson.GetString(obj, "download_type", "");
-        model.DownloadMode = OceanEngineJson.GetString(obj, "download_mode", "");
-        model.LaunchType = OceanEngineJson.GetString(obj, "launch_type", "");
-        model.IsCommentDisable = OceanEngineJson.GetString(obj, "is_comment_disable", "");
-        model.BrandId = OceanEngineJson.GetLong(obj, "brand_id", 0L);
-        model.CategoryId = OceanEngineJson.GetString(obj, "category_id", "");
-        model.BrandName = OceanEngineJson.GetString(obj, "brand_name", "");
-        model.SubBrandId = OceanEngineJson.GetString(obj, "sub_brand_id", "");
-        model.SubBrandName = OceanEngineJson.GetString(obj, "sub_brand_name", "");
-        model.BlueFlowKeywordName = OceanEngineJson.GetStringList(obj, "blue_flow_keyword_name");
-        model.StarTaskIdList = OceanEngineJson.GetLongList(obj, "star_task_id_list");
-        model.StarAutoDeliverySwitch = OceanEngineJson.GetString(obj, "star_auto_delivery_switch", "");
-        model.AigcDynamicCreativeSwitch = OceanEngineJson.GetString(obj, "aigc_dynamic_creative_switch", "");
-        model.TrackUrlSetting = MarketingProjectListResponseDataListItemTrackUrlSetting.FromJson(OceanEngineJson.GetValue(obj, "track_url_setting"));
-        model.Audience = MarketingStdProjectListResponseDataListItemAudience.FromJson(OceanEngineJson.GetValue(obj, "audience"));
-        model.BrandInfo = MarketingStdProjectListResponseDataListItemBrandInfo.FromJson(OceanEngineJson.GetValue(obj, "brand_info"));
-        model.GameAddictionId = OceanEngineJson.GetString(obj, "game_addiction_id", "");
-        model.LandingPageStayTime = OceanEngineJson.GetLong(obj, "landing_page_stay_time", 0L);
-        model.DpaImageMode = OceanEngineJson.GetStringList(obj, "dpa_image_mode");
-        model.AssetId = OceanEngineJson.GetLongList(obj, "asset_id");
-        model.BookId = OceanEngineJson.GetString(obj, "book_id", "");
-        return model;
-    }
-
-    public static List<MarketingStdProjectListResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingStdProjectListResponseDataListItem> list = new List<MarketingStdProjectListResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingStdProjectListResponseDataListItem? item = MarketingStdProjectListResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingStdProjectListResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string BookId = "";
 }

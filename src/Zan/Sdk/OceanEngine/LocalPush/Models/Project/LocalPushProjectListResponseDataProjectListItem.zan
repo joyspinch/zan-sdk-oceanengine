@@ -1,106 +1,59 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Project;
 
 // 项目列表
 public class LocalPushProjectListResponseDataProjectListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 项目一级状态
-    public string ProjectStatusFirst;
+    public string ProjectStatusFirst = "";
     // 项目二级状态
-    public List<string> ProjectStatusSecond;
+    public List<string> ProjectStatusSecond = new List<string>();
     // 本地推投放账户ID
-    public long LocalAccountId;
+    public long LocalAccountId = 0L;
     // 单元类型
-    public string AdType;
+    public string AdType = "";
     // 营销目的
-    public string LocalDeliveryScene;
+    public string LocalDeliveryScene = "";
     // 营销场景
-    public string MarketingGoal;
+    public string MarketingGoal = "";
     // 项目名称
-    public string Name;
+    public string Name = "";
     // 项目创建时间，格式： yyyy-MM-dd HH:mm:ss
-    public string ProjectCreateTime;
+    public string ProjectCreateTime = "";
     // 项目更新时间，格式： yyyy-MM-dd HH:mm:ss
-    public string ProjectModifyTime;
+    public string ProjectModifyTime = "";
     // 优化目标，枚举值： FOLLOW_ACTION 粉丝增长 LIVE_ENGAGEMENT 直播加热 LIVE_ENTER_ACTION 直播间观看 LIV...
-    public string ExternalAction;
+    public string ExternalAction = "";
     // 深度优化目标 可选值: MESSAGE_INTENTION_CLUE 私信意向线索
-    public string DeepExternalAction;
+    public string DeepExternalAction = "";
     // 投放内容，枚举值： POI 门店 PRODUCT 商品
-    public string DeliveryGoal;
+    public string DeliveryGoal = "";
     // 项目预算类型，枚举值： BUDGET_MODE_DAY 日预算 BUDGET_MODE_TOTAL 总预算 DELIVERY_7DAY 七日总预算 DAI...
-    public string ProjectBudgetMode;
+    public string ProjectBudgetMode = "";
     // 项目预算，单位为：元
-    public string ProjectBudget;
+    public string ProjectBudget = "";
     // 出价方式，枚举值： MANUAL 手动出价 SMART 智能出价 STABILIZE_COSTS 稳定成本 MAX_CONVERSION 最大转化
-    public string BidType;
+    public string BidType = "";
     // 项目出价，单位为：元
-    public string ProjectBid;
+    public string ProjectBid = "";
     // 投放开始时间，如：2017-01-01 精确到天
-    public string StartTime;
+    public string StartTime = "";
     // 投放结束时间，如：2017-01-01 精确到天
-    public string EndTime;
+    public string EndTime = "";
     // 项目推门店信息
-    public LocalPushProjectListResponseDataProjectListItemPoiInfo? PoiInfo;
+    public LocalPushProjectListResponseDataProjectListItemPoiInfo PoiInfo = null;
     // 商品信息
-    public LocalPushProjectListResponseDataProjectListItemProductInfo? ProductInfo;
+    public LocalPushProjectListResponseDataProjectListItemProductInfo ProductInfo = null;
     // 投放类型，仅短视频线索返回 可选值: DELIVERY_PACKAGE_NORMAL 常规投放 DELIVERY_PACKAGE_UBL 周期投放
-    public string DeliveryPackage;
+    public string DeliveryPackage = "";
     // 定向包ID
-    public long AudiencePackageId;
+    public long AudiencePackageId = 0L;
     // 项目启停状态
-    public long OptStatus;
-
-    public static LocalPushProjectListResponseDataProjectListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushProjectListResponseDataProjectListItem model = new LocalPushProjectListResponseDataProjectListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.ProjectStatusFirst = OceanEngineJson.GetString(obj, "project_status_first", "");
-        model.ProjectStatusSecond = OceanEngineJson.GetStringList(obj, "project_status_second");
-        model.LocalAccountId = OceanEngineJson.GetLong(obj, "local_account_id", 0L);
-        model.AdType = OceanEngineJson.GetString(obj, "ad_type", "");
-        model.LocalDeliveryScene = OceanEngineJson.GetString(obj, "local_delivery_scene", "");
-        model.MarketingGoal = OceanEngineJson.GetString(obj, "marketing_goal", "");
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.ProjectCreateTime = OceanEngineJson.GetString(obj, "project_create_time", "");
-        model.ProjectModifyTime = OceanEngineJson.GetString(obj, "project_modify_time", "");
-        model.ExternalAction = OceanEngineJson.GetString(obj, "external_action", "");
-        model.DeepExternalAction = OceanEngineJson.GetString(obj, "deep_external_action", "");
-        model.DeliveryGoal = OceanEngineJson.GetString(obj, "delivery_goal", "");
-        model.ProjectBudgetMode = OceanEngineJson.GetString(obj, "project_budget_mode", "");
-        model.ProjectBudget = OceanEngineJson.GetString(obj, "project_budget", "");
-        model.BidType = OceanEngineJson.GetString(obj, "bid_type", "");
-        model.ProjectBid = OceanEngineJson.GetString(obj, "project_bid", "");
-        model.StartTime = OceanEngineJson.GetString(obj, "start_time", "");
-        model.EndTime = OceanEngineJson.GetString(obj, "end_time", "");
-        model.PoiInfo = LocalPushProjectListResponseDataProjectListItemPoiInfo.FromJson(OceanEngineJson.GetValue(obj, "poi_info"));
-        model.ProductInfo = LocalPushProjectListResponseDataProjectListItemProductInfo.FromJson(OceanEngineJson.GetValue(obj, "product_info"));
-        model.DeliveryPackage = OceanEngineJson.GetString(obj, "delivery_package", "");
-        model.AudiencePackageId = OceanEngineJson.GetLong(obj, "audience_package_id", 0L);
-        model.OptStatus = OceanEngineJson.GetLong(obj, "opt_status", 0L);
-        return model;
-    }
-
-    public static List<LocalPushProjectListResponseDataProjectListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushProjectListResponseDataProjectListItem> list = new List<LocalPushProjectListResponseDataProjectListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushProjectListResponseDataProjectListItem? item = LocalPushProjectListResponseDataProjectListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushProjectListResponseDataProjectListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long OptStatus = 0L;
 }

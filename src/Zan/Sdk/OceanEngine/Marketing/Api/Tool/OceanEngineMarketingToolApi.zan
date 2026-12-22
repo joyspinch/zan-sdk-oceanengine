@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>> QuickAppManagementQuickAppGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tool/quick_app_management/quick_app/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>>.Wrap(raw, OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "quick_app_info"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>(raw, "quick_app_info", "page_info");
     }
 
     public async OceanEngineResponse QuickAppManagementQuickAppGetRawAsync(JsonValue? query = null, string token = "") {

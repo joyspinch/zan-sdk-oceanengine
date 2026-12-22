@@ -1,47 +1,28 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.UniAweme;
 
 // 预算对应的转化
 public class QianchuanUniAwemeBudgetResponseDataEstimateTransCostListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 预算
-    public long Budget;
+    public long Budget = 0L;
     // 最小预估转化
-    public long MinEstimateConvert;
+    public long MinEstimateConvert = 0L;
     // 最大预估转化
-    public long MaxEstimateConvert;
+    public long MaxEstimateConvert = 0L;
     // 预估最小roi
-    public double MinEstimateRoi;
+    public double MinEstimateRoi = 0.0;
     // 预估最大roi
-    public double MaxEstimateRoi;
+    public double MaxEstimateRoi = 0.0;
     // 预估roi
-    public double EstimateRoi;
+    public double EstimateRoi = 0.0;
     // 预估转化
-    public long EstimateConvert;
+    public long EstimateConvert = 0L;
     // 是否更新
-    public bool IsUpdate;
+    public bool IsUpdate = false;
     // 更新时间
-    public string LastUpdateTime;
-
-    public static QianchuanUniAwemeBudgetResponseDataEstimateTransCostListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanUniAwemeBudgetResponseDataEstimateTransCostListItem model = new QianchuanUniAwemeBudgetResponseDataEstimateTransCostListItem();
-        model.RawJson = obj;
-        model.Budget = OceanEngineJson.GetLong(obj, "budget", 0L);
-        model.MinEstimateConvert = OceanEngineJson.GetLong(obj, "min_estimate_convert", 0L);
-        model.MaxEstimateConvert = OceanEngineJson.GetLong(obj, "max_estimate_convert", 0L);
-        model.MinEstimateRoi = OceanEngineJson.GetDouble(obj, "min_estimate_roi", 0.0);
-        model.MaxEstimateRoi = OceanEngineJson.GetDouble(obj, "max_estimate_roi", 0.0);
-        model.EstimateRoi = OceanEngineJson.GetDouble(obj, "estimate_roi", 0.0);
-        model.EstimateConvert = OceanEngineJson.GetLong(obj, "estimate_convert", 0L);
-        model.IsUpdate = OceanEngineJson.GetBool(obj, "is_update", false);
-        model.LastUpdateTime = OceanEngineJson.GetString(obj, "last_update_time", "");
-        return model;
-    }
+    public string LastUpdateTime = "";
 }

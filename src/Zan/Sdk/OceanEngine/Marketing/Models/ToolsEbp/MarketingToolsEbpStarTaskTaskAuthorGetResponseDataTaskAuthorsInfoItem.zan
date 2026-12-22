@@ -1,43 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 务下已投稿的达人抖音号信息
 public class MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 达人可投视频数量，可投视频数
-    public long ValidItemCount;
+    public long ValidItemCount = 0L;
     // 抖音号id
-    public string AwemeId;
+    public string AwemeId = "";
     // 抖音号昵称
-    public string AwemeName;
-
-    public static MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem model = new MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem();
-        model.RawJson = obj;
-        model.ValidItemCount = OceanEngineJson.GetLong(obj, "valid_item_count", 0L);
-        model.AwemeId = OceanEngineJson.GetString(obj, "aweme_id", "");
-        model.AwemeName = OceanEngineJson.GetString(obj, "aweme_name", "");
-        return model;
-    }
-
-    public static List<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem> list = new List<MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem? item = MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsEbpStarTaskTaskAuthorGetResponseDataTaskAuthorsInfoItem)item); }
-            }
-        }
-        return list;
-    }
+    public string AwemeName = "";
 }

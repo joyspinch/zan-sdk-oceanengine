@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsAdPreviewApi {
     public async OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseDataData> QrcodeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ad_preview/qrcode_get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseDataData>.Wrap(raw, MarketingToolsAdPreviewQrcodeGetResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
+        return OceanEngineResponse.BindSubData<MarketingToolsAdPreviewQrcodeGetResponseDataData>(raw, "data");
     }
 
     public async OceanEngineResponse QrcodeGetRawAsync(JsonValue? query = null, string token = "") {

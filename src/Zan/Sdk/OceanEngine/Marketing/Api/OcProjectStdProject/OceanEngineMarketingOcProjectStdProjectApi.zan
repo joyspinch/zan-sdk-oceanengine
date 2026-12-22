@@ -21,7 +21,7 @@ public class OceanEngineMarketingOcProjectStdProjectApi {
     public async OceanEngineResult<List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>> ToolsGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/std_project/tools/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>>.Wrap(raw, MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "project_adjust_info"));
+        return OceanEngineResponse.BindList<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>(raw, "project_adjust_info");
     }
 
     public async OceanEngineResult<List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>> ToolsGetAsync(long advertiserId, List<long> projectIds, string token = "") {

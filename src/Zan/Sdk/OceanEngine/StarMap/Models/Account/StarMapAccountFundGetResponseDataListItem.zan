@@ -1,190 +1,115 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.StarMap.Models.Account;
 
 // 账户余额列表，金额单位：分
 public class StarMapAccountFundGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 账户id
-    public long AccountId;
+    public long AccountId = 0L;
     // 余额
-    public long Balance;
+    public long Balance = 0L;
     // 有效余额
-    public long ValidBalance;
+    public long ValidBalance = 0L;
     // 现金余额
-    public long Cash;
+    public long Cash = 0L;
     // 现金可用余额
-    public long ValidCash;
+    public long ValidCash = 0L;
     // 赠款余额
-    public long Grant;
+    public long Grant = 0L;
     // 通用投放版位可用赠款余额
-    public long DefaultGrant;
+    public long DefaultGrant = 0L;
     // 信息流投放版位可用赠款余额
-    public long CommonGrant;
+    public long CommonGrant = 0L;
     // 搜索投放版位可用赠款余额
-    public long SearchGrant;
+    public long SearchGrant = 0L;
     // 穿山甲投放版位可用赠款余额
-    public long UnionGrant;
+    public long UnionGrant = 0L;
     // 赠款可用余额
-    public long ValidGrant;
+    public long ValidGrant = 0L;
     // 返货余额
-    public long ReturnGoodsAbs;
+    public long ReturnGoodsAbs = 0L;
     // 返货可用余额
-    public long ValidReturnGoodsAbs;
+    public long ValidReturnGoodsAbs = 0L;
     // 赔付赠款
-    public long CompensationGrant;
+    public long CompensationGrant = 0L;
     // 赔付可用赠款
-    public long CompensationValidGrant;
+    public long CompensationValidGrant = 0L;
     // 钱包id（投放账户绑定的共享子钱包id）
-    public long WalletId;
+    public long WalletId = 0L;
     // 账户绑定的子钱包的可用共享余额
-    public long WalletTotalBalanceValid;
+    public long WalletTotalBalanceValid = 0L;
     // 账户总可转余额
-    public long TransferBalance;
+    public long TransferBalance = 0L;
     // 账户预付可转余额
-    public long PrepayTransferBalance;
+    public long PrepayTransferBalance = 0L;
     // 账户授信可转余额
-    public long CreditTransferBalance;
+    public long CreditTransferBalance = 0L;
     // 账户预借款可转余额
-    public long PreloanTransferBalance;
+    public long PreloanTransferBalance = 0L;
     // 非赠款可转余额
-    public long TransferCash;
+    public long TransferCash = 0L;
     // 非赠款通用总余额
-    public long GeneralCash;
+    public long GeneralCash = 0L;
     // 非赠款品牌专用总余额
-    public long BrandCash;
+    public long BrandCash = 0L;
     // 非赠款竞价专用总余额
-    public long BiddingCash;
+    public long BiddingCash = 0L;
     // 预付总余额
-    public long PrepayBalance;
+    public long PrepayBalance = 0L;
     // 预付可用总余额
-    public long PrepayValidBalance;
+    public long PrepayValidBalance = 0L;
     // 预付通用总余额
-    public long GeneralPrepayBalance;
+    public long GeneralPrepayBalance = 0L;
     // 预付品牌专用总余额
-    public long BrandPrepayBalance;
+    public long BrandPrepayBalance = 0L;
     // 预付竞价专用总余额
-    public long BiddingPrepayBalance;
+    public long BiddingPrepayBalance = 0L;
     // 预付通用可用余额
-    public long GeneralPrepayValidBalance;
+    public long GeneralPrepayValidBalance = 0L;
     // 预付品牌专用可用余额
-    public long BrandPrepayValidBalance;
+    public long BrandPrepayValidBalance = 0L;
     // 预付竞价专用可用余额
-    public long BiddingPrepayValidBalance;
+    public long BiddingPrepayValidBalance = 0L;
     // 授信总余额
-    public long CreditBalance;
+    public long CreditBalance = 0L;
     // 授信可用余额
-    public long CreditValidBalance;
+    public long CreditValidBalance = 0L;
     // 授信通用总余额
-    public long GeneralCreditBalance;
+    public long GeneralCreditBalance = 0L;
     // 授信品牌专用总余额
-    public long BrandCreditBalance;
+    public long BrandCreditBalance = 0L;
     // 授信竞价专用总余额
-    public long BiddingCreditBalance;
+    public long BiddingCreditBalance = 0L;
     // 授信通用可用余额
-    public long GeneralCreditValidBalance;
+    public long GeneralCreditValidBalance = 0L;
     // 授信品牌专用可用余额
-    public long BrandCreditValidBalance;
+    public long BrandCreditValidBalance = 0L;
     // 授信竞价专用可用余额
-    public long BiddingCreditValidBalance;
+    public long BiddingCreditValidBalance = 0L;
     // 赠款通用可用余额
-    public long GeneralValidGrant;
+    public long GeneralValidGrant = 0L;
     // 赠款品牌专用可用余额
-    public long BrandValidGrant;
+    public long BrandValidGrant = 0L;
     // 赠款竞价专用可用余额
-    public long BiddingValidGrant;
+    public long BiddingValidGrant = 0L;
     // 预借款总余额
-    public long PreloanBalance;
+    public long PreloanBalance = 0L;
     // 预借款可用总余额
-    public long PreloanValidBalance;
+    public long PreloanValidBalance = 0L;
     // 预借款通用总余额
-    public long GeneralPreloanBalance;
+    public long GeneralPreloanBalance = 0L;
     // 预借款品牌专用总余额
-    public long BrandPreloanBalance;
+    public long BrandPreloanBalance = 0L;
     // 预借款竞价专用总余额
-    public long BiddingPreloanBalance;
+    public long BiddingPreloanBalance = 0L;
     // 预借款通用可用余额
-    public long GeneralPreloanValidBalance;
+    public long GeneralPreloanValidBalance = 0L;
     // 预借款品牌专用可用余额
-    public long BrandPreloanValidBalance;
+    public long BrandPreloanValidBalance = 0L;
     // 预借款竞价专用可用余额
-    public long BiddingPreloanValidBalance;
-
-    public static StarMapAccountFundGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        StarMapAccountFundGetResponseDataListItem model = new StarMapAccountFundGetResponseDataListItem();
-        model.RawJson = obj;
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.Balance = OceanEngineJson.GetLong(obj, "balance", 0L);
-        model.ValidBalance = OceanEngineJson.GetLong(obj, "valid_balance", 0L);
-        model.Cash = OceanEngineJson.GetLong(obj, "cash", 0L);
-        model.ValidCash = OceanEngineJson.GetLong(obj, "valid_cash", 0L);
-        model.Grant = OceanEngineJson.GetLong(obj, "grant", 0L);
-        model.DefaultGrant = OceanEngineJson.GetLong(obj, "default_grant", 0L);
-        model.CommonGrant = OceanEngineJson.GetLong(obj, "common_grant", 0L);
-        model.SearchGrant = OceanEngineJson.GetLong(obj, "search_grant", 0L);
-        model.UnionGrant = OceanEngineJson.GetLong(obj, "union_grant", 0L);
-        model.ValidGrant = OceanEngineJson.GetLong(obj, "valid_grant", 0L);
-        model.ReturnGoodsAbs = OceanEngineJson.GetLong(obj, "return_goods_abs", 0L);
-        model.ValidReturnGoodsAbs = OceanEngineJson.GetLong(obj, "valid_return_goods_abs", 0L);
-        model.CompensationGrant = OceanEngineJson.GetLong(obj, "compensation_grant", 0L);
-        model.CompensationValidGrant = OceanEngineJson.GetLong(obj, "compensation_valid_grant", 0L);
-        model.WalletId = OceanEngineJson.GetLong(obj, "wallet_id", 0L);
-        model.WalletTotalBalanceValid = OceanEngineJson.GetLong(obj, "wallet_total_balance_valid", 0L);
-        model.TransferBalance = OceanEngineJson.GetLong(obj, "transfer_balance", 0L);
-        model.PrepayTransferBalance = OceanEngineJson.GetLong(obj, "prepay_transfer_balance", 0L);
-        model.CreditTransferBalance = OceanEngineJson.GetLong(obj, "credit_transfer_balance", 0L);
-        model.PreloanTransferBalance = OceanEngineJson.GetLong(obj, "preloan_transfer_balance", 0L);
-        model.TransferCash = OceanEngineJson.GetLong(obj, "transfer_cash", 0L);
-        model.GeneralCash = OceanEngineJson.GetLong(obj, "general_cash", 0L);
-        model.BrandCash = OceanEngineJson.GetLong(obj, "brand_cash", 0L);
-        model.BiddingCash = OceanEngineJson.GetLong(obj, "bidding_cash", 0L);
-        model.PrepayBalance = OceanEngineJson.GetLong(obj, "prepay_balance", 0L);
-        model.PrepayValidBalance = OceanEngineJson.GetLong(obj, "prepay_valid_balance", 0L);
-        model.GeneralPrepayBalance = OceanEngineJson.GetLong(obj, "general_prepay_balance", 0L);
-        model.BrandPrepayBalance = OceanEngineJson.GetLong(obj, "brand_prepay_balance", 0L);
-        model.BiddingPrepayBalance = OceanEngineJson.GetLong(obj, "bidding_prepay_balance", 0L);
-        model.GeneralPrepayValidBalance = OceanEngineJson.GetLong(obj, "general_prepay_valid_balance", 0L);
-        model.BrandPrepayValidBalance = OceanEngineJson.GetLong(obj, "brand_prepay_valid_balance", 0L);
-        model.BiddingPrepayValidBalance = OceanEngineJson.GetLong(obj, "bidding_prepay_valid_balance", 0L);
-        model.CreditBalance = OceanEngineJson.GetLong(obj, "credit_balance", 0L);
-        model.CreditValidBalance = OceanEngineJson.GetLong(obj, "credit_valid_balance", 0L);
-        model.GeneralCreditBalance = OceanEngineJson.GetLong(obj, "general_credit_balance", 0L);
-        model.BrandCreditBalance = OceanEngineJson.GetLong(obj, "brand_credit_balance", 0L);
-        model.BiddingCreditBalance = OceanEngineJson.GetLong(obj, "bidding_credit_balance", 0L);
-        model.GeneralCreditValidBalance = OceanEngineJson.GetLong(obj, "general_credit_valid_balance", 0L);
-        model.BrandCreditValidBalance = OceanEngineJson.GetLong(obj, "brand_credit_valid_balance", 0L);
-        model.BiddingCreditValidBalance = OceanEngineJson.GetLong(obj, "bidding_credit_valid_balance", 0L);
-        model.GeneralValidGrant = OceanEngineJson.GetLong(obj, "general_valid_grant", 0L);
-        model.BrandValidGrant = OceanEngineJson.GetLong(obj, "brand_valid_grant", 0L);
-        model.BiddingValidGrant = OceanEngineJson.GetLong(obj, "bidding_valid_grant", 0L);
-        model.PreloanBalance = OceanEngineJson.GetLong(obj, "preloan_balance", 0L);
-        model.PreloanValidBalance = OceanEngineJson.GetLong(obj, "preloan_valid_balance", 0L);
-        model.GeneralPreloanBalance = OceanEngineJson.GetLong(obj, "general_preloan_balance", 0L);
-        model.BrandPreloanBalance = OceanEngineJson.GetLong(obj, "brand_preloan_balance", 0L);
-        model.BiddingPreloanBalance = OceanEngineJson.GetLong(obj, "bidding_preloan_balance", 0L);
-        model.GeneralPreloanValidBalance = OceanEngineJson.GetLong(obj, "general_preloan_valid_balance", 0L);
-        model.BrandPreloanValidBalance = OceanEngineJson.GetLong(obj, "brand_preloan_valid_balance", 0L);
-        model.BiddingPreloanValidBalance = OceanEngineJson.GetLong(obj, "bidding_preloan_valid_balance", 0L);
-        return model;
-    }
-
-    public static List<StarMapAccountFundGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<StarMapAccountFundGetResponseDataListItem> list = new List<StarMapAccountFundGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                StarMapAccountFundGetResponseDataListItem? item = StarMapAccountFundGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((StarMapAccountFundGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long BiddingPreloanValidBalance = 0L;
 }

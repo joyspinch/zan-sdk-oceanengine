@@ -1,46 +1,19 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.EventManager;
 
 // 共享失败的账户ID及原因列表
 public class MarketingEventManagerShareResponseDataErrorListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 共享类型
-    public string ShareMode;
+    public string ShareMode = "";
     // 共享账号信息
-    public MarketingEventManagerShareResponseDataErrorListItemAccountInfo? AccountInfo;
+    public MarketingEventManagerShareResponseDataErrorListItemAccountInfo AccountInfo = null;
     // 账户类型
-    public string AllAccountType;
+    public string AllAccountType = "";
     // 错误信息
-    public string ErrorMessage;
-
-    public static MarketingEventManagerShareResponseDataErrorListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingEventManagerShareResponseDataErrorListItem model = new MarketingEventManagerShareResponseDataErrorListItem();
-        model.RawJson = obj;
-        model.ShareMode = OceanEngineJson.GetString(obj, "share_mode", "");
-        model.AccountInfo = MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJson(OceanEngineJson.GetValue(obj, "account_info"));
-        model.AllAccountType = OceanEngineJson.GetString(obj, "all_account_type", "");
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        return model;
-    }
-
-    public static List<MarketingEventManagerShareResponseDataErrorListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingEventManagerShareResponseDataErrorListItem> list = new List<MarketingEventManagerShareResponseDataErrorListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingEventManagerShareResponseDataErrorListItem? item = MarketingEventManagerShareResponseDataErrorListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingEventManagerShareResponseDataErrorListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string ErrorMessage = "";
 }

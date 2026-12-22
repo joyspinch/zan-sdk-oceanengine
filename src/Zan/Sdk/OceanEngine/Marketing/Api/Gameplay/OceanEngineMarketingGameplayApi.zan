@@ -20,7 +20,7 @@ public class OceanEngineMarketingGameplayApi {
     public async OceanEngineResult<MarketingGameplayListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/gameplay/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingGameplayListResponseData>.Wrap(raw, MarketingGameplayListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingGameplayListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

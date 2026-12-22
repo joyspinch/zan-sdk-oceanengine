@@ -20,7 +20,7 @@ public class OceanEngineMarketingAdvertiserDeliveryPkgConfigApi {
     public async OceanEngineResult<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfig> DeliveryPkgConfigAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/delivery_pkg_config/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfig>.Wrap(raw, MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfig.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "industry_config")));
+        return OceanEngineResponse.BindSubData<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfig>(raw, "industry_config");
     }
 
     public async OceanEngineResult<MarketingAdvertiserDeliveryPkgConfigDeliveryPkgConfigResponseDataIndustryConfig> DeliveryPkgConfigAsync(long advertiserId, long firstIndustryId, long secondIndustryId, long thirdIndustryId, string token = "") {

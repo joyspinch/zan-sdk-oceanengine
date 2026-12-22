@@ -1,112 +1,54 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 小程序信息
 public class MarketingToolsEbpWechatAppletListResponseDataAppletsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 小程序名称
-    public string Name;
+    public string Name = "";
     // 小程序原始ID（gh开头）
-    public string Username;
+    public string Username = "";
     // 小程序资产ID
-    public long InstanceId;
+    public long InstanceId = 0L;
     // 小程序路径
-    public string Path;
+    public string Path = "";
     // 账户ID
-    public long AccountId;
+    public long AccountId = 0L;
     // 账户类型，枚举值： EBP 升级版巨量引擎工作台
-    public string AccountType;
+    public string AccountType = "";
     // 小程序信息
-    public MarketingToolsEbpWechatGameListResponseDataAppletsItemExtra? Extra;
+    public MarketingToolsEbpWechatGameListResponseDataAppletsItemExtra Extra = null;
     // 审核状态，枚举值： AUDIT_ACCEPTED 审核通过 AUDITING 审核中 AUDIT_REJECTED 审核不通过
-    public string AuditStatus;
+    public string AuditStatus = "";
     // 审核拒绝原因
-    public string Reason;
+    public string Reason = "";
     // 软件著作权
-    public List<MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem> Qualifications;
+    public List<MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem> Qualifications = new List<MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem>();
     // icon
-    public MarketingToolsEbpWechatGameListResponseDataAppletsItemHead? Icon;
+    public MarketingToolsEbpWechatGameListResponseDataAppletsItemHead Icon = null;
     // 头图
-    public MarketingToolsEbpWechatGameListResponseDataAppletsItemHead? Head;
+    public MarketingToolsEbpWechatGameListResponseDataAppletsItemHead Head = null;
     // 标签 最多6个
-    public List<string> Label;
+    public List<string> Label = new List<string>();
     // 引导文案
-    public string GuideCopy;
+    public string GuideCopy = "";
     // 素材图片
-    public List<MarketingToolsEbpWechatGameListResponseDataAppletsItemHead> Material;
+    public List<MarketingToolsEbpWechatGameListResponseDataAppletsItemHead> Material = new List<MarketingToolsEbpWechatGameListResponseDataAppletsItemHead>();
     // 简介
-    public string Introduction;
+    public string Introduction = "";
     // 细分类型或道具类目，详见【 应用管理标签及类目 】
-    public string TagInfo;
+    public string TagInfo = "";
     // 小程序 备注信息
-    public string Remark;
+    public string Remark = "";
     // 小程序其他信息
-    public MarketingDouplusOrderCloseResponseDataFailList? Data;
+    public MarketingDouplusOrderCloseResponseDataFailList Data = null;
     // 是否为升级版巨量引擎工作台资产
-    public bool IsEbpAsset;
+    public bool IsEbpAsset = false;
     // 资产版本，智擎版仅可使用升级版资产，非智擎版项目搭建两种资产版本均可使用，不传默认筛选全部，允许值: LEGACY 旧版资产 OC_USABLE 升级版资产
-    public string AssetGeneration;
-
-    public static MarketingToolsEbpWechatAppletListResponseDataAppletsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpWechatAppletListResponseDataAppletsItem model = new MarketingToolsEbpWechatAppletListResponseDataAppletsItem();
-        model.RawJson = obj;
-        model.Name = OceanEngineJson.GetString(obj, "name", "");
-        model.Username = OceanEngineJson.GetString(obj, "username", "");
-        model.InstanceId = OceanEngineJson.GetLong(obj, "instance_id", 0L);
-        model.Path = OceanEngineJson.GetString(obj, "path", "");
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.AccountType = OceanEngineJson.GetString(obj, "account_type", "");
-        model.Extra = MarketingToolsEbpWechatGameListResponseDataAppletsItemExtra.FromJson(OceanEngineJson.GetValue(obj, "extra"));
-        model.AuditStatus = OceanEngineJson.GetString(obj, "audit_status", "");
-        model.Reason = OceanEngineJson.GetString(obj, "reason", "");
-        model.Qualifications = new List<MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem>();
-        JsonValue? arrQualifications = OceanEngineJson.GetValue(obj, "qualifications");
-        if (arrQualifications != null && arrQualifications.IsArray()) {
-            for (int i = 0; i < arrQualifications.Count(); i = i + 1) {
-                MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem? item = MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem.FromJson(arrQualifications.At(i));
-                if (item != null) { model.Qualifications.Add((MarketingToolsEbpWechatAppletListResponseDataAppletsItemQualificationsItem)item); }
-            }
-        }
-        model.Icon = MarketingToolsEbpWechatGameListResponseDataAppletsItemHead.FromJson(OceanEngineJson.GetValue(obj, "icon"));
-        model.Head = MarketingToolsEbpWechatGameListResponseDataAppletsItemHead.FromJson(OceanEngineJson.GetValue(obj, "head"));
-        model.Label = OceanEngineJson.GetStringList(obj, "label");
-        model.GuideCopy = OceanEngineJson.GetString(obj, "guide_copy", "");
-        model.Material = new List<MarketingToolsEbpWechatGameListResponseDataAppletsItemHead>();
-        JsonValue? arrMaterial = OceanEngineJson.GetValue(obj, "material");
-        if (arrMaterial != null && arrMaterial.IsArray()) {
-            for (int i = 0; i < arrMaterial.Count(); i = i + 1) {
-                MarketingToolsEbpWechatGameListResponseDataAppletsItemHead? item = MarketingToolsEbpWechatGameListResponseDataAppletsItemHead.FromJson(arrMaterial.At(i));
-                if (item != null) { model.Material.Add((MarketingToolsEbpWechatGameListResponseDataAppletsItemHead)item); }
-            }
-        }
-        model.Introduction = OceanEngineJson.GetString(obj, "introduction", "");
-        model.TagInfo = OceanEngineJson.GetString(obj, "tag_info", "");
-        model.Remark = OceanEngineJson.GetString(obj, "remark", "");
-        model.Data = MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetValue(obj, "data"));
-        model.IsEbpAsset = OceanEngineJson.GetBool(obj, "is_ebp_asset", false);
-        model.AssetGeneration = OceanEngineJson.GetString(obj, "asset_generation", "");
-        return model;
-    }
-
-    public static List<MarketingToolsEbpWechatAppletListResponseDataAppletsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsEbpWechatAppletListResponseDataAppletsItem> list = new List<MarketingToolsEbpWechatAppletListResponseDataAppletsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsEbpWechatAppletListResponseDataAppletsItem? item = MarketingToolsEbpWechatAppletListResponseDataAppletsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsEbpWechatAppletListResponseDataAppletsItem)item); }
-            }
-        }
-        return list;
-    }
+    public string AssetGeneration = "";
 }

@@ -20,7 +20,7 @@ public class OceanEngineQianchuanUniPromotionBlockMaterialApi {
     public async OceanEngineResult<QianchuanUniPromotionBlockMaterialGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/block_material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniPromotionBlockMaterialGetResponseData>.Wrap(raw, QianchuanUniPromotionBlockMaterialGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniPromotionBlockMaterialGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

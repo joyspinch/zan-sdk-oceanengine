@@ -21,7 +21,7 @@ public class OceanEngineMarketingFileRebateApi {
     public async OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData> CommonDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileRebateCommonDownloadCreateTaskResponseData>(raw);
     }
 
     public async OceanEngineResponse CommonDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingFileRebateApi {
     public async OceanEngineResult<JsonValue> CommonDownloadDownloadFileAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/download_file/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> CommonDownloadDownloadFileAsync(long agentId, string taskId, string token = "") {
@@ -50,7 +50,7 @@ public class OceanEngineMarketingFileRebateApi {
     public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> CommonDownloadGetDownloadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/common_download/get_download_task_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>>.Wrap(raw, LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "query_list"));
+        return OceanEngineResponse.BindList<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>(raw, "query_list");
     }
 
     public async OceanEngineResult<List<LocalPushFileRebateCommonDownloadGetDownloadTaskListResponseDataQueryListItem>> CommonDownloadGetDownloadTaskListAsync(long agentId, string queryId, string token = "") {
@@ -68,7 +68,7 @@ public class OceanEngineMarketingFileRebateApi {
     public async OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData> RebateDownloadCreateTaskAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/rebate/rebate_download/create_task/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFileRebateCommonDownloadCreateTaskResponseData>.Wrap(raw, LocalPushFileRebateCommonDownloadCreateTaskResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFileRebateCommonDownloadCreateTaskResponseData>(raw);
     }
 
     public async OceanEngineResponse RebateDownloadCreateTaskRawAsync(JsonValue? body = null, string token = "") {

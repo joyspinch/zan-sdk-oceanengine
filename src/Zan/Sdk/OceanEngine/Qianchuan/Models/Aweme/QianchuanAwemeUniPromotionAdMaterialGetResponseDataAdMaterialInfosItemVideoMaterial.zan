@@ -1,36 +1,21 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
-using Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionAd;
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Qianchuan.Models.UniPromotionAd;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Aweme;
 
 // 视频素材
 public class QianchuanAwemeUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemVideoMaterial {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 素材id
-    public long MaterialId;
+    public long MaterialId = 0L;
     // 抖音主页视频id
-    public long AwemeItemId;
+    public long AwemeItemId = 0L;
     // 视频标题
-    public string Title;
+    public string Title = "";
     // 视频预览链接
-    public string AwemeItemUrl;
+    public string AwemeItemUrl = "";
     // 视频封面信息
-    public QianchuanUniPromotionAdControlTaskListResponseDataTaskListItemMaterialListItemCoverImage? CoverImage;
-
-    public static QianchuanAwemeUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemVideoMaterial? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanAwemeUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemVideoMaterial model = new QianchuanAwemeUniPromotionAdMaterialGetResponseDataAdMaterialInfosItemVideoMaterial();
-        model.RawJson = obj;
-        model.MaterialId = OceanEngineJson.GetLong(obj, "material_id", 0L);
-        model.AwemeItemId = OceanEngineJson.GetLong(obj, "aweme_item_id", 0L);
-        model.Title = OceanEngineJson.GetString(obj, "title", "");
-        model.AwemeItemUrl = OceanEngineJson.GetString(obj, "aweme_item_url", "");
-        model.CoverImage = QianchuanUniPromotionAdControlTaskListResponseDataTaskListItemMaterialListItemCoverImage.FromJson(OceanEngineJson.GetValue(obj, "cover_image"));
-        return model;
-    }
+    public QianchuanUniPromotionAdControlTaskListResponseDataTaskListItemMaterialListItemCoverImage CoverImage = null;
 }

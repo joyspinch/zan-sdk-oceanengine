@@ -22,7 +22,7 @@ public class OceanEngineLocalPushInterestApi {
     public async OceanEngineResult<List<LocalPushInterestCategoryResponseDataCategoryItem>> CategoryAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/interest/category/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushInterestCategoryResponseDataCategoryItem>>.Wrap(raw, LocalPushInterestCategoryResponseDataCategoryItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "category"));
+        return OceanEngineResponse.BindList<LocalPushInterestCategoryResponseDataCategoryItem>(raw, "category");
     }
 
     public async OceanEngineResult<List<LocalPushInterestCategoryResponseDataCategoryItem>> CategoryAsync(long localAccountId, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineLocalPushInterestApi {
     public async OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>> KeywordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/interest/keyword/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>>.Wrap(raw, LocalPushActionKeywordResponseDataKeywordsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "keywords"));
+        return OceanEngineResponse.BindList<LocalPushActionKeywordResponseDataKeywordsItem>(raw, "keywords");
     }
 
     public async OceanEngineResult<List<LocalPushActionKeywordResponseDataKeywordsItem>> KeywordAsync(long localAccountId, string queryWords, string token = "") {

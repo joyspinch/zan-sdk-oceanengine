@@ -1,52 +1,23 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEbp;
 
 // 共享失败信息
 public class MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 共享记录ID
-    public long Id;
+    public long Id = 0L;
     // 操作共享的账户
-    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount? Account;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount Account = null;
     // 共享的资产范围 (单个资产、组织直属资产、组织及下属组织资产)
-    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAssetScope? AssetScope;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAssetScope AssetScope = null;
     // 共享账户范围
-    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAuthTarget? AuthTarget;
+    public MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAuthTarget AuthTarget = null;
     // true代表为默认授权，不可取消
-    public bool IsDefaultAuth;
+    public bool IsDefaultAuth = false;
     // 共享发起方在升级版组织中的层级，根节点=0
-    public long AccountDepth;
-
-    public static MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem model = new MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem();
-        model.RawJson = obj;
-        model.Id = OceanEngineJson.GetLong(obj, "id", 0L);
-        model.Account = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAccount.FromJson(OceanEngineJson.GetValue(obj, "account"));
-        model.AssetScope = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAssetScope.FromJson(OceanEngineJson.GetValue(obj, "asset_scope"));
-        model.AuthTarget = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItemAuthTarget.FromJson(OceanEngineJson.GetValue(obj, "auth_target"));
-        model.IsDefaultAuth = OceanEngineJson.GetBool(obj, "is_default_auth", false);
-        model.AccountDepth = OceanEngineJson.GetLong(obj, "account_depth", 0L);
-        return model;
-    }
-
-    public static List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem> list = new List<MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem? item = MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsEbpAssetAuthResponseDataFailedRecordsItem)item); }
-            }
-        }
-        return list;
-    }
+    public long AccountDepth = 0L;
 }

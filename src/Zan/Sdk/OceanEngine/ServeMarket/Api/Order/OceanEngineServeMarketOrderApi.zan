@@ -21,7 +21,7 @@ public class OceanEngineServeMarketOrderApi {
     public async OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Open, "/open_api/v1.0/serve_market/order/get/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>>.Wrap(raw, OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), ServeMarketOrderGetResponseDataOrderListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "order_list"), "page_info"));
+        return OceanEngineResponse.BindPage<ServeMarketOrderGetResponseDataOrderListItem>(raw, "order_list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<ServeMarketOrderGetResponseDataOrderListItem>> GetAsync(long appId, JsonValue? filtering, long page, long pageSize, string token = "") {

@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsEstimatedPriceApi {
     public async OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/estimated_price/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData>.Wrap(raw, MarketingToolsEstimatedPriceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsEstimatedPriceGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsEstimatedPriceGetResponseData> GetAsync(long advertiserId, string token = "") {

@@ -21,7 +21,7 @@ public class OceanEngineQianchuanUniPromotionProductApi {
     public async OceanEngineResult<QianchuanUniPromotionProductAwemeGetResponseData> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanUniPromotionProductAwemeGetResponseData>.Wrap(raw, QianchuanUniPromotionProductAwemeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanUniPromotionProductAwemeGetResponseData>(raw);
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineQianchuanUniPromotionProductApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>>.Wrap(raw, OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanUniPromotionProductGetResponseDataProductListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "product_list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanUniPromotionProductGetResponseDataProductListItem>(raw, "product_list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -1,42 +1,21 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
-using Zan.Sdk.OceanEngine.Marketing.Models.AudiencePackage;
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.AudiencePackage;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectToolsAudience;
 
 // 具体地域定向设置
 public class MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 地域定向设置详情
-    public List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem> Geolocation;
+    public List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem> Geolocation = new List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem>();
     // 城市定向设置
-    public List<long> City;
-    public string RegionVersion;
+    public List<long> City = new List<long>();
+    public string RegionVersion = "";
     // 可选值: BUSINESS_DISTRICT NONE REGION
-    public string District;
+    public string District = "";
     // 可选值: ALL CURRENT HOME TRAVEL
-    public string LocationType;
-
-    public static MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience model = new MarketingOcProjectToolsAudienceListResponseDataListItemDistrictAudience();
-        model.RawJson = obj;
-        model.Geolocation = new List<MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem>();
-        JsonValue? arrGeolocation = OceanEngineJson.GetValue(obj, "geolocation");
-        if (arrGeolocation != null && arrGeolocation.IsArray()) {
-            for (int i = 0; i < arrGeolocation.Count(); i = i + 1) {
-                MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem? item = MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem.FromJson(arrGeolocation.At(i));
-                if (item != null) { model.Geolocation.Add((MarketingAudiencePackageGetResponseDataAudiencePackagesItemGeolocationItem)item); }
-            }
-        }
-        model.City = OceanEngineJson.GetLongList(obj, "city");
-        model.RegionVersion = OceanEngineJson.GetString(obj, "region_version", "");
-        model.District = OceanEngineJson.GetString(obj, "district", "");
-        model.LocationType = OceanEngineJson.GetString(obj, "location_type", "");
-        return model;
-    }
+    public string LocationType = "";
 }

@@ -21,7 +21,7 @@ public class OceanEngineQianchuanFinanceApi {
     public async OceanEngineResult<OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/finance/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), QianchuanFinanceDetailGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<QianchuanFinanceDetailGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse DetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineQianchuanFinanceApi {
     public async OceanEngineResult<QianchuanFinanceWalletGetResponseData> WalletGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/finance/wallet/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanFinanceWalletGetResponseData>.Wrap(raw, QianchuanFinanceWalletGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanFinanceWalletGetResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanFinanceWalletGetResponseData> WalletGetAsync(long advertiserId, string token = "") {

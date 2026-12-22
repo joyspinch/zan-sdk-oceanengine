@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>> PostShareAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>>.Wrap(raw, MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
+        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(raw, "error_list");
     }
 
     public async OceanEngineResponse PostShareRawAsync(JsonValue? body = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>> PostShareDoc1834652218001420Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>>.Wrap(raw, MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
+        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(raw, "error_list");
     }
 
     public async OceanEngineResponse PostShareDoc1834652218001420RawAsync(JsonValue? body = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>> PostShareCancelAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>>.Wrap(raw, MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
+        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(raw, "error_list");
     }
 
     public async OceanEngineResponse PostShareCancelRawAsync(JsonValue? body = null, string token = "") {
@@ -54,7 +54,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>> PostShareCancelDoc1834829364474954Async(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>>.Wrap(raw, MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "error_list"));
+        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(raw, "error_list");
     }
 
     public async OceanEngineResponse PostShareCancelDoc1834829364474954RawAsync(JsonValue? body = null, string token = "") {
@@ -65,7 +65,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>> ShareGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>>.Wrap(raw, OceanEnginePage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "sharedAccounts"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>(raw, "sharedAccounts", "page_info");
     }
 
     public async OceanEngineResponse ShareGetRawAsync(JsonValue? query = null, string token = "") {

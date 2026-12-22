@@ -21,7 +21,7 @@ public class OceanEngineMarketingDpaCategoryApi {
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>>.Wrap(raw, MarketingDpaCategoryGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingDpaCategoryGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(long advertiserId, long platformId, string token = "") {

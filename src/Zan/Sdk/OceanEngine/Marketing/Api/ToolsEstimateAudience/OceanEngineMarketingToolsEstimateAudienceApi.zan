@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsEstimateAudienceApi {
     public async OceanEngineResult<MarketingToolsEstimateAudienceEstimateAudienceResponseData> EstimateAudienceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/estimate_audience/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsEstimateAudienceEstimateAudienceResponseData>.Wrap(raw, MarketingToolsEstimateAudienceEstimateAudienceResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsEstimateAudienceEstimateAudienceResponseData>(raw);
     }
 
     public async OceanEngineResponse EstimateAudienceRawAsync(JsonValue? query = null, string token = "") {

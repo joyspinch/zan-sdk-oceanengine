@@ -21,7 +21,7 @@ public class OceanEngineLocalPushSecurityApi {
     public async OceanEngineResult<List<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem>> NonScoreDisposalInfoGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/non_score_disposal_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem>>.Wrap(raw, LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "disposal_record_info"));
+        return OceanEngineResponse.BindList<LocalPushSecurityNonScoreDisposalInfoGetResponseDataDisposalRecordInfoItem>(raw, "disposal_record_info");
     }
 
     public async OceanEngineResponse NonScoreDisposalInfoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -32,7 +32,7 @@ public class OceanEngineLocalPushSecurityApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem>> ScoreDisposalInfoGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_disposal_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem>>.Wrap(raw, OceanEnginePage<LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "disposal_info_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushSecurityScoreDisposalInfoGetResponseDataDisposalInfoListItem>(raw, "disposal_info_list", "page_info");
     }
 
     public async OceanEngineResponse ScoreDisposalInfoGetRawAsync(JsonValue? query = null, string token = "") {
@@ -43,7 +43,7 @@ public class OceanEngineLocalPushSecurityApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreTotalGetResponseDataScoreInfoListItem>> ScoreTotalGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_total/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreTotalGetResponseDataScoreInfoListItem>>.Wrap(raw, OceanEnginePage<LocalPushSecurityScoreTotalGetResponseDataScoreInfoListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushSecurityScoreTotalGetResponseDataScoreInfoListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "score_info_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushSecurityScoreTotalGetResponseDataScoreInfoListItem>(raw, "score_info_list", "page_info");
     }
 
     public async OceanEngineResponse ScoreTotalGetRawAsync(JsonValue? query = null, string token = "") {
@@ -54,7 +54,7 @@ public class OceanEngineLocalPushSecurityApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreViolationEventGetResponseDataAdvScoreEventItem>> ScoreViolationEventGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/security/score_violation_event/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushSecurityScoreViolationEventGetResponseDataAdvScoreEventItem>>.Wrap(raw, OceanEnginePage<LocalPushSecurityScoreViolationEventGetResponseDataAdvScoreEventItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushSecurityScoreViolationEventGetResponseDataAdvScoreEventItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "adv_score_event"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushSecurityScoreViolationEventGetResponseDataAdvScoreEventItem>(raw, "adv_score_event", "page_info");
     }
 
     public async OceanEngineResponse ScoreViolationEventGetRawAsync(JsonValue? query = null, string token = "") {

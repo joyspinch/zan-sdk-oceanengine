@@ -20,7 +20,7 @@ public class OceanEngineQianchuanCustomerCenterApi {
     public async OceanEngineResult<QianchuanCustomerCenterListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/customer_center/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanCustomerCenterListResponseData>.Wrap(raw, QianchuanCustomerCenterListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanCustomerCenterListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

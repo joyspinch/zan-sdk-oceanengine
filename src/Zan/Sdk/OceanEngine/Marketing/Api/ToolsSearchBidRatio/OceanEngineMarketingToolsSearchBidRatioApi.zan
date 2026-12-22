@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsSearchBidRatioApi {
     public async OceanEngineResult<MarketingToolsSearchBidRatioGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/search_bid_ratio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSearchBidRatioGetResponseData>.Wrap(raw, MarketingToolsSearchBidRatioGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSearchBidRatioGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSearchBidRatioGetResponseData> GetAsync(long advertiserId, long adId, string token = "") {

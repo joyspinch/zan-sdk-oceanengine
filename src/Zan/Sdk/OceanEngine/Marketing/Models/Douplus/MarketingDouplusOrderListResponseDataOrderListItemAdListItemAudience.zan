@@ -1,50 +1,31 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.Douplus;
 
 // 定向信息
 public class MarketingDouplusOrderListResponseDataOrderListItemAdListItemAudience {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 性别
-    public string Gender;
+    public string Gender = "";
     // 年龄
-    public List<string> Age;
+    public List<string> Age = new List<string>();
     // 地域，枚举值： BUSINESS 商圈、 COUNTRY 区县、 PROVINCE 省市
-    public string District;
+    public string District = "";
     // 城市
-    public List<string> City;
+    public List<string> City = new List<string>();
     // 省份
-    public List<string> Province;
+    public List<string> Province = new List<string>();
     // 兴趣类目词
-    public List<string> InterestCategories;
+    public List<string> InterestCategories = new List<string>();
     // 抖音达人ID列表
-    public List<string> AuthorPkgs;
+    public List<string> AuthorPkgs = new List<string>();
     // 定向模式
-    public string DeliveryType;
+    public string DeliveryType = "";
     // 商圈
-    public List<string> Business;
+    public List<string> Business = new List<string>();
     // 设备平台： IOS 、 安卓 、 不限
-    public List<string> Platform;
-
-    public static MarketingDouplusOrderListResponseDataOrderListItemAdListItemAudience? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingDouplusOrderListResponseDataOrderListItemAdListItemAudience model = new MarketingDouplusOrderListResponseDataOrderListItemAdListItemAudience();
-        model.RawJson = obj;
-        model.Gender = OceanEngineJson.GetString(obj, "gender", "");
-        model.Age = OceanEngineJson.GetStringList(obj, "age");
-        model.District = OceanEngineJson.GetString(obj, "district", "");
-        model.City = OceanEngineJson.GetStringList(obj, "city");
-        model.Province = OceanEngineJson.GetStringList(obj, "province");
-        model.InterestCategories = OceanEngineJson.GetStringList(obj, "interest_categories");
-        model.AuthorPkgs = OceanEngineJson.GetStringList(obj, "author_pkgs");
-        model.DeliveryType = OceanEngineJson.GetString(obj, "delivery_type", "");
-        model.Business = OceanEngineJson.GetStringList(obj, "business");
-        model.Platform = OceanEngineJson.GetStringList(obj, "platform");
-        return model;
-    }
+    public List<string> Platform = new List<string>();
 }

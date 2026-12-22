@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsDiagnosisApi {
     public async OceanEngineResult<MarketingToolsDiagnosisSuggestionGetResponseData> SuggestionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/diagnosis/suggestion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsDiagnosisSuggestionGetResponseData>.Wrap(raw, MarketingToolsDiagnosisSuggestionGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsDiagnosisSuggestionGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsDiagnosisSuggestionGetResponseData> SuggestionGetAsync(List<long> promotionIds, long advertiserId, string token = "") {

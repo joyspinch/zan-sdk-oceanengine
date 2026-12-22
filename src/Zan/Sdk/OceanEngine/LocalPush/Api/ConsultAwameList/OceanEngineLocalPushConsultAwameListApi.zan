@@ -21,7 +21,7 @@ public class OceanEngineLocalPushConsultAwameListApi {
     public async OceanEngineResult<OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/consult_awame_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>>.Wrap(raw, OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), LocalPushConsultAwameListGetResponseDataConsultAwemeListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "consult_aweme_list"), "page_info"));
+        return OceanEngineResponse.BindPage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>(raw, "consult_aweme_list", "page_info");
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

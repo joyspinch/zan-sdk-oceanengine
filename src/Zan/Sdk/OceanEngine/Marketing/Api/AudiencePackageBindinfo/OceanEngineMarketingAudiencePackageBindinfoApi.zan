@@ -21,7 +21,7 @@ public class OceanEngineMarketingAudiencePackageBindinfoApi {
     public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/audience_package_bindinfo/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingAudiencePackageBindinfoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingAudiencePackageBindinfoGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(long advertiserId, long audiencePackageId, long page, long pageSize, string token = "") {

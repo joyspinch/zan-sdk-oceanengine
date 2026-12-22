@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsInactiveAdvertiserApi {
     public async OceanEngineResult<MarketingToolsInactiveAdvertiserListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/inactive_advertiser/list/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<MarketingToolsInactiveAdvertiserListResponseData>.Wrap(raw, MarketingToolsInactiveAdvertiserListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsInactiveAdvertiserListResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsInactiveAdvertiserListResponseData> ListAsync(long appId, long cursor, int count, string advertiserType, string token = "") {

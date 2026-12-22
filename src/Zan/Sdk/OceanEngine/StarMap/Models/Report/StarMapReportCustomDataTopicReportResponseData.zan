@@ -1,36 +1,17 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.StarMap.Models.Report;
 
 // json返回值
 public class StarMapReportCustomDataTopicReportResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 请求的交付物Id
-    public long ItemId;
+    public long ItemId = 0L;
     // 请求的任务Id
-    public long DemandId;
+    public long DemandId = 0L;
     // 对应请求的数据主题数组
-    public List<StarMapReportCustomDataTopicReportResponseDataDataItem> Data;
-
-    public static StarMapReportCustomDataTopicReportResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        StarMapReportCustomDataTopicReportResponseData model = new StarMapReportCustomDataTopicReportResponseData();
-        model.RawJson = obj;
-        model.ItemId = OceanEngineJson.GetLong(obj, "item_id", 0L);
-        model.DemandId = OceanEngineJson.GetLong(obj, "demand_id", 0L);
-        model.Data = new List<StarMapReportCustomDataTopicReportResponseDataDataItem>();
-        JsonValue? arrData = OceanEngineJson.GetValue(obj, "data");
-        if (arrData != null && arrData.IsArray()) {
-            for (int i = 0; i < arrData.Count(); i = i + 1) {
-                StarMapReportCustomDataTopicReportResponseDataDataItem? item = StarMapReportCustomDataTopicReportResponseDataDataItem.FromJson(arrData.At(i));
-                if (item != null) { model.Data.Add((StarMapReportCustomDataTopicReportResponseDataDataItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<StarMapReportCustomDataTopicReportResponseDataDataItem> Data = new List<StarMapReportCustomDataTopicReportResponseDataDataItem>();
 }

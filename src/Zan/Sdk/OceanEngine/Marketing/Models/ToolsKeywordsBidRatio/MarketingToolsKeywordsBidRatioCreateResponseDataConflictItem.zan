@@ -1,45 +1,20 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsKeywordsBidRatio;
 
 public class MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem {
-    public JsonValue? RawJson;
-    public List<double> BidCoefs;
-    public string Word;
-    public string Dimension;
-    public string ProjectName;
-    public long ProjectId;
-    public string AdvName;
-
-    public static MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem model = new MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem();
-        model.RawJson = obj;
-        model.BidCoefs = OceanEngineJson.GetDoubleList(obj, "bidCoefs");
-        model.Word = OceanEngineJson.GetString(obj, "word", "");
-        model.Dimension = OceanEngineJson.GetString(obj, "dimension", "");
-        model.ProjectName = OceanEngineJson.GetString(obj, "projectName", "");
-        model.ProjectId = OceanEngineJson.GetLong(obj, "projectId", 0L);
-        model.AdvName = OceanEngineJson.GetString(obj, "advName", "");
-        return model;
-    }
-
-    public static List<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem> list = new List<MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem? item = MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsKeywordsBidRatioCreateResponseDataConflictItem)item); }
-            }
-        }
-        return list;
-    }
+    public JsonValue RawJson = null;
+    [JsonProperty("bidCoefs")]
+    public List<double> BidCoefs = new List<double>();
+    public string Word = "";
+    public string Dimension = "";
+    [JsonProperty("projectName")]
+    public string ProjectName = "";
+    [JsonProperty("projectId")]
+    public long ProjectId = 0L;
+    [JsonProperty("advName")]
+    public string AdvName = "";
 }

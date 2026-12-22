@@ -1,42 +1,16 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Advertiser;
 
 public class LocalPushAdvertiserBudgetGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 客户id
-    public long AdvertiserId;
+    public long AdvertiserId = 0L;
     // 预算，单位：元； 精度：小数点后两位；举例：100.01。当预算类型为不限，返回的预算为0.0
-    public double Budget;
+    public double Budget = 0.0;
     // 详见 【附录-预算类型】 ，可选值: BUDGET_MODE_DAY 日预算 BUDGET_MODE_INFINITE 不限 BUDGET_MODE_TO...
-    public string BudgetMode;
-
-    public static LocalPushAdvertiserBudgetGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushAdvertiserBudgetGetResponseDataListItem model = new LocalPushAdvertiserBudgetGetResponseDataListItem();
-        model.RawJson = obj;
-        model.AdvertiserId = OceanEngineJson.GetLong(obj, "advertiser_id", 0L);
-        model.Budget = OceanEngineJson.GetDouble(obj, "budget", 0.0);
-        model.BudgetMode = OceanEngineJson.GetString(obj, "budget_mode", "");
-        return model;
-    }
-
-    public static List<LocalPushAdvertiserBudgetGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushAdvertiserBudgetGetResponseDataListItem> list = new List<LocalPushAdvertiserBudgetGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushAdvertiserBudgetGetResponseDataListItem? item = LocalPushAdvertiserBudgetGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushAdvertiserBudgetGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public string BudgetMode = "";
 }

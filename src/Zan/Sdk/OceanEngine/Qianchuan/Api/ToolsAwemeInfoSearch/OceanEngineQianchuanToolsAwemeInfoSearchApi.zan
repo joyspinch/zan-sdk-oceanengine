@@ -21,7 +21,7 @@ public class OceanEngineQianchuanToolsAwemeInfoSearchApi {
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>> AwemeInfoSearchAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_info_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>>.Wrap(raw, MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItem>> AwemeInfoSearchAsync(long advertiserId, string queryWord, List<string> behaviors, string token = "") {

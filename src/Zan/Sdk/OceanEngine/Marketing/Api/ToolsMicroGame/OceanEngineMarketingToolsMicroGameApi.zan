@@ -22,7 +22,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
     public async OceanEngineResult<JsonValue> ConvertWindowAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse ConvertWindowRawAsync(JsonValue? body = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
     public async OceanEngineResult<string> ConvertWindowGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "convert_window", ""));
+        return OceanEngineResponse.BindStringKey(raw, "convert_window", "");
     }
 
     public async OceanEngineResult<string> ConvertWindowGetAsync(long accountId, string accountType, string assetId, string assetType, string token = "") {
@@ -53,7 +53,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
     public async OceanEngineResult<MarketingClueFormCreateResponseDataData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseDataData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -64,7 +64,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsMicroGameListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsMicroGameListResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsMicroGameListResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsMicroGameListResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsMicroGameListResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -75,7 +75,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
     public async OceanEngineResult<MarketingClueFormCreateResponseDataData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueFormCreateResponseDataData>.Wrap(raw, MarketingClueFormCreateResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseDataData>(raw);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

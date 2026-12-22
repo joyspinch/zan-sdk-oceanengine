@@ -21,7 +21,7 @@ public class OceanEngineMarketingMajordomoApi {
     public async OceanEngineResult<List<LocalPushMajordomoAdvertiserSelectResponseDataListItem>> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/majordomo/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<LocalPushMajordomoAdvertiserSelectResponseDataListItem>>.Wrap(raw, LocalPushMajordomoAdvertiserSelectResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<LocalPushMajordomoAdvertiserSelectResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<LocalPushMajordomoAdvertiserSelectResponseDataListItem>> AdvertiserSelectAsync(long advertiserId, string token = "") {

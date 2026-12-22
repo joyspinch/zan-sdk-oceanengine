@@ -21,7 +21,7 @@ public class OceanEngineMarketingOcProjectRejectReasonApi {
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/reject_reason/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingOcProjectRejectReasonGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingOcProjectRejectReasonGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>> GetAsync(long advertiserId, long projectId, long page, long pageSize, string token = "") {

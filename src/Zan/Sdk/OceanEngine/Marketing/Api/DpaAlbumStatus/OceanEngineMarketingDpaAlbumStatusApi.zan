@@ -20,7 +20,7 @@ public class OceanEngineMarketingDpaAlbumStatusApi {
     public async OceanEngineResult<MarketingDpaAlbumStatusGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/album_status/get/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<MarketingDpaAlbumStatusGetResponseData>.Wrap(raw, MarketingDpaAlbumStatusGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingDpaAlbumStatusGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingDpaAlbumStatusGetResponseData> GetAsync(string albumId, long appId, string token = "") {

@@ -1,50 +1,17 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Promotion;
 
 // 单元审核建议列表
 public class LocalPushPromotionRejectReasonGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 单元id
-    public long PromotionId;
+    public long PromotionId = 0L;
     // 素材维度审核建议列表
-    public List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem> MaterialReject;
+    public List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem> MaterialReject = new List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem>();
     // 项目ID，仅project_ids查询时返回
-    public long ProjectId;
-
-    public static LocalPushPromotionRejectReasonGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushPromotionRejectReasonGetResponseDataListItem model = new LocalPushPromotionRejectReasonGetResponseDataListItem();
-        model.RawJson = obj;
-        model.PromotionId = OceanEngineJson.GetLong(obj, "promotion_id", 0L);
-        model.MaterialReject = new List<LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem>();
-        JsonValue? arrMaterialReject = OceanEngineJson.GetValue(obj, "material_reject");
-        if (arrMaterialReject != null && arrMaterialReject.IsArray()) {
-            for (int i = 0; i < arrMaterialReject.Count(); i = i + 1) {
-                LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem? item = LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem.FromJson(arrMaterialReject.At(i));
-                if (item != null) { model.MaterialReject.Add((LocalPushPromotionRejectReasonGetResponseDataListItemMaterialRejectItem)item); }
-            }
-        }
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        return model;
-    }
-
-    public static List<LocalPushPromotionRejectReasonGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<LocalPushPromotionRejectReasonGetResponseDataListItem> list = new List<LocalPushPromotionRejectReasonGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                LocalPushPromotionRejectReasonGetResponseDataListItem? item = LocalPushPromotionRejectReasonGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((LocalPushPromotionRejectReasonGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long ProjectId = 0L;
 }

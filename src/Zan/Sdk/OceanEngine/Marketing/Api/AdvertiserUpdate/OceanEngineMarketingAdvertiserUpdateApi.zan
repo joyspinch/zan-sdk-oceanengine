@@ -19,7 +19,7 @@ public class OceanEngineMarketingAdvertiserUpdateApi {
     public async OceanEngineResult<JsonValue> BudgetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/update/budget/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> BudgetAsync(long advertiserId, string budgetMode, double budget, string token = "") {

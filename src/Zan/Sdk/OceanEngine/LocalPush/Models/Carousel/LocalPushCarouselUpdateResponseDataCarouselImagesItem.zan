@@ -1,35 +1,20 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.Carousel;
 
 // 图文内图片信息
 public class LocalPushCarouselUpdateResponseDataCarouselImagesItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 图片ID
-    public long ImageId;
+    public long ImageId = 0L;
     // 图片高度
-    public long Height;
+    public long Height = 0L;
     // 图片宽度
-    public long Width;
+    public long Width = 0L;
     // 图片比例
-    public double Ratio;
+    public double Ratio = 0.0;
     // 图片URL
-    public string Url;
-
-    public static LocalPushCarouselUpdateResponseDataCarouselImagesItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushCarouselUpdateResponseDataCarouselImagesItem model = new LocalPushCarouselUpdateResponseDataCarouselImagesItem();
-        model.RawJson = obj;
-        model.ImageId = OceanEngineJson.GetLong(obj, "image_id", 0L);
-        model.Height = OceanEngineJson.GetLong(obj, "height", 0L);
-        model.Width = OceanEngineJson.GetLong(obj, "width", 0L);
-        model.Ratio = OceanEngineJson.GetDouble(obj, "ratio", 0.0);
-        model.Url = OceanEngineJson.GetString(obj, "url", "");
-        return model;
-    }
+    public string Url = "";
 }

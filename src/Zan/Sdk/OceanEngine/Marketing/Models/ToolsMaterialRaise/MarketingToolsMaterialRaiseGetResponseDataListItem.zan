@@ -1,59 +1,23 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsMaterialRaise;
 
 // 素材起量方案列表
 public class MarketingToolsMaterialRaiseGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 素材起量方案ID
-    public long ScheduleId;
+    public long ScheduleId = 0L;
     // 起量方案中设置的素材ID列表
-    public List<long> MaterialIds;
+    public List<long> MaterialIds = new List<long>();
     // 素材列表
-    public List<MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem> MaterialList;
+    public List<MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem> MaterialList = new List<MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem>();
     // 起量状态，可选值: FINISH_RAISE 起量已结束 RAISING 起量中
-    public string Status;
+    public string Status = "";
     // 起量信息
-    public MarketingToolsMaterialRaiseGetResponseDataListItemRaiseInfo? RaiseInfo;
-
-    public static MarketingToolsMaterialRaiseGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsMaterialRaiseGetResponseDataListItem model = new MarketingToolsMaterialRaiseGetResponseDataListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.ScheduleId = OceanEngineJson.GetLong(obj, "schedule_id", 0L);
-        model.MaterialIds = OceanEngineJson.GetLongList(obj, "material_ids");
-        model.MaterialList = new List<MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem>();
-        JsonValue? arrMaterialList = OceanEngineJson.GetValue(obj, "material_list");
-        if (arrMaterialList != null && arrMaterialList.IsArray()) {
-            for (int i = 0; i < arrMaterialList.Count(); i = i + 1) {
-                MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem? item = MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem.FromJson(arrMaterialList.At(i));
-                if (item != null) { model.MaterialList.Add((MarketingToolsMaterialRaiseGetResponseDataListItemMaterialListItem)item); }
-            }
-        }
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.RaiseInfo = MarketingToolsMaterialRaiseGetResponseDataListItemRaiseInfo.FromJson(OceanEngineJson.GetValue(obj, "raise_info"));
-        return model;
-    }
-
-    public static List<MarketingToolsMaterialRaiseGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsMaterialRaiseGetResponseDataListItem> list = new List<MarketingToolsMaterialRaiseGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsMaterialRaiseGetResponseDataListItem? item = MarketingToolsMaterialRaiseGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsMaterialRaiseGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public MarketingToolsMaterialRaiseGetResponseDataListItemRaiseInfo RaiseInfo = null;
 }

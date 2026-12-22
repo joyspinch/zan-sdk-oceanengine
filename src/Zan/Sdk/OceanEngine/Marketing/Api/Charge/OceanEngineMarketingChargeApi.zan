@@ -21,7 +21,7 @@ public class OceanEngineMarketingChargeApi {
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/result/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushChargeResultResponseData>.Wrap(raw, LocalPushChargeResultResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushChargeResultResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(long advertiserId, long chargeOrderId, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingChargeApi {
     public async OceanEngineResult<MarketingChargeVerifyGetResponseData> VerifyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/verify/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingChargeVerifyGetResponseData>.Wrap(raw, MarketingChargeVerifyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingChargeVerifyGetResponseData>(raw);
     }
 
     public async OceanEngineResponse VerifyGetRawAsync(JsonValue? query = null, string token = "") {

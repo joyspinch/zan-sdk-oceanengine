@@ -21,7 +21,7 @@ public class OceanEngineQianchuanEbpApi {
     public async OceanEngineResult<OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>> AdvertiserListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/ebp/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>>.Wrap(raw, OceanEnginePage<MarketingEbpAdvertiserListResponseDataAccountListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingEbpAdvertiserListResponseDataAccountListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "account_list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingEbpAdvertiserListResponseDataAccountListItem>(raw, "account_list", "page_info");
     }
 
     public async OceanEngineResponse AdvertiserListRawAsync(JsonValue? query = null, string token = "") {

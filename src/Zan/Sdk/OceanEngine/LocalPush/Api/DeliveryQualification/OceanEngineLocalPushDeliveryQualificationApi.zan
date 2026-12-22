@@ -20,7 +20,7 @@ public class OceanEngineLocalPushDeliveryQualificationApi {
     public async OceanEngineResult<LocalPushDeliveryQualificationListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/delivery_qualification/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushDeliveryQualificationListResponseData>.Wrap(raw, LocalPushDeliveryQualificationListResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushDeliveryQualificationListResponseData>(raw);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

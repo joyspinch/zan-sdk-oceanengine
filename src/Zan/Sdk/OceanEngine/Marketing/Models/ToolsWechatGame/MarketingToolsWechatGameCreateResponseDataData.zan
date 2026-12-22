@@ -1,29 +1,16 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsWechatGame;
 
 // 返回数据
 public class MarketingToolsWechatGameCreateResponseDataData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 微信小游戏资产ID
-    public long InstanceId;
+    public long InstanceId = 0L;
     // 小游戏原始ID
-    public string UserName;
+    public string UserName = "";
     // 创建失败原因
-    public string ErrorMessage;
-
-    public static MarketingToolsWechatGameCreateResponseDataData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsWechatGameCreateResponseDataData model = new MarketingToolsWechatGameCreateResponseDataData();
-        model.RawJson = obj;
-        model.InstanceId = OceanEngineJson.GetLong(obj, "instance_id", 0L);
-        model.UserName = OceanEngineJson.GetString(obj, "user_name", "");
-        model.ErrorMessage = OceanEngineJson.GetString(obj, "error_message", "");
-        return model;
-    }
+    public string ErrorMessage = "";
 }

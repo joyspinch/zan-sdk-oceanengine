@@ -1,37 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using Zan.Sdk.OceanEngine.Marketing.Models.Material;
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using Zan.Sdk.OceanEngine.Marketing.Models.Material;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.OcProjectMaterial;
 
 // json返回值
 public class MarketingOcProjectMaterialStatusUpdateResponseData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目id
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 更新成功的素材ID集合
-    public List<long> MaterialIds;
+    public List<long> MaterialIds = new List<long>();
     // 更新失败的素材列表
-    public List<MarketingMaterialStatusUpdateResponseDataErrorsItem> Errors;
-
-    public static MarketingOcProjectMaterialStatusUpdateResponseData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingOcProjectMaterialStatusUpdateResponseData model = new MarketingOcProjectMaterialStatusUpdateResponseData();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.MaterialIds = OceanEngineJson.GetLongList(obj, "material_ids");
-        model.Errors = new List<MarketingMaterialStatusUpdateResponseDataErrorsItem>();
-        JsonValue? arrErrors = OceanEngineJson.GetValue(obj, "errors");
-        if (arrErrors != null && arrErrors.IsArray()) {
-            for (int i = 0; i < arrErrors.Count(); i = i + 1) {
-                MarketingMaterialStatusUpdateResponseDataErrorsItem? item = MarketingMaterialStatusUpdateResponseDataErrorsItem.FromJson(arrErrors.At(i));
-                if (item != null) { model.Errors.Add((MarketingMaterialStatusUpdateResponseDataErrorsItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingMaterialStatusUpdateResponseDataErrorsItem> Errors = new List<MarketingMaterialStatusUpdateResponseDataErrorsItem>();
 }

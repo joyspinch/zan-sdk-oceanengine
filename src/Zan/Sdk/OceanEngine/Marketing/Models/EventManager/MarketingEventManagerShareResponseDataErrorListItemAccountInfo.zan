@@ -1,40 +1,15 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.EventManager;
 
 // 共享账号信息
 public class MarketingEventManagerShareResponseDataErrorListItemAccountInfo {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 账户id
-    public long AccountId;
+    public long AccountId = 0L;
     // 账户类型
-    public string AccountType;
-
-    public static MarketingEventManagerShareResponseDataErrorListItemAccountInfo? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingEventManagerShareResponseDataErrorListItemAccountInfo model = new MarketingEventManagerShareResponseDataErrorListItemAccountInfo();
-        model.RawJson = obj;
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.AccountType = OceanEngineJson.GetString(obj, "account_type", "");
-        return model;
-    }
-
-    public static List<MarketingEventManagerShareResponseDataErrorListItemAccountInfo> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingEventManagerShareResponseDataErrorListItemAccountInfo> list = new List<MarketingEventManagerShareResponseDataErrorListItemAccountInfo>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingEventManagerShareResponseDataErrorListItemAccountInfo? item = MarketingEventManagerShareResponseDataErrorListItemAccountInfo.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingEventManagerShareResponseDataErrorListItemAccountInfo)item); }
-            }
-        }
-        return list;
-    }
+    public string AccountType = "";
 }

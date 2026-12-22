@@ -20,7 +20,7 @@ public class OceanEngineMarketingWalletApi {
     public async OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/wallet/charge/verify/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData>.Wrap(raw, LocalPushWalletChargeVerifyGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushWalletChargeVerifyGetResponseData>(raw);
     }
 
     public async OceanEngineResult<LocalPushWalletChargeVerifyGetResponseData> ChargeVerifyGetAsync(long accountId, long walletId, string chargeType, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingWalletApi {
     public async OceanEngineResult<LocalPushWalletRemittanceCodeListGetResponseData> RemittanceCodeListGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/wallet/remittance_code/list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushWalletRemittanceCodeListGetResponseData>.Wrap(raw, LocalPushWalletRemittanceCodeListGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushWalletRemittanceCodeListGetResponseData>(raw);
     }
 
     public async OceanEngineResponse RemittanceCodeListGetRawAsync(JsonValue? query = null, string token = "") {

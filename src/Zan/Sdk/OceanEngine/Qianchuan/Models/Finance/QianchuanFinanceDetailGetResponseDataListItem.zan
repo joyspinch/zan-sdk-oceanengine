@@ -1,88 +1,47 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan.Models.Finance;
 
 // 流水列表， 单位为千分之一分，即174938000.00=1749.38000元
 public class QianchuanFinanceDetailGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 日期，格式 2021-04-05
-    public string Date;
+    public string Date = "";
     // 消返红包消耗
-    public long DeductionCost;
+    public long DeductionCost = 0L;
     // 余额总消耗
-    public long Cost;
+    public long Cost = 0L;
     // 非赠款消耗
-    public long CashCost;
+    public long CashCost = 0L;
     // 赠款消耗
-    public long GrantCost;
+    public long GrantCost = 0L;
     // 总存入
-    public long Income;
+    public long Income = 0L;
     // 总转入
-    public long TransferIn;
+    public long TransferIn = 0L;
     // 总转出
-    public long TransferOut;
+    public long TransferOut = 0L;
     // 非赠款余额
-    public long CashBalance;
+    public long CashBalance = 0L;
     // 赠款余额
-    public long GrantBalance;
+    public long GrantBalance = 0L;
     // 总余额
-    public long TotalBalance;
+    public long TotalBalance = 0L;
     // 共享余额消耗
-    public long ShareCost;
+    public long ShareCost = 0L;
     // 随心推消耗
-    public long QcAwemeCost;
+    public long QcAwemeCost = 0L;
     // 随心推非赠款消耗
-    public long QcAwemeCashCost;
+    public long QcAwemeCashCost = 0L;
     // 随心推赠款消耗
-    public long QcAwemeGrantCost;
+    public long QcAwemeGrantCost = 0L;
     // 共享钱包消耗
-    public long ShareWalletCost;
+    public long ShareWalletCost = 0L;
     // 资金池类型: ALL 全部
-    public string ViewDeliveryType;
+    public string ViewDeliveryType = "";
     // 优惠券消耗
-    public long CouponCost;
-
-    public static QianchuanFinanceDetailGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        QianchuanFinanceDetailGetResponseDataListItem model = new QianchuanFinanceDetailGetResponseDataListItem();
-        model.RawJson = obj;
-        model.Date = OceanEngineJson.GetString(obj, "date", "");
-        model.DeductionCost = OceanEngineJson.GetLong(obj, "deduction_cost", 0L);
-        model.Cost = OceanEngineJson.GetLong(obj, "cost", 0L);
-        model.CashCost = OceanEngineJson.GetLong(obj, "cash_cost", 0L);
-        model.GrantCost = OceanEngineJson.GetLong(obj, "grant_cost", 0L);
-        model.Income = OceanEngineJson.GetLong(obj, "income", 0L);
-        model.TransferIn = OceanEngineJson.GetLong(obj, "transfer_in", 0L);
-        model.TransferOut = OceanEngineJson.GetLong(obj, "transfer_out", 0L);
-        model.CashBalance = OceanEngineJson.GetLong(obj, "cash_balance", 0L);
-        model.GrantBalance = OceanEngineJson.GetLong(obj, "grant_balance", 0L);
-        model.TotalBalance = OceanEngineJson.GetLong(obj, "total_balance", 0L);
-        model.ShareCost = OceanEngineJson.GetLong(obj, "share_cost", 0L);
-        model.QcAwemeCost = OceanEngineJson.GetLong(obj, "qc_aweme_cost", 0L);
-        model.QcAwemeCashCost = OceanEngineJson.GetLong(obj, "qc_aweme_cash_cost", 0L);
-        model.QcAwemeGrantCost = OceanEngineJson.GetLong(obj, "qc_aweme_grant_cost", 0L);
-        model.ShareWalletCost = OceanEngineJson.GetLong(obj, "share_wallet_cost", 0L);
-        model.ViewDeliveryType = OceanEngineJson.GetString(obj, "view_delivery_type", "");
-        model.CouponCost = OceanEngineJson.GetLong(obj, "coupon_cost", 0L);
-        return model;
-    }
-
-    public static List<QianchuanFinanceDetailGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<QianchuanFinanceDetailGetResponseDataListItem> list = new List<QianchuanFinanceDetailGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                QianchuanFinanceDetailGetResponseDataListItem? item = QianchuanFinanceDetailGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((QianchuanFinanceDetailGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long CouponCost = 0L;
 }

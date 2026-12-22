@@ -20,7 +20,7 @@ public class OceanEngineLocalPushFixRemittanceCodeApi {
     public async OceanEngineResult<LocalPushFixRemittanceCodeGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/fix_remittance_code/list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<LocalPushFixRemittanceCodeGetResponseData>.Wrap(raw, LocalPushFixRemittanceCodeGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<LocalPushFixRemittanceCodeGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

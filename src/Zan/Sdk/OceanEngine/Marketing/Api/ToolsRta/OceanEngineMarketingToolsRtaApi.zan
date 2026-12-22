@@ -22,7 +22,7 @@ public class OceanEngineMarketingToolsRtaApi {
     public async OceanEngineResult<List<MarketingToolsRtaGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsRtaGetResponseDataListItem>>.Wrap(raw, MarketingToolsRtaGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsRtaGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsRtaGetResponseDataListItem>> GetAsync(long advertiserId, string accountType, string token = "") {
@@ -40,7 +40,7 @@ public class OceanEngineMarketingToolsRtaApi {
     public async OceanEngineResult<MarketingToolsRtaGetInfoResponseData> GetInfoAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/get_info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsRtaGetInfoResponseData>.Wrap(raw, MarketingToolsRtaGetInfoResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsRtaGetInfoResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsRtaGetInfoResponseData> GetInfoAsync(long advertiserId, long campaignId, string accountType, string token = "") {
@@ -59,7 +59,7 @@ public class OceanEngineMarketingToolsRtaApi {
     public async OceanEngineResult<List<JsonValue>> ScopeGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/rta/scope/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<JsonValue>>.Wrap(raw, OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"));
+        return OceanEngineResponse.BindList<JsonValue>(raw, "list");
     }
 
     public async OceanEngineResult<List<JsonValue>> ScopeGetAsync(long advertiserId, long rtaId, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingToolsRtaApi {
     public async OceanEngineResult<JsonValue> SetScopeAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/set_scope/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResponse SetScopeRawAsync(JsonValue? body = null, string token = "") {
@@ -88,7 +88,7 @@ public class OceanEngineMarketingToolsRtaApi {
     public async OceanEngineResult<JsonValue> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rta/status_update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+        return OceanEngineResponse.BindRawData(raw);
     }
 
     public async OceanEngineResult<JsonValue> StatusUpdateAsync(long advertiserId, List<long> rtaIds, string status, string accountType, string token = "") {

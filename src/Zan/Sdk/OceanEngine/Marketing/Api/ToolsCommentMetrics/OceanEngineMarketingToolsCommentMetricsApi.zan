@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsCommentMetricsApi {
     public async OceanEngineResult<MarketingToolsCommentMetricsGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/comment_metrics/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsCommentMetricsGetResponseData>.Wrap(raw, MarketingToolsCommentMetricsGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsCommentMetricsGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsCommentMetricsGetResponseData> GetAsync(long advertiserId, string startTime, string endTime, JsonValue? filtering, string token = "") {

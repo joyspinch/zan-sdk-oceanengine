@@ -2,12 +2,13 @@ using System;
 using Zan.Json;
 using Zan.Net.External;
 using Zan.Net.Tls;
+using Zan.Sdk.Core.Http;
 using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Qianchuan;
 
 // 巨量千川开放平台客户端。
-public class OceanEngineQianchuanClient {
+public class OceanEngineQianchuanClient : IDisposable {
     private OceanEngineTransport transport;
 
     public OceanEngineQianchuanClient() {
@@ -18,6 +19,11 @@ public class OceanEngineQianchuanClient {
         this.transport = transport;
     }
 
+    public void Dispose() {
+        this.transport.Dispose();
+    }
+
+    public SdkHttpPool ConnectionPool { get { return this.transport.ConnectionPool; } }
     public string AccessToken { get { return this.transport.AccessToken; } }
     public string AppAccessToken { get { return this.transport.AppAccessToken; } }
 
@@ -71,6 +77,16 @@ public class OceanEngineQianchuanClient {
 
     public OceanEngineQianchuanClient SetClientCertificate(string certFile, string keyFile) {
         this.transport.SetClientCertificate(certFile, keyFile);
+        return this;
+    }
+
+    public OceanEngineQianchuanClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.WithTokenRefresher(refresher);
+        return this;
+    }
+
+    public OceanEngineQianchuanClient WithTrace(SdkRequestTraceFn fn) {
+        this.transport.WithTrace(fn);
         return this;
     }
 

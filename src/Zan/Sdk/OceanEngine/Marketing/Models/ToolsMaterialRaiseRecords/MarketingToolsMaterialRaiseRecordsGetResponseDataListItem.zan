@@ -1,49 +1,21 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsMaterialRaiseRecords;
 
 // 素材起量记录列表
 public class MarketingToolsMaterialRaiseRecordsGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 项目ID
-    public long ProjectId;
+    public long ProjectId = 0L;
     // 起量任务ID
-    public long RecordId;
+    public long RecordId = 0L;
     // 起量任务版本，您可以通过「version 」起量任务版本与 「project_id 」项目id 来确认一条具体的起量任务
-    public long Version;
+    public long Version = 0L;
     // 起量任务状态 ，可选值: FINISH_RAISE 起量完成 RAISING 起量中
-    public string Status;
+    public string Status = "";
     // 起量信息
-    public MarketingToolsMaterialRaiseRecordsGetResponseDataListItemRaiseInfo? RaiseInfo;
-
-    public static MarketingToolsMaterialRaiseRecordsGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsMaterialRaiseRecordsGetResponseDataListItem model = new MarketingToolsMaterialRaiseRecordsGetResponseDataListItem();
-        model.RawJson = obj;
-        model.ProjectId = OceanEngineJson.GetLong(obj, "project_id", 0L);
-        model.RecordId = OceanEngineJson.GetLong(obj, "record_id", 0L);
-        model.Version = OceanEngineJson.GetLong(obj, "version", 0L);
-        model.Status = OceanEngineJson.GetString(obj, "status", "");
-        model.RaiseInfo = MarketingToolsMaterialRaiseRecordsGetResponseDataListItemRaiseInfo.FromJson(OceanEngineJson.GetValue(obj, "raise_info"));
-        return model;
-    }
-
-    public static List<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem> list = new List<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsMaterialRaiseRecordsGetResponseDataListItem? item = MarketingToolsMaterialRaiseRecordsGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsMaterialRaiseRecordsGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public MarketingToolsMaterialRaiseRecordsGetResponseDataListItemRaiseInfo RaiseInfo = null;
 }

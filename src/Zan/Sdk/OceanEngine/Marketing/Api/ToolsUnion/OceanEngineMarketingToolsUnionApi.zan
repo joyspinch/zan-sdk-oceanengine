@@ -20,7 +20,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData> FlowPackageCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/union/flow_package/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData>.Wrap(raw, MarketingToolsUnionFlowPackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsUnionFlowPackageCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData> FlowPackageCreateAsync(long advertiserId, string name, List<long> rit, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackageDeleteResponseData> FlowPackageDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/union/flow_package/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackageDeleteResponseData>.Wrap(raw, MarketingToolsUnionFlowPackageDeleteResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsUnionFlowPackageDeleteResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsUnionFlowPackageDeleteResponseData> FlowPackageDeleteAsync(long advertiserId, long flowPackageId, string token = "") {
@@ -57,7 +57,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackageGetResponseData> FlowPackageGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/union/flow_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackageGetResponseData>.Wrap(raw, MarketingToolsUnionFlowPackageGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsUnionFlowPackageGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsUnionFlowPackageGetResponseData> FlowPackageGetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
@@ -77,7 +77,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseDataData> FlowPackagePromotionReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/union/flow_package/promotion/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackagePromotionReportResponseDataData>.Wrap(raw, MarketingToolsUnionFlowPackagePromotionReportResponseDataData.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "data")));
+        return OceanEngineResponse.BindSubData<MarketingToolsUnionFlowPackagePromotionReportResponseDataData>(raw, "data");
     }
 
     public async OceanEngineResponse FlowPackagePromotionReportRawAsync(JsonValue? query = null, string token = "") {
@@ -88,7 +88,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackageReportResponseData> FlowPackageReportAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/union/flow_package/report/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackageReportResponseData>.Wrap(raw, MarketingToolsUnionFlowPackageReportResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsUnionFlowPackageReportResponseData>(raw);
     }
 
     public async OceanEngineResponse FlowPackageReportRawAsync(JsonValue? query = null, string token = "") {
@@ -99,7 +99,7 @@ public class OceanEngineMarketingToolsUnionApi {
     public async OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData> FlowPackageUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/union/flow_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData>.Wrap(raw, MarketingToolsUnionFlowPackageCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsUnionFlowPackageCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsUnionFlowPackageCreateResponseData> FlowPackageUpdateAsync(long advertiserId, string name, long flowPackageId, List<long> rit, string token = "") {

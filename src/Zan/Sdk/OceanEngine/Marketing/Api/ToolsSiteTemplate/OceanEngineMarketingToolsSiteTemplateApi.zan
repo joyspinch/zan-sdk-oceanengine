@@ -23,7 +23,7 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     public async OceanEngineResult<MarketingToolsSiteTemplateCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsSiteTemplateCreateResponseData>.Wrap(raw, MarketingToolsSiteTemplateCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsSiteTemplateCreateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingToolsSiteTemplateCreateResponseData> CreateAsync(long advertiserId, long siteId, string templateName, string token = "") {
@@ -42,7 +42,7 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>>.Wrap(raw, OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), MarketingToolsSiteTemplateGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<MarketingToolsSiteTemplateGetResponseDataListItem>(raw, "list", "page_info");
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteTemplateGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filter, long page, long pageSize, string token = "") {
@@ -62,7 +62,7 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> PicUrlGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/site_template/pic_url/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList>.Wrap(raw, MarketingDouplusOrderCloseResponseDataFailList.FromJson(OceanEngineJson.GetUnwrappedObject(raw.Value, "data") == null ? null : OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "url_map")));
+        return OceanEngineResponse.BindSubData<MarketingDouplusOrderCloseResponseDataFailList>(raw, "url_map");
     }
 
     public async OceanEngineResult<MarketingDouplusOrderCloseResponseDataFailList> PicUrlGetAsync(long advertiserId, long siteId, long templateId, string token = "") {
@@ -81,7 +81,7 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     public async OceanEngineResult<string> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/preview/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "preview_url", ""));
+        return OceanEngineResponse.BindStringKey(raw, "preview_url", "");
     }
 
     public async OceanEngineResult<string> PreviewAsync(long advertiserId, long templateId, string token = "") {
@@ -99,7 +99,7 @@ public class OceanEngineMarketingToolsSiteTemplateApi {
     public async OceanEngineResult<MarketingToolsThirdSiteDeleteResponseDataData> SiteCreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site_template/site/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingToolsThirdSiteDeleteResponseDataData>.Wrap(raw, MarketingToolsThirdSiteDeleteResponseDataData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingToolsThirdSiteDeleteResponseDataData>(raw);
     }
 
     public async OceanEngineResponse SiteCreateRawAsync(JsonValue? body = null, string token = "") {

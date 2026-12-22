@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsRubeexApi {
     public async OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>> RemarkAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rubeex/remark/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>>.Wrap(raw, MarketingToolsRubeexRemarkResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsRubeexRemarkResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsRubeexRemarkResponseDataListItem>> RemarkAsync(double advertiserId, double projectId, int scene, JsonValue? filtering, string token = "") {
@@ -41,7 +41,7 @@ public class OceanEngineMarketingToolsRubeexApi {
     public async OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>> VersionGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/rubeex/version/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>>.Wrap(raw, MarketingToolsRubeexVersionGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<MarketingToolsRubeexVersionGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<MarketingToolsRubeexVersionGetResponseDataListItem>> VersionGetAsync(long advertiserId, double projectId, string token = "") {

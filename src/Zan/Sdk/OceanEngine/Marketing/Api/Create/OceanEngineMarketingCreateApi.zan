@@ -19,7 +19,7 @@ public class OceanEngineMarketingCreateApi {
     public async OceanEngineResult<string> StatementInvoiceAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/create/statement_invoice/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<string>.Wrap(raw, OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "invoice_serial", ""));
+        return OceanEngineResponse.BindStringKey(raw, "invoice_serial", "");
     }
 
     public async OceanEngineResponse StatementInvoiceRawAsync(JsonValue? body = null, string token = "") {

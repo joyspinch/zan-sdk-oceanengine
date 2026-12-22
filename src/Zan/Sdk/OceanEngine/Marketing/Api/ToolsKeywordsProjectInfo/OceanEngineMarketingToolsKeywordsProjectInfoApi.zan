@@ -21,7 +21,7 @@ public class OceanEngineMarketingToolsKeywordsProjectInfoApi {
     public async OceanEngineResult<List<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_project_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<MarketingAudiencePackageBindinfoGetResponseDataListItem>>.Wrap(raw, MarketingAudiencePackageBindinfoGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "project_info"));
+        return OceanEngineResponse.BindList<MarketingAudiencePackageBindinfoGetResponseDataListItem>(raw, "project_info");
     }
 
     public async OceanEngineResult<List<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(long advertiserId, string promotionWordId, string token = "") {

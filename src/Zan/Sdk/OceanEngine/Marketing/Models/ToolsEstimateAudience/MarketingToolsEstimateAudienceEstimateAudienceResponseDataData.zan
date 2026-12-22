@@ -1,32 +1,18 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsEstimateAudience;
 
 // json返回值，其中参数如下：
 public class MarketingToolsEstimateAudienceEstimateAudienceResponseDataData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 今日头条预估用户覆盖量结果
-    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme? Toutiao;
+    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme Toutiao = null;
     // 抖音视频预估用户覆盖量结果
-    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme? Aweme;
+    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme Aweme = null;
     // 西瓜视频预估用户覆盖量结果
-    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme? VideoApp;
+    public MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme VideoApp = null;
     // 火山视频预估用户覆盖量结果
-    public JsonValue? Hotsoon;
-
-    public static MarketingToolsEstimateAudienceEstimateAudienceResponseDataData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsEstimateAudienceEstimateAudienceResponseDataData model = new MarketingToolsEstimateAudienceEstimateAudienceResponseDataData();
-        model.RawJson = obj;
-        model.Toutiao = MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme.FromJson(OceanEngineJson.GetValue(obj, "toutiao"));
-        model.Aweme = MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme.FromJson(OceanEngineJson.GetValue(obj, "aweme"));
-        model.VideoApp = MarketingToolsEstimateAudienceEstimateAudienceResponseDataDataAweme.FromJson(OceanEngineJson.GetValue(obj, "video_app"));
-        model.Hotsoon = OceanEngineJson.GetValue(obj, "hotsoon");
-        return model;
-    }
+    public JsonValue Hotsoon = null;
 }

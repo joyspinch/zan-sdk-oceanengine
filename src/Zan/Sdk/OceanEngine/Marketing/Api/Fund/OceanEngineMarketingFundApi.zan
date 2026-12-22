@@ -20,7 +20,7 @@ public class OceanEngineMarketingFundApi {
     public async OceanEngineResult<MarketingFundSharedWalletBalanceGetResponseData> SharedWalletBalanceGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/fund/shared_wallet_balance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingFundSharedWalletBalanceGetResponseData>.Wrap(raw, MarketingFundSharedWalletBalanceGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingFundSharedWalletBalanceGetResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingFundSharedWalletBalanceGetResponseData> SharedWalletBalanceGetAsync(List<long> advertiserIds, string token = "") {

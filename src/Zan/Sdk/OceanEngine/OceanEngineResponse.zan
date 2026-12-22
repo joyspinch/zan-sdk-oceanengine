@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.OceanEngine;
 
-// 巨量引擎统一 HTTP/JSON 应答封装，保留原始 JSON 树与 int64 精度。
+// 巨量引擎统一 HTTP/JSON 应答封装与零二次序列化宽容绑定门面，彻底消除 1,400+ 个模型手写 FromJson/FromJsonList/FromResponse 样板。
 public class OceanEngineResponse {
     private int statusCode;
     public int StatusCode { get { return this.statusCode; } }
@@ -24,7 +26,76 @@ public class OceanEngineResponse {
         this.data = data;
     }
 
-    internal static OceanEngineResponse Parse(int statusCode, string body, string headerRequestId, string directArray) {
+    public T Bind<T>() {
+        return SdkEnvelope.Bind<T>(this.data);
+    }
+
+    public static OceanEngineResult<T> BindData<T>(OceanEngineResponse raw) where T : class {
+        JsonValue? d = OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data"));
+        T? val = d != null ? Json.Bind<T>((JsonValue)d) : null;
+        return OceanEngineResult<T>.Wrap(raw, val);
+    }
+
+    public static OceanEngineResult<T> BindSubData<T>(OceanEngineResponse raw, string subKey) where T : class {
+        JsonValue? d = OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data"));
+        JsonValue? inner = d != null ? OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(d, subKey)) : null;
+        T? val = inner != null ? Json.Bind<T>((JsonValue)inner) : null;
+        return OceanEngineResult<T>.Wrap(raw, val);
+    }
+
+    public static OceanEngineResult<List<T>> BindList<T>(OceanEngineResponse raw, string listKey) {
+        JsonValue? d = OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data"));
+        List<T> items = d != null ? SdkEnvelope.BindListKey<T>(d, listKey) : new List<T>();
+        return OceanEngineResult<List<T>>.Wrap(raw, items);
+    }
+
+    public static OceanEngineResult<OceanEnginePage<T>> BindPage<T>(OceanEngineResponse raw, string listKey, string pageKey = "page_info") {
+        JsonValue? d = OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data"));
+        List<T> items = d != null ? SdkEnvelope.BindListKey<T>(d, listKey) : new List<T>();
+        return OceanEngineResult<OceanEnginePage<T>>.Wrap(raw, OceanEnginePage<T>.Wrap(d, items, pageKey));
+    }
+
+    public static OceanEngineResult<JsonValue> BindRawData(OceanEngineResponse raw) {
+        return OceanEngineResult<JsonValue>.Wrap(raw, OceanEngineJson.GetValue(raw.Value, "data"));
+    }
+
+    public static OceanEngineResult<JsonValue> BindRawSubKey(OceanEngineResponse raw, string subKey) {
+        return OceanEngineResult<JsonValue>.Wrap(raw,
+            OceanEngineJson.GetValue(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), subKey));
+    }
+
+    public static OceanEngineResult<string> BindStringKey(OceanEngineResponse raw, string subKey, string fallback = "") {
+        return OceanEngineResult<string>.Wrap(raw,
+            OceanEngineJson.GetString(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), subKey, fallback));
+    }
+
+    // 绑定带顶层响应元数据字段（StatusCode/RequestId/Raw/RawJson/DataJson）的定制响应模型（兼容 direct_array 直出列表）。
+    public static T BindEnvelope<T>(OceanEngineResponse raw) where T : class {
+        JsonValue payload = raw.Data != null ? (JsonValue)raw.Data : raw.Value;
+        T model = SdkEnvelope.BindObjectOrNew<T>(payload);
+        if ((object)model != null) {
+            object obj = (object)model;
+            TypeInfo ti = typeof(T);
+            int n = ti.FieldCount;
+            for (int i = 0; i < n; i = i + 1) {
+                string fn = ti.GetFieldName(i);
+                if (fn == "StatusCode") {
+                    obj.SetFieldIntAt(i, raw.StatusCode);
+                } else if (fn == "RequestId") {
+                    obj.SetFieldStringAt(i, raw.RequestId);
+                } else if (fn == "Raw") {
+                    obj.SetFieldStringAt(i, raw.Raw);
+                } else if (fn == "RawJson") {
+                    obj.SetFieldObjectAt(i, (object)raw.Value);
+                } else if (fn == "DataJson") {
+                    obj.SetFieldObjectAt(i, (object)raw.Data);
+                }
+            }
+        }
+        return model;
+    }
+
+    public static OceanEngineResponse Parse(int statusCode, string body, string headerRequestId = "", string directArray = "") {
         JsonValue? root = null;
         try {
             root = JsonValue.Parse(body);

@@ -22,7 +22,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
     public async OceanEngineResult<MarketingClueSmartphoneCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueSmartphoneCreateResponseData>.Wrap(raw, MarketingClueSmartphoneCreateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueSmartphoneCreateResponseData>(raw);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -33,7 +33,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
     public async OceanEngineResult<MarketingClueCouponUpdateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueCouponUpdateResponseData>.Wrap(raw, MarketingClueCouponUpdateResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueCouponUpdateResponseData>(raw);
     }
 
     public async OceanEngineResult<MarketingClueCouponUpdateResponseData> DeleteAsync(long advertiserId, long instanceId, string token = "") {
@@ -51,7 +51,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
     public async OceanEngineResult<MarketingClueSmartphoneGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<MarketingClueSmartphoneGetResponseData>.Wrap(raw, MarketingClueSmartphoneGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<MarketingClueSmartphoneGetResponseData>(raw);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -62,7 +62,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
     public async OceanEngineResult<OceanEnginePage<JsonValue>> RecordAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<OceanEnginePage<JsonValue>>.Wrap(raw, OceanEnginePage<JsonValue>.Wrap(OceanEngineJson.GetValue(raw.Value, "data"), OceanEngineJson.GetJsonList(OceanEngineJson.UnwrapObject(OceanEngineJson.GetValue(raw.Value, "data")), "list"), "page_info"));
+        return OceanEngineResponse.BindPage<JsonValue>(raw, "list", "page_info");
     }
 
     public async OceanEngineResponse RecordRawAsync(JsonValue? query = null, string token = "") {

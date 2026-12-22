@@ -21,7 +21,7 @@ public class OceanEngineQianchuanAdApi {
     public async OceanEngineResult<List<QianchuanAdCompensateStatusGetResponseDataListItem>> CompensateStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/compensate_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanAdCompensateStatusGetResponseDataListItem>>.Wrap(raw, QianchuanAdCompensateStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<QianchuanAdCompensateStatusGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<QianchuanAdCompensateStatusGetResponseDataListItem>> CompensateStatusGetAsync(long advertiserId, List<long> adIds, string token = "") {
@@ -39,7 +39,7 @@ public class OceanEngineQianchuanAdApi {
     public async OceanEngineResult<List<QianchuanAdLearingStatusGetResponseDataListItem>> LearingStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/learing_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanAdLearingStatusGetResponseDataListItem>>.Wrap(raw, QianchuanAdLearingStatusGetResponseDataListItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "list"));
+        return OceanEngineResponse.BindList<QianchuanAdLearingStatusGetResponseDataListItem>(raw, "list");
     }
 
     public async OceanEngineResult<List<QianchuanAdLearingStatusGetResponseDataListItem>> LearingStatusGetAsync(long advertiserId, List<long> adIds, string token = "") {
@@ -57,7 +57,7 @@ public class OceanEngineQianchuanAdApi {
     public async OceanEngineResult<List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem>> OverallMarketingUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/ad/overall_marketing/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem>>.Wrap(raw, QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem.FromJsonList(OceanEngineJson.GetValue(raw.Value, "data"), "upgrade_msg"));
+        return OceanEngineResponse.BindList<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem>(raw, "upgrade_msg");
     }
 
     public async OceanEngineResult<List<QianchuanAdOverallMarketingUpdateResponseDataUpgradeMsgItem>> OverallMarketingUpdateAsync(long advertiserId, JsonValue? adIdList, string token = "") {
@@ -75,7 +75,7 @@ public class OceanEngineQianchuanAdApi {
     public async OceanEngineResult<QianchuanAdQuotaGetResponseData> QuotaGetAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/ad/quota/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResult<QianchuanAdQuotaGetResponseData>.Wrap(raw, QianchuanAdQuotaGetResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<QianchuanAdQuotaGetResponseData>(raw);
     }
 
     public async OceanEngineResult<QianchuanAdQuotaGetResponseData> QuotaGetAsync(long advertiserId, string token = "") {

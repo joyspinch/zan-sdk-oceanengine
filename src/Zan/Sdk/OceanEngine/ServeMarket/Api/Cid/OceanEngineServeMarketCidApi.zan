@@ -20,7 +20,7 @@ public class OceanEngineServeMarketCidApi {
     public async OceanEngineResult<ServeMarketCidVerifyTokenResponseData> VerifyTokenAsync(OceanEngineTypedRequest? request, string token = "") {
         if (request == null) { request = new OceanEngineTypedRequest(); }
         OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/serve_market/cid/verify_token/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResult<ServeMarketCidVerifyTokenResponseData>.Wrap(raw, ServeMarketCidVerifyTokenResponseData.FromJson(OceanEngineJson.GetValue(raw.Value, "data")));
+        return OceanEngineResponse.BindData<ServeMarketCidVerifyTokenResponseData>(raw);
     }
 
     public async OceanEngineResult<ServeMarketCidVerifyTokenResponseData> VerifyTokenAsync(string token = "") {

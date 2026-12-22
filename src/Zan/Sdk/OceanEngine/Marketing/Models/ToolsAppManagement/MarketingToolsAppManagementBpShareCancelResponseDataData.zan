@@ -1,40 +1,15 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
+using System.Collections.Generic;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsAppManagement;
 
 // 返回数据
 public class MarketingToolsAppManagementBpShareCancelResponseDataData {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 成功取消共享列表
-    public List<MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem> SuccessList;
+    public List<MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem> SuccessList = new List<MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem>();
     // 取消共享失败列表
-    public List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem> ErrorList;
-
-    public static MarketingToolsAppManagementBpShareCancelResponseDataData? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsAppManagementBpShareCancelResponseDataData model = new MarketingToolsAppManagementBpShareCancelResponseDataData();
-        model.RawJson = obj;
-        model.SuccessList = new List<MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem>();
-        JsonValue? arrSuccessList = OceanEngineJson.GetValue(obj, "success_list");
-        if (arrSuccessList != null && arrSuccessList.IsArray()) {
-            for (int i = 0; i < arrSuccessList.Count(); i = i + 1) {
-                MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem? item = MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem.FromJson(arrSuccessList.At(i));
-                if (item != null) { model.SuccessList.Add((MarketingToolsAppManagementBpShareCancelResponseDataDataSuccessListItem)item); }
-            }
-        }
-        model.ErrorList = new List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem>();
-        JsonValue? arrErrorList = OceanEngineJson.GetValue(obj, "error_list");
-        if (arrErrorList != null && arrErrorList.IsArray()) {
-            for (int i = 0; i < arrErrorList.Count(); i = i + 1) {
-                MarketingToolsAppManagementBpShareResponseDataDataErrorListItem? item = MarketingToolsAppManagementBpShareResponseDataDataErrorListItem.FromJson(arrErrorList.At(i));
-                if (item != null) { model.ErrorList.Add((MarketingToolsAppManagementBpShareResponseDataDataErrorListItem)item); }
-            }
-        }
-        return model;
-    }
+    public List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem> ErrorList = new List<MarketingToolsAppManagementBpShareResponseDataDataErrorListItem>();
 }

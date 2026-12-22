@@ -1,47 +1,28 @@
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
 
 namespace Zan.Sdk.OceanEngine.LocalPush.Models.SharedWallet;
 
 // 可用余额(单位元)
 public class LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 预付通用可用余额(单位元)
-    public double PrepayGeneralBalance;
+    public double PrepayGeneralBalance = 0.0;
     // 预付竞价可用余额(单位元)
-    public double PrepayBiddingBalance;
+    public double PrepayBiddingBalance = 0.0;
     // 预付品牌可用余额(单位元)
-    public double PrepayBrandBalance;
+    public double PrepayBrandBalance = 0.0;
     // 授信通用可用余额(单位元)
-    public double CreditGeneralBalance;
+    public double CreditGeneralBalance = 0.0;
     // 授信竞价可用余额(单位元)
-    public double CreditBiddingBalance;
+    public double CreditBiddingBalance = 0.0;
     // 授信品牌可用余额(单位元)
-    public double CreditBrandBalance;
+    public double CreditBrandBalance = 0.0;
     // 预借款通用可用余额(单位元)
-    public double PreloanGeneralBalance;
+    public double PreloanGeneralBalance = 0.0;
     // 预借款竞价可用余额(单位元)
-    public double PreloanBiddingBalance;
+    public double PreloanBiddingBalance = 0.0;
     // 预借款品牌可用余额(单位元)
-    public double PreloanBrandBalance;
-
-    public static LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance model = new LocalPushSharedWalletGetGetDoc1798465885126668ResponseDataMainWalletInfoAllocatedBalanceAdOnlyAllocatedBalanceAvailableBalance();
-        model.RawJson = obj;
-        model.PrepayGeneralBalance = OceanEngineJson.GetDouble(obj, "prepay_general_balance", 0.0);
-        model.PrepayBiddingBalance = OceanEngineJson.GetDouble(obj, "prepay_bidding_balance", 0.0);
-        model.PrepayBrandBalance = OceanEngineJson.GetDouble(obj, "prepay_brand_balance", 0.0);
-        model.CreditGeneralBalance = OceanEngineJson.GetDouble(obj, "credit_general_balance", 0.0);
-        model.CreditBiddingBalance = OceanEngineJson.GetDouble(obj, "credit_bidding_balance", 0.0);
-        model.CreditBrandBalance = OceanEngineJson.GetDouble(obj, "credit_brand_balance", 0.0);
-        model.PreloanGeneralBalance = OceanEngineJson.GetDouble(obj, "preloan_general_balance", 0.0);
-        model.PreloanBiddingBalance = OceanEngineJson.GetDouble(obj, "preloan_bidding_balance", 0.0);
-        model.PreloanBrandBalance = OceanEngineJson.GetDouble(obj, "preloan_brand_balance", 0.0);
-        return model;
-    }
+    public double PreloanBrandBalance = 0.0;
 }

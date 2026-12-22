@@ -1,69 +1,34 @@
-using System.Collections.Generic;
 // 由 scripts/generate_oceanengine_sdk.py 自动生成 —— 请勿手工编辑。
 
-using System;
 using Zan.Json;
-using Zan.Sdk.OceanEngine;
+using System.Collections.Generic;
 
 namespace Zan.Sdk.OceanEngine.Marketing.Models.ToolsAppManagement;
 
 // 应用列表
 public class MarketingToolsAppManagementAppGetResponseDataListItem {
-    public JsonValue? RawJson;
+    public JsonValue RawJson = null;
     // 应用包ID
-    public string PackageId;
+    public string PackageId = "";
     // 应用名
-    public string AppName;
+    public string AppName = "";
     // app id
-    public long AppCloudId;
+    public long AppCloudId = 0L;
     // 包名
-    public string PackageName;
+    public string PackageName = "";
     // 下载地址
-    public string DownloadUrl;
+    public string DownloadUrl = "";
     // 版本号
-    public string Version;
+    public string Version = "";
     // 更新时间，格式：%Y-%m-%d %H:%M:%S
-    public string UpdateTime;
+    public string UpdateTime = "";
     // 发布时间，格式：%Y-%m-%d %H:%M:%S
-    public string PublishTime;
+    public string PublishTime = "";
     // 创建时间，格式：%Y-%m-%d %H:%M:%S
-    public string CreateTime;
+    public string CreateTime = "";
     // icon地址
-    public string IconUrl;
+    public string IconUrl = "";
     // 客户id
-    public long AccountId;
-    public string AccountType;
-
-    public static MarketingToolsAppManagementAppGetResponseDataListItem? FromJson(JsonValue? obj) {
-        obj = OceanEngineJson.UnwrapObject(obj);
-        if (obj == null) { return null; }
-        MarketingToolsAppManagementAppGetResponseDataListItem model = new MarketingToolsAppManagementAppGetResponseDataListItem();
-        model.RawJson = obj;
-        model.PackageId = OceanEngineJson.GetString(obj, "package_id", "");
-        model.AppName = OceanEngineJson.GetString(obj, "app_name", "");
-        model.AppCloudId = OceanEngineJson.GetLong(obj, "app_cloud_id", 0L);
-        model.PackageName = OceanEngineJson.GetString(obj, "package_name", "");
-        model.DownloadUrl = OceanEngineJson.GetString(obj, "download_url", "");
-        model.Version = OceanEngineJson.GetString(obj, "version", "");
-        model.UpdateTime = OceanEngineJson.GetString(obj, "update_time", "");
-        model.PublishTime = OceanEngineJson.GetString(obj, "publish_time", "");
-        model.CreateTime = OceanEngineJson.GetString(obj, "create_time", "");
-        model.IconUrl = OceanEngineJson.GetString(obj, "icon_url", "");
-        model.AccountId = OceanEngineJson.GetLong(obj, "account_id", 0L);
-        model.AccountType = OceanEngineJson.GetString(obj, "account_type", "");
-        return model;
-    }
-
-    public static List<MarketingToolsAppManagementAppGetResponseDataListItem> FromJsonList(JsonValue? dataObj, string key) {
-        List<MarketingToolsAppManagementAppGetResponseDataListItem> list = new List<MarketingToolsAppManagementAppGetResponseDataListItem>();
-        JsonValue? obj = OceanEngineJson.UnwrapObject(dataObj);
-        JsonValue? arr = OceanEngineJson.GetValue(obj, key);
-        if (arr != null && arr.IsArray()) {
-            for (int i = 0; i < arr.Count(); i = i + 1) {
-                MarketingToolsAppManagementAppGetResponseDataListItem? item = MarketingToolsAppManagementAppGetResponseDataListItem.FromJson(arr.At(i));
-                if (item != null) { list.Add((MarketingToolsAppManagementAppGetResponseDataListItem)item); }
-            }
-        }
-        return list;
-    }
+    public long AccountId = 0L;
+    public string AccountType = "";
 }
