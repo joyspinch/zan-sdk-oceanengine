@@ -19,15 +19,11 @@ public class OceanEngineMarketingAdvertiserBudgetApi {
 
     // 获取账户日预算 (GET /open_api/2/advertiser/budget/get/, doc=1696710531128335)
     public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushAdvertiserBudgetGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<LocalPushAdvertiserBudgetGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/advertiser/budget/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushAdvertiserBudgetGetResponseDataListItem>> GetAsync(List<long> advertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

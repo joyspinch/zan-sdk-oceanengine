@@ -19,16 +19,11 @@ public class OceanEngineMarketingCarouselApi {
 
     // 获取同主体下客户图文素材 (GET /open_api/2/carousel/ad/get/, doc=1773560989475840)
     public async OceanEngineResult<MarketingCarouselAdGetResponseData> AdGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/carousel/ad/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingCarouselAdGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingCarouselAdGetResponseData>(OceanEngineGateway.Api, "/open_api/2/carousel/ad/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingCarouselAdGetResponseData> AdGetAsync(long advertiserId, List<long> carouselIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("carousel_ids", carouselIds);
-        return await this.AdGetAsync(req, token);
+        return await this.AdGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("carousel_ids", carouselIds), token);
     }
 
     public async OceanEngineResponse AdGetRawAsync(JsonValue? query = null, string token = "") {
@@ -37,9 +32,7 @@ public class OceanEngineMarketingCarouselApi {
 
     // 上传图文 (POST /open_api/2/carousel/create/, doc=1773552433235140)
     public async OceanEngineResult<MarketingCarouselCreateResponseDataCarousel> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/carousel/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingCarouselCreateResponseDataCarousel>(raw, "carousel");
+        return await this.client.PostSubDataAsync<MarketingCarouselCreateResponseDataCarousel>(OceanEngineGateway.Api, "/open_api/2/carousel/create/", request, "carousel", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -48,16 +41,11 @@ public class OceanEngineMarketingCarouselApi {
 
     // 批量删除图文 (POST /open_api/2/carousel/delete/, doc=1773561744826380)
     public async OceanEngineResult<MarketingCarouselDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/carousel/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingCarouselDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingCarouselDeleteResponseData>(OceanEngineGateway.Api, "/open_api/2/carousel/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingCarouselDeleteResponseData> DeleteAsync(long advertiserId, List<long> carouselIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("carousel_ids", carouselIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("carousel_ids", carouselIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -66,9 +54,7 @@ public class OceanEngineMarketingCarouselApi {
 
     // 获取图文素材 (GET /open_api/2/carousel/list/, doc=1773554026740736)
     public async OceanEngineResult<OceanEnginePage<MarketingCarouselListResponseDataCarouselsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/carousel/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingCarouselListResponseDataCarouselsItem>(raw, "carousels", "page_info");
+        return await this.client.GetPageAsync<MarketingCarouselListResponseDataCarouselsItem>(OceanEngineGateway.Api, "/open_api/2/carousel/list/", request, "carousels", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -77,16 +63,11 @@ public class OceanEngineMarketingCarouselApi {
 
     // 更新图文信息 (POST /open_api/2/carousel/update/, doc=1773554529716228)
     public async OceanEngineResult<List<MarketingCarouselUpdateResponseDataCarouselsItem>> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/carousel/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingCarouselUpdateResponseDataCarouselsItem>(raw, "carousels");
+        return await this.client.PostListAsync<MarketingCarouselUpdateResponseDataCarouselsItem>(OceanEngineGateway.Api, "/open_api/2/carousel/update/", request, "carousels", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingCarouselUpdateResponseDataCarouselsItem>> UpdateAsync(long advertiserId, JsonValue? carousels, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("carousels", carousels);
-        return await this.UpdateAsync(req, token);
+        return await this.UpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("carousels", carousels), token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

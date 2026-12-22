@@ -17,18 +17,11 @@ public class OceanEngineQianchuanToolsShopAuthApi {
 
     // 店铺新客定向授权 (POST /open_api/v1.0/qianchuan/tools/shop_auth/, doc=1775801912689664)
     public async OceanEngineResult<JsonValue> ShopAuthAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/shop_auth/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/shop_auth/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> ShopAuthAsync(long advertiserId, long shopId, string shopAuthTimeType, string endTime, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("shop_auth_time_type", shopAuthTimeType);
-        req.BodyString("end_time", endTime);
-        return await this.ShopAuthAsync(req, token);
+        return await this.ShopAuthAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("shop_id", shopId).BodyString("shop_auth_time_type", shopAuthTimeType).BodyString("end_time", endTime), token);
     }
 
     public async OceanEngineResponse ShopAuthRawAsync(JsonValue? body = null, string token = "") {

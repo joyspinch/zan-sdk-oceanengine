@@ -18,9 +18,7 @@ public class OceanEngineMarketingClueFormApi {
 
     // 创建表单 (POST /open_api/2/clue/form/create/, doc=1696710635254784)
     public async OceanEngineResult<MarketingClueFormCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueFormCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/form/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -29,16 +27,11 @@ public class OceanEngineMarketingClueFormApi {
 
     // 删除表单 (POST /open_api/2/clue/form/delete/, doc=1696710636402700)
     public async OceanEngineResult<MarketingClueFormDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueFormDeleteResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/form/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingClueFormDeleteResponseData> DeleteAsync(long advertiserId, long instanceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("instance_id", instanceId);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("instance_id", instanceId), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -47,16 +40,11 @@ public class OceanEngineMarketingClueFormApi {
 
     // 获取表单详情 (GET /open_api/2/clue/form/detail/, doc=1696710634103823)
     public async OceanEngineResult<MarketingClueFormDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormDetailResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingClueFormDetailResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/form/detail/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingClueFormDetailResponseData> DetailAsync(long advertiserId, long instanceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("instance_id", instanceId);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("instance_id", instanceId), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -65,9 +53,7 @@ public class OceanEngineMarketingClueFormApi {
 
     // 获取表单列表 (GET /open_api/2/clue/form/list/, doc=1696710634663948)
     public async OceanEngineResult<MarketingClueFormListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingClueFormListResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/form/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -76,9 +62,7 @@ public class OceanEngineMarketingClueFormApi {
 
     // 更新表单 (POST /open_api/2/clue/form/update/, doc=1696710635816975)
     public async OceanEngineResult<MarketingClueFormCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/form/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueFormCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/form/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

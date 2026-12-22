@@ -19,16 +19,11 @@ public class OceanEngineMarketingDpaCategoryApi {
 
     // 获取DPA分类 (GET /open_api/2/dpa/category/get/, doc=1696710580168716)
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/category/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingDpaCategoryGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<MarketingDpaCategoryGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/dpa/category/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingDpaCategoryGetResponseDataListItem>> GetAsync(long advertiserId, long platformId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("platform_id", platformId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("platform_id", platformId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

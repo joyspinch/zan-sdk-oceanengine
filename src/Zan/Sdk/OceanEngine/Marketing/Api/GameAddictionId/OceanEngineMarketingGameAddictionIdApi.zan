@@ -19,17 +19,11 @@ public class OceanEngineMarketingGameAddictionIdApi {
 
     // 查询应用关键行为 (GET /open_api/v3.0/game_addiction_id/get/, doc=1813061022952547)
     public async OceanEngineResult<List<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/game_addiction_id/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>(raw, "game_addiction_list");
+        return await this.client.GetListAsync<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>(OceanEngineGateway.Api, "/open_api/v3.0/game_addiction_id/get/", request, "game_addiction_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingGameAddictionIdGetResponseDataGameAddictionListItem>> GetAsync(long advertiserId, long assetId, string userName, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("asset_id", assetId);
-        req.QueryString("user_name", userName);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("asset_id", assetId).QueryString("user_name", userName), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

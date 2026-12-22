@@ -19,9 +19,7 @@ public class OceanEngineLocalPushToolsApi {
 
     // 获取行政信息 (GET /open_api/2/tools/admin/info/, doc=1709606596424718)
     public async OceanEngineResult<LocalPushToolsAdminInfoResponseData> AdminInfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushToolsAdminInfoResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushToolsAdminInfoResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/admin/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AdminInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -30,18 +28,11 @@ public class OceanEngineLocalPushToolsApi {
 
     // 本地推线索回传 (POST /open_api/2/tools/clue/life/callback/, doc=1805613694863499)
     public async OceanEngineResult<JsonValue> ClueLifeCallbackAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/callback/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/callback/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> ClueLifeCallbackAsync(List<string> localAccountIds, string clueConvertState, JsonValue? eventData, string clueId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyStrings("local_account_ids", localAccountIds);
-        req.BodyString("clue_convert_state", clueConvertState);
-        req.BodyValue("event_data", eventData);
-        req.BodyString("clue_id", clueId);
-        return await this.ClueLifeCallbackAsync(req, token);
+        return await this.ClueLifeCallbackAsync(new OceanEngineTypedRequest().BodyStrings("local_account_ids", localAccountIds).BodyString("clue_convert_state", clueConvertState).BodyValue("event_data", eventData).BodyString("clue_id", clueId), token);
     }
 
     public async OceanEngineResponse ClueLifeCallbackRawAsync(JsonValue? body = null, string token = "") {
@@ -50,9 +41,7 @@ public class OceanEngineLocalPushToolsApi {
 
     // 获取本地推线索列表 (POST /open_api/2/tools/clue/life/get/, doc=1794759460056076)
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsClueLifeGetResponseDataListItem>> ClueLifeGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushToolsClueLifeGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.PostPageAsync<LocalPushToolsClueLifeGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/2/tools/clue/life/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ClueLifeGetRawAsync(JsonValue? body = null, string token = "") {
@@ -61,16 +50,11 @@ public class OceanEngineLocalPushToolsApi {
 
     // 查询国家/区域信息 (GET /open_api/2/tools/country/info/, doc=1709606374050823)
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> CountryInfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushToolsCountryInfoResponseDataDistrictsItem>(raw, "districts");
+        return await this.client.GetListAsync<LocalPushToolsCountryInfoResponseDataDistrictsItem>(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request, "districts", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> CountryInfoAsync(long advertiserId, string language, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("language", language);
-        return await this.CountryInfoAsync(req, token);
+        return await this.CountryInfoAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("language", language), token);
     }
 
     public async OceanEngineResponse CountryInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -79,9 +63,7 @@ public class OceanEngineLocalPushToolsApi {
 
     // 操作日志查询 (GET /open_api/2/tools/log_search/, doc=1696710682956815)
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushToolsLogSearchResponseDataLogsItem>(raw, "logs", "page_info");
+        return await this.client.GetPageAsync<LocalPushToolsLogSearchResponseDataLogsItem>(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request, "logs", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

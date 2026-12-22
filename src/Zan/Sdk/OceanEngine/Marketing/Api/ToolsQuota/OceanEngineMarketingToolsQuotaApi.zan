@@ -18,17 +18,11 @@ public class OceanEngineMarketingToolsQuotaApi {
 
     // 查询在投计划配额 (GET /open_api/2/tools/quota/get/, doc=1731070251873293)
     public async OceanEngineResult<MarketingToolsQuotaGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/quota/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsQuotaGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsQuotaGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/quota/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsQuotaGetResponseData> GetAsync(long advertiserId, string campaignType, string deliveryRange, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("campaign_type", campaignType);
-        req.QueryString("delivery_range", deliveryRange);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("campaign_type", campaignType).QueryString("delivery_range", deliveryRange), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

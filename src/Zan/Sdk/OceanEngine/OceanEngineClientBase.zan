@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using Zan.Json;
+using Zan.Sdk.Core.Http;
+
+namespace Zan.Sdk.OceanEngine;
+
+// 巨量引擎五端客户端共享传输与强类型绑定基座。
+public class OceanEngineClientBase : IDisposable {
+    protected OceanEngineTransport transport;
+
+    public OceanEngineClientBase() {
+        this.transport = new OceanEngineTransport();
+    }
+
+    protected OceanEngineClientBase(OceanEngineTransport transport) {
+        this.transport = transport;
+    }
+
+    public void Dispose() {
+        this.transport.Dispose();
+    }
+
+    public SdkHttpPool ConnectionPool { get { return this.transport.ConnectionPool; } }
+    public string AccessToken { get { return this.transport.AccessToken; } }
+    public string AppAccessToken { get { return this.transport.AppAccessToken; } }
+
+    public async OceanEngineResponse GetAsync(OceanEngineGateway gateway, string path, JsonValue? query,
+        OceanEngineCredential credential, string tokenOverride = "", string directArray = "") {
+        return await this.transport.GetAsync(gateway, path, query, credential, tokenOverride, directArray);
+    }
+
+    public async OceanEngineResponse PostJsonAsync(OceanEngineGateway gateway, string path, JsonValue? body,
+        OceanEngineCredential credential, string tokenOverride = "", string directArray = "") {
+        return await this.transport.PostJsonAsync(gateway, path, body, credential, tokenOverride, directArray);
+    }
+
+    public async OceanEngineResponse PostMultipartAsync(OceanEngineGateway gateway, string path,
+        OceanEngineMultipart form, OceanEngineCredential credential, string tokenOverride = "",
+        string directArray = "") {
+        return await this.transport.PostMultipartAsync(gateway, path, form, credential, tokenOverride, directArray);
+    }
+
+    public async OceanEngineResponse CallAsync(OceanEngineGateway gateway, string method, string path,
+        JsonValue? queryOrBody = null, OceanEngineCredential credential = OceanEngineCredential.AccessToken) {
+        if (method == "GET") {
+            return await this.transport.GetAsync(gateway, path, queryOrBody, credential);
+        }
+        if (method == "POST") {
+            return await this.transport.PostJsonAsync(gateway, path, queryOrBody, credential);
+        }
+        throw new ArgumentException("仅支持 GET 或 POST");
+    }
+
+    private static JsonValue? QueryOf(OceanEngineTypedRequest? request) {
+        return request == null ? null : request.QueryObject();
+    }
+
+    private static JsonValue? BodyOf(OceanEngineTypedRequest? request) {
+        return request == null ? JsonValue.NewObject() : request.BodyObject();
+    }
+
+    public async OceanEngineResult<T> GetDataAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, OceanEngineCredential credential, string token = "") where T : class {
+        return OceanEngineResponse.BindData<T>(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token));
+    }
+
+    public async OceanEngineResult<T> PostDataAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, OceanEngineCredential credential, string token = "") where T : class {
+        return OceanEngineResponse.BindData<T>(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token));
+    }
+
+    public async OceanEngineResult<T> GetSubDataAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string subKey, OceanEngineCredential credential, string token = "") where T : class {
+        return OceanEngineResponse.BindSubData<T>(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token), subKey);
+    }
+
+    public async OceanEngineResult<T> PostSubDataAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string subKey, OceanEngineCredential credential, string token = "") where T : class {
+        return OceanEngineResponse.BindSubData<T>(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token), subKey);
+    }
+
+    public async OceanEngineResult<List<T>> GetListAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string listKey, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindList<T>(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token), listKey);
+    }
+
+    public async OceanEngineResult<List<T>> PostListAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string listKey, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindList<T>(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token), listKey);
+    }
+
+    public async OceanEngineResult<OceanEnginePage<T>> GetPageAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string listKey, string pageKey, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindPage<T>(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token), listKey, pageKey);
+    }
+
+    public async OceanEngineResult<OceanEnginePage<T>> PostPageAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string listKey, string pageKey, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindPage<T>(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token), listKey, pageKey);
+    }
+
+    public async OceanEngineResult<JsonValue> GetRawDataAsync(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindRawData(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token));
+    }
+
+    public async OceanEngineResult<JsonValue> PostRawDataAsync(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindRawData(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token));
+    }
+
+    public async OceanEngineResult<JsonValue> PostRawSubKeyAsync(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string subKey, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindRawSubKey(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token), subKey);
+    }
+
+    public async OceanEngineResult<string> GetStringKeyAsync(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string subKey, string fallback, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindStringKey(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token), subKey, fallback);
+    }
+
+    public async OceanEngineResult<string> PostStringKeyAsync(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, string subKey, string fallback, OceanEngineCredential credential, string token = "") {
+        return OceanEngineResponse.BindStringKey(
+            await this.transport.PostJsonAsync(gateway, path, OceanEngineClientBase.BodyOf(request), credential, token), subKey, fallback);
+    }
+
+    public async T GetEnvelopeAsync<T>(OceanEngineGateway gateway, string path,
+        OceanEngineTypedRequest? request, OceanEngineCredential credential, string token = "", string directArray = "") where T : class {
+        return OceanEngineResponse.BindEnvelope<T>(
+            await this.transport.GetAsync(gateway, path, OceanEngineClientBase.QueryOf(request), credential, token, directArray));
+    }
+}

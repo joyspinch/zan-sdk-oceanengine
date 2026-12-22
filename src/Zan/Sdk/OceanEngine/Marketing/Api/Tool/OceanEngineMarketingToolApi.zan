@@ -19,9 +19,7 @@ public class OceanEngineMarketingToolApi {
 
     // 查询快应用信息 (GET /open_api/2/tool/quick_app_management/quick_app/get/, doc=1758407389420547)
     public async OceanEngineResult<OceanEnginePage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>> QuickAppManagementQuickAppGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tool/quick_app_management/quick_app/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>(raw, "quick_app_info", "page_info");
+        return await this.client.GetPageAsync<MarketingToolQuickAppManagementQuickAppGetResponseDataQuickAppInfoItem>(OceanEngineGateway.Api, "/open_api/2/tool/quick_app_management/quick_app/get/", request, "quick_app_info", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse QuickAppManagementQuickAppGetRawAsync(JsonValue? query = null, string token = "") {

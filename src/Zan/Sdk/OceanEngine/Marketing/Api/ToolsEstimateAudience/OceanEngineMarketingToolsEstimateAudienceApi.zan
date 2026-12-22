@@ -18,9 +18,7 @@ public class OceanEngineMarketingToolsEstimateAudienceApi {
 
     // 查询受众预估结果 (GET /open_api/2/tools/estimate_audience/, doc=1696710675422208)
     public async OceanEngineResult<MarketingToolsEstimateAudienceEstimateAudienceResponseData> EstimateAudienceAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/estimate_audience/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsEstimateAudienceEstimateAudienceResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsEstimateAudienceEstimateAudienceResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/estimate_audience/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse EstimateAudienceRawAsync(JsonValue? query = null, string token = "") {

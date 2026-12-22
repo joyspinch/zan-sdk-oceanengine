@@ -19,16 +19,11 @@ public class OceanEngineMarketingToolsKeywordsProjectInfoApi {
 
     // 查询优词绑定的项目信息 (GET /open_api/v3.0/tools/keywords_project_info/get/, doc=1760582423563278)
     public async OceanEngineResult<List<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_project_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingAudiencePackageBindinfoGetResponseDataListItem>(raw, "project_info");
+        return await this.client.GetListAsync<MarketingAudiencePackageBindinfoGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/keywords_project_info/get/", request, "project_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingAudiencePackageBindinfoGetResponseDataListItem>> GetAsync(long advertiserId, string promotionWordId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("promotion_word_id", promotionWordId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("promotion_word_id", promotionWordId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

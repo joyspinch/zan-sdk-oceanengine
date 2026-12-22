@@ -19,9 +19,7 @@ public class OceanEngineQianchuanUniAwemeApi {
 
     // 获取全域建议预算 (GET /open_api/v1.0/qianchuan/uni_aweme/suggest/budget/, doc=1828257556490251)
     public async OceanEngineResult<QianchuanUniAwemeBudgetResponseData> BudgetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/budget/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeBudgetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanUniAwemeBudgetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/budget/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BudgetRawAsync(JsonValue? query = null, string token = "") {
@@ -30,9 +28,7 @@ public class OceanEngineQianchuanUniAwemeApi {
 
     // 新建全域投放计划 (POST /open_api/v1.0/qianchuan/uni_aweme/ad/create/, doc=1804360384937988)
     public async OceanEngineResult<QianchuanUniAwemeCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeCreateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniAwemeCreateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -41,18 +37,11 @@ public class OceanEngineQianchuanUniAwemeApi {
 
     // 获取乘方&全域投放抖音号列表 (GET /open_api/v1.0/qianchuan/uni_aweme/authorized/get/, doc=1771196800070656)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/authorized/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>(raw, "aweme_id_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniAwemeGetResponseDataAwemeIdListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/authorized/get/", request, "aweme_id_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanUniAwemeGetResponseDataAwemeIdListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,9 +50,7 @@ public class OceanEngineQianchuanUniAwemeApi {
 
     // 获取全域投放控成本计划建议支付ROI目标 (GET /open_api/v1.0/qianchuan/uni_aweme/suggest/roi/, doc=1851652691167244)
     public async OceanEngineResult<QianchuanUniAwemeRoiResponseData> RoiAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/roi/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeRoiResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanUniAwemeRoiResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/suggest/roi/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse RoiRawAsync(JsonValue? query = null, string token = "") {
@@ -72,9 +59,7 @@ public class OceanEngineQianchuanUniAwemeApi {
 
     // 编辑全域投放计划 (POST /open_api/v1.0/qianchuan/uni_aweme/ad/update/, doc=1804361214022656)
     public async OceanEngineResult<QianchuanUniAwemeUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniAwemeUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_aweme/ad/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

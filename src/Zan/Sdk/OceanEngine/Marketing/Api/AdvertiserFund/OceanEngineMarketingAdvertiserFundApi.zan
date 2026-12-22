@@ -21,9 +21,7 @@ public class OceanEngineMarketingAdvertiserFundApi {
 
     // 查询账户日流水 (GET /open_api/2/advertiser/fund/daily_stat/, doc=1696710526682112)
     public async OceanEngineResult<OceanEnginePage<StarMapAdvertiserFundDailyStatResponseDataListItem>> DailyStatAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<StarMapAdvertiserFundDailyStatResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<StarMapAdvertiserFundDailyStatResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/daily_stat/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse DailyStatRawAsync(JsonValue? query = null, string token = "") {
@@ -32,16 +30,11 @@ public class OceanEngineMarketingAdvertiserFundApi {
 
     // 查询账号余额 (GET /open_api/2/advertiser/fund/get/, doc=1696710526192652)
     public async OceanEngineResult<MarketingAdvertiserFundGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingAdvertiserFundGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingAdvertiserFundGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingAdvertiserFundGetResponseData> GetAsync(long advertiserId, string grantTypeSplit, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("grant_type_split", grantTypeSplit);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("grant_type_split", grantTypeSplit), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,9 +43,7 @@ public class OceanEngineMarketingAdvertiserFundApi {
 
     // 查询账号流水明细 (GET /open_api/2/advertiser/fund/transaction/get/, doc=1696710527205388)
     public async OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>> TransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/transaction/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<LocalPushAdvertiserFundTransactionGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/advertiser/fund/transaction/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse TransactionGetRawAsync(JsonValue? query = null, string token = "") {

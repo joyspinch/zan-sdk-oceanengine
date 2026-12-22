@@ -19,9 +19,7 @@ public class OceanEngineMarketingToolsWechatGameApi {
 
     // 创建微信小游戏 (POST /open_api/v3.0/tools/wechat_game/create/, doc=1771744962990147)
     public async OceanEngineResult<MarketingToolsWechatGameCreateResponseDataData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingToolsWechatGameCreateResponseDataData>(raw, "data");
+        return await this.client.PostSubDataAsync<MarketingToolsWechatGameCreateResponseDataData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_game/create/", request, "data", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -30,9 +28,7 @@ public class OceanEngineMarketingToolsWechatGameApi {
 
     // 获取微信小游戏列表 (GET /open_api/v3.0/tools/wechat_game/list/, doc=1771362185154564)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsWechatGameListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_game/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsWechatGameListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsWechatGameListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/wechat_game/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

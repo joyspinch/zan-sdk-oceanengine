@@ -18,9 +18,7 @@ public class OceanEngineMarketingFileUploadTaskApi {
 
     // 异步上传视频文件 (POST /open_api/2/file/upload_task/create/, doc=1801533703648324)
     public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/upload_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushFileUploadTaskCreateResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushFileUploadTaskCreateResponseData>(OceanEngineGateway.Api, "/open_api/2/file/upload_task/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {

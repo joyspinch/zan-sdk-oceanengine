@@ -18,9 +18,7 @@ public class OceanEngineMarketingSpiTaskApi {
 
     // 获取推送数据列表 (GET /open_api/2/spi_task/get/, doc=1725097846184964)
     public async OceanEngineResult<MarketingSpiTaskGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/spi_task/get/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<MarketingSpiTaskGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingSpiTaskGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/spi_task/get/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

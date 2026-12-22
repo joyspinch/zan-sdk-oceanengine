@@ -19,16 +19,11 @@ public class OceanEngineMarketingOcProjectStdProjectApi {
 
     // 获取项目下剩余可建调控任务数量 (GET /open_api/v3.0/oc_project/std_project/tools/get/, doc=1872130175108228)
     public async OceanEngineResult<List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>> ToolsGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/std_project/tools/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>(raw, "project_adjust_info");
+        return await this.client.GetListAsync<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/std_project/tools/get/", request, "project_adjust_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingOcProjectStdProjectToolsGetResponseDataProjectAdjustInfoItem>> ToolsGetAsync(long advertiserId, List<long> projectIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("project_ids", projectIds);
-        return await this.ToolsGetAsync(req, token);
+        return await this.ToolsGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("project_ids", projectIds), token);
     }
 
     public async OceanEngineResponse ToolsGetRawAsync(JsonValue? query = null, string token = "") {

@@ -20,9 +20,7 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
 
     // 新建优选起量任务 (POST /open_api/2/tools/task_raise/create/, doc=1733956164012035)
     public async OceanEngineResult<MarketingToolsTaskRaiseCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsTaskRaiseCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsTaskRaiseCreateResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -31,16 +29,11 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
 
     // 查询优选起量任务数据 (GET /open_api/2/tools/task_raise/data/get/, doc=1733956354030596)
     public async OceanEngineResult<MarketingToolsTaskRaiseDataGetResponseData> DataGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsTaskRaiseDataGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsTaskRaiseDataGetResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/data/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsTaskRaiseDataGetResponseData> DataGetAsync(long advertiserId, long reportId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("report_id", reportId);
-        return await this.DataGetAsync(req, token);
+        return await this.DataGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("report_id", reportId), token);
     }
 
     public async OceanEngineResponse DataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -49,18 +42,11 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
 
     // 查询优选起量任务 (GET /open_api/2/tools/task_raise/get/, doc=1733956250006603)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsTaskRaiseGetResponseDataReportsItem>(raw, "reports", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsTaskRaiseGetResponseDataReportsItem>(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/get/", request, "reports", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsTaskRaiseGetResponseDataReportsItem>> GetAsync(long advertiserId, long page, long pageSize, string platformVersion, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        req.QueryString("platform_version", platformVersion);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("page", page).QueryLong("page_size", pageSize).QueryString("platform_version", platformVersion), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -69,16 +55,11 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
 
     // 查询优选起量状态 (GET /open_api/2/tools/task_raise/optimization_ids/get/, doc=1733956327213060)
     public async OceanEngineResult<string> OptimizationIdsGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/optimization_ids/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindStringKey(raw, "status", "");
+        return await this.client.GetStringKeyAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/optimization_ids/get/", request, "status", "", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<string> OptimizationIdsGetAsync(long advertiserId, string platformVersion, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("platform_version", platformVersion);
-        return await this.OptimizationIdsGetAsync(req, token);
+        return await this.OptimizationIdsGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("platform_version", platformVersion), token);
     }
 
     public async OceanEngineResponse OptimizationIdsGetRawAsync(JsonValue? query = null, string token = "") {
@@ -87,16 +68,11 @@ public class OceanEngineMarketingToolsTaskRaiseApi {
 
     // 关闭优选起量任务 (POST /open_api/2/tools/task_raise/status/stop/, doc=1733956297312259)
     public async OceanEngineResult<JsonValue> StatusStopAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/status/stop/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/tools/task_raise/status/stop/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> StatusStopAsync(long advertiserId, long reportId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("report_id", reportId);
-        return await this.StatusStopAsync(req, token);
+        return await this.StatusStopAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("report_id", reportId), token);
     }
 
     public async OceanEngineResponse StatusStopRawAsync(JsonValue? body = null, string token = "") {

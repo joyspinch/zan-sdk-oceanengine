@@ -18,17 +18,11 @@ public class OceanEngineMarketingAdvertiserInfoApi {
 
     // 获取投放账户信息 (GET /open_api/2/advertiser/info/, doc=1696710508983311)
     public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushAdvertiserInfoResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushAdvertiserInfoResponseData>(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushAdvertiserInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, bool isSearchAgent, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        req.QueryStrings("fields", fields);
-        req.QueryBool("is_search_agent", isSearchAgent);
-        return await this.InfoAsync(req, token);
+        return await this.InfoAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds).QueryStrings("fields", fields).QueryBool("is_search_agent", isSearchAgent), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

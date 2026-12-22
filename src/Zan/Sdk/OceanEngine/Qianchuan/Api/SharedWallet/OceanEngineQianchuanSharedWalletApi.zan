@@ -19,9 +19,7 @@ public class OceanEngineQianchuanSharedWalletApi {
 
     // 资金共享-钱包绑定/解绑 (POST /open_api/v3.0/shared_wallet/shared_relation/create/, doc=1848384684293315)
     public async OceanEngineResult<MarketingSharedWalletPostCreateResponseData> PostCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/shared_relation/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingSharedWalletPostCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingSharedWalletPostCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/shared_relation/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -30,9 +28,7 @@ public class OceanEngineQianchuanSharedWalletApi {
 
     // 创建小钱包 (POST /open_api/v3.0/shared_wallet/sub_wallet/create/, doc=1859153664497792)
     public async OceanEngineResult<JsonValue> PostCreateDoc1859153664497792Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/sub_wallet/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/sub_wallet/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostCreateDoc1859153664497792RawAsync(JsonValue? body = null, string token = "") {
@@ -41,9 +37,7 @@ public class OceanEngineQianchuanSharedWalletApi {
 
     // 资金共享-查询钱包粒度操作记录 (GET /open_api/v3.0/shared_wallet/wallet_operation_log/get/, doc=1848384510986631)
     public async OceanEngineResult<QianchuanSharedWalletGetGetResponseData> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_operation_log/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanSharedWalletGetGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanSharedWalletGetGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_operation_log/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetRawAsync(JsonValue? query = null, string token = "") {
@@ -52,9 +46,7 @@ public class OceanEngineQianchuanSharedWalletApi {
 
     // 资金共享-查询ADV粒度操作记录 (GET /open_api/v3.0/shared_wallet/wallet_adv_operation_log/get/, doc=1848384544714243)
     public async OceanEngineResult<MarketingSharedWalletGetGetDoc1848384541742468ResponseData> GetGetDoc1848384544714243Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_adv_operation_log/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingSharedWalletGetGetDoc1848384541742468ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingSharedWalletGetGetDoc1848384541742468ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/wallet_adv_operation_log/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetDoc1848384544714243RawAsync(JsonValue? query = null, string token = "") {
@@ -63,9 +55,7 @@ public class OceanEngineQianchuanSharedWalletApi {
 
     // 资金共享-设置子钱包预算 (POST /open_api/v3.0/shared_wallet/budget/submit/, doc=1840958820900940)
     public async OceanEngineResult<QianchuanSharedWalletSubmitResponseData> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/budget/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanSharedWalletSubmitResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanSharedWalletSubmitResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/shared_wallet/budget/submit/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {

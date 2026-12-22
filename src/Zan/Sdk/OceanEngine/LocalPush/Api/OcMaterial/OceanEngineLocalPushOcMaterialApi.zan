@@ -18,9 +18,7 @@ public class OceanEngineLocalPushOcMaterialApi {
 
     // 获取项目下素材（新版） (GET /open_api/v3.0/local/oc_material/get/, doc=1872559916484608)
     public async OceanEngineResult<LocalPushOcMaterialGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushOcMaterialGetResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushOcMaterialGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/oc_material/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

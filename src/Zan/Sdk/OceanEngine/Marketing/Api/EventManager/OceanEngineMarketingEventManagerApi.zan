@@ -19,9 +19,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 事件管理资产取消共享 (POST /open_api/v3.0/event_manager/share/cancel/, doc=1738862469146628)
     public async OceanEngineResult<List<MarketingEventManagerShareResponseDataErrorListItem>> CancelAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingEventManagerShareResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingEventManagerShareResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/cancel/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CancelRawAsync(JsonValue? body = null, string token = "") {
@@ -30,18 +28,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 资产下创建事件 (POST /open_api/2/event_manager/events/create/, doc=1709792900524035)
     public async OceanEngineResult<JsonValue> PostCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/events/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/events/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> PostCreateAsync(long advertiserId, long assetId, long eventId, List<string> trackTypes, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("asset_id", assetId);
-        req.BodyLong("event_id", eventId);
-        req.BodyStrings("track_types", trackTypes);
-        return await this.PostCreateAsync(req, token);
+        return await this.PostCreateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("asset_id", assetId).BodyLong("event_id", eventId).BodyStrings("track_types", trackTypes), token);
     }
 
     public async OceanEngineResponse PostCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -50,18 +41,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 事件资产下创建监测链接组 (POST /open_api/2/event_manager/track_url/create/, doc=1727898582816775)
     public async OceanEngineResult<JsonValue> PostCreateDoc1727898582816775Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/event_manager/track_url/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/event_manager/track_url/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> PostCreateDoc1727898582816775Async(long advertiserId, long assetsId, string downloadUrl, JsonValue? trackUrlGroups, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("assets_id", assetsId);
-        req.BodyString("download_url", downloadUrl);
-        req.BodyValue("track_url_groups", trackUrlGroups);
-        return await this.PostCreateDoc1727898582816775Async(req, token);
+        return await this.PostCreateDoc1727898582816775Async(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("assets_id", assetsId).BodyString("download_url", downloadUrl).BodyValue("track_url_groups", trackUrlGroups), token);
     }
 
     public async OceanEngineResponse PostCreateDoc1727898582816775RawAsync(JsonValue? body = null, string token = "") {
@@ -70,9 +54,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 创建事件资产 (POST /open_api/2/event_manager/assets/create/, doc=1850398228888576)
     public async OceanEngineResult<MarketingEventManagerPostCreateDoc1850398228888576ResponseData> PostCreateDoc1850398228888576Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/event_manager/assets/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerPostCreateDoc1850398228888576ResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingEventManagerPostCreateDoc1850398228888576ResponseData>(OceanEngineGateway.Api, "/open_api/2/event_manager/assets/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostCreateDoc1850398228888576RawAsync(JsonValue? body = null, string token = "") {
@@ -81,16 +63,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取可创建事件列表 (GET /open_api/2/event_manager/available_events/get/, doc=1709793059412996)
     public async OceanEngineResult<List<MarketingEventManagerGetGetResponseDataEventConfigsItem>> GetGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/available_events/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingEventManagerGetGetResponseDataEventConfigsItem>(raw, "event_configs");
+        return await this.client.GetListAsync<MarketingEventManagerGetGetResponseDataEventConfigsItem>(OceanEngineGateway.Ad, "/open_api/2/event_manager/available_events/get/", request, "event_configs", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingEventManagerGetGetResponseDataEventConfigsItem>> GetGetAsync(long advertiserId, long assetId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("asset_id", assetId);
-        return await this.GetGetAsync(req, token);
+        return await this.GetGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("asset_id", assetId), token);
     }
 
     public async OceanEngineResponse GetGetRawAsync(JsonValue? query = null, string token = "") {
@@ -99,17 +76,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取资产下已创建事件列表 (GET /open_api/2/event_manager/event_configs/get/, doc=1709793086075972)
     public async OceanEngineResult<List<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem>> GetGetDoc1709793086075972Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/event_configs/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem>(raw, "event_configs");
+        return await this.client.GetListAsync<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem>(OceanEngineGateway.Ad, "/open_api/2/event_manager/event_configs/get/", request, "event_configs", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingEventManagerGetGetDoc1709793086075972ResponseDataEventConfigsItem>> GetGetDoc1709793086075972Async(long advertiserId, long assetId, string sortType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("asset_id", assetId);
-        req.QueryString("sort_type", sortType);
-        return await this.GetGetDoc1709793086075972Async(req, token);
+        return await this.GetGetDoc1709793086075972Async(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("asset_id", assetId).QueryString("sort_type", sortType), token);
     }
 
     public async OceanEngineResponse GetGetDoc1709793086075972RawAsync(JsonValue? query = null, string token = "") {
@@ -118,9 +89,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取事件资产下的监测链接组 (GET /open_api/2/event_manager/track_url/get/, doc=1727901957092365)
     public async OceanEngineResult<OceanEnginePage<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem>> GetGetDoc1727901957092365Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/track_url/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem>(raw, "track_url_groups", "page_info");
+        return await this.client.GetPageAsync<MarketingEventManagerGetGetDoc1727901957092365ResponseDataTrackUrlGroupsItem>(OceanEngineGateway.Ad, "/open_api/2/event_manager/track_url/get/", request, "track_url_groups", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetDoc1727901957092365RawAsync(JsonValue? query = null, string token = "") {
@@ -129,18 +98,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 事件管理资产查看共享范围 (GET /open_api/v3.0/event_manager/share/get/, doc=1738862504734731)
     public async OceanEngineResult<OceanEnginePage<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem>> GetGetDoc1738862504734731Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingEventManagerGetGetDoc1738862504734731ResponseDataListItem>> GetGetDoc1738862504734731Async(long organizationId, long assetId, int page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("organization_id", organizationId);
-        req.QueryLong("asset_id", assetId);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.GetGetDoc1738862504734731Async(req, token);
+        return await this.GetGetDoc1738862504734731Async(new OceanEngineTypedRequest().QueryLong("organization_id", organizationId).QueryLong("asset_id", assetId).QueryInt("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetGetDoc1738862504734731RawAsync(JsonValue? query = null, string token = "") {
@@ -149,9 +111,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取可用深度优化方式（营销投放升级版） (GET /open_api/v3.0/event_manager/deep_bid_type/get/, doc=1754875889727563)
     public async OceanEngineResult<MarketingEventManagerGetGetDoc1754875889727563ResponseData> GetGetDoc1754875889727563Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/deep_bid_type/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerGetGetDoc1754875889727563ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingEventManagerGetGetDoc1754875889727563ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/deep_bid_type/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetDoc1754875889727563RawAsync(JsonValue? query = null, string token = "") {
@@ -160,16 +120,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取异常应用资产列表 (GET /open_api/v3.0/event_manager/abnormal_assets/get/, doc=1823745189417120)
     public async OceanEngineResult<MarketingEventManagerGetGetDoc1823745189417120ResponseData> GetGetDoc1823745189417120Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/abnormal_assets/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerGetGetDoc1823745189417120ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingEventManagerGetGetDoc1823745189417120ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/abnormal_assets/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingEventManagerGetGetDoc1823745189417120ResponseData> GetGetDoc1823745189417120Async(string advertiserId, JsonValue? pageInfo, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryString("advertiser_id", advertiserId);
-        req.QueryValue("page_info", pageInfo);
-        return await this.GetGetDoc1823745189417120Async(req, token);
+        return await this.GetGetDoc1823745189417120Async(new OceanEngineTypedRequest().QueryString("advertiser_id", advertiserId).QueryValue("page_info", pageInfo), token);
     }
 
     public async OceanEngineResponse GetGetDoc1823745189417120RawAsync(JsonValue? query = null, string token = "") {
@@ -178,9 +133,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 标准项目下获取可用优化目标 (GET /open_api/v3.0/event_manager/optimized_goal/get/, doc=1865817103800970)
     public async OceanEngineResult<MarketingEventManagerGetV2ResponseData> GetGetDoc1865817103800970Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/optimized_goal/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerGetV2ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingEventManagerGetV2ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/optimized_goal/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetDoc1865817103800970RawAsync(JsonValue? query = null, string token = "") {
@@ -189,9 +142,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 标准项目下获取可用深度优化方式 (GET /open_api/v3.0/event_manager/dbt/get/, doc=1865818869111811)
     public async OceanEngineResult<MarketingEventManagerGetGetDoc1754875889727563ResponseData> GetGetDoc1865818869111811Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/dbt/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerGetGetDoc1754875889727563ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingEventManagerGetGetDoc1754875889727563ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/dbt/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetGetDoc1865818869111811RawAsync(JsonValue? query = null, string token = "") {
@@ -200,9 +151,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 获取可用优化目标（巨量营销升级版） (GET /open_api/v3.0/event_manager/optimized_goal/get_v2/, doc=1740944984250381)
     public async OceanEngineResult<MarketingEventManagerGetV2ResponseData> GetV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/optimized_goal/get_v2/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingEventManagerGetV2ResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingEventManagerGetV2ResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/optimized_goal/get_v2/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetV2RawAsync(JsonValue? query = null, string token = "") {
@@ -211,9 +160,7 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 事件管理资产共享 (POST /open_api/v3.0/event_manager/share/, doc=1738862409262084)
     public async OceanEngineResult<List<MarketingEventManagerShareResponseDataErrorListItem>> ShareAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingEventManagerShareResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingEventManagerShareResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/event_manager/share/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ShareRawAsync(JsonValue? body = null, string token = "") {
@@ -222,18 +169,11 @@ public class OceanEngineMarketingEventManagerApi {
 
     // 事件资产下更新监测链接组 (POST /open_api/2/event_manager/track_url/update/, doc=1727899035395079)
     public async OceanEngineResult<JsonValue> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/track_url/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/event_manager/track_url/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> UpdateAsync(long advertiserId, long assetId, string downloadUrl, JsonValue? trackUrlGroup, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("asset_id", assetId);
-        req.BodyString("download_url", downloadUrl);
-        req.BodyValue("track_url_group", trackUrlGroup);
-        return await this.UpdateAsync(req, token);
+        return await this.UpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("asset_id", assetId).BodyString("download_url", downloadUrl).BodyValue("track_url_group", trackUrlGroup), token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

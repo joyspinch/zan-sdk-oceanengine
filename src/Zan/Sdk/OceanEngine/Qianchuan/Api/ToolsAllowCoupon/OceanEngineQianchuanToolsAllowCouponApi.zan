@@ -18,9 +18,7 @@ public class OceanEngineQianchuanToolsAllowCouponApi {
 
     // 智能优惠券白名单 (GET /open_api/v1.0/qianchuan/tools/allow_coupon/, doc=1771275948928071)
     public async OceanEngineResult<QianchuanToolsAllowCouponAllowCouponResponseData> AllowCouponAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/allow_coupon/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanToolsAllowCouponAllowCouponResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanToolsAllowCouponAllowCouponResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/allow_coupon/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AllowCouponRawAsync(JsonValue? query = null, string token = "") {

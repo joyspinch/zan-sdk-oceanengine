@@ -18,16 +18,11 @@ public class OceanEngineMarketingToolsVideoCoverApi {
 
     // 获取视频智能封面 (GET /open_api/2/tools/video_cover/suggest/, doc=1696710602404864)
     public async OceanEngineResult<MarketingToolsVideoCoverSuggestResponseData> SuggestAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/video_cover/suggest/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsVideoCoverSuggestResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsVideoCoverSuggestResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/video_cover/suggest/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsVideoCoverSuggestResponseData> SuggestAsync(long advertiserId, string videoId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("video_id", videoId);
-        return await this.SuggestAsync(req, token);
+        return await this.SuggestAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("video_id", videoId), token);
     }
 
     public async OceanEngineResponse SuggestRawAsync(JsonValue? query = null, string token = "") {

@@ -19,9 +19,7 @@ public class OceanEngineMarketingStdProjectApi {
 
     // 创建标准项目 (POST /open_api/v3.0/std_project/create/, doc=1865819566002436)
     public async OceanEngineResult<MarketingStdProjectCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingStdProjectCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingStdProjectCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/std_project/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -30,18 +28,11 @@ public class OceanEngineMarketingStdProjectApi {
 
     // 获取标准项目列表 (GET /open_api/v3.0/std_project/list/, doc=1865805197120905)
     public async OceanEngineResult<OceanEnginePage<MarketingStdProjectListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingStdProjectListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingStdProjectListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/std_project/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingStdProjectListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -50,9 +41,7 @@ public class OceanEngineMarketingStdProjectApi {
 
     // 更新标准项目 (POST /open_api/v3.0/std_project/update/, doc=1865873315616282)
     public async OceanEngineResult<MarketingStdProjectUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/std_project/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingStdProjectUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingStdProjectUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/std_project/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

@@ -20,9 +20,7 @@ public class OceanEngineQianchuanAdvertiserApi {
 
     // 查询财务流水明细 (GET /open_api/2/advertiser/fund/transaction/get/, doc=1780627317170250)
     public async OceanEngineResult<OceanEnginePage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>> FundTransactionGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/fund/transaction/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushAdvertiserFundTransactionGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<LocalPushAdvertiserFundTransactionGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/2/advertiser/fund/transaction/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse FundTransactionGetRawAsync(JsonValue? query = null, string token = "") {
@@ -31,16 +29,11 @@ public class OceanEngineQianchuanAdvertiserApi {
 
     // 获取千川投放账户全量信息 (GET /open_api/2/advertiser/info/, doc=1697468139129870)
     public async OceanEngineResult<QianchuanAdvertiserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanAdvertiserInfoResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanAdvertiserInfoResponseData>(OceanEngineGateway.Ad, "/open_api/2/advertiser/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanAdvertiserInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        req.QueryStrings("fields", fields);
-        return await this.InfoAsync(req, token);
+        return await this.InfoAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds).QueryStrings("fields", fields), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {
@@ -49,15 +42,11 @@ public class OceanEngineQianchuanAdvertiserApi {
 
     // 获取千川投放账户基础信息 (GET /open_api/2/advertiser/public_info/, doc=1697468127552590)
     public async OceanEngineResult<QianchuanAdvertiserPublicInfoResponseData> PublicInfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/public_info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanAdvertiserPublicInfoResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanAdvertiserPublicInfoResponseData>(OceanEngineGateway.Ad, "/open_api/2/advertiser/public_info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanAdvertiserPublicInfoResponseData> PublicInfoAsync(List<long> advertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        return await this.PublicInfoAsync(req, token);
+        return await this.PublicInfoAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds), token);
     }
 
     public async OceanEngineResponse PublicInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -66,15 +55,11 @@ public class OceanEngineQianchuanAdvertiserApi {
 
     // 获取千川账户类型 (GET /open_api/v1.0/qianchuan/advertiser/type/get/, doc=1754620816918532)
     public async OceanEngineResult<List<QianchuanAdvertiserTypeGetResponseDataListItem>> TypeGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/advertiser/type/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanAdvertiserTypeGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<QianchuanAdvertiserTypeGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/advertiser/type/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanAdvertiserTypeGetResponseDataListItem>> TypeGetAsync(List<long> advertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        return await this.TypeGetAsync(req, token);
+        return await this.TypeGetAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds), token);
     }
 
     public async OceanEngineResponse TypeGetRawAsync(JsonValue? query = null, string token = "") {

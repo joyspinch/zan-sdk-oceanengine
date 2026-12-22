@@ -20,15 +20,11 @@ public class OceanEngineQianchuanAccountApi {
 
     // 获取账户余额 (GET /open_api/v1.0/qianchuan/account/balance/get/, doc=1783322092364800)
     public async OceanEngineResult<QianchuanAccountBalanceGetResponseData> BalanceGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/balance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanAccountBalanceGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanAccountBalanceGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/balance/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanAccountBalanceGetResponseData> BalanceGetAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.BalanceGetAsync(req, token);
+        return await this.BalanceGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse BalanceGetRawAsync(JsonValue? query = null, string token = "") {
@@ -37,15 +33,11 @@ public class OceanEngineQianchuanAccountApi {
 
     // 获取账户日预算 (GET /open_api/v1.0/qianchuan/account/budget/get/, doc=1777635660375047)
     public async OceanEngineResult<QianchuanAccountBudgetGetResponseData> BudgetGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/budget/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanAccountBudgetGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanAccountBudgetGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/budget/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanAccountBudgetGetResponseData> BudgetGetAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.BudgetGetAsync(req, token);
+        return await this.BudgetGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse BudgetGetRawAsync(JsonValue? query = null, string token = "") {
@@ -54,17 +46,11 @@ public class OceanEngineQianchuanAccountApi {
 
     // 更新账户日预算 (POST /open_api/v1.0/qianchuan/account/budget/update/, doc=1777637543919619)
     public async OceanEngineResult<JsonValue> BudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/account/budget/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> BudgetUpdateAsync(long advertiserId, string budgetMode, double budget, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyString("budget_mode", budgetMode);
-        req.BodyDouble("budget", budget);
-        return await this.BudgetUpdateAsync(req, token);
+        return await this.BudgetUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyString("budget_mode", budgetMode).BodyDouble("budget", budget), token);
     }
 
     public async OceanEngineResponse BudgetUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -73,17 +59,11 @@ public class OceanEngineQianchuanAccountApi {
 
     // 【代理商】批量查询账户余额 (GET /open_api/v3.0/account/fund/get/, doc=1812964516306124)
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<StarMapAccountFundGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<StarMapAccountFundGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(List<long> accountIds, string accountType, string grantTypeSplit, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("account_ids", accountIds);
-        req.QueryString("account_type", accountType);
-        req.QueryString("grant_type_split", grantTypeSplit);
-        return await this.FundGetAsync(req, token);
+        return await this.FundGetAsync(new OceanEngineTypedRequest().QueryLongs("account_ids", accountIds).QueryString("account_type", accountType).QueryString("grant_type_split", grantTypeSplit), token);
     }
 
     public async OceanEngineResponse FundGetRawAsync(JsonValue? query = null, string token = "") {

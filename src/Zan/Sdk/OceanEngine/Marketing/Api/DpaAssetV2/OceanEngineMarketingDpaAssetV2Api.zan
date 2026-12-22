@@ -19,9 +19,7 @@ public class OceanEngineMarketingDpaAssetV2Api {
 
     // 获取商品投放条件列表（线索版） (POST /open_api/2/dpa/asset_v2/list/, doc=1788119750912003)
     public async OceanEngineResult<OceanEnginePage<MarketingDpaAssetV2ListResponseDataAssetListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/asset_v2/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingDpaAssetV2ListResponseDataAssetListItem>(raw, "asset_list", "page_info");
+        return await this.client.PostPageAsync<MarketingDpaAssetV2ListResponseDataAssetListItem>(OceanEngineGateway.Api, "/open_api/2/dpa/asset_v2/list/", request, "asset_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? body = null, string token = "") {

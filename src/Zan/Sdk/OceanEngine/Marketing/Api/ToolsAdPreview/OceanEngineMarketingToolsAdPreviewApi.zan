@@ -18,9 +18,7 @@ public class OceanEngineMarketingToolsAdPreviewApi {
 
     // 获取预览二维码（升级版） (GET /open_api/v3.0/tools/ad_preview/qrcode_get/, doc=1763117461145604)
     public async OceanEngineResult<MarketingToolsAdPreviewQrcodeGetResponseDataData> QrcodeGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/ad_preview/qrcode_get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingToolsAdPreviewQrcodeGetResponseDataData>(raw, "data");
+        return await this.client.GetSubDataAsync<MarketingToolsAdPreviewQrcodeGetResponseDataData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/ad_preview/qrcode_get/", request, "data", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse QrcodeGetRawAsync(JsonValue? query = null, string token = "") {

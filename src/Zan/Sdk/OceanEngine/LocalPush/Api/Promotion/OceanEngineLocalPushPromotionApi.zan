@@ -19,17 +19,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 获取单元成本保障状态 (GET /open_api/v3.0/local/promotion/cost_protect_status/get/, doc=1866308600274000)
     public async OceanEngineResult<List<LocalPushPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>(raw, "compensate_status_info_list");
+        return await this.client.GetListAsync<LocalPushPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/cost_protect_status/get/", request, "compensate_status_info_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushPromotionCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(long localAccountId, List<long> promotionIds, List<long> projectIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryLongs("promotion_ids", promotionIds);
-        req.QueryLongs("project_ids", projectIds);
-        return await this.CostProtectStatusGetAsync(req, token);
+        return await this.CostProtectStatusGetAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryLongs("promotion_ids", promotionIds).QueryLongs("project_ids", projectIds), token);
     }
 
     public async OceanEngineResponse CostProtectStatusGetRawAsync(JsonValue? query = null, string token = "") {
@@ -38,9 +32,7 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 创建单元 (POST /open_api/v3.0/local/promotion/create/, doc=1808165017797977)
     public async OceanEngineResult<LocalPushPromotionCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushPromotionCreateResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushPromotionCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -49,16 +41,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 删除单元 (POST /open_api/v3.0/local/promotion/delete/, doc=1866307400506627)
     public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushPromotionDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushPromotionDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushPromotionDeleteResponseData> DeleteAsync(long localAccountId, List<long> promotionIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("local_account_id", localAccountId);
-        req.BodyLongs("promotion_ids", promotionIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("local_account_id", localAccountId).BodyLongs("promotion_ids", promotionIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -67,16 +54,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 获取单元详情 (GET /open_api/v3.0/local/promotion/detail/, doc=1808442943397963)
     public async OceanEngineResult<LocalPushPromotionDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushPromotionDetailResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushPromotionDetailResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/detail/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushPromotionDetailResponseData> DetailAsync(long localAccountId, long promotionId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryLong("promotion_id", promotionId);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryLong("promotion_id", promotionId), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -85,18 +67,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 获取单元列表 (GET /open_api/v3.0/local/promotion/list/, doc=1808147672950851)
     public async OceanEngineResult<OceanEnginePage<LocalPushPromotionListResponseDataPromotionListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushPromotionListResponseDataPromotionListItem>(raw, "promotion_list", "page_info");
+        return await this.client.GetPageAsync<LocalPushPromotionListResponseDataPromotionListItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/list/", request, "promotion_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<LocalPushPromotionListResponseDataPromotionListItem>> ListAsync(long localAccountId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -105,17 +80,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 批量获取广告审核建议 (GET /open_api/v3.0/local/promotion/reject_reason/get/, doc=1848484376642649)
     public async OceanEngineResult<List<LocalPushPromotionRejectReasonGetResponseDataListItem>> RejectReasonGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/reject_reason/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushPromotionRejectReasonGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<LocalPushPromotionRejectReasonGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/reject_reason/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushPromotionRejectReasonGetResponseDataListItem>> RejectReasonGetAsync(long localAccountId, List<long> promotionIds, List<long> projectIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryLongs("promotion_ids", promotionIds);
-        req.QueryLongs("project_ids", projectIds);
-        return await this.RejectReasonGetAsync(req, token);
+        return await this.RejectReasonGetAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryLongs("promotion_ids", promotionIds).QueryLongs("project_ids", projectIds), token);
     }
 
     public async OceanEngineResponse RejectReasonGetRawAsync(JsonValue? query = null, string token = "") {
@@ -124,16 +93,11 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 批量更新单元状态 (POST /open_api/v3.0/local/promotion/status/update/, doc=1809958381935689)
     public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushPromotionDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushPromotionDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushPromotionDeleteResponseData> StatusUpdateAsync(long localAccountId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("local_account_id", localAccountId);
-        req.BodyValue("data", data);
-        return await this.StatusUpdateAsync(req, token);
+        return await this.StatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("local_account_id", localAccountId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -142,9 +106,7 @@ public class OceanEngineLocalPushPromotionApi {
 
     // 更新单元 (POST /open_api/v3.0/local/promotion/update/, doc=1808440848912411)
     public async OceanEngineResult<JsonValue> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/promotion/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

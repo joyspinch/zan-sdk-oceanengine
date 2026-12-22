@@ -18,9 +18,7 @@ public class OceanEngineQianchuanToolsAwemeAuthApi {
 
     // 抖音号授权 (POST /open_api/v1.0/qianchuan/tools/aweme_auth/, doc=1771376926549067)
     public async OceanEngineResult<QianchuanToolsAwemeAuthAwemeAuthResponseData> AwemeAuthAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/aweme_auth/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanToolsAwemeAuthAwemeAuthResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanToolsAwemeAuthAwemeAuthResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/tools/aweme_auth/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AwemeAuthRawAsync(JsonValue? body = null, string token = "") {

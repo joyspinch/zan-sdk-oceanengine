@@ -18,18 +18,11 @@ public class OceanEngineMarketingToolsActionTextApi {
 
     // 行动号召字段内容获取 (GET /open_api/2/tools/action_text/get/, doc=1696710684229644)
     public async OceanEngineResult<MarketingToolsActionTextGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/action_text/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsActionTextGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsActionTextGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/action_text/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsActionTextGetResponseData> GetAsync(long advertiserId, string landingType, string advancedCreativeType, long industry, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("landing_type", landingType);
-        req.QueryString("advanced_creative_type", advancedCreativeType);
-        req.QueryLong("industry", industry);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("landing_type", landingType).QueryString("advanced_creative_type", advancedCreativeType).QueryLong("industry", industry), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

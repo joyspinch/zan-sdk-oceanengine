@@ -19,18 +19,11 @@ public class OceanEngineQianchuanUniPromotionAuthorizationApi {
 
     // 客户申请全域投放授权 (POST /open_api/v1.0/qianchuan/uni_promotion/authorization/apply/, doc=1844496211119108)
     public async OceanEngineResult<List<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>> ApplyAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorization/apply/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>(raw, "apply_result");
+        return await this.client.PostListAsync<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorization/apply/", request, "apply_result", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAuthorizationApplyResponseDataApplyResultItem>> ApplyAsync(long advertiserId, List<long> awemeIds, string marketingGoal, long shopId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("aweme_ids", awemeIds);
-        req.BodyString("marketing_goal", marketingGoal);
-        req.BodyLong("shop_id", shopId);
-        return await this.ApplyAsync(req, token);
+        return await this.ApplyAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("aweme_ids", awemeIds).BodyString("marketing_goal", marketingGoal).BodyLong("shop_id", shopId), token);
     }
 
     public async OceanEngineResponse ApplyRawAsync(JsonValue? body = null, string token = "") {

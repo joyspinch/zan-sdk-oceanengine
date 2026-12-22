@@ -19,9 +19,7 @@ public class OceanEngineMarketingFileMaterialAttributesApi {
 
     // 获取视频素材评估标签（新版） (GET /open_api/2/file/material_attributes/list/, doc=1789500809829388)
     public async OceanEngineResult<OceanEnginePage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material_attributes/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingFileMaterialAttributesListResponseDataMaterialsItem>(raw, "materials", "page");
+        return await this.client.GetPageAsync<MarketingFileMaterialAttributesListResponseDataMaterialsItem>(OceanEngineGateway.Api, "/open_api/2/file/material_attributes/list/", request, "materials", "page", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

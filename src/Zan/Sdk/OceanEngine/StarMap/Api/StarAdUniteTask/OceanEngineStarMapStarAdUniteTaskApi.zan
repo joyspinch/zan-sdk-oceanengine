@@ -19,18 +19,11 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
 
     // 获取星广联投(星图版)任务维度数据 (GET /open_api/2/star/star_ad_unite_task/detail/, doc=1796659328192516)
     public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapStarAdUniteTaskDetailResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapStarAdUniteTaskDetailResponseData>(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/detail/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapStarAdUniteTaskDetailResponseData> DetailAsync(long starId, long demandId, string statStartDate, string statEndDate, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("star_id", starId);
-        req.QueryLong("demand_id", demandId);
-        req.QueryString("stat_start_date", statStartDate);
-        req.QueryString("stat_end_date", statEndDate);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("star_id", starId).QueryLong("demand_id", demandId).QueryString("stat_start_date", statStartDate).QueryString("stat_end_date", statEndDate), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -39,18 +32,11 @@ public class OceanEngineStarMapStarAdUniteTaskApi {
 
     // 获取星广联投(星图版)任务列表 (GET /open_api/2/star/star_ad_unite_task/list/, doc=1796659222192234)
     public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<StarMapStarAdUniteTaskListResponseDataDemandsItem>(raw, "demands", "page_info");
+        return await this.client.GetPageAsync<StarMapStarAdUniteTaskListResponseDataDemandsItem>(OceanEngineGateway.Api, "/open_api/2/star/star_ad_unite_task/list/", request, "demands", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<StarMapStarAdUniteTaskListResponseDataDemandsItem>> ListAsync(long starId, int page, int pageSize, JsonValue? filtering, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("star_id", starId);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        req.QueryValue("filtering", filtering);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("star_id", starId).QueryInt("page", page).QueryInt("page_size", pageSize).QueryValue("filtering", filtering), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

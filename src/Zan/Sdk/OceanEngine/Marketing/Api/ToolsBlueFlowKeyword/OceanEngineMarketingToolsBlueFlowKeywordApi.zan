@@ -19,17 +19,11 @@ public class OceanEngineMarketingToolsBlueFlowKeywordApi {
 
     // 获取项目下可用蓝海关键词 (GET /open_api/v3.0/tools/blue_flow_keyword/list/, doc=1794683979261140)
     public async OceanEngineResult<List<MarketingToolsBlueFlowKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/blue_flow_keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsBlueFlowKeywordListResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<MarketingToolsBlueFlowKeywordListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/blue_flow_keyword/list/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsBlueFlowKeywordListResponseDataListItem>> ListAsync(long advertiserId, long projectId, JsonValue? filtering, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("project_id", projectId);
-        req.QueryValue("filtering", filtering);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("project_id", projectId).QueryValue("filtering", filtering), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

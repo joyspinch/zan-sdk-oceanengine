@@ -18,9 +18,7 @@ public class OceanEngineMarketingAdvertiserDeleteApi {
 
     // 投放账户批量注销申请 (POST /open_api/2/advertiser/delete/, doc=1880454521265552)
     public async OceanEngineResult<LocalPushAdvertiserDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/advertiser/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushAdvertiserDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushAdvertiserDeleteResponseData>(OceanEngineGateway.Api, "/open_api/2/advertiser/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {

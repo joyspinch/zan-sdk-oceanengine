@@ -18,16 +18,11 @@ public class OceanEngineMarketingToolsRegionApi {
 
     // 获取地域列表 (GET /open_api/2/tools/region/get/, doc=1696710678458380)
     public async OceanEngineResult<MarketingToolsRegionGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/region/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsRegionGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsRegionGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/region/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsRegionGetResponseData> GetAsync(string regionType, string regionLevel, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryString("region_type", regionType);
-        req.QueryString("region_level", regionLevel);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryString("region_type", regionType).QueryString("region_level", regionLevel), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

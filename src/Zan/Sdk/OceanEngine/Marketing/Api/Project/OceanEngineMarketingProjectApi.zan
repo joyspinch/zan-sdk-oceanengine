@@ -20,16 +20,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新项目预算 (POST /open_api/v3.0/project/budget/update/, doc=1755353873798155)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> BudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/budget/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> BudgetUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.BudgetUpdateAsync(req, token);
+        return await this.BudgetUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse BudgetUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -38,16 +33,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量获取项目成本保障状态 (GET /open_api/v3.0/project/cost_protect_status/get/, doc=1802842544128000)
     public async OceanEngineResult<List<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/cost_protect_status/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>(raw, "compensate_status_info_list");
+        return await this.client.GetListAsync<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>(OceanEngineGateway.Api, "/open_api/v3.0/project/cost_protect_status/get/", request, "compensate_status_info_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingProjectCostProtectStatusGetResponseDataCompensateStatusInfoListItem>> CostProtectStatusGetAsync(long advertiserId, List<long> projectIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("project_ids", projectIds);
-        return await this.CostProtectStatusGetAsync(req, token);
+        return await this.CostProtectStatusGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("project_ids", projectIds), token);
     }
 
     public async OceanEngineResponse CostProtectStatusGetRawAsync(JsonValue? query = null, string token = "") {
@@ -56,16 +46,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新项目出价 (POST /open_api/v3.0/project/cpa_bid/update/, doc=1858174581876745)
     public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> CpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/cpa_bid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushProjectDeleteResponseDataErrorsItem>(raw, "errors");
+        return await this.client.PostListAsync<LocalPushProjectDeleteResponseDataErrorsItem>(OceanEngineGateway.Api, "/open_api/v3.0/project/cpa_bid/update/", request, "errors", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> CpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.CpaBidUpdateAsync(req, token);
+        return await this.CpaBidUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse CpaBidUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -74,9 +59,7 @@ public class OceanEngineMarketingProjectApi {
 
     // 创建项目 (POST /open_api/v3.0/project/create/, doc=1740868093375503)
     public async OceanEngineResult<MarketingProjectCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingProjectCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingProjectCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -85,16 +68,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新深层项目出价 (POST /open_api/v3.0/project/deep_cpa_bid/update/, doc=1858175093068809)
     public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> DeepCpaBidUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/deep_cpa_bid/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushProjectDeleteResponseDataErrorsItem>(raw, "errors");
+        return await this.client.PostListAsync<LocalPushProjectDeleteResponseDataErrorsItem>(OceanEngineGateway.Api, "/open_api/v3.0/project/deep_cpa_bid/update/", request, "errors", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushProjectDeleteResponseDataErrorsItem>> DeepCpaBidUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.DeepCpaBidUpdateAsync(req, token);
+        return await this.DeepCpaBidUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse DeepCpaBidUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -103,16 +81,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量删除项目 (POST /open_api/v3.0/project/delete/, doc=1740944781036608)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> DeleteAsync(long advertiserId, List<long> projectIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("project_ids", projectIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("project_ids", projectIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -121,9 +94,7 @@ public class OceanEngineMarketingProjectApi {
 
     // 获取项目列表 (GET /open_api/v3.0/project/list/, doc=1740937147595776)
     public async OceanEngineResult<OceanEnginePage<MarketingProjectListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingProjectListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingProjectListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/project/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -132,16 +103,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量修改项目ROI系数 (POST /open_api/v3.0/project/roigoal/update/, doc=1794208148473859)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> RoigoalUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/roigoal/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/roigoal/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> RoigoalUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.RoigoalUpdateAsync(req, token);
+        return await this.RoigoalUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse RoigoalUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -150,16 +116,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新项目投放时间 (POST /open_api/v3.0/project/schedule_time/update/, doc=1779258970970184)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> ScheduleTimeUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/schedule_time/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/schedule_time/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> ScheduleTimeUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.ScheduleTimeUpdateAsync(req, token);
+        return await this.ScheduleTimeUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse ScheduleTimeUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -168,16 +129,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新项目状态 (POST /open_api/v3.0/project/status/update/, doc=1740941413906432)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> StatusUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.StatusUpdateAsync(req, token);
+        return await this.StatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -186,9 +142,7 @@ public class OceanEngineMarketingProjectApi {
 
     // 更新项目 (POST /open_api/v3.0/project/update/, doc=1740936504522831)
     public async OceanEngineResult<MarketingProjectUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingProjectUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingProjectUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -197,16 +151,11 @@ public class OceanEngineMarketingProjectApi {
 
     // 批量更新项目投放时段 (POST /open_api/v3.0/project/week_schedule/update/, doc=1779260654537728)
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> WeekScheduleUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/project/week_schedule/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushProjectDeleteResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushProjectDeleteResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/project/week_schedule/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushProjectDeleteResponseData> WeekScheduleUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.WeekScheduleUpdateAsync(req, token);
+        return await this.WeekScheduleUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse WeekScheduleUpdateRawAsync(JsonValue? body = null, string token = "") {

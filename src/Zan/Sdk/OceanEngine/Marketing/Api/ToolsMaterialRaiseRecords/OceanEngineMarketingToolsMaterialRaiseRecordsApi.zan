@@ -19,9 +19,7 @@ public class OceanEngineMarketingToolsMaterialRaiseRecordsApi {
 
     // 获取素材起量记录列表 (GET /open_api/v3.0/tools/material_raise_records/get/, doc=1843311260215556)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_records/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsMaterialRaiseRecordsGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/material_raise_records/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

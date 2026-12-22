@@ -19,16 +19,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 排期—查询业务实体ID (GET /open_api/2/query/booking/business_entity_id/get/, doc=1805443291577572)
     public async OceanEngineResult<List<MarketingQueryBookingBusinessEntityIdGetResponseDataBusinessEntityIdInfosItem>> BookingBusinessEntityIdGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/booking/business_entity_id/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingQueryBookingBusinessEntityIdGetResponseDataBusinessEntityIdInfosItem>(raw, "business_entity_id_infos");
+        return await this.client.GetListAsync<MarketingQueryBookingBusinessEntityIdGetResponseDataBusinessEntityIdInfosItem>(OceanEngineGateway.Api, "/open_api/2/query/booking/business_entity_id/get/", request, "business_entity_id_infos", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingQueryBookingBusinessEntityIdGetResponseDataBusinessEntityIdInfosItem>> BookingBusinessEntityIdGetAsync(long agentId, List<long> orderIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryLongs("order_ids", orderIds);
-        return await this.BookingBusinessEntityIdGetAsync(req, token);
+        return await this.BookingBusinessEntityIdGetAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryLongs("order_ids", orderIds), token);
     }
 
     public async OceanEngineResponse BookingBusinessEntityIdGetRawAsync(JsonValue? query = null, string token = "") {
@@ -37,18 +32,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 开票-查询开票单数据（代理商版） (GET /open_api/2/query/invoice/, doc=1784608912700420)
     public async OceanEngineResult<OceanEnginePage<MarketingQueryInvoiceResponseDataInvoiceInfoListItem>> InvoiceAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/invoice/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingQueryInvoiceResponseDataInvoiceInfoListItem>(raw, "invoice_info_list", "page_info");
+        return await this.client.GetPageAsync<MarketingQueryInvoiceResponseDataInvoiceInfoListItem>(OceanEngineGateway.Api, "/open_api/2/query/invoice/", request, "invoice_info_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingQueryInvoiceResponseDataInvoiceInfoListItem>> InvoiceAsync(long agentId, JsonValue? filtering, int pageSize, long page, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryValue("filtering", filtering);
-        req.QueryInt("page_size", pageSize);
-        req.QueryLong("page", page);
-        return await this.InvoiceAsync(req, token);
+        return await this.InvoiceAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryValue("filtering", filtering).QueryInt("page_size", pageSize).QueryLong("page", page), token);
     }
 
     public async OceanEngineResponse InvoiceRawAsync(JsonValue? query = null, string token = "") {
@@ -57,16 +45,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 开票-获取电子发票文件接口（代理商版） (GET /open_api/2/query/invoice_electronic_url/, doc=1806786410732555)
     public async OceanEngineResult<List<MarketingQueryInvoiceElectronicUrlResponseDataUrlListItem>> InvoiceElectronicUrlAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/invoice_electronic_url/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingQueryInvoiceElectronicUrlResponseDataUrlListItem>(raw, "url_list");
+        return await this.client.GetListAsync<MarketingQueryInvoiceElectronicUrlResponseDataUrlListItem>(OceanEngineGateway.Api, "/open_api/2/query/invoice_electronic_url/", request, "url_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingQueryInvoiceElectronicUrlResponseDataUrlListItem>> InvoiceElectronicUrlAsync(List<long> agentIds, string invoiceSerial, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("agent_ids", agentIds);
-        req.QueryString("invoice_serial", invoiceSerial);
-        return await this.InvoiceElectronicUrlAsync(req, token);
+        return await this.InvoiceElectronicUrlAsync(new OceanEngineTypedRequest().QueryLongs("agent_ids", agentIds).QueryString("invoice_serial", invoiceSerial), token);
     }
 
     public async OceanEngineResponse InvoiceElectronicUrlRawAsync(JsonValue? query = null, string token = "") {
@@ -75,18 +58,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 查询项目信息 (GET /open_api/2/query/project/, doc=1784608638831619)
     public async OceanEngineResult<MarketingQueryProjectResponseData> ProjectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/project/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingQueryProjectResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingQueryProjectResponseData>(OceanEngineGateway.Api, "/open_api/2/query/project/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingQueryProjectResponseData> ProjectAsync(long agentId, JsonValue? filtering, int count, long cursor, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryValue("filtering", filtering);
-        req.QueryInt("count", count);
-        req.QueryLong("cursor", cursor);
-        return await this.ProjectAsync(req, token);
+        return await this.ProjectAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryValue("filtering", filtering).QueryInt("count", count).QueryLong("cursor", cursor), token);
     }
 
     public async OceanEngineResponse ProjectRawAsync(JsonValue? query = null, string token = "") {
@@ -95,18 +71,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 返点-查询返点核算流水 (GET /open_api/2/query/rebate_accounting_info/, doc=1800830404289562)
     public async OceanEngineResult<OceanEnginePage<MarketingQueryRebateAccountingInfoResponseDataInfoListItem>> RebateAccountingInfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/rebate_accounting_info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingQueryRebateAccountingInfoResponseDataInfoListItem>(raw, "info_list", "page_info");
+        return await this.client.GetPageAsync<MarketingQueryRebateAccountingInfoResponseDataInfoListItem>(OceanEngineGateway.Api, "/open_api/2/query/rebate_accounting_info/", request, "info_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingQueryRebateAccountingInfoResponseDataInfoListItem>> RebateAccountingInfoAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.RebateAccountingInfoAsync(req, token);
+        return await this.RebateAccountingInfoAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse RebateAccountingInfoRawAsync(JsonValue? query = null, string token = "") {
@@ -115,18 +84,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 返点-查询返点流水 (GET /open_api/2/query/rebate_balance/, doc=1800831263778816)
     public async OceanEngineResult<OceanEnginePage<MarketingQueryRebateBalanceResponseDataRebatesItem>> RebateBalanceAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/rebate_balance/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingQueryRebateBalanceResponseDataRebatesItem>(raw, "rebates", "page_info");
+        return await this.client.GetPageAsync<MarketingQueryRebateBalanceResponseDataRebatesItem>(OceanEngineGateway.Api, "/open_api/2/query/rebate_balance/", request, "rebates", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingQueryRebateBalanceResponseDataRebatesItem>> RebateBalanceAsync(long agentId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.RebateBalanceAsync(req, token);
+        return await this.RebateBalanceAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse RebateBalanceRawAsync(JsonValue? query = null, string token = "") {
@@ -135,16 +97,11 @@ public class OceanEngineMarketingQueryApi {
 
     // 查询项目关联结算单信息 (GET /open_api/2/query/statement/, doc=1783699726068811)
     public async OceanEngineResult<List<MarketingQueryStatementResponseDataProjectRefStatementListItem>> StatementAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/query/statement/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingQueryStatementResponseDataProjectRefStatementListItem>(raw, "project_ref_statement_list");
+        return await this.client.GetListAsync<MarketingQueryStatementResponseDataProjectRefStatementListItem>(OceanEngineGateway.Api, "/open_api/2/query/statement/", request, "project_ref_statement_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingQueryStatementResponseDataProjectRefStatementListItem>> StatementAsync(long agentId, List<long> projectIdList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryLongs("project_id_list", projectIdList);
-        return await this.StatementAsync(req, token);
+        return await this.StatementAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryLongs("project_id_list", projectIdList), token);
     }
 
     public async OceanEngineResponse StatementRawAsync(JsonValue? query = null, string token = "") {

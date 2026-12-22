@@ -21,9 +21,7 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商竞价投放数据 (GET /open_api/2/agent/adv/bidding/list/query/, doc=1815032517161050)
     public async OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>> AdvBiddingListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/bidding/list/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>(raw, "data", "page_info");
+        return await this.client.GetPageAsync<LocalPushAgentAdvBiddingListQueryResponseDataDataItem>(OceanEngineGateway.Api, "/open_api/2/agent/adv/bidding/list/query/", request, "data", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AdvBiddingListQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -32,9 +30,7 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商品牌投放数据 (GET /open_api/2/agent/adv/brand/list/query/, doc=1815032592622740)
     public async OceanEngineResult<OceanEnginePage<LocalPushAgentAdvBrandListQueryResponseDataDataItem>> AdvBrandListQueryAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/adv/brand/list/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushAgentAdvBrandListQueryResponseDataDataItem>(raw, "data", "page_info");
+        return await this.client.GetPageAsync<LocalPushAgentAdvBrandListQueryResponseDataDataItem>(OceanEngineGateway.Api, "/open_api/2/agent/adv/brand/list/query/", request, "data", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AdvBrandListQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -43,15 +39,11 @@ public class OceanEngineLocalPushAgentApi {
 
     // 投放账户信息查询 (GET /open_api/2/agent/advertiser_info/query/, doc=1809915654787136)
     public async OceanEngineResult<List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>> AdvertiserInfoQueryAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser_info/query/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>(raw, "account_detail_list");
+        return await this.client.GetListAsync<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>(OceanEngineGateway.Api, "/open_api/2/agent/advertiser_info/query/", request, "account_detail_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushAgentAdvertiserInfoQueryResponseDataAccountDetailListItem>> AdvertiserInfoQueryAsync(List<long> accountIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("account_ids", accountIds);
-        return await this.AdvertiserInfoQueryAsync(req, token);
+        return await this.AdvertiserInfoQueryAsync(new OceanEngineTypedRequest().QueryLongs("account_ids", accountIds), token);
     }
 
     public async OceanEngineResponse AdvertiserInfoQueryRawAsync(JsonValue? query = null, string token = "") {
@@ -60,9 +52,7 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商管理账户列表 (GET /open_api/2/agent/advertiser/select/, doc=1696710516003852)
     public async OceanEngineResult<StarMapAgentAdvertiserSelectResponseData> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentAdvertiserSelectResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentAdvertiserSelectResponseData>(OceanEngineGateway.Api, "/open_api/2/agent/advertiser/select/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AdvertiserSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -71,16 +61,11 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商充值校验 (GET /open_api/2/agent/charge/verify/, doc=1832711147925257)
     public async OceanEngineResult<List<MarketingChargeVerifyGetResponseDataChargeContractListItem>> ChargeVerifyAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/charge/verify/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingChargeVerifyGetResponseDataChargeContractListItem>(raw, "charge_contract_list");
+        return await this.client.GetListAsync<MarketingChargeVerifyGetResponseDataChargeContractListItem>(OceanEngineGateway.Api, "/open_api/2/agent/charge/verify/", request, "charge_contract_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingChargeVerifyGetResponseDataChargeContractListItem>> ChargeVerifyAsync(long agentId, string chargeType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryString("charge_type", chargeType);
-        return await this.ChargeVerifyAsync(req, token);
+        return await this.ChargeVerifyAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryString("charge_type", chargeType), token);
     }
 
     public async OceanEngineResponse ChargeVerifyRawAsync(JsonValue? query = null, string token = "") {
@@ -89,17 +74,11 @@ public class OceanEngineLocalPushAgentApi {
 
     // 二级代理商列表 (GET /open_api/2/agent/child_agent/select/, doc=1696710517693452)
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/child_agent/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentChildAgentSelectResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentChildAgentSelectResponseData>(OceanEngineGateway.Ad, "/open_api/2/agent/child_agent/select/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(long advertiserId, int page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.ChildAgentSelectAsync(req, token);
+        return await this.ChildAgentSelectAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryInt("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ChildAgentSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -108,18 +87,11 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商提交授信充值 (POST /open_api/2/agent/credit_charge/submit/, doc=1832711098846217)
     public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult> CreditChargeSubmitAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/credit_charge/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult>(raw, "charge_commit_result");
+        return await this.client.PostSubDataAsync<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult>(OceanEngineGateway.Api, "/open_api/2/agent/credit_charge/submit/", request, "charge_commit_result", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushAgentCreditChargeSubmitResponseDataChargeCommitResult> CreditChargeSubmitAsync(long agentId, string chargeRequestId, long chargeAmount, JsonValue? contractInfo, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("agent_id", agentId);
-        req.BodyString("charge_request_id", chargeRequestId);
-        req.BodyLong("charge_amount", chargeAmount);
-        req.BodyValue("contract_info", contractInfo);
-        return await this.CreditChargeSubmitAsync(req, token);
+        return await this.CreditChargeSubmitAsync(new OceanEngineTypedRequest().BodyLong("agent_id", agentId).BodyString("charge_request_id", chargeRequestId).BodyLong("charge_amount", chargeAmount).BodyValue("contract_info", contractInfo), token);
     }
 
     public async OceanEngineResponse CreditChargeSubmitRawAsync(JsonValue? body = null, string token = "") {
@@ -128,16 +100,11 @@ public class OceanEngineLocalPushAgentApi {
 
     // 获取代理商信息 (GET /open_api/2/agent/info/, doc=1696710518158351)
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentInfoResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentInfoResponseData>(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        req.QueryStrings("fields", fields);
-        return await this.InfoAsync(req, token);
+        return await this.InfoAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds).QueryStrings("fields", fields), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {
@@ -146,9 +113,7 @@ public class OceanEngineLocalPushAgentApi {
 
     // 代理商预付充值生成汇款码 (POST /open_api/2/agent/prepay_charge/generate_remittance_code/, doc=1834443692643336)
     public async OceanEngineResult<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo> PrepayChargeGenerateRemittanceCodeAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/agent/prepay_charge/generate_remittance_code/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo>(raw, "remittance_info");
+        return await this.client.PostSubDataAsync<LocalPushAgentPrepayChargeGenerateRemittanceCodeResponseDataRemittanceInfo>(OceanEngineGateway.Api, "/open_api/2/agent/prepay_charge/generate_remittance_code/", request, "remittance_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PrepayChargeGenerateRemittanceCodeRawAsync(JsonValue? body = null, string token = "") {

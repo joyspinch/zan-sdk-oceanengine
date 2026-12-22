@@ -19,18 +19,11 @@ public class OceanEngineQianchuanOauth2Api {
 
     // 获取Access Token (POST /open_api/oauth2/access_token/, doc=1697468230144003)
     public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/oauth2/access_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResponse.BindData<StarMapOauth2AccessTokenResponseData>(raw);
+        return await this.client.PostDataAsync<StarMapOauth2AccessTokenResponseData>(OceanEngineGateway.Ad, "/open_api/oauth2/access_token/", request, OceanEngineCredential.None, token);
     }
 
     public async OceanEngineResult<StarMapOauth2AccessTokenResponseData> AccessTokenAsync(long appId, string secret, string authCode, string grantType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("app_id", appId);
-        req.BodyString("secret", secret);
-        req.BodyString("auth_code", authCode);
-        req.BodyString("grant_type", grantType);
-        return await this.AccessTokenAsync(req, token);
+        return await this.AccessTokenAsync(new OceanEngineTypedRequest().BodyLong("app_id", appId).BodyString("secret", secret).BodyString("auth_code", authCode).BodyString("grant_type", grantType), token);
     }
 
     public async OceanEngineResponse AccessTokenRawAsync(JsonValue? body = null, string token = "") {
@@ -39,9 +32,7 @@ public class OceanEngineQianchuanOauth2Api {
 
     // 获取已授权的账户（店铺/代理商/旧版巨量引擎工作台） (GET /open_api/oauth2/advertiser/get/, doc=1697467748096067)
     public async OceanEngineResult<List<StarMapOauth2AdvertiserGetResponseDataListItem>> AdvertiserGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request.QueryObject(), OceanEngineCredential.None, token);
-        return OceanEngineResponse.BindList<StarMapOauth2AdvertiserGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<StarMapOauth2AdvertiserGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/", request, "list", OceanEngineCredential.None, token);
     }
 
     public async OceanEngineResponse AdvertiserGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,18 +41,11 @@ public class OceanEngineQianchuanOauth2Api {
 
     // 刷新Token (POST /open_api/oauth2/refresh_token/, doc=1697468248190020)
     public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/oauth2/refresh_token/", request.BodyObject(), OceanEngineCredential.None, token);
-        return OceanEngineResponse.BindData<StarMapOauth2RefreshTokenResponseData>(raw);
+        return await this.client.PostDataAsync<StarMapOauth2RefreshTokenResponseData>(OceanEngineGateway.Ad, "/open_api/oauth2/refresh_token/", request, OceanEngineCredential.None, token);
     }
 
     public async OceanEngineResult<StarMapOauth2RefreshTokenResponseData> RefreshTokenAsync(long appId, string secret, string refreshToken, string grantType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("app_id", appId);
-        req.BodyString("secret", secret);
-        req.BodyString("refresh_token", refreshToken);
-        req.BodyString("grant_type", grantType);
-        return await this.RefreshTokenAsync(req, token);
+        return await this.RefreshTokenAsync(new OceanEngineTypedRequest().BodyLong("app_id", appId).BodyString("secret", secret).BodyString("refresh_token", refreshToken).BodyString("grant_type", grantType), token);
     }
 
     public async OceanEngineResponse RefreshTokenRawAsync(JsonValue? body = null, string token = "") {

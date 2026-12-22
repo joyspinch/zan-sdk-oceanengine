@@ -19,9 +19,7 @@ public class OceanEngineLocalPushMarketPageListApi {
 
     // 获取可用营销页列表 (GET /open_api/v3.0/local/market_page_list/get/, doc=1848482084888708)
     public async OceanEngineResult<OceanEnginePage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/market_page_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushMarketPageGetResponseDataMarkPageInfoItem>(raw, "mark_page_id_list", "page_info");
+        return await this.client.GetPageAsync<LocalPushMarketPageGetResponseDataMarkPageInfoItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/market_page_list/get/", request, "mark_page_id_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

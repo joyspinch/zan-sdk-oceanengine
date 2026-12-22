@@ -18,9 +18,7 @@ public class OceanEngineStarMapUserApi {
 
     // 获取授权User信息 (GET /open_api/2/user/info/, doc=1696710507039756)
     public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/user/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapUserInfoResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapUserInfoResponseData>(OceanEngineGateway.Api, "/open_api/2/user/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapUserInfoResponseData> InfoAsync(string token = "") {

@@ -19,9 +19,7 @@ public class OceanEngineLocalPushConsultAwameListApi {
 
     // 获取私信接待抖音号 (GET /open_api/v3.0/local/consult_awame_list/get/, doc=1848483292162059)
     public async OceanEngineResult<OceanEnginePage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/consult_awame_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>(raw, "consult_aweme_list", "page_info");
+        return await this.client.GetPageAsync<LocalPushConsultAwameListGetResponseDataConsultAwemeListItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/consult_awame_list/get/", request, "consult_aweme_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

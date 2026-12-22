@@ -19,16 +19,11 @@ public class OceanEngineMarketingToolsEventApi {
 
     // 获取已创建资产详情（新） (GET /open_api/2/tools/event/all_assets/detail/, doc=1800988620664954)
     public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>(raw, "asset_list");
+        return await this.client.GetListAsync<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/detail/", request, "asset_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsEventAllAssetsDetailResponseDataAssetListItem>> AllAssetsDetailAsync(long advertiserId, List<long> assetIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("asset_ids", assetIds);
-        return await this.AllAssetsDetailAsync(req, token);
+        return await this.AllAssetsDetailAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("asset_ids", assetIds), token);
     }
 
     public async OceanEngineResponse AllAssetsDetailRawAsync(JsonValue? query = null, string token = "") {
@@ -37,18 +32,11 @@ public class OceanEngineMarketingToolsEventApi {
 
     // 获取账户下资产列表 (GET /open_api/2/tools/event/all_assets/list/, doc=1800985709803914)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>(raw, "asset_list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsEventAllAssetsListResponseDataAssetListItem>(OceanEngineGateway.Api, "/open_api/2/tools/event/all_assets/list/", request, "asset_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingToolsEventAllAssetsListResponseDataAssetListItem>> AllAssetsListAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.AllAssetsListAsync(req, token);
+        return await this.AllAssetsListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryInt("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse AllAssetsListRawAsync(JsonValue? query = null, string token = "") {

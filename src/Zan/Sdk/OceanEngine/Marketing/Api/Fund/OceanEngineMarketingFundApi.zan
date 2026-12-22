@@ -18,15 +18,11 @@ public class OceanEngineMarketingFundApi {
 
     // 获取返货共享钱包余额 (GET /open_api/2/fund/shared_wallet_balance/get/, doc=1703323812831239)
     public async OceanEngineResult<MarketingFundSharedWalletBalanceGetResponseData> SharedWalletBalanceGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/fund/shared_wallet_balance/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingFundSharedWalletBalanceGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingFundSharedWalletBalanceGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/fund/shared_wallet_balance/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingFundSharedWalletBalanceGetResponseData> SharedWalletBalanceGetAsync(List<long> advertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        return await this.SharedWalletBalanceGetAsync(req, token);
+        return await this.SharedWalletBalanceGetAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds), token);
     }
 
     public async OceanEngineResponse SharedWalletBalanceGetRawAsync(JsonValue? query = null, string token = "") {

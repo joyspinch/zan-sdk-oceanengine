@@ -20,9 +20,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询安卓应用信息（支持所有账户体系） (GET /open_api/2/tools/app_management/android_app/list/, doc=1710414664846349)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>> AndroidAppListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_app/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsAppManagementAndroidAppListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsAppManagementAndroidAppListResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_app/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AndroidAppListRawAsync(JsonValue? query = null, string token = "") {
@@ -31,17 +29,11 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询安卓应用母包 (GET /open_api/2/tools/app_management/android_basic_package/get/, doc=1714057253379079)
     public async OceanEngineResult<MarketingToolsAppManagementAndroidBasicPackageGetResponseData> AndroidBasicPackageGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementAndroidBasicPackageGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsAppManagementAndroidBasicPackageGetResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsAppManagementAndroidBasicPackageGetResponseData> AndroidBasicPackageGetAsync(long accountId, string accountType, string packageId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("account_id", accountId);
-        req.QueryString("account_type", accountType);
-        req.QueryString("package_id", packageId);
-        return await this.AndroidBasicPackageGetAsync(req, token);
+        return await this.AndroidBasicPackageGetAsync(new OceanEngineTypedRequest().QueryLong("account_id", accountId).QueryString("account_type", accountType).QueryString("package_id", packageId), token);
     }
 
     public async OceanEngineResponse AndroidBasicPackageGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,17 +42,11 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 发布安卓应用母包 (POST /open_api/2/tools/app_management/android_basic_package/publish/, doc=1714118271558664)
     public async OceanEngineResult<JsonValue> AndroidBasicPackagePublishAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_basic_package/publish/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/android_basic_package/publish/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> AndroidBasicPackagePublishAsync(long accountId, string accountType, string packageId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("account_id", accountId);
-        req.BodyString("account_type", accountType);
-        req.BodyString("package_id", packageId);
-        return await this.AndroidBasicPackagePublishAsync(req, token);
+        return await this.AndroidBasicPackagePublishAsync(new OceanEngineTypedRequest().BodyLong("account_id", accountId).BodyString("account_type", accountType).BodyString("package_id", packageId), token);
     }
 
     public async OceanEngineResponse AndroidBasicPackagePublishRawAsync(JsonValue? body = null, string token = "") {
@@ -69,9 +55,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 更新安卓应用母包 (POST /open_api/2/tools/app_management/android_basic_package/update/, doc=1714057119751182)
     public async OceanEngineResult<JsonValue> AndroidBasicPackageUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/android_basic_package/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AndroidBasicPackageUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -80,9 +64,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询安卓应用信息 (GET /open_api/2/tools/app_management/app/get/, doc=1696710742760448)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementAppGetResponseDataListItem>> AppGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/app/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsAppManagementAppGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsAppManagementAppGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/app/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AppGetRawAsync(JsonValue? query = null, string token = "") {
@@ -91,9 +73,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询游戏预约信息 (GET /open_api/2/tools/app_management/booking/get/, doc=1696710742162447)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingGetResponseDataListItem>> BookingGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsAppManagementBookingGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsAppManagementBookingGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BookingGetRawAsync(JsonValue? query = null, string token = "") {
@@ -102,9 +82,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询游戏预约记录详情 (GET /open_api/2/tools/app_management/booking_records/get/, doc=1696710743409676)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>> BookingRecordsGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking_records/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsAppManagementBookingRecordsGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/booking_records/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BookingRecordsGetRawAsync(JsonValue? query = null, string token = "") {
@@ -113,9 +91,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 设置应用共享 (POST /open_api/2/tools/app_management/bp_share/, doc=1710413925222415)
     public async OceanEngineResult<MarketingToolsAppManagementBpShareResponseData> BpShareAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementBpShareResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsAppManagementBpShareResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BpShareRawAsync(JsonValue? body = null, string token = "") {
@@ -124,9 +100,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 取消应用共享关系 (POST /open_api/2/tools/app_management/bp_share/cancel/, doc=1710413893446668)
     public async OceanEngineResult<MarketingToolsAppManagementBpShareCancelResponseData> BpShareCancelAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementBpShareCancelResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsAppManagementBpShareCancelResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/bp_share/cancel/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BpShareCancelRawAsync(JsonValue? body = null, string token = "") {
@@ -135,9 +109,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 创建安卓应用分包 (POST /open_api/2/tools/app_management/extend_package/create/, doc=1696710746028047)
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueCouponCodeConsumeResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueCouponCodeConsumeResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ExtendPackageCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -146,9 +118,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 创建安卓应用分包 （支持所有账户体系） (POST /open_api/2/tools/app_management/extend_package/create_v2/, doc=1710414234180623)
     public async OceanEngineResult<string> ExtendPackageCreateV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindStringKey(raw, "package_id", "");
+        return await this.client.PostStringKeyAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/create_v2/", request, "package_id", "", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ExtendPackageCreateV2RawAsync(JsonValue? body = null, string token = "") {
@@ -157,9 +127,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询安卓应用分包列表 （支持所有账户体系） (GET /open_api/2/tools/app_management/extend_package/list_v2/, doc=1710414490537101)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>> ExtendPackageListV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/list_v2/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsAppManagementExtendPackageListV2ResponseDataListItem>(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/list_v2/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ExtendPackageListV2RawAsync(JsonValue? query = null, string token = "") {
@@ -168,18 +136,11 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 更新安卓应用分包版本 (POST /open_api/2/tools/app_management/extend_package/update/, doc=1696710746645516)
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueCouponCodeConsumeResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueCouponCodeConsumeResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/extend_package/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> ExtendPackageUpdateAsync(long advertiserId, string packageId, string mode, JsonValue? channelList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyString("package_id", packageId);
-        req.BodyString("mode", mode);
-        req.BodyValue("channel_list", channelList);
-        return await this.ExtendPackageUpdateAsync(req, token);
+        return await this.ExtendPackageUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyString("package_id", packageId).BodyString("mode", mode).BodyValue("channel_list", channelList), token);
     }
 
     public async OceanEngineResponse ExtendPackageUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -188,9 +149,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 更新安卓应用分包版本（支持所有账户体系） (POST /open_api/2/tools/app_management/extend_package/update_v2/, doc=1785215984044233)
     public async OceanEngineResult<JsonValue> ExtendPackageUpdateV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/update_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/extend_package/update_v2/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ExtendPackageUpdateV2RawAsync(JsonValue? body = null, string token = "") {
@@ -199,9 +158,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询鸿蒙应用列表 (GET /open_api/2/tools/app_management/harmony_app_list/, doc=1826461039581386)
     public async OceanEngineResult<MarketingToolsAppManagementHarmonyAppListResponseData> HarmonyAppListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/harmony_app_list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementHarmonyAppListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsAppManagementHarmonyAppListResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/app_management/harmony_app_list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse HarmonyAppListRawAsync(JsonValue? query = null, string token = "") {
@@ -210,9 +167,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查看应用共享范围 (GET /open_api/2/tools/app_management/share_account/list/, doc=1710412460273664)
     public async OceanEngineResult<MarketingToolsAppManagementShareAccountListResponseData> ShareAccountListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/share_account/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementShareAccountListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsAppManagementShareAccountListResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/app_management/share_account/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ShareAccountListRawAsync(JsonValue? query = null, string token = "") {
@@ -221,18 +176,11 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 更新应用共享关系 (POST /open_api/2/tools/app_management/update/authorization/, doc=1738385189486592)
     public async OceanEngineResult<JsonValue> UpdateAuthorizationAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/update/authorization/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/update/authorization/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> UpdateAuthorizationAsync(long advertiserId, List<long> advertiserIds, string basicPackageId, string operationType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("advertiser_ids", advertiserIds);
-        req.BodyString("basic_package_id", basicPackageId);
-        req.BodyString("operation_type", operationType);
-        return await this.UpdateAuthorizationAsync(req, token);
+        return await this.UpdateAuthorizationAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("advertiser_ids", advertiserIds).BodyString("basic_package_id", basicPackageId).BodyString("operation_type", operationType), token);
     }
 
     public async OceanEngineResponse UpdateAuthorizationRawAsync(JsonValue? body = null, string token = "") {
@@ -241,9 +189,7 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 创建异步文件上传任务 (POST /open_api/2/tools/app_management/upload_task/create/, doc=1714118126561421)
     public async OceanEngineResult<MarketingToolsAppManagementUploadTaskCreateResponseData> UploadTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAppManagementUploadTaskCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsAppManagementUploadTaskCreateResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UploadTaskCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -252,17 +198,11 @@ public class OceanEngineMarketingToolsAppManagementApi {
 
     // 查询文件异步上传任务 (GET /open_api/2/tools/app_management/upload_task/list/, doc=1714057019136013)
     public async OceanEngineResult<List<MarketingToolsAppManagementUploadTaskListResponseDataListItem>> UploadTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsAppManagementUploadTaskListResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<MarketingToolsAppManagementUploadTaskListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/2/tools/app_management/upload_task/list/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsAppManagementUploadTaskListResponseDataListItem>> UploadTaskListAsync(long accountId, string accountType, JsonValue? filtering, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("account_id", accountId);
-        req.QueryString("account_type", accountType);
-        req.QueryValue("filtering", filtering);
-        return await this.UploadTaskListAsync(req, token);
+        return await this.UploadTaskListAsync(new OceanEngineTypedRequest().QueryLong("account_id", accountId).QueryString("account_type", accountType).QueryValue("filtering", filtering), token);
     }
 
     public async OceanEngineResponse UploadTaskListRawAsync(JsonValue? query = null, string token = "") {

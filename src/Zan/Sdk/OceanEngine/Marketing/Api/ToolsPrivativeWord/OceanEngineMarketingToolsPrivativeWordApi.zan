@@ -18,17 +18,11 @@ public class OceanEngineMarketingToolsPrivativeWordApi {
 
     // 批量获取项目否定词 (POST /open_api/v3.0/tools/privative_word/batch_get/, doc=1756247565488132)
     public async OceanEngineResult<MarketingToolsPrivativeWordBatchGetResponseData> BatchGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/batch_get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsPrivativeWordBatchGetResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsPrivativeWordBatchGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/batch_get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsPrivativeWordBatchGetResponseData> BatchGetAsync(long advertiserId, List<long> projectIds, List<long> promotionIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("project_ids", projectIds);
-        req.BodyLongs("promotion_ids", promotionIds);
-        return await this.BatchGetAsync(req, token);
+        return await this.BatchGetAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("project_ids", projectIds).BodyLongs("promotion_ids", promotionIds), token);
     }
 
     public async OceanEngineResponse BatchGetRawAsync(JsonValue? body = null, string token = "") {
@@ -37,16 +31,11 @@ public class OceanEngineMarketingToolsPrivativeWordApi {
 
     // 批量添加项目否定词 (POST /open_api/v3.0/tools/privative_word/project/add/, doc=1756247416572931)
     public async OceanEngineResult<MarketingToolsPrivativeWordProjectAddResponseData> ProjectAddAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/project/add/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsPrivativeWordProjectAddResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsPrivativeWordProjectAddResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/project/add/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsPrivativeWordProjectAddResponseData> ProjectAddAsync(long advertiserId, JsonValue? projectList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("project_list", projectList);
-        return await this.ProjectAddAsync(req, token);
+        return await this.ProjectAddAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("project_list", projectList), token);
     }
 
     public async OceanEngineResponse ProjectAddRawAsync(JsonValue? body = null, string token = "") {
@@ -55,16 +44,11 @@ public class OceanEngineMarketingToolsPrivativeWordApi {
 
     // 批量更新项目否定词 (POST /open_api/v3.0/tools/privative_word/project/update/, doc=1756247493882947)
     public async OceanEngineResult<MarketingToolsPrivativeWordProjectAddResponseData> ProjectUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/project/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsPrivativeWordProjectAddResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsPrivativeWordProjectAddResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/project/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsPrivativeWordProjectAddResponseData> ProjectUpdateAsync(long advertiserId, JsonValue? projectList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("project_list", projectList);
-        return await this.ProjectUpdateAsync(req, token);
+        return await this.ProjectUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("project_list", projectList), token);
     }
 
     public async OceanEngineResponse ProjectUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -73,16 +57,11 @@ public class OceanEngineMarketingToolsPrivativeWordApi {
 
     // 批量新增营销否定词 (POST /open_api/v3.0/tools/privative_word/promotion/add/, doc=1760581052656648)
     public async OceanEngineResult<MarketingToolsPrivativeWordPromotionAddResponseData> PromotionAddAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/promotion/add/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsPrivativeWordPromotionAddResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsPrivativeWordPromotionAddResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/promotion/add/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsPrivativeWordPromotionAddResponseData> PromotionAddAsync(long advertiserId, JsonValue? promotionList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("promotion_list", promotionList);
-        return await this.PromotionAddAsync(req, token);
+        return await this.PromotionAddAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("promotion_list", promotionList), token);
     }
 
     public async OceanEngineResponse PromotionAddRawAsync(JsonValue? body = null, string token = "") {
@@ -91,16 +70,11 @@ public class OceanEngineMarketingToolsPrivativeWordApi {
 
     // 批量更新营销否定词 (POST /open_api/v3.0/tools/privative_word/promotion/update/, doc=1760581111863374)
     public async OceanEngineResult<MarketingToolsPrivativeWordPromotionAddResponseData> PromotionUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/promotion/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsPrivativeWordPromotionAddResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsPrivativeWordPromotionAddResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/privative_word/promotion/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsPrivativeWordPromotionAddResponseData> PromotionUpdateAsync(long advertiserId, JsonValue? promotionList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("promotion_list", promotionList);
-        return await this.PromotionUpdateAsync(req, token);
+        return await this.PromotionUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("promotion_list", promotionList), token);
     }
 
     public async OceanEngineResponse PromotionUpdateRawAsync(JsonValue? body = null, string token = "") {

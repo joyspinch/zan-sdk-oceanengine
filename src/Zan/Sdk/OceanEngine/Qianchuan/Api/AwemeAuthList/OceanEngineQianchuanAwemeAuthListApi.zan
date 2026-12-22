@@ -19,18 +19,11 @@ public class OceanEngineQianchuanAwemeAuthListApi {
 
     // 获取千川账户下抖音号授权列表 (GET /open_api/v1.0/qianchuan/aweme_auth_list/get/, doc=1804287262648346)
     public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme_auth_list/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>(raw, "authorization_infos", "page_info");
+        return await this.client.GetPageAsync<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/aweme_auth_list/get/", request, "authorization_infos", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanAwemeAuthListGetResponseDataAuthorizationInfosItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryLong("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

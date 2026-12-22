@@ -18,16 +18,11 @@ public class OceanEngineMarketingToolsDiagnosisApi {
 
     // 获取诊断建议 (GET /open_api/v3.0/tools/diagnosis/suggestion/get/, doc=1847119758118924)
     public async OceanEngineResult<MarketingToolsDiagnosisSuggestionGetResponseData> SuggestionGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/diagnosis/suggestion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsDiagnosisSuggestionGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsDiagnosisSuggestionGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/diagnosis/suggestion/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsDiagnosisSuggestionGetResponseData> SuggestionGetAsync(List<long> promotionIds, long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("promotion_ids", promotionIds);
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.SuggestionGetAsync(req, token);
+        return await this.SuggestionGetAsync(new OceanEngineTypedRequest().QueryLongs("promotion_ids", promotionIds).QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse SuggestionGetRawAsync(JsonValue? query = null, string token = "") {

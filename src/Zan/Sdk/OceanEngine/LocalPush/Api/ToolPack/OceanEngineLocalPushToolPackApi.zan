@@ -18,16 +18,11 @@ public class OceanEngineLocalPushToolPackApi {
 
     // 获取可用留资组件详情 (GET /open_api/v3.0/local/tool_pack/detail/, doc=1848481896981834)
     public async OceanEngineResult<LocalPushToolPackDetailResponseDataToolPackInfo> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<LocalPushToolPackDetailResponseDataToolPackInfo>(raw, "tool_pack_info");
+        return await this.client.GetSubDataAsync<LocalPushToolPackDetailResponseDataToolPackInfo>(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack/detail/", request, "tool_pack_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushToolPackDetailResponseDataToolPackInfo> DetailAsync(long localAccountId, long toolPackId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryLong("tool_pack_id", toolPackId);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryLong("tool_pack_id", toolPackId), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {

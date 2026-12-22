@@ -19,9 +19,7 @@ public class OceanEngineQianchuanUniPromotionPromshopApi {
 
     // 获取全店托管计划下商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/promshop/product/get/, doc=1870062108453964)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAdProductGetResponseDataProductListItem>> ProductGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/promshop/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAdProductGetResponseDataProductListItem>(raw, "product_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAdProductGetResponseDataProductListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/promshop/product/get/", request, "product_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ProductGetRawAsync(JsonValue? query = null, string token = "") {

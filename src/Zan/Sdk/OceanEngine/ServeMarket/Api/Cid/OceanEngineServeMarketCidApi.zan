@@ -18,9 +18,7 @@ public class OceanEngineServeMarketCidApi {
 
     // 获取App Access Token校验信息 (GET /open_api/v1.0/serve_market/cid/verify_token/, doc=1782609755121690)
     public async OceanEngineResult<ServeMarketCidVerifyTokenResponseData> VerifyTokenAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/serve_market/cid/verify_token/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<ServeMarketCidVerifyTokenResponseData>(raw);
+        return await this.client.GetDataAsync<ServeMarketCidVerifyTokenResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/serve_market/cid/verify_token/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResult<ServeMarketCidVerifyTokenResponseData> VerifyTokenAsync(string token = "") {

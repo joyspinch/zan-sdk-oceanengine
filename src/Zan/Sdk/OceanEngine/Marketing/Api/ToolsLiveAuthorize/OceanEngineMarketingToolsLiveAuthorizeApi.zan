@@ -18,18 +18,11 @@ public class OceanEngineMarketingToolsLiveAuthorizeApi {
 
     // 查询授权直播抖音达人列表 (GET /open_api/2/tools/live_authorize/list/, doc=1703442176442381)
     public async OceanEngineResult<MarketingToolsLiveAuthorizeListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/live_authorize/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsLiveAuthorizeListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsLiveAuthorizeListResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/live_authorize/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsLiveAuthorizeListResponseData> ListAsync(long advertiserId, List<string> status, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryStrings("status", status);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryStrings("status", status).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

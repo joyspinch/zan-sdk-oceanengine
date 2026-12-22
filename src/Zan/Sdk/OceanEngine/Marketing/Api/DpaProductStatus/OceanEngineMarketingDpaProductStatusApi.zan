@@ -18,18 +18,11 @@ public class OceanEngineMarketingDpaProductStatusApi {
 
     // 批量修改DPA商品状态 (POST /open_api/2/dpa/product_status/batch_update/, doc=1726637930114048)
     public async OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData> BatchUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dpa/product_status/batch_update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDpaProductStatusBatchUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingDpaProductStatusBatchUpdateResponseData>(OceanEngineGateway.Ad, "/open_api/2/dpa/product_status/batch_update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDpaProductStatusBatchUpdateResponseData> BatchUpdateAsync(long advertiserId, long platformId, List<long> productIds, string optStatus, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("platform_id", platformId);
-        req.BodyLongs("product_ids", productIds);
-        req.BodyString("opt_status", optStatus);
-        return await this.BatchUpdateAsync(req, token);
+        return await this.BatchUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("platform_id", platformId).BodyLongs("product_ids", productIds).BodyString("opt_status", optStatus), token);
     }
 
     public async OceanEngineResponse BatchUpdateRawAsync(JsonValue? body = null, string token = "") {

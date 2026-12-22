@@ -19,16 +19,11 @@ public class OceanEngineMarketingToolsProjectDiagnosisApi {
 
     // 获取项目诊断-重复投放建议 (GET /open_api/v3.0/tools/project_diagnosis/suggestion/list/, doc=1872851830768907)
     public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_diagnosis/suggestion/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>(raw, "results");
+        return await this.client.GetListAsync<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_diagnosis/suggestion/list/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsProjectDiagnosisSuggestionListResponseDataResultsItem>> SuggestionListAsync(List<long> projectIds, long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("project_ids", projectIds);
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.SuggestionListAsync(req, token);
+        return await this.SuggestionListAsync(new OceanEngineTypedRequest().QueryLongs("project_ids", projectIds).QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse SuggestionListRawAsync(JsonValue? query = null, string token = "") {

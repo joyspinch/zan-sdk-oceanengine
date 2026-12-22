@@ -19,9 +19,7 @@ public class OceanEngineStarMapAgentApi {
 
     // 代理商管理账户列表 (GET /open_api/2/agent/advertiser/select/, doc=1696710516003852)
     public async OceanEngineResult<StarMapAgentAdvertiserSelectResponseData> AdvertiserSelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/advertiser/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentAdvertiserSelectResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentAdvertiserSelectResponseData>(OceanEngineGateway.Api, "/open_api/2/agent/advertiser/select/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AdvertiserSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -30,17 +28,11 @@ public class OceanEngineStarMapAgentApi {
 
     // 二级代理商列表 (GET /open_api/2/agent/child_agent/select/, doc=1696710517693452)
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/child_agent/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentChildAgentSelectResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentChildAgentSelectResponseData>(OceanEngineGateway.Ad, "/open_api/2/agent/child_agent/select/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapAgentChildAgentSelectResponseData> ChildAgentSelectAsync(long advertiserId, int page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.ChildAgentSelectAsync(req, token);
+        return await this.ChildAgentSelectAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryInt("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ChildAgentSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -49,16 +41,11 @@ public class OceanEngineStarMapAgentApi {
 
     // 获取代理商信息 (GET /open_api/2/agent/info/, doc=1696710518158351)
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<StarMapAgentInfoResponseData>(raw);
+        return await this.client.GetDataAsync<StarMapAgentInfoResponseData>(OceanEngineGateway.Ad, "/open_api/2/agent/info/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<StarMapAgentInfoResponseData> InfoAsync(List<long> advertiserIds, List<string> fields, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("advertiser_ids", advertiserIds);
-        req.QueryStrings("fields", fields);
-        return await this.InfoAsync(req, token);
+        return await this.InfoAsync(new OceanEngineTypedRequest().QueryLongs("advertiser_ids", advertiserIds).QueryStrings("fields", fields), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {
@@ -67,9 +54,7 @@ public class OceanEngineStarMapAgentApi {
 
     // 查询代理商转账记录 (GET /open_api/2/agent/transfer/transaction_record/, doc=1795124749017235)
     public async OceanEngineResult<OceanEnginePage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>> TransferTransactionRecordAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/agent/transfer/transaction_record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>(raw, "records", "page_info");
+        return await this.client.GetPageAsync<StarMapAgentTransferTransactionRecordResponseDataRecordsItem>(OceanEngineGateway.Api, "/open_api/2/agent/transfer/transaction_record/", request, "records", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse TransferTransactionRecordRawAsync(JsonValue? query = null, string token = "") {

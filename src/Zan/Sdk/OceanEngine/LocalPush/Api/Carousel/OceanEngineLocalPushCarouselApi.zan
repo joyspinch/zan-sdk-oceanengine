@@ -18,18 +18,11 @@ public class OceanEngineLocalPushCarouselApi {
 
     // 上传图文素材 (POST /open_api/v3.0/local/carousel/update/, doc=1881480225749203)
     public async OceanEngineResult<LocalPushCarouselUpdateResponseDataCarousel> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/carousel/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<LocalPushCarouselUpdateResponseDataCarousel>(raw, "carousel");
+        return await this.client.PostSubDataAsync<LocalPushCarouselUpdateResponseDataCarousel>(OceanEngineGateway.Api, "/open_api/v3.0/local/carousel/update/", request, "carousel", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushCarouselUpdateResponseDataCarousel> UpdateAsync(long localAccountId, JsonValue? images, string audioUri, string fileName, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("local_account_id", localAccountId);
-        req.BodyValue("images", images);
-        req.BodyString("audio_uri", audioUri);
-        req.BodyString("file_name", fileName);
-        return await this.UpdateAsync(req, token);
+        return await this.UpdateAsync(new OceanEngineTypedRequest().BodyLong("local_account_id", localAccountId).BodyValue("images", images).BodyString("audio_uri", audioUri).BodyString("file_name", fileName), token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

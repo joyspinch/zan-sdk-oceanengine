@@ -18,9 +18,7 @@ public class OceanEngineQianchuanOverallLiveApi {
 
     // 新建乘方直播投放计划 (POST /open_api/v1.0/qianchuan/overall_live/create/, doc=1871954016096256)
     public async OceanEngineResult<QianchuanUniAwemeCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_live/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeCreateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniAwemeCreateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_live/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -29,9 +27,7 @@ public class OceanEngineQianchuanOverallLiveApi {
 
     // 编辑乘方直播投放计划 (POST /open_api/v1.0/qianchuan/overall_live/update/, doc=1872486209713225)
     public async OceanEngineResult<QianchuanUniAwemeUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_live/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniAwemeUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniAwemeUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/overall_live/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

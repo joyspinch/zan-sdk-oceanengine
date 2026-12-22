@@ -20,16 +20,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 更新乘方&全域投放计划预算 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/budget/update/, doc=1841395352172800)
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> BudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(raw, "results");
+        return await this.client.PostListAsync<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/budget/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> BudgetUpdateAsync(long advertiserId, JsonValue? updateBudgetInfos, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("update_budget_infos", updateBudgetInfos);
-        return await this.BudgetUpdateAsync(req, token);
+        return await this.BudgetUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("update_budget_infos", updateBudgetInfos), token);
     }
 
     public async OceanEngineResponse BudgetUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -38,16 +33,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 修改调控任务预算 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/budget/update/, doc=1848753215997963)
     public async OceanEngineResult<List<QianchuanUniPromotionAdControlTaskBudgetUpdateResponseDataResultsItem>> ControlTaskBudgetUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanUniPromotionAdControlTaskBudgetUpdateResponseDataResultsItem>(raw, "results");
+        return await this.client.PostListAsync<QianchuanUniPromotionAdControlTaskBudgetUpdateResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/budget/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAdControlTaskBudgetUpdateResponseDataResultsItem>> ControlTaskBudgetUpdateAsync(long advertiserId, JsonValue? updateBudgetInfos, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("update_budget_infos", updateBudgetInfos);
-        return await this.ControlTaskBudgetUpdateAsync(req, token);
+        return await this.ControlTaskBudgetUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("update_budget_infos", updateBudgetInfos), token);
     }
 
     public async OceanEngineResponse ControlTaskBudgetUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -56,9 +46,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 创建调控任务 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/create/, doc=1825827435645963)
     public async OceanEngineResult<QianchuanUniPromotionAdControlTaskCreateResponseData> ControlTaskCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniPromotionAdControlTaskCreateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniPromotionAdControlTaskCreateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ControlTaskCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -67,16 +55,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 修改调控任务投放时长 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/duration/update/, doc=1848754090824768)
     public async OceanEngineResult<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData> ControlTaskDurationUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/duration/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData>(raw, "results");
+        return await this.client.PostSubDataAsync<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/duration/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData> ControlTaskDurationUpdateAsync(long advertiserId, JsonValue? updateDurationInfos, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("update_duration_infos", updateDurationInfos);
-        return await this.ControlTaskDurationUpdateAsync(req, token);
+        return await this.ControlTaskDurationUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("update_duration_infos", updateDurationInfos), token);
     }
 
     public async OceanEngineResponse ControlTaskDurationUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -85,9 +68,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 获取调控任务列表 (GET /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/list/, doc=1824940765838411)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAdControlTaskListResponseDataTaskListItem>> ControlTaskListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAdControlTaskListResponseDataTaskListItem>(raw, "task_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAdControlTaskListResponseDataTaskListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/list/", request, "task_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ControlTaskListRawAsync(JsonValue? query = null, string token = "") {
@@ -96,17 +77,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 创建直播-一键控量计划 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/create/, doc=1848756884121668)
     public async OceanEngineResult<JsonValue> ControlTaskSmartControlCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> ControlTaskSmartControlCreateAsync(long advertiserId, long adId, double budget, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyDouble("budget", budget);
-        return await this.ControlTaskSmartControlCreateAsync(req, token);
+        return await this.ControlTaskSmartControlCreateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyDouble("budget", budget), token);
     }
 
     public async OceanEngineResponse ControlTaskSmartControlCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -115,17 +90,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 修改直播-一键控量计划调控状态 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/status/update/, doc=1848757011743171)
     public async OceanEngineResult<JsonValue> ControlTaskSmartControlStatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/smart_control/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> ControlTaskSmartControlStatusUpdateAsync(long advertiserId, long adId, string optType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyString("opt_type", optType);
-        return await this.ControlTaskSmartControlStatusUpdateAsync(req, token);
+        return await this.ControlTaskSmartControlStatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyString("opt_type", optType), token);
     }
 
     public async OceanEngineResponse ControlTaskSmartControlStatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -134,17 +103,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 修改任务调控状态 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/status/update/, doc=1825827367287017)
     public async OceanEngineResult<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData> ControlTaskStatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanUniPromotionAdControlTaskStatusUpdateResponseData> ControlTaskStatusUpdateAsync(long advertiserId, List<long> taskIds, string optType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("task_ids", taskIds);
-        req.BodyString("opt_type", optType);
-        return await this.ControlTaskStatusUpdateAsync(req, token);
+        return await this.ControlTaskStatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("task_ids", taskIds).BodyString("opt_type", optType), token);
     }
 
     public async OceanEngineResponse ControlTaskStatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -153,9 +116,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 修改调控任务设置 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/control_task/update/, doc=1848759062499338)
     public async OceanEngineResult<List<long>> ControlTaskUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<long>(raw, "failed_infos");
+        return await this.client.PostListAsync<long>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/update/", request, "failed_infos", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ControlTaskUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -164,16 +125,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 获取全域&乘方投放计划详情 (GET /open_api/v1.0/qianchuan/uni_promotion/ad/detail/, doc=1804362305657868)
     public async OceanEngineResult<QianchuanUniPromotionAdDetailResponseData> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniPromotionAdDetailResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanUniPromotionAdDetailResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/detail/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanUniPromotionAdDetailResponseData> DetailAsync(long advertiserId, long adId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("ad_id", adId);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("ad_id", adId), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -182,18 +138,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 添加乘方&全域投放计划下素材 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/material/add/, doc=1835232814536707)
     public async OceanEngineResult<JsonValue> MaterialAddAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/add/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/add/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> MaterialAddAsync(long advertiserId, long adId, JsonValue? programmaticCreativeMediaList, JsonValue? multiProductCreativeList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyValue("programmatic_creative_media_list", programmaticCreativeMediaList);
-        req.BodyValue("multi_product_creative_list", multiProductCreativeList);
-        return await this.MaterialAddAsync(req, token);
+        return await this.MaterialAddAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyValue("programmatic_creative_media_list", programmaticCreativeMediaList).BodyValue("multi_product_creative_list", multiProductCreativeList), token);
     }
 
     public async OceanEngineResponse MaterialAddRawAsync(JsonValue? body = null, string token = "") {
@@ -202,18 +151,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 删除全域投放计划下素材 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/material/delete/, doc=1804363891396633)
     public async OceanEngineResult<JsonValue> MaterialDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> MaterialDeleteAsync(long advertiserId, long adId, List<long> materialIds, List<string> titles, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyLongs("material_ids", materialIds);
-        req.BodyStrings("titles", titles);
-        return await this.MaterialDeleteAsync(req, token);
+        return await this.MaterialDeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyLongs("material_ids", materialIds).BodyStrings("titles", titles), token);
     }
 
     public async OceanEngineResponse MaterialDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -222,9 +164,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 获取全域投放计划下素材 (GET /open_api/v1.0/qianchuan/uni_promotion/ad/material/get/, doc=1804363488115850)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItem>> MaterialGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItem>(raw, "ad_material_infos", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAdMaterialGetResponseDataAdMaterialInfosItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/material/get/", request, "ad_material_infos", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse MaterialGetRawAsync(JsonValue? query = null, string token = "") {
@@ -233,17 +173,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 更新商品投放计划名称 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/name/update/, doc=1841393870503040)
     public async OceanEngineResult<JsonValue> NameUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/name/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/name/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> NameUpdateAsync(long advertiserId, long adId, string name, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyString("name", name);
-        return await this.NameUpdateAsync(req, token);
+        return await this.NameUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyString("name", name), token);
     }
 
     public async OceanEngineResponse NameUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -252,17 +186,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 删除乘方&全域计划下商品 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/product/delete/, doc=1831614660975370)
     public async OceanEngineResult<JsonValue> ProductDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/product/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> ProductDeleteAsync(long advertiserId, long adId, List<long> productIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("ad_id", adId);
-        req.BodyLongs("product_ids", productIds);
-        return await this.ProductDeleteAsync(req, token);
+        return await this.ProductDeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("ad_id", adId).BodyLongs("product_ids", productIds), token);
     }
 
     public async OceanEngineResponse ProductDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -271,9 +199,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 获取全域计划下商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/ad/product/get/, doc=1832185836349447)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAdProductGetResponseDataProductListItem>> ProductGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAdProductGetResponseDataProductListItem>(raw, "product_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAdProductGetResponseDataProductListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/product/get/", request, "product_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ProductGetRawAsync(JsonValue? query = null, string token = "") {
@@ -282,16 +208,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 更新乘方&全域投放控成本计划支付ROI目标 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/roi2_goal/update/, doc=1841394087572811)
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> Roi2GoalUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/roi2_goal/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(raw, "results");
+        return await this.client.PostListAsync<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/roi2_goal/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> Roi2GoalUpdateAsync(long advertiserId, JsonValue? updateRoi2Infos, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("update_roi2_infos", updateRoi2Infos);
-        return await this.Roi2GoalUpdateAsync(req, token);
+        return await this.Roi2GoalUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("update_roi2_infos", updateRoi2Infos), token);
     }
 
     public async OceanEngineResponse Roi2GoalUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -300,16 +221,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 更新乘方&全域投放计划投放时间 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/schedule_date/update/, doc=1841394454066176)
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> ScheduleDateUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/schedule_date/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(raw, "results");
+        return await this.client.PostListAsync<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/schedule_date/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanUniPromotionAdBudgetUpdateResponseDataResultsItem>> ScheduleDateUpdateAsync(long advertiserId, JsonValue? updateScheduleInfos, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("update_schedule_infos", updateScheduleInfos);
-        return await this.ScheduleDateUpdateAsync(req, token);
+        return await this.ScheduleDateUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("update_schedule_infos", updateScheduleInfos), token);
     }
 
     public async OceanEngineResponse ScheduleDateUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -318,17 +234,11 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 更改乘方&全域投放计划状态 (POST /open_api/v1.0/qianchuan/uni_promotion/ad/status/update/, doc=1804364027501580)
     public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanOverallAwemeDeleteResponseDataResultsItem>(raw, "results");
+        return await this.client.PostListAsync<QianchuanOverallAwemeDeleteResponseDataResultsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/status/update/", request, "results", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanOverallAwemeDeleteResponseDataResultsItem>> StatusUpdateAsync(long advertiserId, List<long> adIds, string optStatus, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("ad_ids", adIds);
-        req.BodyString("opt_status", optStatus);
-        return await this.StatusUpdateAsync(req, token);
+        return await this.StatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("ad_ids", adIds).BodyString("opt_status", optStatus), token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -337,9 +247,7 @@ public class OceanEngineQianchuanUniPromotionAdApi {
 
     // 获取千川投放计划审核建议 (GET /open_api/v1.0/qianchuan/uni_promotion/ad/suggestion/, doc=1832628101966183)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAdSuggestionResponseDataListItem>> SuggestionAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/suggestion/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAdSuggestionResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAdSuggestionResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/ad/suggestion/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse SuggestionRawAsync(JsonValue? query = null, string token = "") {

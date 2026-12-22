@@ -19,9 +19,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
 
     // 设置小游戏&小程序&商品库&商品共享 (POST /open_api/v3.0/tools/bp_asset_management/share/, doc=1773089427219584)
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>> PostShareAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostShareRawAsync(JsonValue? body = null, string token = "") {
@@ -30,9 +28,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
 
     // 设置商品库&商品共享 (POST /open_api/v3.0/tools/bp_asset_management/share/, doc=1834652218001420)
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>> PostShareDoc1834652218001420Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingToolsBpAssetManagementPostShareResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostShareDoc1834652218001420RawAsync(JsonValue? body = null, string token = "") {
@@ -41,9 +37,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
 
     // 取消小游戏/小程序/商品库/商品共享关系 (POST /open_api/v3.0/tools/bp_asset_management/share/cancel/, doc=1773102677218368)
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>> PostShareCancelAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostShareCancelRawAsync(JsonValue? body = null, string token = "") {
@@ -52,9 +46,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
 
     // 取消商品库&商品共享 (POST /open_api/v3.0/tools/bp_asset_management/share/cancel/, doc=1834829364474954)
     public async OceanEngineResult<List<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>> PostShareCancelDoc1834829364474954Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingToolsBpAssetManagementPostShareCancelResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/cancel/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse PostShareCancelDoc1834829364474954RawAsync(JsonValue? body = null, string token = "") {
@@ -63,9 +55,7 @@ public class OceanEngineMarketingToolsBpAssetManagementApi {
 
     // 查看小游戏/小程序共享范围 (GET /open_api/v3.0/tools/bp_asset_management/share/get/, doc=1773105971421187)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>> ShareGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>(raw, "sharedAccounts", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsBpAssetManagementShareGetResponseDataSharedAccountsItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/bp_asset_management/share/get/", request, "sharedAccounts", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ShareGetRawAsync(JsonValue? query = null, string token = "") {

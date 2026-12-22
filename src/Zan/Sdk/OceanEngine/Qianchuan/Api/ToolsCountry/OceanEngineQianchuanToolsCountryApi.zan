@@ -19,16 +19,11 @@ public class OceanEngineQianchuanToolsCountryApi {
 
     // 查询国家/区域信息 (GET /open_api/2/tools/country/info/, doc=1816770002957402)
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushToolsCountryInfoResponseDataDistrictsItem>(raw, "districts");
+        return await this.client.GetListAsync<LocalPushToolsCountryInfoResponseDataDistrictsItem>(OceanEngineGateway.Ad, "/open_api/2/tools/country/info/", request, "districts", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushToolsCountryInfoResponseDataDistrictsItem>> InfoAsync(long advertiserId, string language, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("language", language);
-        return await this.InfoAsync(req, token);
+        return await this.InfoAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("language", language), token);
     }
 
     public async OceanEngineResponse InfoRawAsync(JsonValue? query = null, string token = "") {

@@ -20,9 +20,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
 
     // 批量添加投放项目下素材 (POST /open_api/v3.0/oc_project/material/create/, doc=1854929666566346)
     public async OceanEngineResult<List<MarketingPromotionCreateResponseDataErrorListItem>> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingPromotionCreateResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingPromotionCreateResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/create/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -31,17 +29,11 @@ public class OceanEngineMarketingOcProjectMaterialApi {
 
     // 删除投放项目下素材 (POST /open_api/v3.0/oc_project/material/delete/, doc=1854929995241483)
     public async OceanEngineResult<JsonValue> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> DeleteAsync(long advertiserId, long projectId, List<long> materialId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("project_id", projectId);
-        req.BodyLongs("material_id", materialId);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("project_id", projectId).BodyLongs("material_id", materialId), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -50,9 +42,7 @@ public class OceanEngineMarketingOcProjectMaterialApi {
 
     // 获取投放项目下素材 (GET /open_api/v3.0/oc_project/material/get/, doc=1854927239666825)
     public async OceanEngineResult<MarketingOcProjectMaterialGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingOcProjectMaterialGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingOcProjectMaterialGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -61,17 +51,11 @@ public class OceanEngineMarketingOcProjectMaterialApi {
 
     // 批量修改投放项目下素材状态 (POST /open_api/v3.0/oc_project/material/status/update/, doc=1854930119140363)
     public async OceanEngineResult<MarketingOcProjectMaterialStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingOcProjectMaterialStatusUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingOcProjectMaterialStatusUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/material/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingOcProjectMaterialStatusUpdateResponseData> StatusUpdateAsync(long advertiserId, long projectId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("project_id", projectId);
-        req.BodyValue("data", data);
-        return await this.StatusUpdateAsync(req, token);
+        return await this.StatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("project_id", projectId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {

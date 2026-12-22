@@ -19,9 +19,7 @@ public class OceanEngineQianchuanUniPromotionAuthorizableShopApi {
 
     // 获取千川-商品可授权店铺列表 (GET /open_api/v1.0/qianchuan/uni_promotion/authorizable_shop/list/, doc=1844495918167047)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorizable_shop/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>(raw, "shop_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionAuthorizableShopListResponseDataShopListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/authorizable_shop/list/", request, "shop_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

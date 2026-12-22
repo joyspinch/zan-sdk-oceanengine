@@ -19,17 +19,11 @@ public class OceanEngineQianchuanToolsAwemeSimilarAuthorSearchApi {
 
     // 查询抖音类似帐号 (GET /open_api/2/tools/aweme_similar_author_search/, doc=1754603569552391)
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>> AwemeSimilarAuthorSearchAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_similar_author_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>(raw, "list");
+        return await this.client.GetListAsync<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_similar_author_search/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsAwemeInfoSearchAwemeInfoSearchResponseDataListItemAuthorsItem>> AwemeSimilarAuthorSearchAsync(long advertiserId, string awemeId, List<string> behaviors, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("aweme_id", awemeId);
-        req.QueryStrings("behaviors", behaviors);
-        return await this.AwemeSimilarAuthorSearchAsync(req, token);
+        return await this.AwemeSimilarAuthorSearchAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("aweme_id", awemeId).QueryStrings("behaviors", behaviors), token);
     }
 
     public async OceanEngineResponse AwemeSimilarAuthorSearchRawAsync(JsonValue? query = null, string token = "") {

@@ -17,17 +17,11 @@ public class OceanEngineMarketingToolsPromotionRaiseApi {
 
     // 开启/更新一键起量 (POST /open_api/v3.0/tools/promotion_raise/set/, doc=1761603589597259)
     public async OceanEngineResult<JsonValue> SetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/set/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/set/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> SetAsync(long advertiserId, long promotionId, JsonValue? raiseInfo, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("promotion_id", promotionId);
-        req.BodyValue("raise_info", raiseInfo);
-        return await this.SetAsync(req, token);
+        return await this.SetAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("promotion_id", promotionId).BodyValue("raise_info", raiseInfo), token);
     }
 
     public async OceanEngineResponse SetRawAsync(JsonValue? body = null, string token = "") {
@@ -36,16 +30,11 @@ public class OceanEngineMarketingToolsPromotionRaiseApi {
 
     // 关停正在起量的营销 (POST /open_api/v3.0/tools/promotion_raise/stop/, doc=1761603666011139)
     public async OceanEngineResult<JsonValue> StopAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/stop/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/promotion_raise/stop/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> StopAsync(long advertiserId, List<long> promotionIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("promotion_ids", promotionIds);
-        return await this.StopAsync(req, token);
+        return await this.StopAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("promotion_ids", promotionIds), token);
     }
 
     public async OceanEngineResponse StopRawAsync(JsonValue? body = null, string token = "") {

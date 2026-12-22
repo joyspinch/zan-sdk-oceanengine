@@ -18,9 +18,7 @@ public class OceanEngineMarketingToolsProjectMaterialTypeApi {
 
     // 更新项目自选素材状态 (POST /open_api/v3.0/tools/project_material_type/update/, doc=1869423189855306)
     public async OceanEngineResult<LocalPushFileUploadTaskCreateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_material_type/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushFileUploadTaskCreateResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushFileUploadTaskCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/project_material_type/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

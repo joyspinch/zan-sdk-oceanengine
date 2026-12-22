@@ -8,24 +8,10 @@ using Zan.Sdk.OceanEngine;
 namespace Zan.Sdk.OceanEngine.Qianchuan;
 
 // 巨量千川开放平台客户端。
-public class OceanEngineQianchuanClient : IDisposable {
-    private OceanEngineTransport transport;
+public class OceanEngineQianchuanClient : OceanEngineClientBase {
+public OceanEngineQianchuanClient() : base() {}
 
-    public OceanEngineQianchuanClient() {
-        this.transport = new OceanEngineTransport();
-    }
-
-    private OceanEngineQianchuanClient(OceanEngineTransport transport) {
-        this.transport = transport;
-    }
-
-    public void Dispose() {
-        this.transport.Dispose();
-    }
-
-    public SdkHttpPool ConnectionPool { get { return this.transport.ConnectionPool; } }
-    public string AccessToken { get { return this.transport.AccessToken; } }
-    public string AppAccessToken { get { return this.transport.AppAccessToken; } }
+    private OceanEngineQianchuanClient(OceanEngineTransport transport) : base(transport) {}
 
     public OceanEngineQianchuanClient SetAccessToken(string token) {
         this.transport.SetAccessToken(token);
@@ -115,32 +101,5 @@ public class OceanEngineQianchuanClient : IDisposable {
         query.Set("access_token", JsonValue.NewStr(accessToken));
         return await this.transport.GetAsync(OceanEngineGateway.Api, "/open_api/oauth2/advertiser/get/",
             query, OceanEngineCredential.None);
-    }
-
-    public async OceanEngineResponse GetAsync(OceanEngineGateway gateway, string path, JsonValue? query,
-        OceanEngineCredential credential, string tokenOverride = "", string directArray = "") {
-        return await this.transport.GetAsync(gateway, path, query, credential, tokenOverride, directArray);
-    }
-
-    public async OceanEngineResponse PostJsonAsync(OceanEngineGateway gateway, string path, JsonValue? body,
-        OceanEngineCredential credential, string tokenOverride = "", string directArray = "") {
-        return await this.transport.PostJsonAsync(gateway, path, body, credential, tokenOverride, directArray);
-    }
-
-    public async OceanEngineResponse PostMultipartAsync(OceanEngineGateway gateway, string path,
-        OceanEngineMultipart form, OceanEngineCredential credential, string tokenOverride = "",
-        string directArray = "") {
-        return await this.transport.PostMultipartAsync(gateway, path, form, credential, tokenOverride, directArray);
-    }
-
-    public async OceanEngineResponse CallAsync(OceanEngineGateway gateway, string method, string path,
-        JsonValue? queryOrBody = null, OceanEngineCredential credential = OceanEngineCredential.AccessToken) {
-        if (method == "GET") {
-            return await this.transport.GetAsync(gateway, path, queryOrBody, credential);
-        }
-        if (method == "POST") {
-            return await this.transport.PostJsonAsync(gateway, path, queryOrBody, credential);
-        }
-        throw new ArgumentException("仅支持 GET 或 POST");
     }
 }

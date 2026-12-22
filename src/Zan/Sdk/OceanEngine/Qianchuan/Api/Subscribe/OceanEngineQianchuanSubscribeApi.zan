@@ -18,9 +18,7 @@ public class OceanEngineQianchuanSubscribeApi {
 
     // 新增 Adv 订阅 (POST /open_api/v3.0/subscribe/accounts/add/, doc=1818568008750363)
     public async OceanEngineResult<LocalPushSubscribeAccountsAddResponseData> AccountsAddAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/add/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsAddResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushSubscribeAccountsAddResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/add/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResponse AccountsAddRawAsync(JsonValue? body = null, string token = "") {
@@ -29,9 +27,7 @@ public class OceanEngineQianchuanSubscribeApi {
 
     // 查询订阅 Adv (GET /open_api/v3.0/subscribe/accounts/list/, doc=1818567554191363)
     public async OceanEngineResult<LocalPushSubscribeAccountsListResponseData> AccountsListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/list/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsListResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushSubscribeAccountsListResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/list/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResponse AccountsListRawAsync(JsonValue? query = null, string token = "") {
@@ -40,9 +36,7 @@ public class OceanEngineQianchuanSubscribeApi {
 
     // 取消 Adv 订阅 (POST /open_api/v3.0/subscribe/accounts/remove/, doc=1818567121016212)
     public async OceanEngineResult<LocalPushSubscribeAccountsRemoveResponseData> AccountsRemoveAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/remove/", request.BodyObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushSubscribeAccountsRemoveResponseData>(raw);
+        return await this.client.PostDataAsync<LocalPushSubscribeAccountsRemoveResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/subscribe/accounts/remove/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResponse AccountsRemoveRawAsync(JsonValue? body = null, string token = "") {

@@ -19,15 +19,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 获取投放账户关联云图账户信息 (GET /open_api/2/dmp/brand/get/, doc=1729365568399363)
     public async OceanEngineResult<List<JsonValue>> BrandGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/brand/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<JsonValue>(raw, "brand_info");
+        return await this.client.GetListAsync<JsonValue>(OceanEngineGateway.Ad, "/open_api/2/dmp/brand/get/", request, "brand_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<JsonValue>> BrandGetAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.BrandGetAsync(req, token);
+        return await this.BrandGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse BrandGetRawAsync(JsonValue? query = null, string token = "") {
@@ -36,17 +32,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 推送dmp人群包到云图账户 (POST /open_api/2/dmp/custom_audience/copy/, doc=1729365642747908)
     public async OceanEngineResult<MarketingDmpCustomAudienceCopyResponseData> CustomAudienceCopyAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/copy/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDmpCustomAudienceCopyResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingDmpCustomAudienceCopyResponseData>(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/copy/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDmpCustomAudienceCopyResponseData> CustomAudienceCopyAsync(long advertiserId, long toAdvertiserId, long customAudienceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("to_advertiser_id", toAdvertiserId);
-        req.BodyLong("custom_audience_id", customAudienceId);
-        return await this.CustomAudienceCopyAsync(req, token);
+        return await this.CustomAudienceCopyAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("to_advertiser_id", toAdvertiserId).BodyLong("custom_audience_id", customAudienceId), token);
     }
 
     public async OceanEngineResponse CustomAudienceCopyRawAsync(JsonValue? body = null, string token = "") {
@@ -55,16 +45,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 删除人群包 (POST /open_api/2/dmp/custom_audience/delete/, doc=1696710572836879)
     public async OceanEngineResult<JsonValue> CustomAudienceDeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> CustomAudienceDeleteAsync(long advertiserId, long customAudienceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("custom_audience_id", customAudienceId);
-        return await this.CustomAudienceDeleteAsync(req, token);
+        return await this.CustomAudienceDeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("custom_audience_id", customAudienceId), token);
     }
 
     public async OceanEngineResponse CustomAudienceDeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -73,16 +58,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 发布人群包 (POST /open_api/2/dmp/custom_audience/publish/, doc=1696710571768844)
     public async OceanEngineResult<JsonValue> CustomAudiencePublishAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/publish/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/publish/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> CustomAudiencePublishAsync(long advertiserId, long customAudienceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("custom_audience_id", customAudienceId);
-        return await this.CustomAudiencePublishAsync(req, token);
+        return await this.CustomAudiencePublishAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("custom_audience_id", customAudienceId), token);
     }
 
     public async OceanEngineResponse CustomAudiencePublishRawAsync(JsonValue? body = null, string token = "") {
@@ -91,17 +71,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 推送人群包 (POST /open_api/2/dmp/custom_audience/push_v2/, doc=1696710572311552)
     public async OceanEngineResult<JsonValue> CustomAudiencePushV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/push_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/push_v2/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> CustomAudiencePushV2Async(long advertiserId, long customAudienceId, List<long> targetAdvertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("custom_audience_id", customAudienceId);
-        req.BodyLongs("target_advertiser_ids", targetAdvertiserIds);
-        return await this.CustomAudiencePushV2Async(req, token);
+        return await this.CustomAudiencePushV2Async(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("custom_audience_id", customAudienceId).BodyLongs("target_advertiser_ids", targetAdvertiserIds), token);
     }
 
     public async OceanEngineResponse CustomAudiencePushV2RawAsync(JsonValue? body = null, string token = "") {
@@ -110,16 +84,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 人群包详细信息 (GET /open_api/2/dmp/custom_audience/read/, doc=1696710571259916)
     public async OceanEngineResult<List<MarketingDmpCustomAudienceReadResponseDataCustomAudienceListItem>> CustomAudienceReadAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/read/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingDmpCustomAudienceReadResponseDataCustomAudienceListItem>(raw, "custom_audience_list");
+        return await this.client.GetListAsync<MarketingDmpCustomAudienceReadResponseDataCustomAudienceListItem>(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/read/", request, "custom_audience_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingDmpCustomAudienceReadResponseDataCustomAudienceListItem>> CustomAudienceReadAsync(long advertiserId, List<long> customAudienceIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("custom_audience_ids", customAudienceIds);
-        return await this.CustomAudienceReadAsync(req, token);
+        return await this.CustomAudienceReadAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("custom_audience_ids", customAudienceIds), token);
     }
 
     public async OceanEngineResponse CustomAudienceReadRawAsync(JsonValue? query = null, string token = "") {
@@ -128,18 +97,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 人群包列表 (GET /open_api/2/dmp/custom_audience/select/, doc=1696710570721295)
     public async OceanEngineResult<MarketingDmpCustomAudienceSelectResponseData> CustomAudienceSelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDmpCustomAudienceSelectResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingDmpCustomAudienceSelectResponseData>(OceanEngineGateway.Ad, "/open_api/2/dmp/custom_audience/select/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDmpCustomAudienceSelectResponseData> CustomAudienceSelectAsync(long advertiserId, int selectType, long offset, long limit, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryInt("select_type", selectType);
-        req.QueryLong("offset", offset);
-        req.QueryLong("limit", limit);
-        return await this.CustomAudienceSelectAsync(req, token);
+        return await this.CustomAudienceSelectAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryInt("select_type", selectType).QueryLong("offset", offset).QueryLong("limit", limit), token);
     }
 
     public async OceanEngineResponse CustomAudienceSelectRawAsync(JsonValue? query = null, string token = "") {
@@ -148,9 +110,7 @@ public class OceanEngineMarketingDmpApi {
 
     // 数据源创建 (POST /open_api/2/dmp/data_source/create/, doc=1696710569089024)
     public async OceanEngineResult<MarketingDmpDataSourceCreateResponseData> DataSourceCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDmpDataSourceCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingDmpDataSourceCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse DataSourceCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -170,16 +130,11 @@ public class OceanEngineMarketingDmpApi {
 
     // 数据源详细信息 (GET /open_api/2/dmp/data_source/read/, doc=1696710570207247)
     public async OceanEngineResult<MarketingDmpDataSourceReadResponseData> DataSourceReadAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/read/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDmpDataSourceReadResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingDmpDataSourceReadResponseData>(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/read/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDmpDataSourceReadResponseData> DataSourceReadAsync(long advertiserId, List<string> dataSourceIdList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryStrings("data_source_id_list", dataSourceIdList);
-        return await this.DataSourceReadAsync(req, token);
+        return await this.DataSourceReadAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryStrings("data_source_id_list", dataSourceIdList), token);
     }
 
     public async OceanEngineResponse DataSourceReadRawAsync(JsonValue? query = null, string token = "") {
@@ -188,9 +143,7 @@ public class OceanEngineMarketingDmpApi {
 
     // 数据源更新 (POST /open_api/2/dmp/data_source/update/, doc=1696710569591823)
     public async OceanEngineResult<MarketingDmpDataSourceUpdateResponseData> DataSourceUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDmpDataSourceUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingDmpDataSourceUpdateResponseData>(OceanEngineGateway.Ad, "/open_api/2/dmp/data_source/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse DataSourceUpdateRawAsync(JsonValue? body = null, string token = "") {

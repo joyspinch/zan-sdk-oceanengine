@@ -19,17 +19,11 @@ public class OceanEngineMarketingDpaClueProductApi {
 
     // 删除升级版商品 (POST /open_api/2/dpa/clue_product/delete/, doc=1817606743728155)
     public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingDpaClueProductDeleteResponseDataData>(raw, "data");
+        return await this.client.PostSubDataAsync<MarketingDpaClueProductDeleteResponseDataData>(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/delete/", request, "data", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDpaClueProductDeleteResponseDataData> DeleteAsync(long advertiserId, JsonValue? storeIdAndOuterId, List<long> productIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("store_id_and_outer_id", storeIdAndOuterId);
-        req.BodyLongs("product_ids", productIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("store_id_and_outer_id", storeIdAndOuterId).BodyLongs("product_ids", productIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -38,16 +32,11 @@ public class OceanEngineMarketingDpaClueProductApi {
 
     // 获取升级版商品详情 (GET /open_api/2/dpa/clue_product/detail/, doc=1779436000953415)
     public async OceanEngineResult<List<MarketingDpaClueProductListResponseDataProductsItem>> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingDpaClueProductListResponseDataProductsItem>(raw, "products");
+        return await this.client.GetListAsync<MarketingDpaClueProductListResponseDataProductsItem>(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/detail/", request, "products", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingDpaClueProductListResponseDataProductsItem>> DetailAsync(long advertiserId, List<long> productIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("product_ids", productIds);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("product_ids", productIds), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -56,18 +45,11 @@ public class OceanEngineMarketingDpaClueProductApi {
 
     // 获取升级版商品列表 (GET /open_api/2/dpa/clue_product/list/, doc=1779430442685440)
     public async OceanEngineResult<OceanEnginePage<MarketingDpaClueProductListResponseDataProductsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingDpaClueProductListResponseDataProductsItem>(raw, "products", "page_info");
+        return await this.client.GetPageAsync<MarketingDpaClueProductListResponseDataProductsItem>(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/list/", request, "products", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingDpaClueProductListResponseDataProductsItem>> ListAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -76,16 +58,11 @@ public class OceanEngineMarketingDpaClueProductApi {
 
     // 创建/编辑升级版商品 (POST /open_api/2/dpa/clue_product/save/, doc=1802816766094363)
     public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> SaveAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/save/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDpaClueProductSaveResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingDpaClueProductSaveResponseData>(OceanEngineGateway.Api, "/open_api/2/dpa/clue_product/save/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDpaClueProductSaveResponseData> SaveAsync(long advertiserId, JsonValue? product, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("product", product);
-        return await this.SaveAsync(req, token);
+        return await this.SaveAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("product", product), token);
     }
 
     public async OceanEngineResponse SaveRawAsync(JsonValue? body = null, string token = "") {

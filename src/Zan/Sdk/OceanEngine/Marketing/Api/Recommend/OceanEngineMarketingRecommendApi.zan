@@ -19,17 +19,11 @@ public class OceanEngineMarketingRecommendApi {
 
     // 获取推荐使用的视频素材 (POST /open_api/v3.0/recommend/video/list/, doc=1806800041632778)
     public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/recommend/video/list/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingRecommendVideoListResponseDataRecommendVideoListItem>(raw, "recommend_video_list");
+        return await this.client.PostListAsync<MarketingRecommendVideoListResponseDataRecommendVideoListItem>(OceanEngineGateway.Api, "/open_api/v3.0/recommend/video/list/", request, "recommend_video_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingRecommendVideoListResponseDataRecommendVideoListItem>> VideoListAsync(long advertiserId, List<string> awemeId, long projectId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyStrings("aweme_id", awemeId);
-        req.BodyLong("project_id", projectId);
-        return await this.VideoListAsync(req, token);
+        return await this.VideoListAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyStrings("aweme_id", awemeId).BodyLong("project_id", projectId), token);
     }
 
     public async OceanEngineResponse VideoListRawAsync(JsonValue? body = null, string token = "") {

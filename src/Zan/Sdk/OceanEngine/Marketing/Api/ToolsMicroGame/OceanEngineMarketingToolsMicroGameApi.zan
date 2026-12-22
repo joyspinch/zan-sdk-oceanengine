@@ -20,9 +20,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
 
     // 修改字节小游戏归因激活时间窗 (POST /open_api/v3.0/tools/micro_game/convert_window/, doc=1824379551374339)
     public async OceanEngineResult<JsonValue> ConvertWindowAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ConvertWindowRawAsync(JsonValue? body = null, string token = "") {
@@ -31,18 +29,11 @@ public class OceanEngineMarketingToolsMicroGameApi {
 
     // 查询字节小游戏归因激活时间窗 (GET /open_api/v3.0/tools/micro_game/convert_window/get/, doc=1824379978676224)
     public async OceanEngineResult<string> ConvertWindowGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindStringKey(raw, "convert_window", "");
+        return await this.client.GetStringKeyAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/convert_window/get/", request, "convert_window", "", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<string> ConvertWindowGetAsync(long accountId, string accountType, string assetId, string assetType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("account_id", accountId);
-        req.QueryString("account_type", accountType);
-        req.QueryString("asset_id", assetId);
-        req.QueryString("asset_type", assetType);
-        return await this.ConvertWindowGetAsync(req, token);
+        return await this.ConvertWindowGetAsync(new OceanEngineTypedRequest().QueryLong("account_id", accountId).QueryString("account_type", accountType).QueryString("asset_id", assetId).QueryString("asset_type", assetType), token);
     }
 
     public async OceanEngineResponse ConvertWindowGetRawAsync(JsonValue? query = null, string token = "") {
@@ -51,9 +42,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
 
     // 创建字节小游戏 (POST /open_api/v3.0/tools/micro_game/create/, doc=1780614284853257)
     public async OceanEngineResult<MarketingClueFormCreateResponseDataData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseDataData>(raw);
+        return await this.client.PostDataAsync<MarketingClueFormCreateResponseDataData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -62,9 +51,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
 
     // 获取字节小游戏 (GET /open_api/v3.0/tools/micro_game/list/, doc=1778100726681600)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsMicroGameListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsMicroGameListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsMicroGameListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -73,9 +60,7 @@ public class OceanEngineMarketingToolsMicroGameApi {
 
     // 更新字节小游戏 (POST /open_api/v3.0/tools/micro_game/update/, doc=1780614388338698)
     public async OceanEngineResult<MarketingClueFormCreateResponseDataData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueFormCreateResponseDataData>(raw);
+        return await this.client.PostDataAsync<MarketingClueFormCreateResponseDataData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/micro_game/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

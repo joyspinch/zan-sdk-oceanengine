@@ -19,9 +19,7 @@ public class OceanEngineQianchuanFinanceApi {
 
     // 获取财务流水信息 (GET /open_api/v1.0/qianchuan/finance/detail/get/, doc=1725977659075599)
     public async OceanEngineResult<OceanEnginePage<QianchuanFinanceDetailGetResponseDataListItem>> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/finance/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanFinanceDetailGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<QianchuanFinanceDetailGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/finance/detail/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse DetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -30,15 +28,11 @@ public class OceanEngineQianchuanFinanceApi {
 
     // 获取账户钱包信息 (GET /open_api/v1.0/qianchuan/finance/wallet/get/, doc=1725977604633615)
     public async OceanEngineResult<QianchuanFinanceWalletGetResponseData> WalletGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/finance/wallet/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanFinanceWalletGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanFinanceWalletGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/finance/wallet/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanFinanceWalletGetResponseData> WalletGetAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.WalletGetAsync(req, token);
+        return await this.WalletGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse WalletGetRawAsync(JsonValue? query = null, string token = "") {

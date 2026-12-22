@@ -19,16 +19,11 @@ public class OceanEngineQianchuanToolsCreativeWordApi {
 
     // 查询动态创意词包 (GET /open_api/2/tools/creative_word/select/, doc=1697466866336772)
     public async OceanEngineResult<List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>> SelectAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/select/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>(raw, "creative_word");
+        return await this.client.GetListAsync<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>(OceanEngineGateway.Ad, "/open_api/2/tools/creative_word/select/", request, "creative_word", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingToolsCreativeWordSelectResponseDataCreativeWordItem>> SelectAsync(long advertiserId, List<long> creativeWordIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("creative_word_ids", creativeWordIds);
-        return await this.SelectAsync(req, token);
+        return await this.SelectAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("creative_word_ids", creativeWordIds), token);
     }
 
     public async OceanEngineResponse SelectRawAsync(JsonValue? query = null, string token = "") {

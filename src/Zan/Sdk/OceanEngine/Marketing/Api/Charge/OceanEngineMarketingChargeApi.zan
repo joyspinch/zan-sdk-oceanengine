@@ -19,16 +19,11 @@ public class OceanEngineMarketingChargeApi {
 
     // 查询充值结果 (GET /open_api/v3.0/charge/result/, doc=1831879601111308)
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/result/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushChargeResultResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushChargeResultResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/charge/result/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushChargeResultResponseData> ResultAsync(long advertiserId, long chargeOrderId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("charge_order_id", chargeOrderId);
-        return await this.ResultAsync(req, token);
+        return await this.ResultAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("charge_order_id", chargeOrderId), token);
     }
 
     public async OceanEngineResponse ResultRawAsync(JsonValue? query = null, string token = "") {
@@ -37,9 +32,7 @@ public class OceanEngineMarketingChargeApi {
 
     // 投放账户充值校验 (GET /open_api/v3.0/charge/verify/get/, doc=1855639332504666)
     public async OceanEngineResult<MarketingChargeVerifyGetResponseData> VerifyGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/charge/verify/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingChargeVerifyGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingChargeVerifyGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/charge/verify/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse VerifyGetRawAsync(JsonValue? query = null, string token = "") {

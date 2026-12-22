@@ -19,18 +19,11 @@ public class OceanEngineQianchuanImageApi {
 
     // 获取千川素材库图片 (GET /open_api/v1.0/qianchuan/image/get/, doc=1739304248623182)
     public async OceanEngineResult<OceanEnginePage<QianchuanImageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanImageGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<QianchuanImageGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/v1.0/qianchuan/image/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<QianchuanImageGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, int page, int pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryInt("page", page);
-        req.QueryInt("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryInt("page", page).QueryInt("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

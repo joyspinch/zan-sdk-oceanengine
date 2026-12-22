@@ -19,16 +19,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 建站工具-建站复制 (POST /open_api/2/tools/site/copy/, doc=1696710623908864)
     public async OceanEngineResult<MarketingToolsSiteCopyResponseData> CopyAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/copy/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteCopyResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsSiteCopyResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/copy/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteCopyResponseData> CopyAsync(long advertiserId, List<string> siteIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyStrings("site_ids", siteIds);
-        return await this.CopyAsync(req, token);
+        return await this.CopyAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyStrings("site_ids", siteIds), token);
     }
 
     public async OceanEngineResponse CopyRawAsync(JsonValue? body = null, string token = "") {
@@ -37,18 +32,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 创建橙子建站站点 (POST /open_api/2/tools/site/create/, doc=1696710617712640)
     public async OceanEngineResult<string> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindStringKey(raw, "site_id", "");
+        return await this.client.PostStringKeyAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/create/", request, "site_id", "", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<string> CreateAsync(long advertiserId, string name, JsonValue? bricks, string siteType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyString("name", name);
-        req.BodyValue("bricks", bricks);
-        req.BodyString("site_type", siteType);
-        return await this.CreateAsync(req, token);
+        return await this.CreateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyString("name", name).BodyValue("bricks", bricks).BodyString("site_type", siteType), token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -57,16 +45,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 获取落地页预约表单信息 (GET /open_api/2/tools/site/forms/list/, doc=1696710622810127)
     public async OceanEngineResult<MarketingToolsSiteFormsListResponseData> FormsListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/forms/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteFormsListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsSiteFormsListResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/forms/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteFormsListResponseData> FormsListAsync(long advertiserId, long siteId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("site_id", siteId);
-        return await this.FormsListAsync(req, token);
+        return await this.FormsListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("site_id", siteId), token);
     }
 
     public async OceanEngineResponse FormsListRawAsync(JsonValue? query = null, string token = "") {
@@ -75,9 +58,7 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 获取橙子建站站点列表 (GET /open_api/2/tools/site/get/, doc=1696710620579852)
     public async OceanEngineResult<OceanEnginePage<MarketingToolsSiteGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingToolsSiteGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingToolsSiteGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/tools/site/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -86,17 +67,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 建站工具-建站样式复制（跨账户） (POST /open_api/2/tools/site/handsel/, doc=1696710623352844)
     public async OceanEngineResult<MarketingToolsSiteHandselResponseData> HandselAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/handsel/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteHandselResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsSiteHandselResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/handsel/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteHandselResponseData> HandselAsync(long advertiserId, List<string> siteIds, List<string> targetAdvertiserIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyStrings("site_ids", siteIds);
-        req.BodyStrings("target_advertiser_ids", targetAdvertiserIds);
-        return await this.HandselAsync(req, token);
+        return await this.HandselAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyStrings("site_ids", siteIds).BodyStrings("target_advertiser_ids", targetAdvertiserIds), token);
     }
 
     public async OceanEngineResponse HandselRawAsync(JsonValue? body = null, string token = "") {
@@ -105,16 +80,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 获取橙子建站站点预览地址 (GET /open_api/2/tools/site/preview/, doc=1696710619437056)
     public async OceanEngineResult<MarketingToolsSitePreviewResponseData> PreviewAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/preview/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSitePreviewResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsSitePreviewResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/preview/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSitePreviewResponseData> PreviewAsync(long advertiserId, string siteId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryString("site_id", siteId);
-        return await this.PreviewAsync(req, token);
+        return await this.PreviewAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryString("site_id", siteId), token);
     }
 
     public async OceanEngineResponse PreviewRawAsync(JsonValue? query = null, string token = "") {
@@ -123,16 +93,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 获取橙子建站站点详细信息 (GET /open_api/2/tools/site/read/, doc=1696710620022799)
     public async OceanEngineResult<MarketingToolsSiteReadResponseData> ReadAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/read/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteReadResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsSiteReadResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/read/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteReadResponseData> ReadAsync(string advertiserId, string siteId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryString("advertiser_id", advertiserId);
-        req.QueryString("site_id", siteId);
-        return await this.ReadAsync(req, token);
+        return await this.ReadAsync(new OceanEngineTypedRequest().QueryString("advertiser_id", advertiserId).QueryString("site_id", siteId), token);
     }
 
     public async OceanEngineResponse ReadRawAsync(JsonValue? query = null, string token = "") {
@@ -141,18 +106,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 修改橙子建站站点 (POST /open_api/2/tools/site/update/, doc=1696710618300431)
     public async OceanEngineResult<MarketingToolsSiteUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsSiteUpdateResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteUpdateResponseData> UpdateAsync(long advertiserId, string siteId, string name, JsonValue? bricks, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyString("site_id", siteId);
-        req.BodyString("name", name);
-        req.BodyValue("bricks", bricks);
-        return await this.UpdateAsync(req, token);
+        return await this.UpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyString("site_id", siteId).BodyString("name", name).BodyValue("bricks", bricks), token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -161,17 +119,11 @@ public class OceanEngineMarketingToolsSiteApi {
 
     // 更改橙子建站站点状态 (POST /open_api/2/tools/site/update_status/, doc=1696710618884096)
     public async OceanEngineResult<MarketingToolsSiteUpdateStatusResponseData> UpdateStatusAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/tools/site/update_status/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSiteUpdateStatusResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingToolsSiteUpdateStatusResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/site/update_status/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSiteUpdateStatusResponseData> UpdateStatusAsync(long advertiserId, List<string> siteIds, string status, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyStrings("site_ids", siteIds);
-        req.BodyString("status", status);
-        return await this.UpdateStatusAsync(req, token);
+        return await this.UpdateStatusAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyStrings("site_ids", siteIds).BodyString("status", status), token);
     }
 
     public async OceanEngineResponse UpdateStatusRawAsync(JsonValue? body = null, string token = "") {

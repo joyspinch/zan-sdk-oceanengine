@@ -18,18 +18,11 @@ public class OceanEngineMarketingSuggWordsApi {
 
     // 获取推荐关键词 (POST /open_api/v3.0/sugg_words/, doc=1755356193295372)
     public async OceanEngineResult<MarketingSuggWordsSuggWordsResponseData> SuggWordsAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/sugg_words/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingSuggWordsSuggWordsResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingSuggWordsSuggWordsResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/sugg_words/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingSuggWordsSuggWordsResponseData> SuggWordsAsync(long advertiserId, long projectId, List<string> queryList, JsonValue? promotionMaterials, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("project_id", projectId);
-        req.BodyStrings("query_list", queryList);
-        req.BodyValue("promotion_materials", promotionMaterials);
-        return await this.SuggWordsAsync(req, token);
+        return await this.SuggWordsAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("project_id", projectId).BodyStrings("query_list", queryList).BodyValue("promotion_materials", promotionMaterials), token);
     }
 
     public async OceanEngineResponse SuggWordsRawAsync(JsonValue? body = null, string token = "") {

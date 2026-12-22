@@ -19,9 +19,7 @@ public class OceanEngineMarketingFileMaterialApi {
 
     // 素材推送 (POST /open_api/2/file/material/bind/, doc=1696710604852236)
     public async OceanEngineResult<List<MarketingFileMaterialBindResponseDataFailListItem>> BindAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/file/material/bind/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingFileMaterialBindResponseDataFailListItem>(raw, "fail_list");
+        return await this.client.PostListAsync<MarketingFileMaterialBindResponseDataFailListItem>(OceanEngineGateway.Api, "/open_api/2/file/material/bind/", request, "fail_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse BindRawAsync(JsonValue? body = null, string token = "") {
@@ -30,16 +28,11 @@ public class OceanEngineMarketingFileMaterialApi {
 
     // 查询素材标签信息 (GET /open_api/2/file/material/detail/, doc=1763768835703812)
     public async OceanEngineResult<List<MarketingFileMaterialDetailResponseDataMaterialsItem>> DetailAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/detail/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingFileMaterialDetailResponseDataMaterialsItem>(raw, "materials");
+        return await this.client.GetListAsync<MarketingFileMaterialDetailResponseDataMaterialsItem>(OceanEngineGateway.Api, "/open_api/2/file/material/detail/", request, "materials", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingFileMaterialDetailResponseDataMaterialsItem>> DetailAsync(long advertiserId, List<long> materialIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("material_ids", materialIds);
-        return await this.DetailAsync(req, token);
+        return await this.DetailAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("material_ids", materialIds), token);
     }
 
     public async OceanEngineResponse DetailRawAsync(JsonValue? query = null, string token = "") {
@@ -48,9 +41,7 @@ public class OceanEngineMarketingFileMaterialApi {
 
     // 获取素材标签列表 (GET /open_api/2/file/material/list/, doc=1761499216182279)
     public async OceanEngineResult<OceanEnginePage<MarketingFileMaterialListResponseDataMaterialsItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/material/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingFileMaterialListResponseDataMaterialsItem>(raw, "materials", "page_info");
+        return await this.client.GetPageAsync<MarketingFileMaterialListResponseDataMaterialsItem>(OceanEngineGateway.Api, "/open_api/2/file/material/list/", request, "materials", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

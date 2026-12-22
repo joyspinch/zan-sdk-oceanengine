@@ -19,9 +19,7 @@ public class OceanEngineQianchuanUniPromotionProductApi {
 
     // 乘方&全域-达人/机构获取可选商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/, doc=1825216033296576)
     public async OceanEngineResult<QianchuanUniPromotionProductAwemeGetResponseData> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniPromotionProductAwemeGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanUniPromotionProductAwemeGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/aweme/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -30,9 +28,7 @@ public class OceanEngineQianchuanUniPromotionProductApi {
 
     // 全域&乘方 商家可选商品列表 (GET /open_api/v1.0/qianchuan/uni_promotion/product/get/, doc=1825216221095947)
     public async OceanEngineResult<OceanEnginePage<QianchuanUniPromotionProductGetResponseDataProductListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanUniPromotionProductGetResponseDataProductListItem>(raw, "product_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanUniPromotionProductGetResponseDataProductListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/product/get/", request, "product_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

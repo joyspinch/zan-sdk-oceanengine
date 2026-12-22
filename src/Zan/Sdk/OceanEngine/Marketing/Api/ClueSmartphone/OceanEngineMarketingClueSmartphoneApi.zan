@@ -20,9 +20,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
 
     // 创建智能电话 (POST /open_api/2/clue/smartphone/create/, doc=1696710643975180)
     public async OceanEngineResult<MarketingClueSmartphoneCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueSmartphoneCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueSmartphoneCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -31,16 +29,11 @@ public class OceanEngineMarketingClueSmartphoneApi {
 
     // 删除智能电话 (POST /open_api/2/clue/smartphone/delete/, doc=1696710645145615)
     public async OceanEngineResult<MarketingClueCouponUpdateResponseData> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueCouponUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueCouponUpdateResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/delete/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingClueCouponUpdateResponseData> DeleteAsync(long advertiserId, long instanceId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLong("instance_id", instanceId);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLong("instance_id", instanceId), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -49,9 +42,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
 
     // 获取智能电话列表 (GET /open_api/2/clue/smartphone/get/, doc=1696710644556812)
     public async OceanEngineResult<MarketingClueSmartphoneGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueSmartphoneGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingClueSmartphoneGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -60,9 +51,7 @@ public class OceanEngineMarketingClueSmartphoneApi {
 
     // 查询智能电话拨打记录 (GET /open_api/2/clue/smartphone/record/, doc=1696710645723148)
     public async OceanEngineResult<OceanEnginePage<JsonValue>> RecordAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/record/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<JsonValue>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<JsonValue>(OceanEngineGateway.Ad, "/open_api/2/clue/smartphone/record/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse RecordRawAsync(JsonValue? query = null, string token = "") {

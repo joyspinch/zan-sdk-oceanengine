@@ -19,9 +19,7 @@ public class OceanEngineMarketingAssetsApi {
 
     // 创建组件 (POST /open_api/2/assets/creative_component/create/, doc=1696710672391183)
     public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentCreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingAssetsCreativeComponentCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingAssetsCreativeComponentCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreativeComponentCreateRawAsync(JsonValue? body = null, string token = "") {
@@ -30,18 +28,11 @@ public class OceanEngineMarketingAssetsApi {
 
     // 查询组件列表 (GET /open_api/2/assets/creative_component/get/, doc=1696710673645580)
     public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingAssetsCreativeComponentGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingAssetsCreativeComponentGetResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingAssetsCreativeComponentGetResponseDataListItem>> CreativeComponentGetAsync(long advertiserId, long page, long pageSize, JsonValue? filtering, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        req.QueryValue("filtering", filtering);
-        return await this.CreativeComponentGetAsync(req, token);
+        return await this.CreativeComponentGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("page", page).QueryLong("page_size", pageSize).QueryValue("filtering", filtering), token);
     }
 
     public async OceanEngineResponse CreativeComponentGetRawAsync(JsonValue? query = null, string token = "") {
@@ -50,9 +41,7 @@ public class OceanEngineMarketingAssetsApi {
 
     // 更新组件 (POST /open_api/2/assets/creative_component/update/, doc=1696710673083407)
     public async OceanEngineResult<MarketingAssetsCreativeComponentCreateResponseData> CreativeComponentUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingAssetsCreativeComponentCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingAssetsCreativeComponentCreateResponseData>(OceanEngineGateway.Ad, "/open_api/2/assets/creative_component/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreativeComponentUpdateRawAsync(JsonValue? body = null, string token = "") {

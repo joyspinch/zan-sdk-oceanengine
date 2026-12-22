@@ -20,9 +20,7 @@ public class OceanEngineQianchuanCarouselApi {
 
     // 获取抖音号下的图文 (GET /open_api/v1.0/qianchuan/carousel/aweme/get/, doc=1778159412906125)
     public async OceanEngineResult<OceanEnginePage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>> AwemeGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/aweme/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>(raw, "image_aggregate_list", "page_info");
+        return await this.client.GetPageAsync<QianchuanCarouselAwemeGetResponseDataImageAggregateListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/aweme/get/", request, "image_aggregate_list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AwemeGetRawAsync(JsonValue? query = null, string token = "") {
@@ -31,9 +29,7 @@ public class OceanEngineQianchuanCarouselApi {
 
     // 上传图文素材 (POST /open_api/2/carousel/create/, doc=1828282864020170)
     public async OceanEngineResult<MarketingCarouselCreateResponseDataCarousel> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/2/carousel/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingCarouselCreateResponseDataCarousel>(raw, "carousel");
+        return await this.client.PostSubDataAsync<MarketingCarouselCreateResponseDataCarousel>(OceanEngineGateway.Api, "/open_api/2/carousel/create/", request, "carousel", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -42,9 +38,7 @@ public class OceanEngineQianchuanCarouselApi {
 
     // 获取千川素材库图文 (GET /open_api/v1.0/qianchuan/carousel/get/, doc=1778159308092424)
     public async OceanEngineResult<OceanEnginePage<QianchuanCarouselGetResponseDataCarouselsItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanCarouselGetResponseDataCarouselsItem>(raw, "carousels", "page_info");
+        return await this.client.GetPageAsync<QianchuanCarouselGetResponseDataCarouselsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/carousel/get/", request, "carousels", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

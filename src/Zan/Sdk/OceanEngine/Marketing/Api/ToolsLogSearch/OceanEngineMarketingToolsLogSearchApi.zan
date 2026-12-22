@@ -20,16 +20,11 @@ public class OceanEngineMarketingToolsLogSearchApi {
 
     // 获取操作日志详情 (GET /open_api/2/tools/log_search/detail/get/, doc=1854930515444873)
     public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/detail/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindSubData<MarketingToolsLogSearchDetailGetResponseDataLog>(raw, "log");
+        return await this.client.GetSubDataAsync<MarketingToolsLogSearchDetailGetResponseDataLog>(OceanEngineGateway.Api, "/open_api/2/tools/log_search/detail/get/", request, "log", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsLogSearchDetailGetResponseDataLog> DetailGetAsync(long advertiserId, long secondLogId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("second_log_id", secondLogId);
-        return await this.DetailGetAsync(req, token);
+        return await this.DetailGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("second_log_id", secondLogId), token);
     }
 
     public async OceanEngineResponse DetailGetRawAsync(JsonValue? query = null, string token = "") {
@@ -38,9 +33,7 @@ public class OceanEngineMarketingToolsLogSearchApi {
 
     // 操作日志查询 (GET /open_api/2/tools/log_search/, doc=1696710682956815)
     public async OceanEngineResult<OceanEnginePage<LocalPushToolsLogSearchResponseDataLogsItem>> LogSearchAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushToolsLogSearchResponseDataLogsItem>(raw, "logs", "page_info");
+        return await this.client.GetPageAsync<LocalPushToolsLogSearchResponseDataLogsItem>(OceanEngineGateway.Api, "/open_api/2/tools/log_search/", request, "logs", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse LogSearchRawAsync(JsonValue? query = null, string token = "") {

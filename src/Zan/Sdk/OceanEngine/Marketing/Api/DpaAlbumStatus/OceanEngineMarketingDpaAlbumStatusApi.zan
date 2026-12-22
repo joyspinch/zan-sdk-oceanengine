@@ -18,16 +18,11 @@ public class OceanEngineMarketingDpaAlbumStatusApi {
 
     // 查询短剧可投状态 (GET /open_api/v3.0/dpa/album_status/get/, doc=1830811308177048)
     public async OceanEngineResult<MarketingDpaAlbumStatusGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/dpa/album_status/get/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<MarketingDpaAlbumStatusGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingDpaAlbumStatusGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/dpa/album_status/get/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResult<MarketingDpaAlbumStatusGetResponseData> GetAsync(string albumId, long appId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryString("album_id", albumId);
-        req.QueryLong("app_id", appId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryString("album_id", albumId).QueryLong("app_id", appId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

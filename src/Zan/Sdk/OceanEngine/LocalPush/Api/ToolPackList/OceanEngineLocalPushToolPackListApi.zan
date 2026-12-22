@@ -19,9 +19,7 @@ public class OceanEngineLocalPushToolPackListApi {
 
     // 获取可用留资组件列表 (POST /open_api/v3.0/local/tool_pack_list/get/, doc=1848481263218688)
     public async OceanEngineResult<OceanEnginePage<LocalPushToolPackDetailResponseDataToolPackInfo>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack_list/get/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<LocalPushToolPackDetailResponseDataToolPackInfo>(raw, "tool_pack_list", "pagination");
+        return await this.client.PostPageAsync<LocalPushToolPackDetailResponseDataToolPackInfo>(OceanEngineGateway.Api, "/open_api/v3.0/local/tool_pack_list/get/", request, "tool_pack_list", "pagination", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? body = null, string token = "") {

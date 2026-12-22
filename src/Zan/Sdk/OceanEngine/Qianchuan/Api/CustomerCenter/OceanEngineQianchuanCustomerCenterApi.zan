@@ -18,9 +18,7 @@ public class OceanEngineQianchuanCustomerCenterApi {
 
     // 获取纵横工作台下账户列表 (GET /open_api/2/customer_center/advertiser/list/, doc=1796368918556803)
     public async OceanEngineResult<QianchuanCustomerCenterListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/customer_center/advertiser/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanCustomerCenterListResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanCustomerCenterListResponseData>(OceanEngineGateway.Ad, "/open_api/2/customer_center/advertiser/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

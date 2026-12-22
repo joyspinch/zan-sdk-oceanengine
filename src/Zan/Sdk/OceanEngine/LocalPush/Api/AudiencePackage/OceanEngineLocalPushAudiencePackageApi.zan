@@ -19,17 +19,11 @@ public class OceanEngineLocalPushAudiencePackageApi {
 
     // 获取定向包 (GET /open_api/v3.0/local/audience_package/get/, doc=1865802661094727)
     public async OceanEngineResult<List<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/audience_package/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>(raw, "audience_packages");
+        return await this.client.GetListAsync<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/audience_package/get/", request, "audience_packages", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushAudiencePackageGetResponseDataAudiencePackagesItem>> GetAsync(long localAccountId, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -38,9 +32,7 @@ public class OceanEngineLocalPushAudiencePackageApi {
 
     // 更新定向包 (POST /open_api/v3.0/local/audience_package/update/, doc=1865803054737420)
     public async OceanEngineResult<JsonValue> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/audience_package/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/audience_package/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

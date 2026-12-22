@@ -19,18 +19,11 @@ public class OceanEngineLocalPushBudgetApi {
 
     // 更新账户日预算 (POST /open_api/v3.0/local/budget/update/, doc=1866308787374080)
     public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/budget/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushBudgetUpdateResponseDataErrorItem>(raw, "error");
+        return await this.client.PostListAsync<LocalPushBudgetUpdateResponseDataErrorItem>(OceanEngineGateway.Api, "/open_api/v3.0/local/budget/update/", request, "error", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushBudgetUpdateResponseDataErrorItem>> UpdateAsync(long localAccountId, string effectiveMode, string budgetMode, double budget, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("local_account_id", localAccountId);
-        req.BodyString("effective_mode", effectiveMode);
-        req.BodyString("budget_mode", budgetMode);
-        req.BodyDouble("budget", budget);
-        return await this.UpdateAsync(req, token);
+        return await this.UpdateAsync(new OceanEngineTypedRequest().BodyLong("local_account_id", localAccountId).BodyString("effective_mode", effectiveMode).BodyString("budget_mode", budgetMode).BodyDouble("budget", budget), token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

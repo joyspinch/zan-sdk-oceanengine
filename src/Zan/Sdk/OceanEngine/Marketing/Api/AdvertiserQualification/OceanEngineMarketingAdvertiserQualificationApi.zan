@@ -21,17 +21,11 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
 
     // 上传投放资质（旧版） (POST /open_api/2/advertiser/qualification/create_v2/, doc=1696710514343951)
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> CreateV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/create_v2/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingClueCouponCodeConsumeResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingClueCouponCodeConsumeResponseData>(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/create_v2/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingClueCouponCodeConsumeResponseData> CreateV2Async(long advertiserId, string qualificationType, JsonValue? qualifications, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyString("qualification_type", qualificationType);
-        req.BodyValue("qualifications", qualifications);
-        return await this.CreateV2Async(req, token);
+        return await this.CreateV2Async(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyString("qualification_type", qualificationType).BodyValue("qualifications", qualifications), token);
     }
 
     public async OceanEngineResponse CreateV2RawAsync(JsonValue? body = null, string token = "") {
@@ -40,15 +34,11 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
 
     // 获取主体资质（新版） (GET /open_api/v3.0/advertiser/qualification/get/, doc=1743294338713611)
     public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/qualification/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushQualificationGetResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushQualificationGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/qualification/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {
@@ -57,15 +47,11 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
 
     // 获取投放资质（旧版） (GET /open_api/2/advertiser/qualification/select_v2/, doc=1696710513397775)
     public async OceanEngineResult<List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>> SelectV2Async(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/select_v2/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>(OceanEngineGateway.Ad, "/open_api/2/advertiser/qualification/select_v2/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingAdvertiserQualificationSelectV2ResponseDataListItem>> SelectV2Async(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.SelectV2Async(req, token);
+        return await this.SelectV2Async(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse SelectV2RawAsync(JsonValue? query = null, string token = "") {
@@ -74,16 +60,11 @@ public class OceanEngineMarketingAdvertiserQualificationApi {
 
     // 上传主体资质（新版） (POST /open_api/v3.0/advertiser/qualification/submit/, doc=1743294661429259)
     public async OceanEngineResult<JsonValue> SubmitAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/qualification/submit/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindRawData(raw);
+        return await this.client.PostRawDataAsync(OceanEngineGateway.Api, "/open_api/v3.0/advertiser/qualification/submit/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<JsonValue> SubmitAsync(long advertiserId, JsonValue? subject, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("subject", subject);
-        return await this.SubmitAsync(req, token);
+        return await this.SubmitAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("subject", subject), token);
     }
 
     public async OceanEngineResponse SubmitRawAsync(JsonValue? body = null, string token = "") {

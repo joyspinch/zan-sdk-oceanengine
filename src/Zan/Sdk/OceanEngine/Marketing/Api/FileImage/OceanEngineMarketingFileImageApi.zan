@@ -31,16 +31,11 @@ public class OceanEngineMarketingFileImageApi {
 
     // 获取同主体下客户图片素材 (GET /open_api/2/file/image/ad/get/, doc=1696710602952719)
     public async OceanEngineResult<List<LocalPushImageUploadResponseData>> AdGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/file/image/ad/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<LocalPushImageUploadResponseData>(raw, "list");
+        return await this.client.GetListAsync<LocalPushImageUploadResponseData>(OceanEngineGateway.Ad, "/open_api/2/file/image/ad/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<LocalPushImageUploadResponseData>> AdGetAsync(long advertiserId, List<string> imageIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryStrings("image_ids", imageIds);
-        return await this.AdGetAsync(req, token);
+        return await this.AdGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryStrings("image_ids", imageIds), token);
     }
 
     public async OceanEngineResponse AdGetRawAsync(JsonValue? query = null, string token = "") {
@@ -60,16 +55,11 @@ public class OceanEngineMarketingFileImageApi {
 
     // 批量删除图片素材 (POST /open_api/v3.0/file/image/delete/, doc=1761577471849479)
     public async OceanEngineResult<List<string>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/file/image/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<string>(raw, "fail_image_ids");
+        return await this.client.PostListAsync<string>(OceanEngineGateway.Api, "/open_api/v3.0/file/image/delete/", request, "fail_image_ids", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<string>> DeleteAsync(long advertiserId, List<string> imageIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyStrings("image_ids", imageIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyStrings("image_ids", imageIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -78,18 +68,11 @@ public class OceanEngineMarketingFileImageApi {
 
     // 获取图片素材 (GET /open_api/2/file/image/get/, doc=1696710601254912)
     public async OceanEngineResult<OceanEnginePage<MarketingFileImageGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/file/image/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingFileImageGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingFileImageGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/2/file/image/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingFileImageGetResponseDataListItem>> GetAsync(long advertiserId, JsonValue? filtering, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -18,15 +18,11 @@ public class OceanEngineMarketingToolsIesAccountSearchApi {
 
     // 获取绑定的抖音号 (GET /open_api/2/tools/ies_account_search/, doc=1696710680364044)
     public async OceanEngineResult<MarketingToolsIesAccountSearchIesAccountSearchResponseData> IesAccountSearchAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/ies_account_search/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsIesAccountSearchIesAccountSearchResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsIesAccountSearchIesAccountSearchResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/ies_account_search/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsIesAccountSearchIesAccountSearchResponseData> IesAccountSearchAsync(long advertiserId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        return await this.IesAccountSearchAsync(req, token);
+        return await this.IesAccountSearchAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId), token);
     }
 
     public async OceanEngineResponse IesAccountSearchRawAsync(JsonValue? query = null, string token = "") {

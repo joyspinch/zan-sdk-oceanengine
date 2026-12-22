@@ -18,15 +18,11 @@ public class OceanEngineLocalPushQualificationApi {
 
     // 获取主体资质 (GET /open_api/v3.0/local/qualification/get/, doc=1849311987038410)
     public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/qualification/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushQualificationGetResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushQualificationGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/qualification/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushQualificationGetResponseData> GetAsync(long localAccountId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("local_account_id", localAccountId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("local_account_id", localAccountId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

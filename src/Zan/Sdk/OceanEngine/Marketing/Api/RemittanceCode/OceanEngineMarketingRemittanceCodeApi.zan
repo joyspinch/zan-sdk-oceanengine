@@ -18,18 +18,11 @@ public class OceanEngineMarketingRemittanceCodeApi {
 
     // 查询汇款码列表信息 (GET /open_api/v3.0/remittance_code/list/, doc=1834443721254920)
     public async OceanEngineResult<LocalPushRemittanceCodeListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/remittance_code/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushRemittanceCodeListResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushRemittanceCodeListResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/remittance_code/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<LocalPushRemittanceCodeListResponseData> ListAsync(long agentId, long page, long pageSize, List<string> remittanceCodeList, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("agent_id", agentId);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        req.QueryStrings("remittance_code_list", remittanceCodeList);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("agent_id", agentId).QueryLong("page", page).QueryLong("page_size", pageSize).QueryStrings("remittance_code_list", remittanceCodeList), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

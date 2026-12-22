@@ -19,9 +19,7 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
 
     // 创建关键词调控任务 (POST /open_api/v3.0/oc_project/tools_keyword/create/, doc=1872037607466537)
     public async OceanEngineResult<MarketingOcProjectToolsKeywordCreateResponseData> CreateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/create/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingOcProjectToolsKeywordCreateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingOcProjectToolsKeywordCreateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/create/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse CreateRawAsync(JsonValue? body = null, string token = "") {
@@ -30,16 +28,11 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
 
     // 删除关键词调控任务 (POST /open_api/v3.0/oc_project/tools_keyword/delete/, doc=1872037861597259)
     public async OceanEngineResult<List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>> DeleteAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/delete/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>(raw, "error_list");
+        return await this.client.PostListAsync<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/delete/", request, "error_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<MarketingOcProjectToolsKeywordDeleteResponseDataErrorListItem>> DeleteAsync(long advertiserId, List<long> scheduleIds, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyLongs("schedule_ids", scheduleIds);
-        return await this.DeleteAsync(req, token);
+        return await this.DeleteAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyLongs("schedule_ids", scheduleIds), token);
     }
 
     public async OceanEngineResponse DeleteRawAsync(JsonValue? body = null, string token = "") {
@@ -48,17 +41,11 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
 
     // 获取关键词调控任务列表 (GET /open_api/v3.0/oc_project/tools_keyword/list/, doc=1872137299017099)
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingOcProjectToolsKeywordListResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingOcProjectToolsKeywordListResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/list/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectToolsKeywordListResponseDataListItem>> ListAsync(long advertiserId, JsonValue? filtering, JsonValue? pageInfo, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryValue("filtering", filtering);
-        req.QueryValue("page_info", pageInfo);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryValue("filtering", filtering).QueryValue("page_info", pageInfo), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
@@ -67,16 +54,11 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
 
     // 批量启停关键词调控任务 (POST /open_api/v3.0/oc_project/tools_keyword/status/update/, doc=1872138027320329)
     public async OceanEngineResult<MarketingOcProjectToolsKeywordStatusUpdateResponseData> StatusUpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/status/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingOcProjectToolsKeywordStatusUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingOcProjectToolsKeywordStatusUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/status/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingOcProjectToolsKeywordStatusUpdateResponseData> StatusUpdateAsync(long advertiserId, JsonValue? data, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.BodyLong("advertiser_id", advertiserId);
-        req.BodyValue("data", data);
-        return await this.StatusUpdateAsync(req, token);
+        return await this.StatusUpdateAsync(new OceanEngineTypedRequest().BodyLong("advertiser_id", advertiserId).BodyValue("data", data), token);
     }
 
     public async OceanEngineResponse StatusUpdateRawAsync(JsonValue? body = null, string token = "") {
@@ -85,9 +67,7 @@ public class OceanEngineMarketingOcProjectToolsKeywordApi {
 
     // 编辑关键词调控任务 (POST /open_api/v3.0/oc_project/tools_keyword/update/, doc=1872037755000315)
     public async OceanEngineResult<MarketingOcProjectToolsKeywordUpdateResponseData> UpdateAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.PostJsonAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/update/", request.BodyObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingOcProjectToolsKeywordUpdateResponseData>(raw);
+        return await this.client.PostDataAsync<MarketingOcProjectToolsKeywordUpdateResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/tools_keyword/update/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UpdateRawAsync(JsonValue? body = null, string token = "") {

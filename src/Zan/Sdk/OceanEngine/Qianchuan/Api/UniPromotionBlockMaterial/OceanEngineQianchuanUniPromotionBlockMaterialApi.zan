@@ -18,9 +18,7 @@ public class OceanEngineQianchuanUniPromotionBlockMaterialApi {
 
     // 获取投放计划可排除抖音视频/图文列表 (GET /open_api/v1.0/qianchuan/uni_promotion/block_material/get/, doc=1825215820766292)
     public async OceanEngineResult<QianchuanUniPromotionBlockMaterialGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/block_material/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanUniPromotionBlockMaterialGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanUniPromotionBlockMaterialGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/uni_promotion/block_material/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

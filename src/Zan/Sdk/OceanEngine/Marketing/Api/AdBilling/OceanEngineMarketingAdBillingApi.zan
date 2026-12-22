@@ -18,17 +18,11 @@ public class OceanEngineMarketingAdBillingApi {
 
     // 资金共享-获取唯一操作id (GET /open_api/v3.0/ad_billing/unique_id/get/, doc=1848384417379332)
     public async OceanEngineResult<List<long>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/ad_billing/unique_id/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<long>(raw, "unique_id_list");
+        return await this.client.GetListAsync<long>(OceanEngineGateway.Api, "/open_api/v3.0/ad_billing/unique_id/get/", request, "unique_id_list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<long>> GetAsync(long advertiserId, long count, string uniqueIdType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("count", count);
-        req.QueryString("unique_id_type", uniqueIdType);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("count", count).QueryString("unique_id_type", uniqueIdType), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -18,17 +18,11 @@ public class OceanEngineMarketingToolsAwemeAuthorInfoApi {
 
     // 查询抖音号id对应的达人信息 (GET /open_api/2/tools/aweme_author_info/get/, doc=1696710689703948)
     public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_author_info/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsAwemeAuthorInfoGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsAwemeAuthorInfoGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/aweme_author_info/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsAwemeAuthorInfoGetResponseData> GetAsync(long advertiserId, List<long> labelIds, List<string> behaviors, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLongs("label_ids", labelIds);
-        req.QueryStrings("behaviors", behaviors);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLongs("label_ids", labelIds).QueryStrings("behaviors", behaviors), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

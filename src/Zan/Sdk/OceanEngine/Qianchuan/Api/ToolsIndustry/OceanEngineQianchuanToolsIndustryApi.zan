@@ -18,16 +18,11 @@ public class OceanEngineQianchuanToolsIndustryApi {
 
     // 获取行业列表 (GET /open_api/2/tools/industry/get/, doc=1697640099656704)
     public async OceanEngineResult<QianchuanToolsIndustryGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Ad, "/open_api/2/tools/industry/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanToolsIndustryGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanToolsIndustryGetResponseData>(OceanEngineGateway.Ad, "/open_api/2/tools/industry/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<QianchuanToolsIndustryGetResponseData> GetAsync(long level, string typeField, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("level", level);
-        req.QueryString("typeField", typeField);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("level", level).QueryString("typeField", typeField), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

@@ -19,17 +19,11 @@ public class OceanEngineStarMapAccountApi {
 
     // 批量查询账户余额 (GET /open_api/v3.0/account/fund/get/, doc=1799006604968971)
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<StarMapAccountFundGetResponseDataListItem>(raw, "list");
+        return await this.client.GetListAsync<StarMapAccountFundGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/account/fund/get/", request, "list", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<StarMapAccountFundGetResponseDataListItem>> FundGetAsync(List<long> accountIds, string accountType, string grantTypeSplit, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLongs("account_ids", accountIds);
-        req.QueryString("account_type", accountType);
-        req.QueryString("grant_type_split", grantTypeSplit);
-        return await this.FundGetAsync(req, token);
+        return await this.FundGetAsync(new OceanEngineTypedRequest().QueryLongs("account_ids", accountIds).QueryString("account_type", accountType).QueryString("grant_type_split", grantTypeSplit), token);
     }
 
     public async OceanEngineResponse FundGetRawAsync(JsonValue? query = null, string token = "") {

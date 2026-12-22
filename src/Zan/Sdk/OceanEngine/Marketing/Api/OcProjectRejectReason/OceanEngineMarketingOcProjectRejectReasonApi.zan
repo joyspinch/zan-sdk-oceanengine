@@ -19,18 +19,11 @@ public class OceanEngineMarketingOcProjectRejectReasonApi {
 
     // 获取投放项目审核建议 (GET /open_api/v3.0/oc_project/reject_reason/get/, doc=1854930234989579)
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/reject_reason/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingOcProjectRejectReasonGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<MarketingOcProjectRejectReasonGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v3.0/oc_project/reject_reason/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<OceanEnginePage<MarketingOcProjectRejectReasonGetResponseDataListItem>> GetAsync(long advertiserId, long projectId, long page, long pageSize, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("project_id", projectId);
-        req.QueryLong("page", page);
-        req.QueryLong("page_size", pageSize);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("project_id", projectId).QueryLong("page", page).QueryLong("page_size", pageSize), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

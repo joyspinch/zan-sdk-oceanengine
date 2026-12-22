@@ -18,16 +18,11 @@ public class OceanEngineMarketingToolsSearchBidRatioApi {
 
     // 获取快投推荐出价系数 (GET /open_api/2/tools/search_bid_ratio/get/, doc=1740289237468175)
     public async OceanEngineResult<MarketingToolsSearchBidRatioGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/2/tools/search_bid_ratio/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsSearchBidRatioGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsSearchBidRatioGetResponseData>(OceanEngineGateway.Api, "/open_api/2/tools/search_bid_ratio/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsSearchBidRatioGetResponseData> GetAsync(long advertiserId, long adId, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryLong("ad_id", adId);
-        return await this.GetAsync(req, token);
+        return await this.GetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryLong("ad_id", adId), token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

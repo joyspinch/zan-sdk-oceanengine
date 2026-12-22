@@ -18,9 +18,7 @@ public class OceanEngineMarketingToolsOrangeSiteApi {
 
     // 通过优化目标获取橙子落地页站点信息 (GET /open_api/v3.0/tools/orange_site/get/, doc=1755162848410635)
     public async OceanEngineResult<MarketingToolsOrangeSiteGetResponseData> GetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/orange_site/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsOrangeSiteGetResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsOrangeSiteGetResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/orange_site/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse GetRawAsync(JsonValue? query = null, string token = "") {

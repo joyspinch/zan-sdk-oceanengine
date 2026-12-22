@@ -20,9 +20,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取千川投放账户维度数据 (GET /open_api/v1.0/qianchuan/report/all_promotion/get/, doc=1865675229008199)
     public async OceanEngineResult<QianchuanReportAllPromotionGetResponseData> AllPromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/all_promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanReportAllPromotionGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanReportAllPromotionGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/all_promotion/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse AllPromotionGetRawAsync(JsonValue? query = null, string token = "") {
@@ -31,9 +29,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取今日直播数据 (GET /open_api/v1.0/qianchuan/report/live/get/, doc=1763406675800128)
     public async OceanEngineResult<QianchuanReportLiveGetResponseData> LiveGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/live/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanReportLiveGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanReportLiveGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/live/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse LiveGetRawAsync(JsonValue? query = null, string token = "") {
@@ -42,16 +38,11 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取长周期订单明细可用指标和维度 (GET /open_api/v1.0/qianchuan/report/long_transfer/order/config/get/, doc=1807348855527500)
     public async OceanEngineResult<List<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>> LongTransferOrderConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>(raw, "custom_config_datas");
+        return await this.client.GetListAsync<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/config/get/", request, "custom_config_datas", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanReportLongTransferOrderConfigGetResponseDataCustomConfigDatasItem>> LongTransferOrderConfigGetAsync(long advertiserId, List<string> dataTopics, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryStrings("data_topics", dataTopics);
-        return await this.LongTransferOrderConfigGetAsync(req, token);
+        return await this.LongTransferOrderConfigGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryStrings("data_topics", dataTopics), token);
     }
 
     public async OceanEngineResponse LongTransferOrderConfigGetRawAsync(JsonValue? query = null, string token = "") {
@@ -60,9 +51,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取长周期订单数据 (GET /open_api/v1.0/qianchuan/report/long_transfer/order/data/get/, doc=1807348907403268)
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> LongTransferOrderDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
+        return await this.client.GetPageAsync<MarketingReportCustomGetResponseDataRowsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/long_transfer/order/data/get/", request, "rows", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse LongTransferOrderDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -71,9 +60,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取直播大屏数据 (GET /open_api/v1.0/qianchuan/report/today_live/room/data/get/, doc=1807433722476556)
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> TodayLiveRoomDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/today_live/room/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
+        return await this.client.GetPageAsync<MarketingReportCustomGetResponseDataRowsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/today_live/room/data/get/", request, "rows", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse TodayLiveRoomDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -82,17 +69,11 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取千川数据报表-可用维度和指标 (GET /open_api/v1.0/qianchuan/report/uni_promotion/config/get/, doc=1823296280645708)
     public async OceanEngineResult<List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>> UniPromotionConfigGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/config/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindList<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>(raw, "custom_config_datas");
+        return await this.client.GetListAsync<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/config/get/", request, "custom_config_datas", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResult<List<QianchuanReportUniPromotionConfigGetResponseDataCustomConfigDatasItem>> UniPromotionConfigGetAsync(long advertiserId, List<string> dataTopics, string dataPeriod, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("advertiser_id", advertiserId);
-        req.QueryStrings("data_topics", dataTopics);
-        req.QueryString("data_period", dataPeriod);
-        return await this.UniPromotionConfigGetAsync(req, token);
+        return await this.UniPromotionConfigGetAsync(new OceanEngineTypedRequest().QueryLong("advertiser_id", advertiserId).QueryStrings("data_topics", dataTopics).QueryString("data_period", dataPeriod), token);
     }
 
     public async OceanEngineResponse UniPromotionConfigGetRawAsync(JsonValue? query = null, string token = "") {
@@ -101,9 +82,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取千川数据报表数据 (GET /open_api/v1.0/qianchuan/report/uni_promotion/data/get/, doc=1823297941140569)
     public async OceanEngineResult<OceanEnginePage<MarketingReportCustomGetResponseDataRowsItem>> UniPromotionDataGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/data/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<MarketingReportCustomGetResponseDataRowsItem>(raw, "rows", "page_info");
+        return await this.client.GetPageAsync<MarketingReportCustomGetResponseDataRowsItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/data/get/", request, "rows", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UniPromotionDataGetRawAsync(JsonValue? query = null, string token = "") {
@@ -112,9 +91,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取全域投放抖音号维度数据 (GET /open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/author/get/, doc=1786236031165513)
     public async OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>> UniPromotionDimensionDataAuthorGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/author/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<QianchuanReportUniPromotionDimensionDataAuthorGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/author/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UniPromotionDimensionDataAuthorGetRawAsync(JsonValue? query = null, string token = "") {
@@ -123,9 +100,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取全域投放直播间维度数据 (GET /open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/room/get/, doc=1786235355858947)
     public async OceanEngineResult<OceanEnginePage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>> UniPromotionDimensionDataRoomGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/room/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindPage<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>(raw, "list", "page_info");
+        return await this.client.GetPageAsync<QianchuanReportUniPromotionDimensionDataRoomGetResponseDataListItem>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/dimension_data/room/get/", request, "list", "page_info", OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UniPromotionDimensionDataRoomGetRawAsync(JsonValue? query = null, string token = "") {
@@ -134,9 +109,7 @@ public class OceanEngineQianchuanReportApi {
 
     // 获取全域投放账户维度数据 (GET /open_api/v1.0/qianchuan/report/uni_promotion/get/, doc=1770675169146947)
     public async OceanEngineResult<QianchuanReportUniPromotionGetResponseData> UniPromotionGetAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/get/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<QianchuanReportUniPromotionGetResponseData>(raw);
+        return await this.client.GetDataAsync<QianchuanReportUniPromotionGetResponseData>(OceanEngineGateway.Api, "/open_api/v1.0/qianchuan/report/uni_promotion/get/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse UniPromotionGetRawAsync(JsonValue? query = null, string token = "") {

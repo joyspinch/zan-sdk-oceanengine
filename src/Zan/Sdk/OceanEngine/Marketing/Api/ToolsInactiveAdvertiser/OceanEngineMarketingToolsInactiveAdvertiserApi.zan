@@ -18,18 +18,11 @@ public class OceanEngineMarketingToolsInactiveAdvertiserApi {
 
     // 获取不活跃账户列表 (GET /open_api/v3.0/tools/inactive_advertiser/list/, doc=1834548530596872)
     public async OceanEngineResult<MarketingToolsInactiveAdvertiserListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/tools/inactive_advertiser/list/", request.QueryObject(), OceanEngineCredential.AppAccessToken, token);
-        return OceanEngineResponse.BindData<MarketingToolsInactiveAdvertiserListResponseData>(raw);
+        return await this.client.GetDataAsync<MarketingToolsInactiveAdvertiserListResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/tools/inactive_advertiser/list/", request, OceanEngineCredential.AppAccessToken, token);
     }
 
     public async OceanEngineResult<MarketingToolsInactiveAdvertiserListResponseData> ListAsync(long appId, long cursor, int count, string advertiserType, string token = "") {
-        OceanEngineTypedRequest req = new OceanEngineTypedRequest();
-        req.QueryLong("app_id", appId);
-        req.QueryLong("cursor", cursor);
-        req.QueryInt("count", count);
-        req.QueryString("advertiser_type", advertiserType);
-        return await this.ListAsync(req, token);
+        return await this.ListAsync(new OceanEngineTypedRequest().QueryLong("app_id", appId).QueryLong("cursor", cursor).QueryInt("count", count).QueryString("advertiser_type", advertiserType), token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {

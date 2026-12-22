@@ -18,9 +18,7 @@ public class OceanEngineLocalPushDeliveryQualificationApi {
 
     // 获取投放资质 (GET /open_api/v3.0/local/delivery_qualification/list/, doc=1848479321495563)
     public async OceanEngineResult<LocalPushDeliveryQualificationListResponseData> ListAsync(OceanEngineTypedRequest? request, string token = "") {
-        if (request == null) { request = new OceanEngineTypedRequest(); }
-        OceanEngineResponse raw = await this.client.GetAsync(OceanEngineGateway.Api, "/open_api/v3.0/local/delivery_qualification/list/", request.QueryObject(), OceanEngineCredential.AccessToken, token);
-        return OceanEngineResponse.BindData<LocalPushDeliveryQualificationListResponseData>(raw);
+        return await this.client.GetDataAsync<LocalPushDeliveryQualificationListResponseData>(OceanEngineGateway.Api, "/open_api/v3.0/local/delivery_qualification/list/", request, OceanEngineCredential.AccessToken, token);
     }
 
     public async OceanEngineResponse ListRawAsync(JsonValue? query = null, string token = "") {
